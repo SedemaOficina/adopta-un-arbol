@@ -37,7 +37,7 @@ async function registrarGuardian(a){
   sumarGuardados();
   if (PROPIOS.has(a.idc)) return "ya";
   PROPIOS.add(a.idc); guardarLocal(CLAVE.arboles, [...PROPIOS]); guardarMeta(a); actualizarMis();
-  verG++; pintarMapa(); repintarPanel(); if (selArb === a && !card.hidden) pintarTarjeta(a);
+  verG++; pintarMapa(); repintarPanel(); if (selArb && selArb.idc === a.idc && !card.hidden) pintarTarjeta(selArb);   /* v32c: por la clave (el árbol de la UGA se cambia por el de la alcaldía) */
   return "nuevo";
 }
 addEventListener("storage", e => {

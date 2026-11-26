@@ -15,11 +15,11 @@ Uso:  python armar.py                  -> modo prueba (personas guardianas simul
       python armar.py --destino <dir>  -> arma en otra carpeta (para pruebas); copia también vendor/ y datos/arboles_*.txt"""
 import hashlib, html as html_mod, json, re, shutil, subprocess, sys
 from pathlib import Path
-from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, META_B64, CALLES_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
+from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
 
-VERSION, FECHA_VERSION = '32b', '20 de octubre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
+VERSION, FECHA_VERSION = '32c', '26 de noviembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
 
-exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64)
+exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
 modo = 'produccion' if '--produccion' in sys.argv else 'prueba'
 destino = Path(sys.argv[sys.argv.index('--destino') + 1]) if '--destino' in sys.argv else SITIO
 # v30 (auditoría): el modo producción nunca se arma en 10_sitio/: si se subiera por error, GitHub Pages publicaría un sitio sin aviso de
@@ -90,12 +90,15 @@ if modo == 'produccion':
 (destino / 'app.css').write_text(css, encoding='utf-8', newline='\n')
 shutil.copyfile(TEXTOS_JS, destino / 'textos.js')
 shutil.copyfile(META_B64, destino / 'datos' / 'colonias.txt'); shutil.copyfile(CALLES_B64, destino / 'datos' / 'calles.txt')
+# v32c: los nombres de calle van aparte (la página los pide hasta que hacen falta: con las calles y con el primer archivo de árboles)
+shutil.copyfile(NOMBRES_B64, destino / 'datos' / 'nombres_calles.txt'); shutil.copyfile(CALLES_ARB_B64, destino / 'datos' / 'calles_arboles.txt')
 shutil.copyfile(LOGO, destino / 'img' / 'logo_inst.png'); shutil.copyfile(EMBLEMA, destino / 'img' / 'emblema_patrimoniales.png')
 for n in ('icono.svg', 'icono-32.png', 'icono-180.png'): shutil.copyfile(ICONOS / n, destino / 'img' / n)
 if TARJETA.exists(): shutil.copyfile(TARJETA, destino / 'img' / 'tarjeta.jpg')
 else: print('Aviso: falta img/tarjeta.jpg (la imagen al compartir la liga): python hacer_imagenes.py tarjeta')
 if destino != SITIO:   # copia completa para probar en otra carpeta
     shutil.copytree(SITIO / 'vendor', destino / 'vendor', dirs_exist_ok=True)
+    shutil.copytree(SITIO / 'datos' / 'uga', destino / 'datos' / 'uga', dirs_exist_ok=True)   # v32c: árboles por UGA (inventario.py)
     for f in [*(SITIO / 'datos').glob('arboles_*.txt'), *(SITIO / 'datos').glob('fondo_*')]: shutil.copyfile(f, destino / 'datos' / f.name)
 
 # v31d (Lote 7): huella del contenido de cada archivo (10 caracteres de su SHA-256). El navegador guarda un año lo que lleva ?v=<huella>
@@ -106,6 +109,12 @@ def huella(rel):
     return HUELLA[rel]
 pedidos = [*(destino / 'datos').glob('*'), *(destino / 'img').glob('*'), *(destino / 'vendor').glob('*.js')]   # lo que pide el código
 HUELLAS = {r: huella(r) for r in sorted(f.relative_to(destino).as_posix() for f in pedidos if f.is_file())}
+# v32c: los 667 archivos por UGA (datos/uga/) llevan una sola huella, la de todos juntos (conHuella usa la de su carpeta): una por archivo
+# serían 20 KB más en app.js. Cambian todos a la vez, cuando cambia el inventario.
+if (destino / 'datos' / 'uga').is_dir():
+    h = hashlib.sha256()
+    for f in sorted((destino / 'datos' / 'uga').glob('*.txt')): h.update(f.name.encode()); h.update(f.read_bytes())
+    HUELLAS['datos/uga/'] = h.hexdigest()[:10]
 js = (poner((JS_DIR / '00_config.js').read_text(encoding='utf-8')).replace('__HUELLAS__', json.dumps(HUELLAS, separators=(',', ':'))) +
       '(async function(){\n"use strict";\n' + codigo + (JS_DIR / 'cierre.txt').read_text(encoding='utf-8') + '\n')
 sobran = [m for m in ('__MODO__', '__VERSION__', '__FECHA_VERSION__', '__URL_SITIO__', '__HUELLAS__') if m in html + js]

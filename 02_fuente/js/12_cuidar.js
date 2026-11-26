@@ -132,21 +132,25 @@ function abrirCuidar(a, paso){
   const lzG = el("canvas", {class:"lienzo lienzo-guia", width:"1275", height:"1650", role:"img", "aria-label":tx("cuidar.tu_guia_de_cuidado")});   /* v31b */
   const dib = () => { dibujar(lz, a, est); dibujarGuia(lzG, a); }, n = guardianes(a);
   const verbo = tratoTx(borrador.trato, true);
-  let bajando = false;
-  /* v30: antes de guardar se espera a las letras, el logo y el QR (sin internet el QR quedaba vacío sin aviso); un toque a la vez */
+  /* v30: antes de guardar se espera a las letras, el logo y el QR (sin internet el QR quedaba vacío sin aviso); un toque a la vez.
+     v32c (auditoría del 20 oct, B5-07): un toque a la vez por formato (antes, si la librería del QR tardaba, el otro formato tampoco
+     respondía) y las librerías con tiempo máximo (cargarScript). E3-03: sin el QR, el mensaje final lo dice (antes decía solo «Listo»). */
+  const bajando = new Set();
   /* v32 (auditoría del 20 oct, B4-03): mientras prepara, el botón se marca aria-disabled y no disabled: un botón desactivado suelta el foco,
      que caía a la página, y Escape ya no cerraba la ventana */
-  const descargar = formato => async ev => { if (bajando) return; bajando = true; const bt = ev && ev.currentTarget; if (bt) bt.setAttribute("aria-disabled", "true"); est.textContent = tx("cuidar.preparando");
-    await Promise.allSettled([fuentes, imgLogo.decode(), cargarScript(LIB.qr)]); dib();
-    if (typeof qrcode !== "function") est.textContent = tx("cuidar.sin_qr");
-    /* v31b (Liber): la descarga incluye la guía de cuidado: en PDF, en la segunda hoja; en imagen, como un segundo archivo */
-    const png = c => new Promise(r => c.toBlob(r, "image/png"));
-    let ok;
-    if (formato === "pdf") ok = await guardarPDF(lz, a, est);
-    else { ok = await guardarArchivo(await png(lz), "reconocimiento-" + a.idc + ".png");
-      await new Promise(r => setTimeout(r, 700));   /* dos descargas seguidas: algunos navegadores no aceptan la segunda al mismo tiempo */
-      ok = ok && await guardarArchivo(await png(lzG), "guia-de-cuidado-" + a.idc + ".png"); }
-    bajando = false; if (bt) bt.removeAttribute("aria-disabled"); if (ok) est.textContent = formato === "pdf" ? tx("cuidar.listo_tu_reconocimiento_quedo_guardado") : tx("cuidar.listo_imagenes"); };
+  const descargar = formato => async ev => { if (bajando.has(formato)) return; bajando.add(formato); const bt = ev && ev.currentTarget; if (bt) bt.setAttribute("aria-disabled", "true"); est.textContent = tx("cuidar.preparando");
+    try {
+      await Promise.allSettled([fuentes, imgLogo.decode(), cargarScript(LIB.qr, "qrcode")]); dib();
+      const sinQR = typeof qrcode !== "function"; if (sinQR) est.textContent = tx("cuidar.sin_qr");
+      /* v31b (Liber): la descarga incluye la guía de cuidado: en PDF, en la segunda hoja; en imagen, como un segundo archivo */
+      const png = c => new Promise(r => c.toBlob(r, "image/png"));
+      let ok;
+      if (formato === "pdf") ok = await guardarPDF(lz, a, est);
+      else { ok = await guardarArchivo(await png(lz), "reconocimiento-" + a.idc + ".png");
+        await new Promise(r => setTimeout(r, 700));   /* dos descargas seguidas: algunos navegadores no aceptan la segunda al mismo tiempo */
+        ok = ok && await guardarArchivo(await png(lzG), "guia-de-cuidado-" + a.idc + ".png"); }
+      if (ok) est.textContent = sinQR ? tx("cuidar.listo_sin_qr") : formato === "pdf" ? tx("cuidar.listo_tu_reconocimiento_quedo_guardado") : tx("cuidar.listo_imagenes");
+    } finally { bajando.delete(formato); if (bt) bt.removeAttribute("aria-disabled"); } };
   /* v31b (Liber): un solo botón «Descargar» que pregunta el formato (antes «Descargar imagen» y «Descargar PDF») */
   const formatos = el("div", {class:"formatos", id:"formatos", hidden:true},
     el("p", {class:"formatos-t", texto:tx("cuidar.en_que_formato")}),
@@ -169,7 +173,7 @@ function abrirCuidar(a, paso){
         guiaCuidado(),
         el("div", {class:"recono-links"}, el("button", {type:"button", class:"btn-txt", texto:tx("cuidar.cambiar_mis_datos"), onclick:() => abrirCuidar(a, 1)}), el("button", {type:"button", class:"btn-txt", "data-cerrar":"", texto:tx("cuidar.volver_al_mapa")})))));
   abrirModal(m); dib(); fuentes.then(dib); imgLogo.decode().then(dib, () => {});
-  cargarScript(LIB.qr).then(dib, () => {});
+  cargarScript(LIB.qr, "qrcode").then(dib, () => {});
   if (a.pat){ if (!imgEmblema.src) imgEmblema.src = EMBLEMA; imgEmblema.decode().then(dib, () => {}); }
   if (paso === 2.1) est.textContent = "";
 }
@@ -240,7 +244,7 @@ function dibujarCon(lz, a, k){
 }
 /* PDF tamaño carta: página 1, el reconocimiento; página 2, el ABC de tu árbol. */
 async function guardarPDF(lz, a, est){
-  try { await cargarScript(LIB.pdf); } catch {}
+  try { await cargarScript(LIB.pdf, "jspdf"); } catch {}
   if (!window.jspdf){ est.textContent = tx("cuidar.no_se_pudo_preparar_el"); return false; }
   const doc = new window.jspdf.jsPDF({unit:"mm", format:"letter", orientation:"landscape"}), W = 215.9;
   doc.addImage(lz.toDataURL("image/png"), "PNG", 0, 0, 279.4, 215.9, undefined, "FAST");   // comprimida sin pérdida (sin esto el PDF pesaba 8 MB)

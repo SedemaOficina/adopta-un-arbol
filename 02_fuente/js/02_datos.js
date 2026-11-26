@@ -17,10 +17,17 @@ async function gunzip(b){ const ds = new DecompressionStream("gzip"), w = ds.wri
 const errorPersona = t => Object.assign(new Error(t), {paraPersona:true});
 if (!("DecompressionStream" in window)) throw errorPersona(tx("carga.navegador_viejo"));   /* Safari anterior a 16.4 */
 const coloniasTexto = fetch(conHuella("datos/colonias.txt")).then(r => { if (!r.ok) throw errorPersona(tx("carga.error_colonias")); return r.text(); }, () => { throw errorPersona(tx("carga.error_colonias")); });
-const callesTexto = fetch(conHuella("datos/calles.txt")).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); });
+/* v32c (auditoría del 20 oct, D4-01): las calles se piden después: al terminar el arranque o, si se abrió una liga (árbol, colonia o
+   alcaldía), cuando ya llegaron los árboles de su alcaldía (soltarCalles; a más tardar a los 25 s). Antes se pedían al empezar y, con 4G
+   lenta, se repartían la red con los árboles: la ficha de la liga de un árbol tardaba unos 30 s. Los nombres de los ejes ya no van en
+   colonias.txt: llegan con las calles (datos/nombres_calles.txt). */
+let soltarCalles; const PUEDEN_CALLES = new Promise(r => { soltarCalles = r; setTimeout(r, 25000); });
+const callesTexto = PUEDEN_CALLES.then(() => Promise.all([fetch(conHuella("datos/calles.txt")), fetch(conHuella("datos/nombres_calles.txt"))]))
+  .then(rs => { for (const r of rs) if (!r.ok) throw new Error("HTTP " + r.status); return Promise.all(rs.map(r => r.text())); });
 callesTexto.catch(() => {});   // el error se atiende en el arranque
 setLoad(tx("carga.descomprimiendo_colonias"), .1);
 const P = JSON.parse(new TextDecoder().decode(await gunzip(deBase64(await coloniasTexto))));
+P.names = P.names || [];   /* v32c: llegan con las calles */
 const Q = P.Q, PROM = P.prom;
 setLoad(tx("carga.preparando_el_mapa"), .4); await new Promise(r => setTimeout(r, 16));
 /* Ejes de vialidad (INEGI 2020): NF tramos; FN nombre, FC colonia, FS inicio de sus vértices en FPOS (lng, lat). Vacíos hasta que llegan. */
@@ -68,32 +75,65 @@ const INV = P.inv, ABR2MUN = {"AZC":"002","COY":"003","CUJ":"004","GAM":"005","I
 const ARB_ALC = new Map(), CARGANDO = new Map(), FALLO_ALC = new Set();   // FALLO_ALC: alcaldías cuyos árboles no se pudieron descargar (sin internet)
 let COL_FR = null;
 function frentesDe(c){ if (!COL_FR){ COL_FR = new Map(); for (let i = 0; i < NF; i++){ const a = COL_FR.get(FC[i]); if (a) a.push(i); else COL_FR.set(FC[i], [i]); } } return COL_FR.get(c) || []; }
+/* v32c (auditoría del 20 oct, D4-04): los nombres de calle de los árboles ya no van en colonias.txt: llegan con el primer archivo de árboles
+   (datos/calles_arboles.txt, se pide al mismo tiempo); si falla, se vuelve a pedir con el siguiente. */
+let CALLES_ARB = null;
+const callesArboles = () => CALLES_ARB || (CALLES_ARB = fetch(conHuella("datos/calles_arboles.txt")).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+  .then(async t => JSON.parse(new TextDecoder().decode(await gunzip(deBase64(t))))).catch(e => { CALLES_ARB = null; throw e; }));
+/* Árboles de un archivo (texto en base64, formato heredado del prototipo en Claude; dentro, el binario comprimido) de la alcaldía cve. */
+async function leerArboles(t, cve){
+  const [b, nombres] = await Promise.all([deBase64EnRatos(t).then(gunzip), callesArboles()]);
+  let q = 0; const v = () => { let res = 0, sh = 0, x; do { x = b[q++]; res += (x & 0x7f) * Math.pow(2, sh); sh += 7; } while (x & 0x80); return res % 2 ? -((res + 1) / 2) : res / 2; };
+  const n = v(), out = new Array(n), pausa = ratos(); let c = 0, x = 0, y = 0;
+  for (let i = 0; i < n; i++){ if ((i & 1023) === 0) await pausa();
+    c += v(); x += v(); y += v(); const u = v(), s = v(), calle = v(), cx = v(), cy = v(), h = v(), pt = v(), f = v();
+    out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(4, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? nombres[calle] : null,
+      cam:[(x + cx) / 1e6, (y + cy) / 1e6], rumbo:h, incl:pt, fecha:INV.fechas[f], pat:null};
+  }
+  return out;
+}
 function cargarAlcaldia(cve){
   if (ARB_ALC.has(cve)) return Promise.resolve(ARB_ALC.get(cve));
   if (CARGANDO.has(cve)) return CARGANDO.get(cve);
   const falla = () => errorPersona(tx("carga.error_arboles", {alcaldia:munNom(cve)}));
+  callesArboles().catch(() => {});
   const pr = (async () => {
-    // Archivo de texto en base64 (formato heredado del prototipo en Claude); dentro, el binario comprimido.
     const r = await fetch(conHuella("datos/arboles_" + cve + ".txt")).catch(() => { throw falla(); });   // sin internet: aviso en español, no «Failed to fetch»
     if (!r.ok) throw falla();
-    const b = await r.text().then(async t => gunzip(await deBase64EnRatos(t))).catch(() => { throw falla(); });   /* v30: descarga cortada o archivo dañado: el mismo aviso */
-    let q = 0; const v = () => { let res = 0, sh = 0, x; do { x = b[q++]; res += (x & 0x7f) * Math.pow(2, sh); sh += 7; } while (x & 0x80); return res % 2 ? -((res + 1) / 2) : res / 2; };
-    const n = v(), out = new Array(n), pausa = ratos(); let c = 0, x = 0, y = 0;
-    for (let i = 0; i < n; i++){ if ((i & 1023) === 0) await pausa();
-      c += v(); x += v(); y += v(); const u = v(), s = v(), calle = v(), cx = v(), cy = v(), h = v(), pt = v(), f = v();
-      out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(4, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? INV.calles[calle] : null,
-        cam:[(x + cx) / 1e6, (y + cy) / 1e6], rumbo:h, incl:pt, fecha:INV.fechas[f], pat:null};
-    }
+    const out = await r.text().then(t => leerArboles(t, cve)).catch(() => { throw falla(); });   /* v30: descarga cortada o archivo dañado: el mismo aviso */
     const pats = PAT.filter(p => p.mun === cve), porIdc = pats.length ? new Map(out.map(x => [x.idc, x])) : null;   /* v30: con índice (antes se recorría la alcaldía por cada patrimonial) */
     for (const p of pats){
       const t = p.inv && porIdc.get(p.inv);
       if (t) t.pat = p;
       else out.push({idc:p.id, lng:p.lng, lat:p.lat, col:p.col, mun:cve, calle:p.calle, cam:null, rumbo:0, incl:0, fecha:null, pat:p});
     }
-    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); return out;
+    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); cambiarParciales(out); return out;
   })();
   CARGANDO.set(cve, pr); pr.catch(() => { CARGANDO.delete(cve); FALLO_ALC.add(cve); });
   return pr;
+}
+/* v32c (auditoría del 20 oct, D4-01; presupuesto de Liber: la ficha por liga en 15 s con 4G lenta): los árboles de una UGA
+   (datos/uga/<UGA>.txt, de inventario.py; una parte por alcaldía), unos 16 KB en lugar de los de toda la alcaldía (hasta 1.5 MB). Solo para
+   abrir pronto la liga de un árbol: esos objetos llevan parcial y se cambian por los de la alcaldía cuando llegan (cambiarParciales). */
+const UGA_CARGADA = new Map();
+function cargarUga(uga){
+  if (UGA_CARGADA.has(uga)) return UGA_CARGADA.get(uga);
+  callesArboles().catch(() => {});
+  const pr = fetch(conHuella("datos/uga/" + uga + ".txt")).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(async t => {
+    const out = [];
+    for (const linea of t.split("\n")){ const k = linea.indexOf(":"); if (k > 0) out.push(...await leerArboles(linea.slice(k + 1), linea.slice(0, k))); }
+    for (const a of out){ a.parcial = true; const p = PAT.find(x => x.inv === a.idc); if (p) a.pat = p; }
+    return out; });
+  UGA_CARGADA.set(uga, pr); pr.catch(() => UGA_CARGADA.delete(uga));
+  return pr;
+}
+/* Al llegar los árboles de la alcaldía, el árbol que se abrió desde su UGA se cambia por el de la alcaldía (el mismo objeto que usan el mapa
+   y la lista del panel), y se abre su cuadra. */
+function cambiarParciales(out){
+  const viejo = selArb && selArb.parcial ? selArb : null, arriba = ARRIBA && ARRIBA.parcial ? ARRIBA : null; if (!viejo && !arriba) return;
+  const por = new Map(out.map(t => [t.idc, t]));
+  if (viejo && por.has(viejo.idc)){ selArb = por.get(viejo.idc); if (selArb.col >= 0 && calleAbierta && !cuadraAbierta && selArb.calle) abrirCuadraDe(selArb); }
+  if (arriba && por.has(arriba.idc)) ARRIBA = por.get(arriba.idc);
 }
 /* Árboles patrimoniales (hoja Salida_Publica del padrón): siempre visibles en el mapa, aun sin abrir su alcaldía. */
 const PAT = P.pat;
@@ -106,9 +146,15 @@ function arbolesDe(c){ if (POR_COL.has(c)) return POR_COL.get(c); const a = ARB_
 async function buscarIdc(idc){
   const cargar = cve => cargarAlcaldia(cve).catch(e => { aviso(e.message, "error"); return undefined; });
   const p = PAT.find(x => x.id === idc || x.inv === idc); if (p){ const a = await cargar(p.mun); return a ? a.find(t => t.pat === p) || null : a; }
-  const u = INV.ugas.indexOf(idc.replace(/-\d+$/, "")), alcs = u >= 0 && INV.ugaAlc ? INV.ugaAlc[u] : [ABR2MUN[idc.slice(0, 3)]].filter(Boolean);
+  const uga = idc.replace(/-\d+$/, ""), u = INV.ugas.indexOf(uga), alcs = u >= 0 && INV.ugaAlc ? INV.ugaAlc[u] : [ABR2MUN[idc.slice(0, 3)]].filter(Boolean);
+  /* v32c: si ya llegaron los árboles de su alcaldía, de ahí (el mismo objeto que usan el mapa y la lista); si no, del archivo chico de su UGA;
+     si ese falla, de la alcaldía, como antes */
+  for (const cve of alcs){ const a = ARB_ALC.get(cve), t = a && a.find(x => x.idc === idc); if (t) return t; }
+  if (u >= 0 && C.HUELLAS["datos/uga/"]){ const r = await cargarUga(uga).catch(() => null); if (r) return r.find(x => x.idc === idc) || null; }
   for (const cve of alcs){ const a = await cargar(cve); if (!a) return a; const t = a.find(x => x.idc === idc); if (t) return t; }
   return null; }
+/* v32c: con la liga de un árbol, su UGA se pide en cuanto se leen las colonias (antes de terminar de armar el mapa) */
+{ const m = location.hash.match(/^#arbol-([A-Z]{3}-\d{3})-\d+$/); if (m && INV.ugas.includes(m[1]) && C.HUELLAS["datos/uga/"]) cargarUga(m[1]).catch(() => {}); }
 
 /* Conteos reales del inventario por colonia y alcaldía (vienen en el paquete de datos). */
 const nCol = c => (COLONIAS[c] && COLONIAS[c].arb) || 0, nAlc = m => (INV.alc[m] || {arb:0}).arb;

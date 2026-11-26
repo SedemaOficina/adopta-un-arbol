@@ -54,7 +54,11 @@ with tempfile.TemporaryDirectory() as tmp:
     mal = [f'{u}?v={v}' for u, v in ligas if v != h(u)]
     ok(ligas and not mal, f'{len(ligas)} ligas de index.html con la huella de su contenido: ' + (', '.join(mal[:3]) or 'todas'))
     huellas = json.loads(re.search(r'HUELLAS:(\{[^}]*\})', js).group(1))
-    mal = [r for r, v in huellas.items() if v != h(r)]
+    def h_carpeta(rel):   # v32c: una carpeta (datos/uga/) lleva la huella de todos sus archivos juntos, como la calcula armar.py
+        d = hashlib.sha256()
+        for f in sorted((sitio / rel).glob('*.txt')): d.update(f.name.encode()); d.update(f.read_bytes())
+        return d.hexdigest()[:10]
+    mal = [r for r, v in huellas.items() if v != (h_carpeta(r) if r.endswith('/') else h(r))]
     ok(len(huellas) > 30 and not mal, f'{len(huellas)} huellas de datos/, img/ y vendor/ en la configuración, iguales a sus archivos: ' + (', '.join(mal[:3]) or 'todas'))
     ok(f'property="og:url" content="{URL_SIA}"' in html and f'property="og:image" content="{URL_SIA}img/tarjeta.jpg' in html,
        f'la tarjeta para compartir apunta al SIA ({URL_SIA})')

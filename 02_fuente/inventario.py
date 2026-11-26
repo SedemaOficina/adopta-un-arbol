@@ -97,8 +97,8 @@ def enc(o, v):
         else: o.append(b); break
 E = 1e6
 conteo_col, conteo_alc, tamanos = {}, {}, {}
-for cve in sorted(set(mun)):
-    idx = np.flatnonzero(mun == cve)
+def codificar(idx):
+    """Los árboles idx en el formato que lee la página (02_datos.js, leerArboles), comprimido."""
     idx = idx[np.lexsort((df.lng.values[idx], df.lat.values[idx], col[idx]))]
     o = bytearray(); enc(o, len(idx)); px = py = 0; pc = 0
     for i in idx:
@@ -107,8 +107,20 @@ for cve in sorted(set(mun)):
         enc(o, x - px); enc(o, y - py); px, py = x, y
         enc(o, uidx[df.uga.values[i]]); enc(o, seq[i]); enc(o, calle[i])
         enc(o, round(pv[i, 1] * E) - x); enc(o, round(pv[i, 0] * E) - y); enc(o, round(pv[i, 2]) % 360); enc(o, round(pv[i, 3])); enc(o, fidx[df.pano_date.values[i]])
-    g = gzip.compress(bytes(o), 9, mtime=0); (DATOS / f'arboles_{cve}.txt').write_text(base64.b64encode(g).decode()); tamanos[cve] = len(g)   # la página lee el gzip en base64
+    return gzip.compress(bytes(o), 9, mtime=0)
+for cve in sorted(set(mun)):
+    idx = np.flatnonzero(mun == cve)
+    g = codificar(idx); (DATOS / f'arboles_{cve}.txt').write_text(base64.b64encode(g).decode()); tamanos[cve] = len(g)   # la página lee el gzip en base64
     conteo_alc[cve] = int(len(idx))
+# v32c (auditoría del 20 oct, D4-01; presupuesto de Liber: la ficha por liga en 15 s con 4G lenta): un archivo chico por UGA (las tres letras
+# y el número de la clave del árbol), con sus árboles en el mismo formato, una parte por alcaldía («016:<base64>» por renglón). La liga de un
+# árbol pide solo ese (unos 20 KB) en lugar de los árboles de toda la alcaldía (hasta 1.5 MB); los de la alcaldía llegan después.
+UGA_DIR = DATOS / 'uga'; UGA_DIR.mkdir(exist_ok=True); ugas_arbol = df.uga.values; tam_uga = []
+for u in ugas:
+    iu = np.flatnonzero(ugas_arbol == u)
+    partes = [f'{cve}:' + base64.b64encode(codificar(iu[mun[iu] == cve])).decode() for cve in sorted(set(mun[iu]))]
+    (UGA_DIR / f'{u}.txt').write_text('\n'.join(partes)); tam_uga.append(sum(len(x) for x in partes))
+print('archivos por UGA', len(tam_uga), '| KB: mediana', int(np.median(tam_uga)) // 1024, 'máximo', max(tam_uga) // 1024)
 for c in col[col >= 0]: conteo_col[int(c)] = conteo_col.get(int(c), 0) + 1
 json.dump(dict(calles=CALLES, fechas=fechas, ugas=ugas, ugaAlc=uga_alc, conteoCol=conteo_col, conteoAlc=conteo_alc, sinColonia=int((col < 0).sum()), registros=total,
                porTipo=df_tipos if False else None), open(INV_META, 'w', encoding='utf-8'), ensure_ascii=False)

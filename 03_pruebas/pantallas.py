@@ -23,8 +23,14 @@ def servidor(sitio=SITIO, comprimir=False, encabezados=None, demoras=None):
     """Sirve la carpeta del sitio en 127.0.0.1 (puerto libre). comprimir=True usa gzip como GitHub Pages. demoras={'/datos/calles.txt': 8}:
     segundos que tarda en entregar ese archivo (el diccionario se puede cambiar durante la prueba). Devuelve (url_base, server)."""
     cache = {}
+    # v32c (auditoría del 20 oct, A1-02): fila de 256 conexiones (la de Python es de 5: con la computadora ocupada, Windows rechazaba
+    # conexiones y la prueba fallaba sin que fallara el sitio) y sin ruido por conexiones que el navegador corta.
+    class Srv(ThreadingHTTPServer): request_queue_size = 256; daemon_threads = True
     class H(SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
+        def handle(self):
+            try: super().handle()
+            except (ConnectionAbortedError, ConnectionResetError, BrokenPipeError): pass
         def end_headers(self):
             for k, v in (encabezados or {}).items(): self.send_header(k, v)
             super().end_headers()
@@ -37,7 +43,7 @@ def servidor(sitio=SITIO, comprimir=False, encabezados=None, demoras=None):
                 c = cache[ruta]; self.send_response(200); self.send_header('Content-Type', self.guess_type(ruta))
                 self.send_header('Content-Encoding', 'gzip'); self.send_header('Content-Length', str(len(c))); self.end_headers(); self.wfile.write(c); return
             return super().do_GET()
-    srv = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=str(sitio)))
+    srv = Srv(('127.0.0.1', 0), functools.partial(H, directory=str(sitio)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     return f'http://127.0.0.1:{srv.server_address[1]}/index.html', srv
 

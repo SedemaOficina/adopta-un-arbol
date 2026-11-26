@@ -3,7 +3,7 @@ frentes_manzanas_verdes (INEGI CEU 2020 + SEDEMA-SIA, nov. 2025).
 REALES: colonias, calles, verdor de las calles (p_ndvi) y calles con árboles (INEGI, ARBOLES).
 INVENTARIO: avance de la capa arbolado_cdmx_sep (9 oct 2026), preparado por inventario.py; aquí solo se agregan sus conteos.
 PENDIENTE: calor (temperatura superficial 2024, SIA)."""
-from rutas import META, FRENTES_PKL, INDICADORES_NPZ, INV_META, TEMPERATURA, VIALIDADES_MGN2025, PATRIMONIALES, META_B64, CALLES_B64, exigir
+from rutas import META, FRENTES_PKL, INDICADORES_NPZ, INV_META, TEMPERATURA, VIALIDADES_MGN2025, PATRIMONIALES, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, exigir
 exigir(META, FRENTES_PKL, INDICADORES_NPZ, INV_META, TEMPERATURA, VIALIDADES_MGN2025, PATRIMONIALES)
 import pickle, gzip, json, base64, random
 import numpy as np
@@ -123,16 +123,21 @@ m['names'] = names
 calles_b64 = base64.b64encode(gzip.compress(bytes(o), 9, mtime=0)).decode()   # v30: mtime=0, mismo resultado con los mismos datos
 prom['t'] = TEM['ciudad']
 for k in alcInd: alcInd[k]['t'] = TEM['alc'].get(k)
-inventario = dict(calles=INV['calles'], fechas=INV['fechas'], ugas=INV['ugas'], ugaAlc=INV['ugaAlc'], alc={k: dict(arb=v, km=round(KMA[k], 1)) for k, v in INV['conteoAlc'].items()},
+# v32c (auditoría del 20 oct, D4-04): los nombres de calle (227 KB comprimidos, más de un tercio de colonias.txt) salen a sus propios
+# archivos y la página los pide hasta que hacen falta: los de INEGI con las calles (nombres_calles.b64) y los de los árboles con el primer
+# archivo de árboles (calles_arboles.b64). Así la primera carga es más ligera.
+inventario = dict(fechas=INV['fechas'], ugas=INV['ugas'], ugaAlc=INV['ugaAlc'], alc={k: dict(arb=v, km=round(KMA[k], 1)) for k, v in INV['conteoAlc'].items()},
                   sinColonia=INV['sinColonia'], registros=INV['registros'])
 PAT = json.load(open(PATRIMONIALES, encoding='utf-8'))   # de patrimoniales.py (hoja Salida_Publica)
 for p_ in PAT:
     if isinstance(p_, dict) and isinstance(p_.get('col'), int): p_['col'] = une(p_['col'])
-paquete = dict(Q=Q, prom=prom, alcInd=alcInd, inv=inventario, pat=PAT, munNames=dict(zip(m['muns'], m['munNames'])), names=m['names'],
+paquete = dict(Q=Q, prom=prom, alcInd=alcInd, inv=inventario, pat=PAT, munNames=dict(zip(m['muns'], m['munNames'])),
     colonias=cat, alc=m['alc'], callesMun=[[k, cuentaK.get(k, [0, 0, 0, 0])] for k in m['muns']], cols=m['cols'], alias={str(k): v for k, v in ALIAS.items()},
     lbl=puntos_nombre.calcular(m['cols'], m['alc'], Q),
     # v30g: las letras de todos los nombres del mapa (86), para que la página no las busque entre más de 600 mil caracteres al abrir
-    chars=''.join(sorted(set(''.join(m['names'])) | set(''.join(inventario['calles'])) | set(''.join(c['n'] for c in cat if c)) | set(''.join(a['nom'] for a in m['alc'])))))
+    chars=''.join(sorted(set(''.join(m['names'])) | set(''.join(INV['calles'])) | set(''.join(c['n'] for c in cat if c)) | set(''.join(a['nom'] for a in m['alc'])))))
 meta_b64 = base64.b64encode(gzip.compress(json.dumps(paquete, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0)).decode()
 open(META_B64, 'w', encoding='utf-8').write(meta_b64); open(CALLES_B64, 'w', encoding='utf-8').write(calles_b64)
-print('prom', prom, '| meta', len(meta_b64)//1024, 'KB  calles', len(calles_b64)//1024, 'KB')
+lista_b64 = lambda l: base64.b64encode(gzip.compress(json.dumps(l, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0)).decode()
+open(NOMBRES_B64, 'w', encoding='utf-8').write(lista_b64(m['names'])); open(CALLES_ARB_B64, 'w', encoding='utf-8').write(lista_b64(INV['calles']))
+print('prom', prom, '| meta', len(meta_b64)//1024, 'KB  calles', len(calles_b64)//1024, 'KB  nombres', NOMBRES_B64.stat().st_size//1024, 'KB  calles de los árboles', CALLES_ARB_B64.stat().st_size//1024, 'KB')

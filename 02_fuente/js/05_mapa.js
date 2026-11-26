@@ -745,7 +745,8 @@ const dk = !HAY_MAPA ? {setProps(){}, device:null} : new DeckGL({container:mapEl
   pickingRadius:8,   // un toque a unos píxeles de un árbol también lo elige (v28i)   // pantallas de alta densidad: menos píxeles por dibujar
   getCursor:({isHovering}) => isHovering ? "pointer" : "grab",
   /* v30: si el mapa no puede dibujar (la tarjeta gráfica se niega o se pierde), aviso de sin mapa en lugar de un mapa en blanco */
-  onError:e => { console.error(e); if (!dk.device || (dk.device.isLost && dk.device.isLost())) sinMapa(); },
+  /* v32c: en luma.gl 9 isLost es un valor, no una función (con el contexto perdido, en Safari, la llamada daba un error en lugar de pasar a «sin mapa») */
+  onError:e => { console.error(e); const d = dk.device; if (!d || (typeof d.isLost === "function" ? d.isLost() : d.isLost)) sinMapa(); },
   /* v30: un repintado pendiente se cancela si empieza otro gesto (antes podía caer a la mitad de un arrastre) */
   onInteractionStateChange:s => { if (!s) return; if (s.isDragging || s.isZooming || s.isPanning){ clearTimeout(T_CAPAS); return; }
     if (!s.inTransition){ clearTimeout(T_CAPAS); T_CAPAS = setTimeout(pintarCapas, 150); } },

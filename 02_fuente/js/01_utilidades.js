@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const C = window.CONFIG;
 /* v31d (Lote 7): cada archivo se pide con la huella de su contenido (?v=…, de CONFIG.HUELLAS, que escribe armar.py). Al publicar una
    versión nueva, quien ya visitó el sitio descarga otra vez solo los archivos que cambiaron, y nunca mezcla uno viejo con uno nuevo. */
-const conHuella = ruta => ruta + "?v=" + (C.HUELLAS[ruta] || C.VERSION);
+const conHuella = ruta => ruta + "?v=" + (C.HUELLAS[ruta] || C.HUELLAS[ruta.replace(/[^/]+$/, "")] || C.VERSION);   /* v32c: o la de su carpeta (datos/uga/) */
 const LOGO = conHuella(window.LOGO_INST), EMBLEMA = conHuella(window.EMBLEMA_PAT);
 for (const i of document.querySelectorAll(".logo-src")) i.src = LOGO;
 /* Textos: todos viven en textos.js (window.TEXTOS). tx("clave") devuelve el texto; tx("clave", {n:3}) cambia {n} por 3. */
@@ -28,9 +28,13 @@ function el(tag, at, ...hijos){
   for (const h of hijos.flat(Infinity)) if (h !== null && h !== undefined && h !== false) n.append(h.nodeType ? h : document.createTextNode(h));
   return n;
 }
-/* Carga un script de vendor/ solo cuando hace falta (una sola vez). Así jsPDF y el QR no pesan al abrir la página. */
-const cargarScript = (() => { const hechos = {}; return src => hechos[src] || (hechos[src] = new Promise((ok, mal) => {
-  const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { delete hechos[src]; mal(new Error("No se pudo cargar " + src)); };
+/* Carga un script de vendor/ solo cuando hace falta (una sola vez). Así jsPDF y el QR no pesan al abrir la página.
+   v32c (auditoría del 20 oct, B5-07 y E3-04): con tiempo máximo (15 s) y revisando que el script dejó lo que debe (global). Si tarda o
+   llega cortado, se olvida y la próxima vez se vuelve a pedir (antes «Preparando…» esperaba sin fin o recordaba el archivo dañado). */
+const cargarScript = (() => { const hechos = {}; return (src, global) => hechos[src] || (hechos[src] = new Promise((ok, mal) => {
+  const s = document.createElement("script"), falla = m => { clearTimeout(t); delete hechos[src]; s.remove(); mal(new Error(m + " " + src)); };
+  const t = setTimeout(() => falla("Tardó demasiado"), 15000);
+  s.src = src; s.onload = () => { clearTimeout(t); if (global && !window[global]) falla("Llegó incompleto"); else ok(); }; s.onerror = () => falla("No se pudo cargar");
   document.head.append(s); })); })();
 /* v30 (auditoría): lo leído debe ser del mismo tipo que el valor por omisión (arreglo u objeto); antes, un dato dañado («{}» donde va un
    arreglo) impedía abrir el sitio en ese navegador. */

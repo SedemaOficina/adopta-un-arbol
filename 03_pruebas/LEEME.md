@@ -45,6 +45,7 @@ Antes de publicar un cambio en la página se corre al menos `--rapido`; si el ca
 | Logos | `logos.py` | Capturas de todos los lugares con logo, para revisarlas a ojo, y que todas las imágenes carguen |
 | Foto | `foto.py` y `comparar_foto.py` | Estilo calculado, textos y atributos de cada elemento en las 13 pantallas, más el PDF y la imagen del reconocimiento. Sirve para comprobar que una reorganización del código no cambia nada visible |
 | Datos | `auditar_datos.py` | Lo que descarga el sitio (`10_sitio/datos/`) contra el límite de la Ciudad (MGN 2025): árboles fuera del límite, sin calle cercana o repetidos. Solo informa |
+| Velocidad (v32c) | `velocidad.py` | Con 4G lenta, procesador 4 veces más lento y celular de 390 px: la liga de un árbol abre su ficha en 15 s o menos y avisa mientras tanto; informa cuánto tarda el panel (presupuesto de 6 s, pendiente). Se corre aparte (unos 3 minutos): `python velocidad.py` |
 | Lighthouse | `lighthouse.py` | Rendimiento, accesibilidad, buenas prácticas y buscadores con perfil de celular. Se corre aparte, sobre el sitio en línea: `python lighthouse.py https://sedemaoficina.github.io/adopta-un-arbol/ resultados/lighthouse 3` |
 | Congelamientos | `bloqueo.py` | En qué se congela la página en un celular de gama media (procesador 4 veces más lento): tareas de más de 50 ms y tiempo bloqueado al abrir, al abrir en una colonia y al entrar a una alcaldía; con `--perfil`, qué funciones lo causan. Aparte, como Lighthouse: `PRUEBAS_GPU=1 python bloqueo.py` (v30g) |
 

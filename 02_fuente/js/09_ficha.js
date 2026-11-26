@@ -109,9 +109,16 @@ function aplicarHash(h, op = {}){
   try {
     if (ruta === "colonia" && COLONIAS[colQueda(+param)]){ const i = colQueda(+param); elegirColonia(i, {volar:op.volar !== false && i !== selCol}); }
     else if (ruta === "alcaldia" && ALC.some(a => a.cve === param)) elegirAlcaldia(param, {volar:op.volar !== false && (param !== selAlc || selCol !== null)});   /* v30: también de colonia a su alcaldía */
-    else if (ruta === "arbol") buscarIdc(param).then(a => { if (t0 !== TURNO) return; RESTAURANDO = true;
-      try { if (a) elegirArbol(a, {volar:true}); else if (a === null) aviso(tx("general.arbol_no_encontrado", {arbol:param}), "error");
-        else { LIGA_FALLIDA = {idc:param, turno:TURNO}; if (selAlc === null) vistaInicio(); } } finally { RESTAURANDO = false; } });   /* v32 (B5-04): sin internet, «Volver a intentar» en el panel */
+    else if (ruta === "arbol"){
+      /* v32c (auditoría del 20 oct, D4-01): mientras llega, la página dice que el árbol viene (antes se veía el inicio, sin aviso, unos 20 s
+         con 4G lenta); y las calles se piden cuando ya están los árboles de su alcaldía (soltarCalles, 02_datos.js) */
+      aviso(tx(op.inicio ? "carga.abriendo_arbol_compartido" : "carga.abriendo_arbol"), "espera");
+      const quitarEspera = () => { if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; };
+      buscarIdc(param).then(a => { (a ? cargarAlcaldia(a.mun).catch(() => {}) : Promise.resolve()).then(soltarCalles);
+        if (t0 !== TURNO){ quitarEspera(); return; } RESTAURANDO = true;
+        try { if (a){ quitarEspera(); elegirArbol(a, {volar:true}); } else if (a === null) aviso(tx("general.arbol_no_encontrado", {arbol:param}), "error");
+          else { quitarEspera(); LIGA_FALLIDA = {idc:param, turno:TURNO}; if (selAlc === null) vistaInicio(); } } finally { RESTAURANDO = false; } });   /* v32 (B5-04): sin internet, «Volver a intentar» en el panel */
+    }
     else if (!ruta && (selAlc !== null || selArb)) inicio();
   } finally { RESTAURANDO = false; }
   // una liga con el número viejo de una colonia unida queda con el de la que quedó

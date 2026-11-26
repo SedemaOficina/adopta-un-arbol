@@ -69,6 +69,8 @@ window.TEXTOS = {
   // ===== Carga y avisos =====
   "carga.descomprimiendo_colonias": "Cargando las colonias…",
   "carga.preparando_el_mapa": "Preparando el mapa…",
+  "carga.abriendo_arbol_compartido": "Abriendo el árbol que te compartieron…",
+  "carga.abriendo_arbol": "Abriendo el árbol…",
   "carga.listo": "Listo",
   "carga.no_se_pudieron_cargar_las": "No se pudieron cargar las calles del mapa. Recarga la página para intentarlo de nuevo.",
   // v30: errores al abrir, sin tecnicismos
@@ -294,6 +296,7 @@ window.TEXTOS = {
   "cuidar.listo_tu_reconocimiento_quedo_guardado": "Listo. Si no lo ves en tus descargas, toca otra vez el botón.",
   "cuidar.preparando": "Preparando tu reconocimiento…",
   "cuidar.sin_qr": "Sin conexión no pudimos agregar el código para volver a tu árbol. Puedes guardarlo así o intentarlo con internet.",
+  "cuidar.listo_sin_qr": "Listo, pero sin el código para volver a tu árbol: no se pudo cargar. Con internet, descárgalo otra vez para tenerlo completo.",
   "cuidar.quitar_foto": "Quitar fotografía",
   "cuidar.foto_lista": "Fotografía agregada",
   "cuidar.foto_no_se_pudo": "No pudimos abrir esa foto. Prueba con otra (JPG o PNG).",

@@ -24,7 +24,7 @@ module.exports = function montar(app){
     setHeaders(res, ruta){
       const rel = path.relative(CARPETA, ruta).split(path.sep).join('/');
       // Llevan ?v=<huella de su contenido> (desde v31d): un año; si cambian, cambia su dirección
-      if (/^(app\.js|app\.css|textos\.js|datos\/[a-z0-9_]+\.(txt|json)|img\/[a-z0-9_.-]+|vendor\/[a-z0-9_.-]+\.js|vendor\/fonts\/fuentes\.css)$/.test(rel)) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      if (/^(app\.js|app\.css|textos\.js|datos\/[a-z0-9_]+\.(txt|json)|datos\/uga\/[A-Z0-9-]+\.txt|img\/[a-z0-9_.-]+|vendor\/[a-z0-9_.-]+\.js|vendor\/fonts\/fuentes\.css)$/.test(rel)) res.set('Cache-Control', 'public, max-age=31536000, immutable');   // v32c: y datos/uga/
       else if (/^vendor\//.test(rel)) res.set('Cache-Control', 'public, max-age=2592000');   // letras (fuentes.css las pide sin huella): 30 días
       else res.set('Cache-Control', 'no-cache');   // index.html: se revisa cada vez (304 si no cambió)
     },

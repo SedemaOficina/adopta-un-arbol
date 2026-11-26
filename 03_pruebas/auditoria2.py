@@ -21,8 +21,16 @@ Bloque 2 (v32b):
     el aviso ofrece «Verlo».
 17. (B5-03 del revisor 8) Si las calles no llegan, el buscador lo dice y no «No encontramos esa calle».
 18. (C2-04 del revisor 3) Con el permiso de ubicación negado, el aviso ofrece «Volver a intentar» y no se va solo.
+Bloque 3 (v32c):
+19. (D4-04) colonias.txt ya no lleva los nombres de calle: van en nombres_calles.txt y calles_arboles.txt; hay un archivo por UGA con
+    los mismos árboles que los de alcaldía.
+20. (D4-01) La liga de un árbol dice «Abriendo el árbol que te compartieron…», pide el archivo de su UGA (no el de toda la alcaldía) y
+    abre la ficha antes de pedir las calles; cuando llegan los árboles de la alcaldía, la lista del panel marca ese árbol.
+21. (E3-03, E3-04) Si la librería del QR llega cortada, la imagen se descarga y el mensaje dice que va sin el código; al volver a
+    intentarlo con la librería bien, sale completa.
+22. (B5-07) Si la librería del QR no responde, «Preparando…» se termina a los 15 s y el PDF, pedido al mismo tiempo, también se descarga.
 Uso: python auditoria2.py"""
-import base64, gzip, json, random, re, sys, unicodedata
+import base64, gzip, json, random, re, sys, time, unicodedata
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pantallas import FLAGS, LISTO, VISTAS, SITIO, servidor, revisiones, boton_formato
@@ -64,17 +72,35 @@ for f in sorted((SITIO / 'datos').glob('arboles_*.txt')):
         if col >= 0 and calle >= 0: con_calle.setdefault(cve, []).append((col, calle))
 ok(UA is not None and fuera == 0 and total == 961318, f'{total:,} árboles; {fuera} en un archivo que su UGA no lista; {len(muestra)} combinaciones clave → otra alcaldía')
 
+print('19. Nombres de calle fuera de colonias.txt y archivos por UGA', flush=True)
+b64gz = lambda f: gzip.decompress(base64.b64decode((SITIO / 'datos' / f).read_text().strip()))
+nombres_ok = (SITIO / 'datos' / 'nombres_calles.txt').is_file() and (SITIO / 'datos' / 'calles_arboles.txt').is_file()
+ok('names' not in P and 'calles' not in P['inv'] and nombres_ok and len(json.loads(b64gz('nombres_calles.txt'))) > 20000,
+   f'colonias.txt pesa {(SITIO / "datos" / "colonias.txt").stat().st_size // 1024} KB, sin los nombres de calle (antes 616 KB); los nombres van aparte')
+uga_dir = SITIO / 'datos' / 'uga'; en_uga = 0
+if uga_dir.is_dir():
+    for f in uga_dir.glob('*.txt'):
+        for linea in f.read_text().split('\n'):
+            cve, t = linea.split(':', 1); b = gzip.decompress(base64.b64decode(t)); r = sh = q = 0
+            while True:
+                x = b[q]; q += 1; r |= (x & 0x7f) << sh; sh += 7
+                if not x & 0x80: break
+            en_uga += r // 2
+ok(uga_dir.is_dir() and len(list(uga_dir.glob('*.txt'))) == len(UGAS) and en_uga == total, f'{len(list(uga_dir.glob("*.txt"))) if uga_dir.is_dir() else 0} archivos por UGA con {en_uga:,} árboles (los mismos {total:,} de los archivos de alcaldía)')
+
 # Parte 13: la muestra del revisor 7 de la auditoría (c1_busqueda_calles.py): 40 árboles por alcaldía y sus formas de escribir la calle
 plano = lambda t: unicodedata.normalize('NFD', t or '').encode('ascii', 'ignore').decode().lower().strip()
 TIPOS = ['Eje Vial', 'Calle', 'Cerrada', 'Privada', 'Avenida', 'Andador', 'Callejón', 'Prolongación', 'Circuito', 'Peatonal', 'Calzada', 'Retorno', 'Continuación',
          'Carretera', 'Periférico', 'Autopista', 'Diagonal', 'Boulevard', 'Viaducto', 'Callejóncito', 'Corredor', 'Pasaje', 'Ampliación', 'Camino']
 ABREV = {'Avenida': 'Av.', 'Calle': 'C.', 'Cerrada': 'Cda.', 'Privada': 'Priv.', 'Calzada': 'Calz.', 'Andador': 'And.', 'Callejón': 'Cjón.', 'Prolongación': 'Prol.',
          'Eje Vial': 'Eje', 'Circuito': 'Cto.', 'Retorno': 'Ret.', 'Boulevard': 'Blvd.', 'Carretera': 'Carr.'}
-NOMBRES_INEGI = {plano(n) for n in P['names']}
+# v32c: los nombres de calle van en sus propios archivos (antes, en colonias.txt)
+NOMBRES = P.get('names') or json.loads(b64gz('nombres_calles.txt')); CALLES_ARB = P['inv'].get('calles') or json.loads(b64gz('calles_arboles.txt'))
+NOMBRES_INEGI = {plano(n) for n in NOMBRES}
 rnd = random.Random(20261020); CASOS = []   # (variante, escrito, colonia, nombres que cuentan)
 for cve in sorted(con_calle):
     for col, ic in rnd.sample(con_calle[cve], 40):
-        calle = P['inv']['calles'][ic]; tipo, nom = next(((t, calle[len(t) + 1:]) for t in TIPOS if calle.startswith(t + ' ')), ('', calle))
+        calle = CALLES_ARB[ic]; tipo, nom = next(((t, calle[len(t) + 1:]) for t in TIPOS if calle.startswith(t + ' ')), ('', calle))
         objetivo = {plano(nom), plano(calle)} & NOMBRES_INEGI
         if not objetivo: continue
         vs = {'como en la ficha': calle, 'sin el tipo': nom}
@@ -187,11 +213,17 @@ with sync_playwright() as p:
     ctx, pg = pagina(geolocation={'latitude': 19.4316, 'longitude': -99.1925}, permissions=['geolocation'])
     pedidos = []; pg.on('request', lambda q: pedidos.append(q.url))
     abrir(pg, '#arbol-MIH-029-1491'); pg.locator('#card .sv-pedir').click(); pg.wait_for_selector('#card .sv-marco iframe', timeout=10000)
-    antes = len([u for u in pedidos if 'google' in u]); pg.click('#usar-ubic')
+    # v32c: se espera a que la foto del primer árbol termine de pedir lo suyo (con la computadora lenta, un recurso suyo llegaba tarde y se contaba)
+    google = lambda: [u for u in pedidos if 'google' in u]
+    n, quieto = len(google()), 0
+    for _ in range(40):
+        pg.wait_for_timeout(500); m = len(google()); quieto = quieto + 1 if m == n else 0; n = m
+        if quieto >= 4: break
+    antes = len(google()); pg.click('#usar-ubic')
     pg.wait_for_function("document.querySelector('#card .cerca')", timeout=30000); pg.wait_for_timeout(1500)
-    nuevos = [u for u in pedidos if 'google' in u][antes:]
+    nuevos = google()[antes:]
     pide = pg.locator('#card .sv-pedir').is_visible()
-    ok(not nuevos and pide, f'la ficha del árbol más cercano pide la foto con un toque ({len(nuevos)} peticiones a Google)')
+    ok(not nuevos and pide, f'la ficha del árbol más cercano pide la foto con un toque ({len(nuevos)} peticiones a Google{": " + nuevos[0][:90] if nuevos else ""})')
     if pide:
         pg.locator('#card .sv-pedir').click(); pg.wait_for_timeout(1500)
         ok(len([u for u in pedidos if 'google' in u]) > antes, 'al tocar «Ver la foto de la calle», sí se pide')
@@ -223,6 +255,7 @@ with sync_playwright() as p:
     print('12. La liga de un árbol sin internet', flush=True)
     ctx, pg = pagina(); corte = {'si': True}
     pg.route('**/datos/arboles_016.txt*', lambda r: r.abort() if corte['si'] else r.continue_())
+    pg.route('**/datos/uga/*', lambda r: r.abort() if corte['si'] else r.continue_())   # v32c: la liga entra primero por el archivo de su UGA
     pg.goto(base + '#arbol-MIH-029-1491'); pg.wait_for_function(LISTO, timeout=120000)
     hay = logra(lambda: pg.wait_for_selector('.liga-fallida', timeout=20000))
     ok(hay and pg.locator('.liga-fallida').get_by_role('button', name='Volver a intentar').is_visible(), 'el panel dice que no pudo abrir el árbol y ofrece «Volver a intentar»')
@@ -259,7 +292,7 @@ with sync_playwright() as p:
     ctx.close()
 
     print('15. Un número en la caja de la colonia', flush=True)
-    col508 = next((col for l in con_calle.values() for col, ic in l if P['inv']['calles'][ic] == 'Avenida 508'), None)
+    col508 = next((col for l in con_calle.values() for col, ic in l if CALLES_ARB[ic] == 'Avenida 508'), None)
     if col508 is None: ok(False, 'ningún árbol del inventario está en «Avenida 508» (cambió el inventario: elegir otra calle de puro número)')
     else:
         ctx, pg = pagina(); abrir(pg, f'#colonia-{col508}'); pg.wait_for_selector('#filtro', timeout=60000); pg.fill('#filtro', '508')
@@ -300,6 +333,46 @@ with sync_playwright() as p:
     pg.wait_for_timeout(11000)
     ok(pg.locator('#aviso').is_visible(), 'y sigue a la vista después de 11 s (antes se iba solo a los 10 s)')
     ctx.close()
+
+    print('20. La liga de un árbol: aviso de espera, archivo de su UGA y calles después', flush=True)
+    # El archivo de la UGA tarda 3 s (da tiempo de leer el aviso) y el de toda la alcaldía, 8 s: la ficha debe salir sin esperar este, y las
+    # calles deben pedirse después de que llega.
+    base3, srv3 = servidor(demoras={'/datos/uga/IZP-096.txt': 3, '/datos/arboles_007.txt': 8})
+    ctx, pg = pagina(); pedidos, llegadas = {}, {}
+    nom = lambda u: u.split('?')[0].split('/datos/')[-1]
+    pg.on('request', lambda q: pedidos.setdefault(nom(q.url), time.time())); pg.on('response', lambda r: llegadas.setdefault(nom(r.url), time.time()))
+    pg.goto(base3 + '#arbol-IZP-096-1001'); pg.wait_for_function("document.getElementById('loader').hidden", timeout=120000)
+    vio = logra(lambda: pg.wait_for_function("(() => { const a = document.getElementById('aviso'); return !a.hidden && /Abriendo el árbol que te compartieron/.test(a.textContent); })()", timeout=5000))
+    ok(vio, 'mientras llega, la página dice «Abriendo el árbol que te compartieron…»')
+    pg.wait_for_selector('#card:not([hidden])', timeout=60000); t_ficha = time.time()
+    ok('uga/IZP-096.txt' in pedidos and 'arboles_007.txt' not in llegadas, 'la ficha se abre con el archivo de su UGA, sin esperar los árboles de toda la alcaldía')
+    pg.wait_for_function("document.documentElement.dataset.calles === 'listas'", timeout=60000)
+    ok(pedidos.get('calles.txt', 0) >= llegadas.get('arboles_007.txt', 9e9) - .2, 'las calles se piden cuando ya llegaron los árboles de la alcaldía (antes, al mismo tiempo)')
+    marcado = logra(lambda: pg.wait_for_function("!!document.querySelector('.lista button[aria-pressed=\"true\"][data-idc=\"IZP-096-1001\"]')", timeout=60000))
+    ok(marcado and pg.evaluate("document.getElementById('card').dataset.idc") == 'IZP-096-1001', 'al llegar los árboles de Iztapalapa, la lista del panel marca el árbol de la liga')
+    ctx.close(); srv3.shutdown()
+
+    print('21. La librería del QR llega cortada', flush=True)
+    ctx, pg = pagina(accept_downloads=True); corta = {'si': True}
+    pg.route('**/vendor/qrcode-generator-*.js*', lambda r: r.fulfill(status=200, content_type='text/javascript', body='/* cortado */') if corta['si'] else r.continue_())
+    abrir(pg, '#arbol-MIH-029-1491'); cuidar(pg, 'Ana')
+    estado = lambda: pg.inner_text('#mc-cuidar .recono-acc > .estado')
+    boton_formato(pg, 'Imagen').click()
+    ok(logra(lambda: pg.wait_for_function("/^Listo/.test(document.querySelector('#mc-cuidar .recono-acc > .estado').textContent)", timeout=30000)) and 'sin el código' in estado(),
+       'la imagen se descarga y el mensaje dice que va sin el código: ' + estado()[:70])
+    corta['si'] = False; pg.wait_for_timeout(300); boton_formato(pg, 'Imagen').click()
+    ok(logra(lambda: pg.wait_for_function("/^Listo: dos imágenes/.test(document.querySelector('#mc-cuidar .recono-acc > .estado').textContent)", timeout=30000))
+       and pg.evaluate("typeof qrcode === 'function'"), 'con la librería bien, la siguiente descarga lleva el código (antes recordaba el archivo cortado): ' + estado()[:50])
+    ctx.close()
+
+    print('22. La librería del QR no responde', flush=True)
+    ctx, pg = pagina(accept_downloads=True)
+    pg.route('**/vendor/qrcode-generator-*.js*', lambda r: None)   # nunca contesta
+    abrir(pg, '#arbol-MIH-029-1491'); cuidar(pg, 'Ana')
+    boton_formato(pg, 'Imagen').click(); pg.wait_for_timeout(300); t0 = time.time(); pg.locator('#formatos').get_by_role('button', name='PDF', exact=True).click()
+    termino = logra(lambda: pg.wait_for_function("/^Listo/.test(document.querySelector('#mc-cuidar .recono-acc > .estado').textContent)", timeout=25000))
+    ok(termino and time.time() - t0 < 20, f'«Preparando…» termina (en {time.time() - t0:.0f} s; antes, nunca) y el PDF pedido al mismo tiempo también se descarga: ' + estado()[:60])
+    pg.unroute_all(behavior='ignoreErrors'); ctx.close()   # la petición que nunca contestó se suelta sin error
     b.close()
 srv.shutdown()
 ok(not errs, f'sin errores de página ({errs[:2]})')

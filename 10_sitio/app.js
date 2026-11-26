@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"32b", FECHA_VERSION:"20 de octubre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/colonias.txt":"9478d7843e","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0.min.js":"2eb6a1ae0d","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"32c", FECHA_VERSION:"26 de noviembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0.min.js":"2eb6a1ae0d","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"2992a55c29"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -26,7 +26,7 @@ const $ = id => document.getElementById(id);
 const C = window.CONFIG;
 /* v31d (Lote 7): cada archivo se pide con la huella de su contenido (?v=…, de CONFIG.HUELLAS, que escribe armar.py). Al publicar una
    versión nueva, quien ya visitó el sitio descarga otra vez solo los archivos que cambiaron, y nunca mezcla uno viejo con uno nuevo. */
-const conHuella = ruta => ruta + "?v=" + (C.HUELLAS[ruta] || C.VERSION);
+const conHuella = ruta => ruta + "?v=" + (C.HUELLAS[ruta] || C.HUELLAS[ruta.replace(/[^/]+$/, "")] || C.VERSION);   /* v32c: o la de su carpeta (datos/uga/) */
 const LOGO = conHuella(window.LOGO_INST), EMBLEMA = conHuella(window.EMBLEMA_PAT);
 for (const i of document.querySelectorAll(".logo-src")) i.src = LOGO;
 /* Textos: todos viven en textos.js (window.TEXTOS). tx("clave") devuelve el texto; tx("clave", {n:3}) cambia {n} por 3. */
@@ -51,9 +51,13 @@ function el(tag, at, ...hijos){
   for (const h of hijos.flat(Infinity)) if (h !== null && h !== undefined && h !== false) n.append(h.nodeType ? h : document.createTextNode(h));
   return n;
 }
-/* Carga un script de vendor/ solo cuando hace falta (una sola vez). Así jsPDF y el QR no pesan al abrir la página. */
-const cargarScript = (() => { const hechos = {}; return src => hechos[src] || (hechos[src] = new Promise((ok, mal) => {
-  const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { delete hechos[src]; mal(new Error("No se pudo cargar " + src)); };
+/* Carga un script de vendor/ solo cuando hace falta (una sola vez). Así jsPDF y el QR no pesan al abrir la página.
+   v32c (auditoría del 20 oct, B5-07 y E3-04): con tiempo máximo (15 s) y revisando que el script dejó lo que debe (global). Si tarda o
+   llega cortado, se olvida y la próxima vez se vuelve a pedir (antes «Preparando…» esperaba sin fin o recordaba el archivo dañado). */
+const cargarScript = (() => { const hechos = {}; return (src, global) => hechos[src] || (hechos[src] = new Promise((ok, mal) => {
+  const s = document.createElement("script"), falla = m => { clearTimeout(t); delete hechos[src]; s.remove(); mal(new Error(m + " " + src)); };
+  const t = setTimeout(() => falla("Tardó demasiado"), 15000);
+  s.src = src; s.onload = () => { clearTimeout(t); if (global && !window[global]) falla("Llegó incompleto"); else ok(); }; s.onerror = () => falla("No se pudo cargar");
   document.head.append(s); })); })();
 /* v30 (auditoría): lo leído debe ser del mismo tipo que el valor por omisión (arreglo u objeto); antes, un dato dañado («{}» donde va un
    arreglo) impedía abrir el sitio en ese navegador. */
@@ -85,10 +89,17 @@ async function gunzip(b){ const ds = new DecompressionStream("gzip"), w = ds.wri
 const errorPersona = t => Object.assign(new Error(t), {paraPersona:true});
 if (!("DecompressionStream" in window)) throw errorPersona(tx("carga.navegador_viejo"));   /* Safari anterior a 16.4 */
 const coloniasTexto = fetch(conHuella("datos/colonias.txt")).then(r => { if (!r.ok) throw errorPersona(tx("carga.error_colonias")); return r.text(); }, () => { throw errorPersona(tx("carga.error_colonias")); });
-const callesTexto = fetch(conHuella("datos/calles.txt")).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); });
+/* v32c (auditoría del 20 oct, D4-01): las calles se piden después: al terminar el arranque o, si se abrió una liga (árbol, colonia o
+   alcaldía), cuando ya llegaron los árboles de su alcaldía (soltarCalles; a más tardar a los 25 s). Antes se pedían al empezar y, con 4G
+   lenta, se repartían la red con los árboles: la ficha de la liga de un árbol tardaba unos 30 s. Los nombres de los ejes ya no van en
+   colonias.txt: llegan con las calles (datos/nombres_calles.txt). */
+let soltarCalles; const PUEDEN_CALLES = new Promise(r => { soltarCalles = r; setTimeout(r, 25000); });
+const callesTexto = PUEDEN_CALLES.then(() => Promise.all([fetch(conHuella("datos/calles.txt")), fetch(conHuella("datos/nombres_calles.txt"))]))
+  .then(rs => { for (const r of rs) if (!r.ok) throw new Error("HTTP " + r.status); return Promise.all(rs.map(r => r.text())); });
 callesTexto.catch(() => {});   // el error se atiende en el arranque
 setLoad(tx("carga.descomprimiendo_colonias"), .1);
 const P = JSON.parse(new TextDecoder().decode(await gunzip(deBase64(await coloniasTexto))));
+P.names = P.names || [];   /* v32c: llegan con las calles */
 const Q = P.Q, PROM = P.prom;
 setLoad(tx("carga.preparando_el_mapa"), .4); await new Promise(r => setTimeout(r, 16));
 /* Ejes de vialidad (INEGI 2020): NF tramos; FN nombre, FC colonia, FS inicio de sus vértices en FPOS (lng, lat). Vacíos hasta que llegan. */
@@ -136,32 +147,65 @@ const INV = P.inv, ABR2MUN = {"AZC":"002","COY":"003","CUJ":"004","GAM":"005","I
 const ARB_ALC = new Map(), CARGANDO = new Map(), FALLO_ALC = new Set();   // FALLO_ALC: alcaldías cuyos árboles no se pudieron descargar (sin internet)
 let COL_FR = null;
 function frentesDe(c){ if (!COL_FR){ COL_FR = new Map(); for (let i = 0; i < NF; i++){ const a = COL_FR.get(FC[i]); if (a) a.push(i); else COL_FR.set(FC[i], [i]); } } return COL_FR.get(c) || []; }
+/* v32c (auditoría del 20 oct, D4-04): los nombres de calle de los árboles ya no van en colonias.txt: llegan con el primer archivo de árboles
+   (datos/calles_arboles.txt, se pide al mismo tiempo); si falla, se vuelve a pedir con el siguiente. */
+let CALLES_ARB = null;
+const callesArboles = () => CALLES_ARB || (CALLES_ARB = fetch(conHuella("datos/calles_arboles.txt")).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+  .then(async t => JSON.parse(new TextDecoder().decode(await gunzip(deBase64(t))))).catch(e => { CALLES_ARB = null; throw e; }));
+/* Árboles de un archivo (texto en base64, formato heredado del prototipo en Claude; dentro, el binario comprimido) de la alcaldía cve. */
+async function leerArboles(t, cve){
+  const [b, nombres] = await Promise.all([deBase64EnRatos(t).then(gunzip), callesArboles()]);
+  let q = 0; const v = () => { let res = 0, sh = 0, x; do { x = b[q++]; res += (x & 0x7f) * Math.pow(2, sh); sh += 7; } while (x & 0x80); return res % 2 ? -((res + 1) / 2) : res / 2; };
+  const n = v(), out = new Array(n), pausa = ratos(); let c = 0, x = 0, y = 0;
+  for (let i = 0; i < n; i++){ if ((i & 1023) === 0) await pausa();
+    c += v(); x += v(); y += v(); const u = v(), s = v(), calle = v(), cx = v(), cy = v(), h = v(), pt = v(), f = v();
+    out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(4, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? nombres[calle] : null,
+      cam:[(x + cx) / 1e6, (y + cy) / 1e6], rumbo:h, incl:pt, fecha:INV.fechas[f], pat:null};
+  }
+  return out;
+}
 function cargarAlcaldia(cve){
   if (ARB_ALC.has(cve)) return Promise.resolve(ARB_ALC.get(cve));
   if (CARGANDO.has(cve)) return CARGANDO.get(cve);
   const falla = () => errorPersona(tx("carga.error_arboles", {alcaldia:munNom(cve)}));
+  callesArboles().catch(() => {});
   const pr = (async () => {
-    // Archivo de texto en base64 (formato heredado del prototipo en Claude); dentro, el binario comprimido.
     const r = await fetch(conHuella("datos/arboles_" + cve + ".txt")).catch(() => { throw falla(); });   // sin internet: aviso en español, no «Failed to fetch»
     if (!r.ok) throw falla();
-    const b = await r.text().then(async t => gunzip(await deBase64EnRatos(t))).catch(() => { throw falla(); });   /* v30: descarga cortada o archivo dañado: el mismo aviso */
-    let q = 0; const v = () => { let res = 0, sh = 0, x; do { x = b[q++]; res += (x & 0x7f) * Math.pow(2, sh); sh += 7; } while (x & 0x80); return res % 2 ? -((res + 1) / 2) : res / 2; };
-    const n = v(), out = new Array(n), pausa = ratos(); let c = 0, x = 0, y = 0;
-    for (let i = 0; i < n; i++){ if ((i & 1023) === 0) await pausa();
-      c += v(); x += v(); y += v(); const u = v(), s = v(), calle = v(), cx = v(), cy = v(), h = v(), pt = v(), f = v();
-      out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(4, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? INV.calles[calle] : null,
-        cam:[(x + cx) / 1e6, (y + cy) / 1e6], rumbo:h, incl:pt, fecha:INV.fechas[f], pat:null};
-    }
+    const out = await r.text().then(t => leerArboles(t, cve)).catch(() => { throw falla(); });   /* v30: descarga cortada o archivo dañado: el mismo aviso */
     const pats = PAT.filter(p => p.mun === cve), porIdc = pats.length ? new Map(out.map(x => [x.idc, x])) : null;   /* v30: con índice (antes se recorría la alcaldía por cada patrimonial) */
     for (const p of pats){
       const t = p.inv && porIdc.get(p.inv);
       if (t) t.pat = p;
       else out.push({idc:p.id, lng:p.lng, lat:p.lat, col:p.col, mun:cve, calle:p.calle, cam:null, rumbo:0, incl:0, fecha:null, pat:p});
     }
-    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); return out;
+    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); cambiarParciales(out); return out;
   })();
   CARGANDO.set(cve, pr); pr.catch(() => { CARGANDO.delete(cve); FALLO_ALC.add(cve); });
   return pr;
+}
+/* v32c (auditoría del 20 oct, D4-01; presupuesto de Liber: la ficha por liga en 15 s con 4G lenta): los árboles de una UGA
+   (datos/uga/<UGA>.txt, de inventario.py; una parte por alcaldía), unos 16 KB en lugar de los de toda la alcaldía (hasta 1.5 MB). Solo para
+   abrir pronto la liga de un árbol: esos objetos llevan parcial y se cambian por los de la alcaldía cuando llegan (cambiarParciales). */
+const UGA_CARGADA = new Map();
+function cargarUga(uga){
+  if (UGA_CARGADA.has(uga)) return UGA_CARGADA.get(uga);
+  callesArboles().catch(() => {});
+  const pr = fetch(conHuella("datos/uga/" + uga + ".txt")).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); }).then(async t => {
+    const out = [];
+    for (const linea of t.split("\n")){ const k = linea.indexOf(":"); if (k > 0) out.push(...await leerArboles(linea.slice(k + 1), linea.slice(0, k))); }
+    for (const a of out){ a.parcial = true; const p = PAT.find(x => x.inv === a.idc); if (p) a.pat = p; }
+    return out; });
+  UGA_CARGADA.set(uga, pr); pr.catch(() => UGA_CARGADA.delete(uga));
+  return pr;
+}
+/* Al llegar los árboles de la alcaldía, el árbol que se abrió desde su UGA se cambia por el de la alcaldía (el mismo objeto que usan el mapa
+   y la lista del panel), y se abre su cuadra. */
+function cambiarParciales(out){
+  const viejo = selArb && selArb.parcial ? selArb : null, arriba = ARRIBA && ARRIBA.parcial ? ARRIBA : null; if (!viejo && !arriba) return;
+  const por = new Map(out.map(t => [t.idc, t]));
+  if (viejo && por.has(viejo.idc)){ selArb = por.get(viejo.idc); if (selArb.col >= 0 && calleAbierta && !cuadraAbierta && selArb.calle) abrirCuadraDe(selArb); }
+  if (arriba && por.has(arriba.idc)) ARRIBA = por.get(arriba.idc);
 }
 /* Árboles patrimoniales (hoja Salida_Publica del padrón): siempre visibles en el mapa, aun sin abrir su alcaldía. */
 const PAT = P.pat;
@@ -174,9 +218,15 @@ function arbolesDe(c){ if (POR_COL.has(c)) return POR_COL.get(c); const a = ARB_
 async function buscarIdc(idc){
   const cargar = cve => cargarAlcaldia(cve).catch(e => { aviso(e.message, "error"); return undefined; });
   const p = PAT.find(x => x.id === idc || x.inv === idc); if (p){ const a = await cargar(p.mun); return a ? a.find(t => t.pat === p) || null : a; }
-  const u = INV.ugas.indexOf(idc.replace(/-\d+$/, "")), alcs = u >= 0 && INV.ugaAlc ? INV.ugaAlc[u] : [ABR2MUN[idc.slice(0, 3)]].filter(Boolean);
+  const uga = idc.replace(/-\d+$/, ""), u = INV.ugas.indexOf(uga), alcs = u >= 0 && INV.ugaAlc ? INV.ugaAlc[u] : [ABR2MUN[idc.slice(0, 3)]].filter(Boolean);
+  /* v32c: si ya llegaron los árboles de su alcaldía, de ahí (el mismo objeto que usan el mapa y la lista); si no, del archivo chico de su UGA;
+     si ese falla, de la alcaldía, como antes */
+  for (const cve of alcs){ const a = ARB_ALC.get(cve), t = a && a.find(x => x.idc === idc); if (t) return t; }
+  if (u >= 0 && C.HUELLAS["datos/uga/"]){ const r = await cargarUga(uga).catch(() => null); if (r) return r.find(x => x.idc === idc) || null; }
   for (const cve of alcs){ const a = await cargar(cve); if (!a) return a; const t = a.find(x => x.idc === idc); if (t) return t; }
   return null; }
+/* v32c: con la liga de un árbol, su UGA se pide en cuanto se leen las colonias (antes de terminar de armar el mapa) */
+{ const m = location.hash.match(/^#arbol-([A-Z]{3}-\d{3})-\d+$/); if (m && INV.ugas.includes(m[1]) && C.HUELLAS["datos/uga/"]) cargarUga(m[1]).catch(() => {}); }
 
 /* Conteos reales del inventario por colonia y alcaldía (vienen en el paquete de datos). */
 const nCol = c => (COLONIAS[c] && COLONIAS[c].arb) || 0, nAlc = m => (INV.alc[m] || {arb:0}).arb;
@@ -228,7 +278,7 @@ async function registrarGuardian(a){
   sumarGuardados();
   if (PROPIOS.has(a.idc)) return "ya";
   PROPIOS.add(a.idc); guardarLocal(CLAVE.arboles, [...PROPIOS]); guardarMeta(a); actualizarMis();
-  verG++; pintarMapa(); repintarPanel(); if (selArb === a && !card.hidden) pintarTarjeta(a);
+  verG++; pintarMapa(); repintarPanel(); if (selArb && selArb.idc === a.idc && !card.hidden) pintarTarjeta(selArb);   /* v32c: por la clave (el árbol de la UGA se cambia por el de la alcaldía) */
   return "nuevo";
 }
 addEventListener("storage", e => {
@@ -1086,7 +1136,8 @@ const dk = !HAY_MAPA ? {setProps(){}, device:null} : new DeckGL({container:mapEl
   pickingRadius:8,   // un toque a unos píxeles de un árbol también lo elige (v28i)   // pantallas de alta densidad: menos píxeles por dibujar
   getCursor:({isHovering}) => isHovering ? "pointer" : "grab",
   /* v30: si el mapa no puede dibujar (la tarjeta gráfica se niega o se pierde), aviso de sin mapa en lugar de un mapa en blanco */
-  onError:e => { console.error(e); if (!dk.device || (dk.device.isLost && dk.device.isLost())) sinMapa(); },
+  /* v32c: en luma.gl 9 isLost es un valor, no una función (con el contexto perdido, en Safari, la llamada daba un error en lugar de pasar a «sin mapa») */
+  onError:e => { console.error(e); const d = dk.device; if (!d || (typeof d.isLost === "function" ? d.isLost() : d.isLost)) sinMapa(); },
   /* v30: un repintado pendiente se cancela si empieza otro gesto (antes podía caer a la mitad de un arrastre) */
   onInteractionStateChange:s => { if (!s) return; if (s.isDragging || s.isZooming || s.isPanning){ clearTimeout(T_CAPAS); return; }
     if (!s.inTransition){ clearTimeout(T_CAPAS); T_CAPAS = setTimeout(pintarCapas, 150); } },
@@ -1741,9 +1792,16 @@ function aplicarHash(h, op = {}){
   try {
     if (ruta === "colonia" && COLONIAS[colQueda(+param)]){ const i = colQueda(+param); elegirColonia(i, {volar:op.volar !== false && i !== selCol}); }
     else if (ruta === "alcaldia" && ALC.some(a => a.cve === param)) elegirAlcaldia(param, {volar:op.volar !== false && (param !== selAlc || selCol !== null)});   /* v30: también de colonia a su alcaldía */
-    else if (ruta === "arbol") buscarIdc(param).then(a => { if (t0 !== TURNO) return; RESTAURANDO = true;
-      try { if (a) elegirArbol(a, {volar:true}); else if (a === null) aviso(tx("general.arbol_no_encontrado", {arbol:param}), "error");
-        else { LIGA_FALLIDA = {idc:param, turno:TURNO}; if (selAlc === null) vistaInicio(); } } finally { RESTAURANDO = false; } });   /* v32 (B5-04): sin internet, «Volver a intentar» en el panel */
+    else if (ruta === "arbol"){
+      /* v32c (auditoría del 20 oct, D4-01): mientras llega, la página dice que el árbol viene (antes se veía el inicio, sin aviso, unos 20 s
+         con 4G lenta); y las calles se piden cuando ya están los árboles de su alcaldía (soltarCalles, 02_datos.js) */
+      aviso(tx(op.inicio ? "carga.abriendo_arbol_compartido" : "carga.abriendo_arbol"), "espera");
+      const quitarEspera = () => { if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; };
+      buscarIdc(param).then(a => { (a ? cargarAlcaldia(a.mun).catch(() => {}) : Promise.resolve()).then(soltarCalles);
+        if (t0 !== TURNO){ quitarEspera(); return; } RESTAURANDO = true;
+        try { if (a){ quitarEspera(); elegirArbol(a, {volar:true}); } else if (a === null) aviso(tx("general.arbol_no_encontrado", {arbol:param}), "error");
+          else { quitarEspera(); LIGA_FALLIDA = {idc:param, turno:TURNO}; if (selAlc === null) vistaInicio(); } } finally { RESTAURANDO = false; } });   /* v32 (B5-04): sin internet, «Volver a intentar» en el panel */
+    }
     else if (!ruta && (selAlc !== null || selArb)) inicio();
   } finally { RESTAURANDO = false; }
   // una liga con el número viejo de una colonia unida queda con el de la que quedó
@@ -2258,21 +2316,25 @@ function abrirCuidar(a, paso){
   const lzG = el("canvas", {class:"lienzo lienzo-guia", width:"1275", height:"1650", role:"img", "aria-label":tx("cuidar.tu_guia_de_cuidado")});   /* v31b */
   const dib = () => { dibujar(lz, a, est); dibujarGuia(lzG, a); }, n = guardianes(a);
   const verbo = tratoTx(borrador.trato, true);
-  let bajando = false;
-  /* v30: antes de guardar se espera a las letras, el logo y el QR (sin internet el QR quedaba vacío sin aviso); un toque a la vez */
+  /* v30: antes de guardar se espera a las letras, el logo y el QR (sin internet el QR quedaba vacío sin aviso); un toque a la vez.
+     v32c (auditoría del 20 oct, B5-07): un toque a la vez por formato (antes, si la librería del QR tardaba, el otro formato tampoco
+     respondía) y las librerías con tiempo máximo (cargarScript). E3-03: sin el QR, el mensaje final lo dice (antes decía solo «Listo»). */
+  const bajando = new Set();
   /* v32 (auditoría del 20 oct, B4-03): mientras prepara, el botón se marca aria-disabled y no disabled: un botón desactivado suelta el foco,
      que caía a la página, y Escape ya no cerraba la ventana */
-  const descargar = formato => async ev => { if (bajando) return; bajando = true; const bt = ev && ev.currentTarget; if (bt) bt.setAttribute("aria-disabled", "true"); est.textContent = tx("cuidar.preparando");
-    await Promise.allSettled([fuentes, imgLogo.decode(), cargarScript(LIB.qr)]); dib();
-    if (typeof qrcode !== "function") est.textContent = tx("cuidar.sin_qr");
-    /* v31b (Liber): la descarga incluye la guía de cuidado: en PDF, en la segunda hoja; en imagen, como un segundo archivo */
-    const png = c => new Promise(r => c.toBlob(r, "image/png"));
-    let ok;
-    if (formato === "pdf") ok = await guardarPDF(lz, a, est);
-    else { ok = await guardarArchivo(await png(lz), "reconocimiento-" + a.idc + ".png");
-      await new Promise(r => setTimeout(r, 700));   /* dos descargas seguidas: algunos navegadores no aceptan la segunda al mismo tiempo */
-      ok = ok && await guardarArchivo(await png(lzG), "guia-de-cuidado-" + a.idc + ".png"); }
-    bajando = false; if (bt) bt.removeAttribute("aria-disabled"); if (ok) est.textContent = formato === "pdf" ? tx("cuidar.listo_tu_reconocimiento_quedo_guardado") : tx("cuidar.listo_imagenes"); };
+  const descargar = formato => async ev => { if (bajando.has(formato)) return; bajando.add(formato); const bt = ev && ev.currentTarget; if (bt) bt.setAttribute("aria-disabled", "true"); est.textContent = tx("cuidar.preparando");
+    try {
+      await Promise.allSettled([fuentes, imgLogo.decode(), cargarScript(LIB.qr, "qrcode")]); dib();
+      const sinQR = typeof qrcode !== "function"; if (sinQR) est.textContent = tx("cuidar.sin_qr");
+      /* v31b (Liber): la descarga incluye la guía de cuidado: en PDF, en la segunda hoja; en imagen, como un segundo archivo */
+      const png = c => new Promise(r => c.toBlob(r, "image/png"));
+      let ok;
+      if (formato === "pdf") ok = await guardarPDF(lz, a, est);
+      else { ok = await guardarArchivo(await png(lz), "reconocimiento-" + a.idc + ".png");
+        await new Promise(r => setTimeout(r, 700));   /* dos descargas seguidas: algunos navegadores no aceptan la segunda al mismo tiempo */
+        ok = ok && await guardarArchivo(await png(lzG), "guia-de-cuidado-" + a.idc + ".png"); }
+      if (ok) est.textContent = sinQR ? tx("cuidar.listo_sin_qr") : formato === "pdf" ? tx("cuidar.listo_tu_reconocimiento_quedo_guardado") : tx("cuidar.listo_imagenes");
+    } finally { bajando.delete(formato); if (bt) bt.removeAttribute("aria-disabled"); } };
   /* v31b (Liber): un solo botón «Descargar» que pregunta el formato (antes «Descargar imagen» y «Descargar PDF») */
   const formatos = el("div", {class:"formatos", id:"formatos", hidden:true},
     el("p", {class:"formatos-t", texto:tx("cuidar.en_que_formato")}),
@@ -2295,7 +2357,7 @@ function abrirCuidar(a, paso){
         guiaCuidado(),
         el("div", {class:"recono-links"}, el("button", {type:"button", class:"btn-txt", texto:tx("cuidar.cambiar_mis_datos"), onclick:() => abrirCuidar(a, 1)}), el("button", {type:"button", class:"btn-txt", "data-cerrar":"", texto:tx("cuidar.volver_al_mapa")})))));
   abrirModal(m); dib(); fuentes.then(dib); imgLogo.decode().then(dib, () => {});
-  cargarScript(LIB.qr).then(dib, () => {});
+  cargarScript(LIB.qr, "qrcode").then(dib, () => {});
   if (a.pat){ if (!imgEmblema.src) imgEmblema.src = EMBLEMA; imgEmblema.decode().then(dib, () => {}); }
   if (paso === 2.1) est.textContent = "";
 }
@@ -2366,7 +2428,7 @@ function dibujarCon(lz, a, k){
 }
 /* PDF tamaño carta: página 1, el reconocimiento; página 2, el ABC de tu árbol. */
 async function guardarPDF(lz, a, est){
-  try { await cargarScript(LIB.pdf); } catch {}
+  try { await cargarScript(LIB.pdf, "jspdf"); } catch {}
   if (!window.jspdf){ est.textContent = tx("cuidar.no_se_pudo_preparar_el"); return false; }
   const doc = new window.jspdf.jsPDF({unit:"mm", format:"letter", orientation:"landscape"}), W = 215.9;
   doc.addImage(lz.toDataURL("image/png"), "PNG", 0, 0, 279.4, 215.9, undefined, "FAST");   // comprimida sin pérdida (sin esto el PDF pesaba 8 MB)
@@ -2459,10 +2521,13 @@ setLoad(tx("carga.listo"), 1); $("loader").hidden = true;
 const ruta = location.hash.slice(1).split("-")[0];
 mapsum(); vistaInicio(); pintarMapa();
 requestAnimationFrame(() => { fijarMinZoom(); if (!location.hash) volar(CITY, padCiudad()); });   // ya con el tamaño final del mapa
-if (ruta) aplicarHash(location.hash);   // #colonia-N (también el número viejo de una colonia unida), #alcaldia-CVE o #arbol-CLAVE
+if (ruta) aplicarHash(location.hash, {inicio:true});   // #colonia-N (también el número viejo de una colonia unida), #alcaldia-CVE o #arbol-CLAVE
+/* v32c: las calles se piden ya (o, con la liga de una colonia o alcaldía, cuando llegan sus árboles; con la de un árbol, aplicarHash) */
+if (ruta !== "arbol") (selAlc ? cargarAlcaldia(selAlc).catch(() => {}) : Promise.resolve()).then(soltarCalles);
 /* Calles: llegan después del panel. Se arman sus capas y se rehacen los índices que se calcularon sin ellas
    (cuadras, etiquetas, resaltado de la calle elegida y buscador de calles). */
-callesTexto.then(async t => {
+callesTexto.then(async ([t, nombres]) => {
+  P.names = JSON.parse(new TextDecoder().decode(await gunzip(deBase64(nombres))));   /* v32c: los nombres de los ejes llegan con las calles */
   await leerCalles(await gunzip(await deBase64EnRatos(t))); armarCapasCalles();
   COL_FR = null; NODOS = null; IDX_CALLES = null; STL.clear(); ETQ_CALLE.k = ""; CALLE_CACHE = {k:null, data:[]};
   CALLES_LISTAS = true; document.documentElement.dataset.calles = "listas";

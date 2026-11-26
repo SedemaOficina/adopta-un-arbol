@@ -31,6 +31,8 @@ TEMPERATURA = INTER / 'temperatura.json'
 PATRIMONIALES = INTER / 'patrimoniales.json'
 META_B64 = INTER / 'meta_g.b64'
 CALLES_B64 = INTER / 'calles.b64'
+NOMBRES_B64 = INTER / 'nombres_calles.b64'      # v32c: nombres de los ejes de INEGI (la página los pide con las calles)
+CALLES_ARB_B64 = INTER / 'calles_arboles.b64'   # v32c: nombres de calle de los árboles (con el primer archivo de árboles)
 
 # Página (piezas en 02_fuente; armar.py las junta en 10_sitio)
 INDEX_FUENTE = FUENTE / 'index.html'   # estructura de la página

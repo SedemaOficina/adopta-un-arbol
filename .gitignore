@@ -8,6 +8,8 @@ _to_delete/
 00_insumos/intermedios/*
 !00_insumos/intermedios/meta_g.b64
 !00_insumos/intermedios/calles.b64
+!00_insumos/intermedios/nombres_calles.b64
+!00_insumos/intermedios/calles_arboles.b64
 
 # Documentación interna (notas, decisiones, pendientes) e instrucciones para Claude: no se publican
 05_documentacion/

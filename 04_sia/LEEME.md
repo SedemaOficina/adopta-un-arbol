@@ -54,7 +54,7 @@ Si el SIA prefiere `git pull`, como en Árboles Patrimoniales, se puede preparar
 | «Usar mi ubicación» | Pide permiso y lleva a un árbol cercano (requiere HTTPS) |
 | Ficha de un árbol | Se ve la foto de la calle (Street View) |
 | Cuidar un árbol, «Descargar» y «PDF» | Llega al reconocimiento y descarga el PDF |
-| Pestaña Red del navegador | `index.html`, `app.js` y `datos/*.txt` llegan con `Content-Encoding: gzip` (o `br`) y con `Content-Security-Policy`; los archivos se piden con `?v=` y su huella, y llegan con `Cache-Control: public, max-age=31536000, immutable` |
+| Pestaña Red del navegador | `index.html`, `app.js`, `datos/*.txt` y `datos/uga/*.txt` (desde v32c, al abrir la liga de un árbol) llegan con `Content-Encoding: gzip` (o `br`) y con `Content-Security-Policy`; los archivos se piden con `?v=` y su huella, y llegan con `Cache-Control: public, max-age=31536000, immutable` |
 | Consola del navegador | Sin errores ni avisos de la política de seguridad |
 | Compartir la liga por WhatsApp | Sale la tarjeta con el mapa |
 
