@@ -119,7 +119,7 @@ UGA_DIR = DATOS / 'uga'; UGA_DIR.mkdir(exist_ok=True); ugas_arbol = df.uga.value
 for u in ugas:
     iu = np.flatnonzero(ugas_arbol == u)
     partes = [f'{cve}:' + base64.b64encode(codificar(iu[mun[iu] == cve])).decode() for cve in sorted(set(mun[iu]))]
-    (UGA_DIR / f'{u}.txt').write_text('\n'.join(partes)); tam_uga.append(sum(len(x) for x in partes))
+    (UGA_DIR / f'{u}.txt').write_text('\n'.join(partes), newline='\n'); tam_uga.append(sum(len(x) for x in partes))   # fin de línea LF, como en git (si no, la huella no coincide)
 print('archivos por UGA', len(tam_uga), '| KB: mediana', int(np.median(tam_uga)) // 1024, 'máximo', max(tam_uga) // 1024)
 for c in col[col >= 0]: conteo_col[int(c)] = conteo_col.get(int(c), 0) + 1
 json.dump(dict(calles=CALLES, fechas=fechas, ugas=ugas, ugaAlc=uga_alc, conteoCol=conteo_col, conteoAlc=conteo_alc, sinColonia=int((col < 0).sum()), registros=total,
