@@ -1,6 +1,6 @@
 /* Misma arquitectura e identidad que "Calles prioritarias para reforestar": panel de consulta + mapa sin fondo de mosaicos,
    con las calles (frentes de manzana INEGI) como contexto. Tema claro único, igual que esa herramienta. */
-:root{color-scheme:light only;--guinda:#9D2148;--pat:#8D4992;--pat-crema:#FDF5E6;--pat-tinta:#2A1630;--pat-hondo:#7A3E7F;--pat-niebla:#F4E9F3;--pat-luz:#C79FCA;--dorado-luz:#D9BC91;--guinda-ink:#7E1A3A;--dorado:#B28E5C;--dorado-soft:#EBDDC6;--ground:#F6F8F3;--panel:#FFFFFF;--panel-2:#F4F7F2;--menta:#EEF4EF;--menta-2:#E3F0E6;--line:#E3E8E1;--line-strong:#C7D2C9;--ink:#24302A;--ink-2:#4D5E55;--ink-3:#5E6B63;--hoja:#1F5E46;--arbol:#4E9A63;--hoja-soft:#EEF4EF;--placa:#FFFAE9;--placa-borde:#E3D5B5;--calor-soft:#FBF4EA;--calor-ink:#8A5A1E;--falta:#F6E27A;--falta-ink:#4A3F00;--map-ground:#EEF2EA;--map-fuera:#BFC6C0;--map-calle:#FFFFFF;--map-col:#CFC8BC;--map-alc:#8A8C8E;--focus:#1F5E46;--loc:#1A73E8;--shadow:0 12px 34px rgba(31,94,70,.14);--shadow-sm:0 6px 18px rgba(31,94,70,.14);--tinta-velo:rgba(36,48,42,.08);--estado-espera:var(--calor-soft);--estado-espera-ink:var(--calor-ink);--estado-ok:var(--menta-2);--estado-ok-ink:var(--hoja);--estado-guia:var(--menta);--estado-guia-ink:var(--ink-2);--estado-error:var(--calor-soft);--estado-error-ink:var(--calor-ink);--estado-error-borde:var(--dorado)}
+:root{color-scheme:light only;--guinda:#9D2148;--pat:#8D4992;--pat-crema:#FDF5E6;--pat-tinta:#2A1630;--pat-hondo:#7A3E7F;--pat-niebla:#F4E9F3;--pat-luz:#C79FCA;--dorado-luz:#D9BC91;--guinda-ink:#7E1A3A;--dorado:#B28E5C;--dorado-soft:#EBDDC6;--ground:#F6F8F3;--panel:#FFFFFF;--panel-2:#F4F7F2;--menta:#EEF4EF;--menta-2:#E3F0E6;--line:#E3E8E1;--line-strong:#C7D2C9;--ink:#24302A;--ink-2:#4D5E55;--ink-3:#5E6B63;--hoja:#1F5E46;--arbol:#4E9A63;--hoja-soft:#EEF4EF;--placa:#FFFAE9;--placa-borde:#E3D5B5;--calor-soft:#FBF4EA;--calor-ink:#8A5A1E;--falta:#F6E27A;--falta-ink:#4A3F00;--map-ground:#EEF2EA;--map-fuera:#BFC6C0;--map-calle:#FFFFFF;--map-col:#CFC8BC;--map-alc:#8A8C8E;--focus:#1F5E46;--loc:#1A73E8;--shadow:0 12px 34px rgba(31,94,70,.14);--shadow-sm:0 6px 18px rgba(31,94,70,.14);--shadow-sm-fuerte:0 6px 18px rgba(31,94,70,.22);--shadow-menu:0 10px 30px rgba(31,94,70,.22);--shadow-panel:6px 0 30px rgba(31,94,70,.08);--shadow-foto:0 6px 14px rgba(0,0,0,.18);--aro-campo:0 0 0 3px rgba(31,94,70,.22);--velo-modal:rgba(20,22,24,.55);--guinda-tenue:rgba(157,33,72,.1);--contador-con:rgba(157,33,72,.28);--pat-contador-con:rgba(157,33,72,.32);--ficha-fondo:rgba(23,59,46,.97);--ficha-sombra:0 18px 50px rgba(23,59,46,.4);--ficha-no-fondo:rgba(242,138,168,.14);--ficha-mio-hover:rgba(196,230,172,.12);--pat-ficha-fondo:rgba(42,22,48,.97);--pat-ficha-sombra:0 18px 50px rgba(42,22,48,.45);--tinta-velo:rgba(36,48,42,.08);--estado-espera:var(--calor-soft);--estado-espera-ink:var(--calor-ink);--estado-ok:var(--menta-2);--estado-ok-ink:var(--hoja);--estado-guia:var(--menta);--estado-guia-ink:var(--ink-2);--estado-error:var(--calor-soft);--estado-error-ink:var(--calor-ink);--estado-error-borde:var(--dorado)}
 /* Tokens por familia (v28d, pendiente 30): los mismos valores que antes iban escritos a mano; nada cambia a la vista. */
 :root{
   /* ficha común (verde bosque) */
@@ -20,7 +20,7 @@
   /* videos de cuidado (los demás usan verdor, calor y arbol-tronco) */
   --video-riego:#3B7BA8;--video-residuos:#8A6B45;
   /* texto y apoyo */
-  --tinta-suave:#34443B;--error:#B3261E;--error-bg:#FDF3F2;--error-txt:#8C1D18;--mapa-tinta:#183424;--mapa-halo-oscuro:#143021;--mapa-limite-colonia:#183022;--mapa-limite-alcaldia:#263E30;--mapa-halo-gris:#ECE8E1;--mapa-calle-nombre:#545658;--mapa-calle-atenuada:#6E7072;--mapa-halo-calle:#FAFAFA;--mapa-sin-dato:#9A9A96;--guinda-velo:#FBEFF3;--ambar-velo:#FFF6E5;--video-sombra:rgba(0,0,0,.35);--tinta-ambar:#6B4E1E;--resaltado:#FCE7A8;--tip-borde:#E2DDD5;--gris-borde:#B5BCB7;--arbol-tronco:#2E6B42;
+  --tinta-suave:#34443B;--error:#B3261E;--error-bg:#FDF3F2;--error-txt:#8C1D18;--mapa-tinta:#183424;--mapa-halo-oscuro:#143021;--mapa-limite-colonia:#183022;--mapa-limite-alcaldia:#263E30;--mapa-halo-gris:#ECE8E1;--mapa-calle-nombre:#545658;--mapa-halo-calle:#FAFAFA;--mapa-sin-dato:#9A9A96;--guinda-velo:#FBEFF3;--ambar-velo:#FFF6E5;--video-sombra:rgba(0,0,0,.35);--tinta-ambar:#6B4E1E;--resaltado:#FCE7A8;--tip-borde:#E2DDD5;--gris-borde:#B5BCB7;--arbol-tronco:#2E6B42;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -97,10 +97,10 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .probar{position:relative;flex:none}
 .probar[hidden]{display:none}
 .mapbar.con-menu{z-index:9}
-.probar-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--panel);color:var(--hoja);font:600 15px Cabin,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(31,94,70,.14)}
+.probar-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--panel);color:var(--hoja);font:600 15px Cabin,sans-serif;cursor:pointer;box-shadow:var(--shadow-sm)}
 .probar-btn:hover,.probar-btn[aria-expanded=true]{background:var(--menta)}
 .probar-menu{position:absolute;top:calc(100% + 8px);left:0;width:min(340px, calc(100vw - 32px));max-height:min(70vh, 520px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
-  display:grid;gap:6px;padding:8px;background:var(--panel);border-radius:18px;box-shadow:0 10px 30px rgba(31,94,70,.22);z-index:8}
+  display:grid;gap:6px;padding:8px;background:var(--panel);border-radius:18px;box-shadow:var(--shadow-menu);z-index:8}
 .probar-menu[hidden]{display:none}
 .probar-menu .nota{margin:4px 6px 2px;font-size:12px;color:var(--ink-3)}
 /* /solo-prueba */
@@ -114,7 +114,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .mk-ico{position:relative;flex:none;width:20px;height:23px;display:inline-flex}
 .mk-ico svg{width:100%;height:100%;display:block}
 .mk-ico.pat{width:24px;height:28px}
-.mk-ico b{height:15px;padding:0 3px;border-radius:999px;background:var(--guinda);color:#fff;font:700 10px/15px Cabin,sans-serif}
+.mk-ico b{height:16px;padding:0 3px;border-radius:999px;background:var(--guinda);color:#fff;font:700 12px/16px Cabin,sans-serif}   /* v32f (A6-12): 12 px */
 .rampa{grid-column:1/-1;display:flex;align-items:center;gap:6px}
 .rampa i{width:22px;height:12px;border-radius:2px}
 .card{position:absolute;right:16px;bottom:16px;width:350px;max-height:calc(100% - 90px);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px}
@@ -137,7 +137,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .abc li i{background:var(--hoja);display:grid;place-items:center;font:700 15px/1 Cabin,sans-serif;font-style:normal}
 .abc li b{color:var(--ink);font-family:Cabin,sans-serif}
 .abc .nota{padding:0 12px 10px}
-.abc-no{margin:2px 12px 10px;padding:9px 12px;border-radius:12px;background:rgba(157,33,72,.1);font-size:13px;line-height:1.45;color:var(--ink-2)}
+.abc-no{margin:2px 12px 10px;padding:9px 12px;border-radius:12px;background:var(--guinda-tenue);font-size:13px;line-height:1.45;color:var(--ink-2)}
 .abc-no b{color:var(--guinda);font-family:Cabin,sans-serif}
 .abc-mas{margin:0 12px 10px}
 .abc-mas > summary{cursor:pointer;font-size:13px;font-weight:500;color:var(--hoja);min-height:36px;display:flex;align-items:center}
@@ -156,7 +156,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .comp-lista li i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--hoja);display:grid;place-items:center;font:700 13px/1 Cabin,sans-serif;font-style:normal}
 .comp-lista strong{font-family:Cabin,sans-serif;font-weight:600;color:var(--hoja)}
 #mc-cuidar.es-pat .comp-lista li i,#mc-cuidar.es-pat .comp-lista strong{color:var(--pat)}
-.card .abc-no{background:rgba(242,138,168,.14);color:var(--ficha-no)}
+.card .abc-no{background:var(--ficha-no-fondo);color:var(--ficha-no)}
 .card .abc-no b{color:#fff}
 .card .abc-mas > summary{color:var(--ficha-acento)}
 .card .abc-largo{color:var(--line-strong)}
@@ -165,7 +165,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .card.es-pat .abc-mas > summary{color:var(--pat)}
 .card.es-pat .abc-largo b{color:var(--pat-tinta)}
 /* ventanas */
-.modal{position:fixed;inset:0;z-index:20;background:rgba(20,22,24,.55);display:grid;place-items:center;padding:20px}
+.modal{position:fixed;inset:0;z-index:20;background:var(--velo-modal);display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
 .modal-card{border-radius:12px}
 .modal-card.angosta{max-width:760px}
@@ -214,7 +214,7 @@ fieldset.campo label{display:flex;align-items:center;gap:8px;font:400 15px Robot
   *{transition:none!important;animation:none!important}
 }
 /* ===== Ruta B «Ciudad que respira» con dos rasgos de C «Atlas»: menos cajas, esquinas suaves, cifras grandes y delgadas ===== */
-.panel{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0;z-index:4;border-right:0;box-shadow:6px 0 30px rgba(31,94,70,.08)}
+.panel{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0;z-index:4;border-right:0;box-shadow:var(--shadow-panel)}
 .panel-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;border-bottom:0;padding:16px 22px 10px}
 .panel-head h1{font-size:18px;color:var(--hoja)}
 .linkbtn{padding:0;border:0;background:none;font:600 15px Cabin,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;color:var(--hoja)}
@@ -222,7 +222,7 @@ fieldset.campo label{display:flex;align-items:center;gap:8px;font:400 15px Robot
 .answer{display:flex;flex-direction:column;padding:14px 22px 28px;gap:22px}
 .combo input{padding:10px 34px 10px 36px;border:0;border-radius:999px;background-color:var(--menta);box-shadow:none;min-height:48px;padding-left:42px}
 .combo .lupa{position:absolute;width:16px;height:16px;fill:none;stroke-width:2;pointer-events:none;left:16px;bottom:16px;stroke:var(--hoja)}
-.combo input:focus{outline:3px solid transparent;box-shadow:0 0 0 3px rgba(31,94,70,.22)}
+.combo input:focus{outline:3px solid transparent;box-shadow:var(--aro-campo)}
 .etq{display:block;font:600 15px Cabin,sans-serif;margin-bottom:6px;font-size:13px;color:var(--ink-2);margin:0 0 6px 4px}
 .combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:8;margin:0;padding:6px;list-style:none;background:var(--panel);max-height:340px;overflow-y:auto;border:0;border-radius:18px;box-shadow:var(--shadow)}
 .combo-list li{padding:8px 9px;cursor:pointer;border-radius:12px}
@@ -253,11 +253,11 @@ fieldset.campo label{display:flex;align-items:center;gap:8px;font:400 15px Robot
 .btn.secondary:hover{background:var(--menta-2);border-color:var(--menta-2)}
 .btn-txt{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:36px;font-size:15px;text-align:left;display:inline-flex;align-items:center;color:var(--hoja)}
 /* mapa: piezas flotantes redondeadas */
-.mapsum{background:var(--panel);border:0;border-radius:999px;padding:9px 18px;box-shadow:0 6px 18px rgba(31,94,70,.14)}
-.toolbar{position:absolute;z-index:6;display:flex;flex-direction:column;background:var(--panel);overflow:hidden;border:0;border-radius:999px;box-shadow:0 6px 18px rgba(31,94,70,.14)}
+.mapsum{background:var(--panel);border:0;border-radius:999px;padding:9px 18px;box-shadow:var(--shadow-sm)}
+.toolbar{position:absolute;z-index:6;display:flex;flex-direction:column;background:var(--panel);overflow:hidden;border:0;border-radius:999px;box-shadow:var(--shadow-sm)}
 .tool{border:0;background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--ink-2);font:700 18px Cabin,sans-serif;width:44px;height:44px;border-top:1px solid var(--line)}
 .tool:hover{background:var(--menta);color:var(--hoja)}
-.legend{position:absolute;z-index:5;background:var(--panel);display:grid;grid-template-columns:auto;border:0;border-radius:20px;box-shadow:0 6px 18px rgba(31,94,70,.14);padding:12px 16px}
+.legend{position:absolute;z-index:5;background:var(--panel);display:grid;grid-template-columns:auto;border:0;border-radius:20px;box-shadow:var(--shadow-sm);padding:12px 16px}
 .rampa i{border-radius:999px}
 .globo::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;margin-left:-8px;background:#fff;transform:rotate(45deg)}
 .globo[hidden]{display:none}
@@ -270,7 +270,7 @@ fieldset.campo label{display:flex;align-items:center;gap:8px;font:400 15px Robot
 .modal-card{max-height:calc(100% - 20px);padding:26px 30px 28px;position:relative;background:var(--panel);box-shadow:var(--shadow);width:100%;max-width:1000px;overflow-y:auto;border-radius:28px}
 .modal-card h2{color:var(--hoja)}
 .campo input[type=text],.campo textarea{border:0;background:var(--menta);border-radius:16px}
-.campo input:focus,.campo textarea:focus{outline:3px solid transparent;box-shadow:0 0 0 3px rgba(31,94,70,.22)}
+.campo input:focus,.campo textarea:focus{outline:3px solid transparent;box-shadow:var(--aro-campo)}
 .lienzo{display:block;width:100%;height:auto;border:0;border-radius:18px;box-shadow:var(--shadow)}
 .loader .bar i{display:block;height:100%;width:0;transition:width .3s;background:var(--hoja)}
 @media (max-width:860px){
@@ -455,7 +455,9 @@ body.con-ficha .acciones-col .btn:hover{background:var(--menta-2);border-color:v
 .card h2.nombre-pat{font-size:28px;line-height:1.1;letter-spacing:0;text-transform:none}
 /* ficha de alto fijo: lo que se despliega se recorre dentro */
 @media (min-width:861px){
-  .card{height:min(660px, calc(100% - 90px));max-height:none;overscroll-behavior:contain}
+  /* v32f (auditoría del 20 oct, B1-01): la ficha empieza debajo de los botones del mapa (16 px + 4 botones de 44 px + 16 px); antes tapaba
+     «Usar mi ubicación» y «Ver toda la ciudad» (y «Alejar» a 1366 × 768), y tocar donde estaban cerraba la ficha; 8 px de aire */
+  .card{height:min(660px, calc(100% - 216px));max-height:none;overscroll-behavior:contain}
 }
 .btn-pat b{display:block;font:600 15px Cabin,sans-serif}
 .btn-pat small{margin-top:2px;font-size:12px}
@@ -538,13 +540,13 @@ body.con-ficha .acciones-col .btn:hover{background:var(--menta-2);border-color:v
 .caras i.vacia{background:transparent;box-shadow:none;border:2px dashed var(--ficha-cara-vacia);margin-right:4px}
 .caras em{margin-left:12px;font:600 13px Cabin,sans-serif;font-style:normal;color:var(--ficha-cara)}
 .contador.cero .cifra b{color:var(--ficha-acento)}
-.contador.con{background:rgba(157,33,72,.28)}
+.contador.con{background:var(--contador-con)}
 .contador.mio{background:rgba(255,255,255,.14)}
 /* botones según el estado */
 .btn.btn-primero{background:var(--guinda);border-color:var(--guinda)}
 .btn.btn-sumar{background:var(--guinda);border-color:var(--guinda)}
 .btn.btn-mio{background:transparent;border:1.5px solid var(--ficha-acento);color:var(--menta)}
-.btn.btn-mio:hover{background:rgba(196,230,172,.12)}
+.btn.btn-mio:hover{background:var(--ficha-mio-hover)}
 /* patrimonial: la ficha del registro en contorno; cuidar en morado lleno */
 .btn-pat{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 16px;border-radius:16px;text-decoration:none;background:transparent;color:var(--pat) !important;border:1.5px solid var(--pat);box-shadow:none}
 .btn-pat:hover{background:var(--pat-niebla)}
@@ -623,7 +625,7 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
 /* notas sobre la ficha verde: más claras para que se lean */
 .card .nota{color:var(--map-fuera)}
 /* ficha del árbol patrimonial: tinta jacarandá (familia de su sitio) */
-.card.es-pat{background:rgba(42,22,48,.97);color:var(--pat-niebla);box-shadow:0 18px 50px rgba(42,22,48,.45)}
+.card.es-pat{background:var(--pat-ficha-fondo);color:var(--pat-niebla);box-shadow:var(--pat-ficha-sombra)}
 .card.es-pat .close{background:var(--pat-ficha-hondo);color:var(--pat-ficha-texto)}
 .card.es-pat .close:hover{background:var(--pat-ficha-hover);color:#FFFFFF}
 .card.es-pat .tipo,.card.es-pat .sub,.card.es-pat .estado,.card.es-pat .nota{color:var(--pat-ficha-texto)}
@@ -647,13 +649,13 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
 .card.es-pat .abc summary,.card.es-pat .abc li b{color:#FFFFFF}
 .card.es-pat .abc li{color:var(--pat-ficha-texto)}
 .card.es-pat .abc li i{background:var(--pat-luz);color:var(--pat-tinta)}
-.card.es-pat .abc-no{background:rgba(242,138,168,.14);color:var(--ficha-no)}
+.card.es-pat .abc-no{background:var(--ficha-no-fondo);color:var(--ficha-no)}
 .card.es-pat .abc-no b{color:#FFFFFF}
 .card.es-pat .abc-mas > summary{color:var(--pat-luz)}
 .card.es-pat .abc-largo{color:var(--pat-ficha-texto)}
 .card.es-pat .abc-largo b{color:#FFFFFF}
 .card.es-pat .contador{background:rgba(255,255,255,.08)}
-.card.es-pat .contador.con{background:rgba(157,33,72,.32)}
+.card.es-pat .contador.con{background:var(--pat-contador-con)}
 .card.es-pat .contador .cifra b{color:#FFFFFF}
 .card.es-pat .contador.cero .cifra b{color:var(--pat-luz)}
 .card.es-pat .contador .cifra span{color:var(--pat-ficha-texto)}
@@ -753,7 +755,7 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
   body.sin-mapa .panel{position:relative;inset:auto;flex:1;min-height:0}
   body.sin-mapa .btn-vista{display:none}
   .btn-vista{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;
-    background:var(--hoja);color:#fff;font:600 15px Cabin,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(31,94,70,.22)}
+    background:var(--hoja);color:#fff;font:600 15px Cabin,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:var(--shadow-sm-fuerte)}
   .btn-vista .ico-svg{width:20px;height:20px}
   .btn-vista:hover{background:var(--ficha-hondo)}
   #ver-mapa{justify-self:end}
@@ -780,12 +782,12 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
   body.ficha-amplia .toolbar,body.ficha-amplia .escala,body.ficha-amplia .legend{visibility:hidden}
 }
 h2[tabindex="-1"]:focus{outline:none}
-.escala{position:absolute;right:16px;bottom:48px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.85);pointer-events:none}
+.escala{position:absolute;right:16px;bottom:64px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:4px 8px;border-radius:8px;background:rgba(255,255,255,.85);pointer-events:none}
 .escala i{display:block;height:6px;border:2px solid var(--ink);border-top:0}
 .escala span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink)}
 @media (max-width:860px){
 }
-.norte{position:absolute;right:16px;bottom:96px;z-index:5;display:flex;flex-direction:column;align-items:center;width:32px;padding:4px 0 2px;border-radius:8px;background:rgba(255,255,255,.85);pointer-events:none}
+.norte{position:absolute;right:16px;bottom:106px;z-index:5;display:flex;flex-direction:column;align-items:center;width:32px;padding:4px 0 2px;border-radius:8px;background:rgba(255,255,255,.85);pointer-events:none}
 .norte svg{width:14px;height:18px;fill:var(--ink)}
 .norte b{font:700 12px/1 Cabin,sans-serif;color:var(--ink)}
 .attrib{position:absolute;right:16px;bottom:16px;z-index:4;font-size:12px;color:var(--ink-2);background:rgba(255,255,255,.8);padding:2px 6px;border-radius:4px;max-width:calc(100% - 460px);text-align:right}
@@ -851,9 +853,9 @@ html,body{height:var(--alto, 100%)}
 .card.es-pat .videos .btn-txt{color:var(--pat-luz)}
 /* v25g: la X de la ficha se queda a la mano al desplazarse (antes subía con el contenido y quedaba cortada) */
 /* v25h: barra fija de la ficha. Mide 0 de alto (no empuja el contenido); al desplazarse se ve la franja con el nombre y la X. */
-.card{z-index:9;overflow-y:auto;border:0;border-radius:26px;padding:18px 22px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(23,59,46,.97);color:var(--menta);box-shadow:0 18px 50px rgba(23,59,46,.4);background-clip:padding-box}
+.card{z-index:9;overflow-y:auto;border:0;border-radius:26px;padding:18px 22px 18px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:var(--ficha-fondo);color:var(--menta);box-shadow:var(--ficha-sombra);background-clip:padding-box}
 .ficha-barra{position:sticky;top:0;height:0;z-index:5;background:inherit;margin:0 -22px;-webkit-backdrop-filter:none;backdrop-filter:none}
-.fb-fondo{position:absolute;left:0;right:0;top:-18px;height:62px;display:flex;align-items:center;padding:0 72px 0 22px;background:inherit;border-radius:26px 26px 0 0;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 6px 14px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .15s}
+.fb-fondo{position:absolute;left:0;right:0;top:-18px;height:62px;display:flex;align-items:center;padding:0 72px 0 22px;background:inherit;border-radius:26px 26px 0 0;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow-foto);opacity:0;visibility:hidden;transition:opacity .15s}
 .card.desplazada .fb-fondo{opacity:1;visibility:visible}
 .card .fb-fondo{background:var(--ficha-noche)}
 .card.es-pat .fb-fondo{background:var(--pat-tinta)}
@@ -910,7 +912,7 @@ body.sin-mapa .toolbar,body.sin-mapa .legend,body.sin-mapa .escala,body.sin-mapa
 .legend .rampa i{width:16px;height:9px}
 .legend .mk-ico{width:16px;height:18px}
 .legend .mk-ico.pat{width:18px;height:21px}
-.legend .mk-ico b{right:-7px;top:-5px;height:14px;min-width:14px;font-size:10px;line-height:14px}
+.legend .mk-ico b{right:-8px;top:-6px;height:16px;min-width:16px;font-size:12px;line-height:16px}
 .legend .mk{width:10px;height:10px}
 @media (max-width:860px){
   .legend{border-radius:16px;padding:4px 12px 8px;gap:2px 12px}
@@ -947,3 +949,13 @@ body.sin-mapa .toolbar,body.sin-mapa .legend,body.sin-mapa .escala,body.sin-mapa
 .btn-cerca{width:100%;margin:12px 0 0}
 .vecinas{margin:18px 0 0}
 .vecinas .sec-tit{margin:0 0 6px}
+/* v32f (B1-03): la escala y el norte, más arriba: la escala se encimaba 7 px con los créditos del mapa (que miden dos renglones) */
+/* v32f (B4-04): el lienzo del mapa recibe el foco con Tab; deck.gl le pone outline:none en línea, así que el aro va con !important */
+#map canvas:focus-visible{outline:3px solid var(--focus) !important;outline-offset:-3px}
+/* v32f (B1-02): teléfono acostado (poca altura): la ficha va a la derecha, de arriba abajo y a media pantalla, y deja ver el árbol a la
+   izquierda; antes, la ficha compacta medía 270 de 390 px, tapaba el árbol y del botón guinda se veían 14 px */
+@media (max-width:860px) and (max-height:500px){
+  .card,.card.amplia{left:auto;top:var(--encabezado-fin, 56px);width:min(400px, 52%);max-height:none;border-radius:12px 0 0 0}
+  body.con-ficha .toolbar{right:calc(min(400px, 52%) + 10px)}
+  body.con-ficha .btn-info{right:calc(min(400px, 52%) + 10px)}
+}

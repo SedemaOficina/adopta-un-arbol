@@ -39,6 +39,12 @@ Bloque 4 (v32d, decisiones 6 a 8 de Liber del 26 nov):
 Bloque 5 (v32e, decisión 9 de Liber del 26 nov):
 27. (A6-01) El relleno del verdor se ve igual a su token (opaco) y los nombres llegan a 4.5:1 sobre lo que de verdad se ve (en v32d, el
     blanco sobre el verdor 4 daba 4.04:1 en colonias y 4.34:1 en alcaldías).
+Resto del bloque 5 (v32f):
+28. (A6-02, A6-12, A6-13) Los nombres de colonia van encima de sus árboles; los nombres llevan halo de verdad; ninguna letra del mapa bajo 12 px.
+29. (A6-03, A6-09, A6-10, A6-08, A6-11) Aros de los árboles y fundas de los contornos de 3:1 contra cada verde; calles sin atenuar; colores
+    solo en tokens.
+30. (B4-04, B1-01, B1-02, B1-03) Aro de foco en el mapa; la escala no se encima con los créditos; la ficha no tapa los botones (1440, 1366
+    y teléfono acostado); el inicio ya no dice «null».
 Uso: python auditoria2.py"""
 import base64, gzip, json, random, re, sys, time, unicodedata
 from pathlib import Path
@@ -493,6 +499,66 @@ with sync_playwright() as p:
                                                 ('Obrera, colonia del verdor 3 (z 13)', -99.13914, 19.416338, 13, '--verdor-3', tinta, abajo)]:
         c = leer(lon, lat, z, caja); k = contraste(str(letra), str(c)); igual = max(abs(a - b) for a, b in zip(c, rgb(tok[t]))) <= 2
         ok(igual and k >= 4.5, f'{nombre}: se ve {hx(c)} (el token {t[2:]} es {tok[t]}); {"blanco" if letra == blanco else "tinta"} {k:.2f}:1 (mínimo 4.5; en v32d, 4.04 en colonias y 4.34 en alcaldías)')
+    ctx.close()
+
+    print('28. (A6-02, A6-12, A6-13) Nombres del mapa: encima de los árboles, con halo de verdad y de 12 px o más', flush=True)
+    ctx, pg = pagina(init='window.__ETQ = {};'); abrir(pg, '#colonia-1693'); pg.wait_for_timeout(3000)
+    def ir(lon, lat, z): pg.evaluate("([a, b, z]) => window.__ETQ.ir(a, b, z)", [lon, lat, z]); pg.wait_for_timeout(2500)
+    ir(-99.194874, 19.432195, 13.3)
+    capas = pg.evaluate("window.__ETQ.capas || []")
+    arb = max((i for i, c in enumerate(capas) if c.startswith('arboles-col-')), default=-1); nom = min((i for i, c in enumerate(capas) if c.startswith('lbl-col')), default=-1)
+    ok(arb >= 0 and nom > arb, f'Polanco a zoom 13.3: los nombres de colonia se dibujan después de sus árboles (capa {nom}; árboles en la {arb}). Antes, los puntos tapaban el nombre')
+    sin_halo, chicos, medidas = set(), set(), 0
+    for lon, lat, z in [(-99.14, 19.41, 10.2), (-99.17, 19.20, 10.6), (-99.194874, 19.432195, 12.4), (-99.194874, 19.432195, 13.3), (-99.114626, 19.324778, 13.95),
+                        (-99.1905, 19.4325, 15.2), (-99.1905, 19.4325, 15.7), (-99.1905, 19.4325, 17)]:
+        ir(lon, lat, z)
+        letras = pg.evaluate("window.__ETQ.letras || []"); medidas += len(letras)
+        for l in letras:
+            if re.match(r'lbl-(alc|col-|anp)', l['capa']) and l['halo'] < 7: sin_halo.add(f"{l['capa']} {l['halo']}")
+            if l['s'] < 12: chicos.add(f"{l['capa']} {l['s']}")
+    ok(medidas > 0 and not sin_halo, f'{medidas} capas de letras medidas; nombres de alcaldía, colonia y área protegida con halo de verdad (7 o más en el atlas de 64 px; antes 2.4, ~0.5 px en pantalla): {sorted(sin_halo) or "todos"}')
+    ok(not chicos, f'ninguna letra del mapa bajo 12 px en 8 vistas, de la ciudad a zoom 17, con insignias y calles: {sorted(chicos) or "ninguna"}')
+    ctx.close()
+
+    print('29. (A6-03, A6-09, A6-10, A6-08, A6-11) Símbolos y líneas que se distinguen de lo de atrás y colores solo en tokens', flush=True)
+    css = (RAIZ / '02_fuente' / 'css' / 'estilos.css').read_text(encoding='utf-8'); TK = {}
+    for k, v in re.findall(r'(--[\w-]+)\s*:\s*(#[0-9A-Fa-f]{6})', css): TK.setdefault(k, v.upper())
+    c3 = lambda a, b2: contraste(str(rgb(a)), str(rgb(b2)))
+    clases = ['--mapa-sin-dato'] + [f'--verdor-{i}' for i in range(1, 6)]
+    claro = lambda t: t == '--mapa-sin-dato' or int(t[-1]) <= 3
+    rellenos = {'espera': TK['--arbol'], 'ya lo cuidan': TK['--guinda'], 'patrimonial espera': TK['--pat'], 'patrimonial cuidan': TK['--guinda']}
+    peor = min((max(c3(TK['--mapa-tinta'] if claro(c) else '#FFFFFF', TK[c]), c3(f, TK[c])), n, c) for n, f in rellenos.items() for c in clases)
+    ok(peor[0] >= 3, f'árboles de la colonia elegida sobre su verde (aro tinta en sin dato y 1 a 3, blanco en 4 y 5): el par más bajo da {peor[0]:.2f}:1 ({peor[1]} sobre {peor[2][2:]}; antes 1.2 en el 5)')
+    funda = min((max(c3(TK['--mapa-tinta'], TK[c]), c3('#FFFFFF', TK[c])), c) for c in clases)
+    ok(funda[0] >= 3, f'contorno de la colonia elegida y alcaldía resaltada con funda tinta y blanca: al menos {funda[0]:.2f}:1 contra cada verde (antes 1.5 a 2.4 en el verdor 4)')
+    calles = min(c3(TK['--mapa-calle-nombre'], TK[f]) for f in ['--fondo-suelo', '--fondo-manzana', '--fondo-verde', '--fondo-agua'])
+    ok(calles >= 4.5 and '--mapa-calle-atenuada' not in css, f'nombres de calle sin atenuar: al menos {calles:.2f}:1 sobre suelo, manzana, parque y agua (el atenuado daba 3.3)')
+    sin_com = re.sub(r'/\*.*?\*/', lambda m: re.sub(r'[^\n]', ' ', m.group(0)), css, flags=re.S)
+    raices = [(m.start(), m.end()) for m in re.finditer(r':root[^{]*\{[^}]*\}', sin_com)]
+    fuera = sorted({m.group(0) for m in re.finditer(r'rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}\b', sin_com) if not any(a <= m.start() < b2 for a, b2 in raices)
+                    and not re.match(r'(#fff(fff)?$|rgba?\(\s*255\s*,\s*255\s*,\s*255)', m.group(0), re.I)})
+    ok(not fuera, f'estilos.css sin colores escritos a mano fuera de :root, salvo el blanco (antes 23): {fuera or "ninguno"}')
+
+    print('30. (B4-04, B1-01, B1-02, B1-03) Foco del mapa, escala y ficha que no tapa los botones', flush=True)
+    caja = lambda pg, s: pg.evaluate(f"(() => {{ const e = document.querySelector({json.dumps(s)}); if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }})()")
+    ctx, pg = pagina(); abrir(pg); pg.wait_for_timeout(800)
+    esc, cre = caja(pg, '#escala'), caja(pg, '.attrib')
+    ok(esc and cre and esc[3] <= cre[1], f'la escala termina arriba de los créditos del mapa ({esc and round(esc[3])} contra {cre and round(cre[1])}; antes se encimaba 7 px)')
+    ok('null' not in [x.strip() for x in pg.inner_text('#answer').split('\n')], 'el inicio no dice «null» debajo del buscador (pasaba desde v32)')
+    pg.evaluate("document.querySelector('#map canvas').focus()")
+    aro = pg.evaluate("(() => { const c = document.querySelector('#map canvas'), s = getComputedStyle(c); return [document.activeElement === c, s.outlineStyle, parseFloat(s.outlineWidth)]; })()")
+    ok(aro[0] and aro[1] == 'solid' and aro[2] >= 3, f'el mapa con el foco muestra el aro de 3 px ({aro}; deck.gl lo quitaba con outline:none)')
+    ctx.close()
+    for nombre, vista in (('1440 × 900', VISTAS['escritorio']), ('1366 × 768', {'viewport': {'width': 1366, 'height': 768}})):
+        ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_timeout(1500)
+        fi, bar = caja(pg, '#card'), caja(pg, '.toolbar')
+        ok(fi and bar and fi[1] >= bar[3], f'{nombre}: la ficha empieza debajo de los botones del mapa (ficha en y = {fi and round(fi[1])}, botones hasta {bar and round(bar[3])})')
+        ctx.close()
+    ctx, pg = pagina({'viewport': {'width': 844, 'height': 390}, 'is_mobile': True, 'has_touch': True}); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_timeout(2500)
+    fi, bar = caja(pg, '#card'), caja(pg, '.toolbar')
+    bt = pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.bounding_box()
+    ok(fi and bar and bt and fi[0] >= bar[2] and bt['y'] >= fi[1] and bt['y'] + bt['height'] <= 390 and fi[2] - fi[0] <= 844 * .55,
+       f'teléfono acostado (844 × 390): la ficha va a la derecha ({fi and [round(v) for v in fi]}), sin tapar los botones del mapa, y su botón guinda se ve completo (antes, 14 px)')
     ctx.close()
     b.close()
 srv.shutdown()

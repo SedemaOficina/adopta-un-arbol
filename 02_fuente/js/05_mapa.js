@@ -35,7 +35,7 @@ const K = {patLuz:hex(css("--pat-luz")), guinda:hex(css("--guinda")), dorado:hex
   calle:hex(css("--map-calle")), col:hex(css("--map-col")), alc:hex(css("--map-alc")), foco:hex(css("--focus")), loc:hex(css("--loc")),
   /* v30 (auditoría): los colores que estaban escritos a mano en las capas, como tokens (mismos valores) */
   tinta:hex(css("--mapa-tinta")), haloOsc:hex(css("--mapa-halo-oscuro")), limCol:hex(css("--mapa-limite-colonia")), limAlc:hex(css("--mapa-limite-alcaldia")), haloGris:hex(css("--mapa-halo-gris")),
-  calleNom:hex(css("--mapa-calle-nombre")), calleAten:hex(css("--mapa-calle-atenuada")), haloCalle:hex(css("--mapa-halo-calle")), ink:hex(css("--ink")), ambar:hex(css("--tinta-ambar"))};
+  calleNom:hex(css("--mapa-calle-nombre")), haloCalle:hex(css("--mapa-halo-calle")), ink:hex(css("--ink")), ambar:hex(css("--tinta-ambar"))};
 const cA = (c, a) => [c[0], c[1], c[2], a];   /* el mismo color con otra opacidad */
 const CITY = [-99.365, 19.048, -98.940, 19.593];
 const mapEl = $("map");
@@ -125,7 +125,7 @@ const ALC_PATHS = ALC.flatMap(a => a.polys.map(p => ({path:p})));
 const Z_COL = 11.5, Z_ARB = 14.5, Z_ICO = 16, Z_TOQUE = 17.5;   // Z_TOQUE: desde aquí se puede elegir un árbol tocándolo (árboles de banqueta a 12-20 px uno de otro)   // zoom desde el que se ven todas las colonias, todos los árboles a la vista (puntos) y los arbolitos
 /* Niveles de zoom en que cambia lo que se dibuja (fundido alcaldías-colonias, colonias, árboles de la colonia, fundido colonias-manzanas,
    árboles, nombres de calle, límite de áreas protegidas, arbolitos, toque). */
-const NIVELES = [11.2, Z_COL, 11.8, 12.5, 13.5, 14, Z_ARB, 14.8, 15.5, Z_ICO, Z_TOQUE], nivelZ = z => NIVELES.filter(n => z >= n).length;
+const NIVELES = [11.2, Z_COL, 11.8, 12.5, 13.5, 13.8, 14, Z_ARB, 14.8, 15.5, Z_ICO, Z_TOQUE], nivelZ = z => NIVELES.filter(n => z >= n).length;
 /* Simbología B: de cerca, cada árbol es un arbolito verde (morado y más grande si es patrimonial);
    los que ya tienen guardián llevan una insignia guinda con cuántas personas lo cuidan. Se dibuja una sola vez en un lienzo (atlas). */
 const ARBOLITO = {arb:{copa:css("--arbol"), tronco:css("--arbol-tronco"), borde:css("--hoja")}, pat:{copa:css("--pat"), tronco:css("--pat-tronco"), borde:"#FFFFFF"}};   // borde hoja (v28i, contraste)
@@ -214,6 +214,8 @@ const CATEGORIA_AREA = {anp:"mapa.anp_nombre", barranca:"mapa.barranca_nombre", 
 /* v30g: deck.gl guarda dibujadas las letras de solo 3 combinaciones de tipo de letra y ajustes; con 5 las borraba y las volvía a dibujar
    (unos 0.3 s cada vez en un celular de gama media). Todas las etiquetas usan estos ajustes; quedan Cabin 700, Roboto 500 y Roboto (lbl-col). */
 const SDF = {sdf:true, fontSize:64, buffer:10, radius:16, cutoff:.22};
+/* v32f (A6-13): ancho del halo de los nombres en píxeles del atlas (64 px); a 12-14 px queda en ~1.5 px. Cabe en el buffer de 10 sin rehacer el atlas. */
+const HALO = {nombre:8, cifra:7};
 /* v30g: las letras de calles, colonias y alcaldías vienen en los datos (P.chars); antes se buscaban aquí entre más de 600 mil caracteres */
 const CHARS = () => CHARS_ || (CHARS_ = [...new Set((P.chars || [...P.names, ...INV.calles, ...COLS.map(c => COLONIAS[c.i] ? COLONIAS[c.i].n : ""), ...ALC.map(a => a.nom)].join(""))
   + (FONDO.nom || []).map(r => r[0]).join("") + Object.values(CATEGORIA_AREA).map(k => tx(k, {nombre:""})).join("") + "0123456789,.+-–«»°%() árboles")].join(""));
@@ -347,7 +349,8 @@ function vistaLibre(nombre){
   y0 += 34;   /* el nombre va encima de su punto */
   if (bar) x1 = Math.min(x1, bar.left - m.left - 6 - media);
   if (lg && esTel()) y1 = Math.min(y1, lg.top - m.top - 8);
-  if (fi){ if (esTel()) y1 = Math.min(y1, fi.top - m.top - 10); else x1 = Math.min(x1, fi.left - m.left - 10 - media); }
+  /* v32f (B1-02): con el teléfono acostado la ficha va a la derecha, como en la computadora: se decide por su forma, no por el ancho */
+  if (fi){ if (esTel() && fi.width > W * .7) y1 = Math.min(y1, fi.top - m.top - 10); else x1 = Math.min(x1, fi.left - m.left - 10 - media); }
   if (x1 - x0 < 20 || y1 - y0 < 20) return null;
   const vp = new WebMercatorViewport({...vista, width:W, height:H}), [a0, b1] = vp.unproject([x0, y0]), [a1, b0] = vp.unproject([x1, y1]);
   return [a0, b0, a1, b1];
@@ -370,8 +373,17 @@ const bbCol = i => { if (!COL_BB.has(i)) COL_BB.set(i, bbox(COL_GEO.get(i) || []
 /* v30 (auditoría): «tiene quien lo cuide» se calcula una vez por árbol y por cambio de registro (verG): antes, al dibujar una alcaldía,
    se calculaba cuatro veces por árbol (color, borde, tamaño y grosor), cada una con el hash de la simulación. Los cuatro estilos son fijos. */
 const EST = {patCon:{f:K.guinda, s:K.patLuz, r:5, w:2.2}, patSin:{f:K.pat, s:K.blanco, r:4.6, w:1.5}, con:{f:K.guinda, s:K.blanco, r:3.6, w:1.5}, sin:{f:K.arbol, s:K.hoja, r:3.2, w:1.2}};
-const est = a => { if (a._v !== verG){ a._v = verG; a._c = guardianes(a) > 0; }
-  return a.pat ? (a._c ? EST.patCon : EST.patSin) : (a._c ? EST.con : EST.sin); };   // aro hoja: el verde con aro blanco daba 2.3–2.7:1 sobre manzana, parque o agua
+const est = (a, E = EST) => { if (a._v !== verG){ a._v = verG; a._c = guardianes(a) > 0; }
+  return a.pat ? (a._c ? E.patCon : E.patSin) : (a._c ? E.con : E.sin); };   // aro hoja: el verde con aro blanco daba 2.3–2.7:1 sobre manzana, parque o agua
+/* v32f (auditoría del 20 oct, A6-03): sobre el verdor (árboles de la colonia elegida, zoom 12.5 a 13.8) el aro va según el verde de la
+   colonia: tinta sobre «sin dato» y los verdores 1 a 3 (4.8 a 11.9:1) y blanco sobre el 4 y el 5 (5.0 y 9.4:1). Antes, el aro hoja de los
+   que esperan daba 1.5 y 1.2:1 sobre el 4 y el 5. Los estilos son fijos (un objeto por tipo), como EST. */
+const conAro = s => Object.fromEntries(Object.entries(EST).map(([k, v]) => [k, {...v, s}]));
+const EST_VERDOR = {claro:conAro(K.tinta), oscuro:conAro(K.blanco)};
+/* v32f (A6-09, A6-10): un contorno que se lee sobre cualquier fondo: franja tinta por fuera, blanca por dentro y el color en medio. */
+const trazoConFunda = (id, anillos, color, ancho, a = 255) => { const data = anillos.map(path => ({path})), base = {data, getPath:d => d.path, widthUnits:"pixels", jointRounded:true};
+  return [new PathLayer({...base, id:id + "-funda", getColor:cA(K.tinta, a), getWidth:ancho + 5}), new PathLayer({...base, id:id + "-blanco", getColor:cA(K.blanco, a), getWidth:ancho + 2.5}),
+    new PathLayer({...base, id, getColor:cA(color, a), getWidth:ancho})]; };
 let miPos = null;
 /* Índice por celdas (~450 m) de cada arreglo de árboles: para insignias y búsquedas a la vista sin recorrer cientos de miles. */
 const CELDA = .004, IDX_CELDAS = new WeakMap();
@@ -397,6 +409,10 @@ function etqParaPruebas(L, ms){
   window.__ETQ.vista = {lon:vista.longitude, lat:vista.latitude, z:vista.zoom, W, H, ms, faltan:!!ETQ_CALLE.faltan && vista.zoom >= 14.8};
   window.__ETQ.nombres = L.filter(l => l && /^lbl-/.test(l.id) && Array.isArray(l.props.data)).flatMap(l => l.props.data.map(d => { const [x, y] = vp.project(l.props.getPosition(d)), o = val(l.props.getPixelOffset, d, [0, 0]);
     return {capa:l.id, t:String(l.props.getText(d)), x:x + o[0], y:y + o[1], s:val(l.props.getSize, d, 12), ang:val(l.props.getAngle, d, 0)}; }));
+  /* v32f: orden de las capas (A6-02), y halo y tamaño de cada capa de letras (A6-13, A6-12), para auditoria2.py */
+  window.__ETQ.capas = L.filter(Boolean).map(l => l.id);
+  window.__ETQ.letras = L.filter(l => l && l.props.getText && Array.isArray(l.props.data) && l.props.data.length).map(l => ({capa:l.id, halo:l.props.outlineWidth || 0,
+    s:Math.min(...l.props.data.map(d => val(l.props.getSize, d, 12)))}));
   window.__ETQ.candidatos = t => [...STL.values()].flat().filter(d => d.t === t);   // dónde podría ir el nombre de una calle (para revisar por qué no sale)
   window.__ETQ.dedos = () => { try { return dk.eventManager.manager.input.store.length; } catch { return -1; } };   // cuántos dedos cree tener puestos el mapa (03_pruebas/celular.py)
   window.__ETQ.toque = (lon, lat) => dk.props.onClick({coordinate:[lon, lat]});   // un toque en el mapa sin clic (con WebGL por software los clics no llegan)
@@ -414,6 +430,9 @@ const alcVisible = (cve, vb) => { const bs = COLBB_ALC.get(cve); return !bs || b
 function capasArmar(){
   const z = vista.zoom || 10;
   let etqCol = [];   // etiquetas de colonia de este cuadro: las de calle las esquivan
+  /* v32f (auditoría del 20 oct, A6-02): los nombres de alcaldías, colonias y áreas protegidas se juntan aquí y van encima de los árboles
+     (antes los puntos de la colonia elegida tapaban su nombre entre zoom 12.5 y 14.5; en Polanco no se leía) */
+  const N = [];
   const L = [
     // Las calles solo se dibujan de cerca: a escala de ciudad no se distinguen y cargan de más al teléfono.
     ...callesCapas(z),
@@ -439,7 +458,11 @@ function capasArmar(){
   // Suelo claro solo dentro de la Ciudad: lo de alrededor queda en gris (fondo del contenedor).
   L.unshift(new PolygonLayer({id:"cdmx-base", data:ALC_POLY, getPolygon:d => d.p, getFillColor:hex(css("--map-ground")), stroked:false, filled:true}));
   if (selAlc !== null) L.push(new PathLayer({id:"alc-sel", data:ALC.find(a => a.cve === selAlc).polys.map(p => ({path:p})), getPath:d => d.path, getColor:selCol === null ? K.guinda : [...K.guinda.slice(0, 3), 120], getWidth:selCol === null ? 3 : 2, widthUnits:"pixels"}));
-  if (selCol !== null) L.push(new PolygonLayer({id:"col-sel", data:(COL_GEO.get(selCol) || []).map(p => ({p})), getPolygon:d => d.p, getLineColor:[...K.guinda.slice(0, 3), z < 16 ? 255 : z < 17 ? 120 : 0], getLineWidth:2.5, lineWidthUnits:"pixels", stroked:true, filled:false}));
+  /* v32f (auditoría del 20 oct, A6-09): el contorno de la colonia elegida lleva funda doble, tinta por fuera y blanco por dentro, con el
+     guinda en medio. Sobre el verdor 4 el guinda daba 1.5:1 y la funda blanca semitransparente 2.4:1; ahora siempre hay una franja de 3:1
+     o más contra lo de atrás (tinta sobre los verdes claros, blanco sobre los oscuros) y el guinda resalta sobre el blanco (7.7:1). */
+  if (selCol !== null){ const a = z < 16 ? 255 : z < 17 ? 120 : 0;
+    if (a) L.push(...trazoConFunda("col-sel", COL_GEO.get(selCol) || [], K.guinda, 2.5, a)); }
   const conCifra = (t, n) => t + "\n" + nArb(n || 0);
   // Una etiqueta solo aparece si su pieza mide en pantalla lo suficiente a este zoom; además no se enciman (filtro de colisión).
   const mpp = 156543.03 * Math.cos(19.4 * Math.PI / 180) / Math.pow(2, z), cabe = (d, px) => d.w / mpp > px && d.h / mpp > px * .5;
@@ -455,17 +478,20 @@ function capasArmar(){
     const b = bbCol(d.i); if (!(b[0] < vb[2] && b[2] > vb[0] && b[1] < vb[3] && b[3] > vb[1])) return null;
     const pos = posVisible(anilloCol(d.i), d.pos, vb, z); return pos ? {...d, pos} : null; }).filter(Boolean);
   // Texto oscuro con halo blanco sobre los verdes claros; blanco con halo oscuro sobre los verdes oscuros. Dos renglones: nombre y cifra.
+  /* v32f (auditoría del 20 oct, A6-13, A6-07 y A6-04): halo de verdad. Con outlineWidth 2.4 el borde medía ~0.5 px a 12-14 px y el contraste
+     dependía del verde de atrás (en el fundido de 13.8 a 14.25, el blanco bajaba a 3.2:1). Con HALO (el atlas ya tiene margen: buffer 10)
+     mide ~1.5 px y el texto se lee contra su halo sobre cualquier verde. A6-12: ninguna letra del mapa bajo 12 px. */
   const dosRenglones = (id, data, nombre, cifra, tam, claro) => {
-    const tinta = claro ? K.tinta : K.blanco, halo = claro ? cA(K.blanco, 235) : cA(K.haloOsc, 235);
+    const tinta = claro ? K.tinta : K.blanco, halo = claro ? cA(K.blanco, 240) : cA(K.haloOsc, 240);
     const base = {data, getPosition:d => d.pos, characterSet:CHARS(), fontSettings:SDF, outlineColor:halo, getColor:tinta};
-    L.push(new TextLayer({...base, id:id + "-n", getText:nombre, getSize:tam, fontFamily:"Cabin, sans-serif", fontWeight:700, outlineWidth:2.4, getPixelOffset:[0, -tam * .5]}));
-    L.push(new TextLayer({...base, id:id + "-c", getText:cifra, getSize:Math.round(tam * .86), fontFamily:"Roboto, sans-serif", fontWeight:500, outlineWidth:2.2, getPixelOffset:[0, tam * .66]}));
+    N.push(new TextLayer({...base, id:id + "-n", getText:nombre, getSize:tam, fontFamily:"Cabin, sans-serif", fontWeight:700, outlineWidth:HALO.nombre, getPixelOffset:[0, -tam * .5]}));
+    N.push(new TextLayer({...base, id:id + "-c", getText:cifra, getSize:Math.max(12, Math.round(tam * .86)), fontFamily:"Roboto, sans-serif", fontWeight:500, outlineWidth:HALO.cifra, getPixelOffset:[0, tam * .66]}));
   };
   const claseV = v => v == null ? 0 : CORTES_V.filter(x => v >= x).length;
   /* v31i (Liber: «quiero que gane la ANP o la categoría correspondiente»): fila de prioridad calle elegida → colonia elegida → áreas
      protegidas (ANP, barrancas y bosques urbanos) → demás colonias → calles. Las áreas esquivan la calle y la colonia elegidas (su caja
      de cajaEnMundo es un poco más alta que la de sinEncimar, así que la colonia elegida nunca choca); las demás colonias esquivan las áreas. */
-  const colCerca = z >= Z_COL && z < 16, conNum = z < 15, tamCol = z < 13 ? 12 : z < 15 ? 14 : 11;
+  const colCerca = z >= Z_COL && z < 16, conNum = z < 15, tamCol = z < 13 ? 12 : z < 15 ? 14 : 12;
   const colItems = colCerca ? colVisibles(conNum ? (d => COLONIAS[d.i] && cabe(d, 64)) : (d => cabe(d, 40))) : [];
   const colSel = colItems.find(d => d.i === selCol), lsCol = d => conNum ? [d.t, nArb(nCol(d.i))] : [d.t];
   const etqAnp = nombresProtegidas(z, vb, zzE, colSel ? [...ocupaSel, cajaEnMundo(colSel.pos, lsCol(colSel), tamCol, zzE)] : ocupaSel);
@@ -476,7 +502,7 @@ function capasArmar(){
     const CENTRO = {"002":[-99.177, 19.486], "015":[-99.149, 19.432], "017":[-99.084, 19.430], "014":[-99.160, 19.377], "006":[-99.097, 19.394], "016":[-99.197, 19.436]};
     const AJUSTE = {"004":[-99.300, 19.335], "003":[-99.160, 19.322]};   // Gustavo A. Madero y Miguel Hidalgo van al centro de su cuerpo principal
     const PARTIR = {"004":"Cuajimalpa\nde Morelos", "017":"Venustiano\nCarranza", "014":"Benito\nJuárez", "008":"La Magdalena\nContreras", "016":"Miguel\nHidalgo", "005":"Gustavo A.\nMadero", "010":"Álvaro\nObregón"};
-    const t = z < 10.8 ? 12 : 14, tc = z < 10.8 ? 10.5 : 12;
+    const t = z < 10.8 ? 12 : 14, tc = 12;   /* v32f (A6-12): las chicas y el celular en 12 px (antes 10.5) */
     // Celular (la ciudad entera cabe en ~360 px): solo nombres, sin cifras, y sin las seis alcaldías chicas del centro; con un toque se ven en el globo.
     const chico = z < 9.6 || (mapEl.clientWidth || 800) < 600;
     // Las posiciones a mano solo sirven con la ciudad entera a la vista; más cerca, cada nombre va al punto más interior de lo que se ve.
@@ -488,28 +514,28 @@ function capasArmar(){
       .filter(d => !(chico && d.chica))
       .sort((a, b) => (b.chica ? 1e15 : b.w * b.h) - (a.chica ? 1e15 : a.w * a.h))
       .filter(d => { // si dos nombres se enciman, queda el de la alcaldía mayor (en celular, la ciudad entera mide ~360 px)
-        const tm = d.chica ? tc : chico ? 10.5 : t, ls = texto(d).split("\n"), [x, y] = vpE.project(d.pos);
+        const tm = d.chica ? tc : chico ? 12 : t, ls = texto(d).split("\n"), [x, y] = vpE.project(d.pos);
         const w = Math.max(...ls.map(l => l.length)) * tm * .5 + 2, h = ls.length * tm * 1.05 + 2, c = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
         if (cajas.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])) return false; cajas.push(c); return true; });
     for (const claro of [true, false]){
       const tinta = claro ? K.tinta : K.blanco, halo = claro ? cA(K.blanco, 240) : cA(K.haloOsc, 240);
-      const base = {getPosition:d => d.pos, fontFamily:"Cabin, sans-serif", fontWeight:700, characterSet:CHARS(), fontSettings:SDF, outlineWidth:2.4, outlineColor:halo, getColor:tinta, lineHeight:1.05};
+      const base = {getPosition:d => d.pos, fontFamily:"Cabin, sans-serif", fontWeight:700, characterSet:CHARS(), fontSettings:SDF, outlineWidth:HALO.nombre, outlineColor:halo, getColor:tinta, lineHeight:1.05};
       const mios = datos.filter(d => (claseV(vAlc(d.cve)) <= 2) === claro);   /* v31e: texto blanco sobre el verdor 4 (5.0:1) y 5; la tinta daría 2.7:1 sobre el 4 */
-      L.push(new TextLayer({...base, id:"lbl-alc-" + claro, data:mios.filter(d => !d.chica), getText:texto, getSize:chico ? 10.5 : t, updateTriggers:{getText:[z < 10.8, chico]}}));
-      if (!chico) L.push(new TextLayer({...base, id:"lbl-alc-chica-" + claro, data:mios.filter(d => d.chica), getText:texto, getSize:tc}));
+      N.push(new TextLayer({...base, id:"lbl-alc-" + claro, data:mios.filter(d => !d.chica), getText:texto, getSize:chico ? 12 : t, updateTriggers:{getText:[z < 10.8, chico]}}));
+      if (!chico) N.push(new TextLayer({...base, id:"lbl-alc-chica-" + claro, data:mios.filter(d => d.chica), getText:texto, getSize:tc}));
     }
   }
 
   else if (z < 15){ const t = tamCol, d0 = sinEncimar(colItems, d => conCifra(d.t, nCol(d.i)), t, z, d => d.i === selCol ? 1e12 : d.w * d.h, ocupaCol);
     etqCol = d0.map(d => ({pos:d.pos, ls:[d.t, nArb(nCol(d.i))], tam:t}));
     for (const claro of [true, false]) dosRenglones("lbl-col-" + claro, d0.filter(d => (z >= 14 || claseV(vCol(d.i)) <= 2) === claro), d => d.t, d => nArb(nCol(d.i)), t, claro); }
-  else if (z < 16) L.push(new TextLayer({id:"lbl-col", data:(etqCol = sinEncimar(colItems, d => d.t, 11, z, d => d.i === selCol ? 1e12 : d.w * d.h, ocupaCol).map(d => ({...d, ls:[d.t], tam:11}))), getPosition:d => d.pos, getText:d => d.t, getSize:11, getColor:K.gris, fontFamily:"Roboto, sans-serif", characterSet:CHARS(), outlineWidth:3, outlineColor:K.haloGris, fontSettings:{sdf:true}}));
+  else if (z < 16) N.push(new TextLayer({id:"lbl-col", data:(etqCol = sinEncimar(colItems, d => d.t, 12, z, d => d.i === selCol ? 1e12 : d.w * d.h, ocupaCol).map(d => ({...d, ls:[d.t], tam:12}))), getPosition:d => d.pos, getText:d => d.t, getSize:12, getColor:K.gris, fontFamily:"Roboto, sans-serif", characterSet:CHARS(), outlineWidth:3, outlineColor:K.haloGris, fontSettings:{sdf:true}}));
   // Nombres de las ANP y AVA (etqAnp, arriba: ganan a las colonias salvo la elegida, v31i); las calles los esquivan.
   const verdeHoja = hex(css("--fondo-protegida-texto")), tinta = K.tinta;
   for (const [id, tonos, halo] of [["lbl-anp", ["hoja", "tinta"], cA(K.blanco, 235)], ["lbl-anp-blanco", ["blanco"], cA(K.haloOsc, 235)]]){
     const d = etqAnp.filter(x => tonos.includes(x.tono));
-    if (d.length) L.push(new TextLayer({id, data:d, getPosition:x => x.pos, getText:x => x.t, getSize:x => x.tam, getColor:x => x.tono === "hoja" ? verdeHoja : x.tono === "tinta" ? tinta : [255,255,255,255],
-      fontFamily:"Roboto, sans-serif", fontWeight:500, characterSet:CHARS(), lineHeight:1.2, outlineWidth:2.4, outlineColor:halo, fontSettings:SDF}));
+    if (d.length) N.push(new TextLayer({id, data:d, getPosition:x => x.pos, getText:x => x.t, getSize:x => x.tam, getColor:x => x.tono === "hoja" ? verdeHoja : x.tono === "tinta" ? tinta : [255,255,255,255],
+      fontFamily:"Roboto, sans-serif", fontWeight:500, characterSet:CHARS(), lineHeight:1.2, outlineWidth:HALO.nombre, outlineColor:halo, fontSettings:SDF}));
   }
   const obstCalle = etqCol.concat(etqAnp.map(d => ({pos:d.pos, ls:d.ls, tam:d.tam})));
   // De cerca se ven todos los árboles de la alcaldía abierta; más lejos, solo los de la colonia elegida.
@@ -522,10 +548,14 @@ function capasArmar(){
     if (arr) capasArb.push(["arboles-" + A.cve, arr, z >= Z_ARB && alaVista]);
     /* v30: si falla por el mapa (red inestable al arrastrar), se avisa; se reintenta al volver la conexión («online», más abajo) */
     else if (z >= Z_ARB && alaVista && !FALLO_ALC.has(A.cve)) cargarAlcaldia(A.cve).then(() => pintarMapa(), e => aviso(e.message, "error")); }
-  if (z < Z_ARB && selCol !== null && z >= 12.5){ datosArb = arbolesDe(selCol); capasArb.push(["arboles-col-" + selCol, datosArb, true]); }
+  if (z < Z_ARB && selCol !== null && z >= 12.5){ datosArb = arbolesDe(selCol);
+    const E = z < 13.8 ? (claseV(vCol(selCol)) <= 2 ? EST_VERDOR.claro : EST_VERDOR.oscuro) : EST;   /* A6-03: aro según el verde de debajo */
+    capasArb.push(["arboles-col-" + selCol, datosArb, true, E]); }
+  /* v32f (A6-10): la alcaldía que se resalta al pasar por la lista del buscador lleva funda doble: tinta por fuera (se ve sobre los verdes
+     claros, 4.8 a 11.9:1) y blanco (sobre el 4 y el 5, 5.0 y 9.4:1), con el dorado en medio. Antes, solo dorado: 1.1 a 3.1:1. */
   if (alcResalta && alcResalta !== selAlc){ const A = ALC.find(a => a.cve === alcResalta);
-    if (A){ L.push(new PathLayer({id:"alc-resalta", data:A.polys.map(p => ({path:p})), getPath:d => d.path, getColor:K.dorado, getWidth:4, widthUnits:"pixels"}));
-      } }
+    if (A) L.push(...trazoConFunda("alc-resalta", A.polys, K.dorado, 3));
+  }
   const tc = trazoCalle();
   if (tc.length) L.push(new PathLayer({id:"calle-sel", data:tc, getPath:d => d.path, getColor:cA(K.dorado, 200), getWidth:4, widthUnits:"meters", widthMinPixels:3, widthMaxPixels:7, capRounded:true, jointRounded:true}));
   // Tamaño del arbolito en pantalla: 12 m de alto, entre 19 y 38 px; el patrimonial, 1.35 veces.
@@ -534,10 +564,10 @@ function capasArmar(){
   if (!ATLAS.tex && z >= Z_ARB){ try { const dv = dk.device; if (dv){ if (!ATLAS.img) crearAtlas(); ATLAS.tex = dv.createTexture({data:ATLAS.img, width:ATLAS.img.width, height:ATLAS.img.height, mipmaps:true, sampler:{minFilter:"linear", magFilter:"linear", mipmapFilter:"linear"}}); } } catch (e) { ATLAS.tex = null; } }
   const conIcono = z >= Z_ICO && !!ATLAS.tex;
   // Puntos (de media distancia) y arbolitos (de cerca) conviven; solo cambia cuál se ve.
-  for (const [id, datos, ve] of capasArb) L.push(new ScatterplotLayer({id, data:datos, visible:ve && !conIcono, pickable:true, getPosition:a => [a.lng, a.lat],
-    getFillColor:a => est(a).f, getLineColor:a => est(a).s, getRadius:a => est(a).r, getLineWidth:a => est(a).w,
+  for (const [id, datos, ve, E = EST] of capasArb) L.push(new ScatterplotLayer({id, data:datos, visible:ve && !conIcono, pickable:true, getPosition:a => [a.lng, a.lat],
+    getFillColor:a => est(a).f, getLineColor:a => est(a, E).s, getRadius:a => est(a).r, getLineWidth:a => est(a).w,
     radiusUnits:"meters", radiusMinPixels:2.5, radiusMaxPixels:11, lineWidthUnits:"pixels", stroked:true, filled:true,
-    updateTriggers:{getFillColor:verG, getLineColor:verG, getLineWidth:verG}}));
+    updateTriggers:{getFillColor:verG, getLineColor:[verG, E === EST ? 0 : E === EST_VERDOR.claro ? 1 : 2], getLineWidth:verG}}));
   L.push(new ScatterplotLayer({id:"patrimoniales", data:PAT, visible:z >= Z_ARB && !conIcono, pickable:true, getPosition:p => [p.lng, p.lat], getFillColor:p => est(patA(p)).f, getLineColor:p => est(patA(p)).s, getLineWidth:p => est(patA(p)).w, lineWidthUnits:"pixels", stroked:true, getRadius:6, radiusUnits:"meters", radiusMinPixels:5, radiusMaxPixels:12,
     updateTriggers:{getFillColor:verG, getLineColor:verG, getLineWidth:verG}}));
   if (ATLAS.tex){
@@ -551,17 +581,21 @@ function capasArmar(){
     const vis = d => d.lng > vb2[0] && d.lng < vb2[2] && d.lat > vb2[1] && d.lat < vb2[3], ins = [];
     for (const [, datos, ve] of capasArb) if (ve) for (const a of enCeldas(datos, vb2)){ const g = guardianes(a); if (g > 0) ins.push({lng:a.lng, lat:a.lat, g, k:1}); }
     for (const p of PAT) if (vis(p)){ const g = guardianes(patA(p)); if (g > 0) ins.push({lng:p.lng, lat:p.lat, g, k:1.35}); }
-    const tIns = icoPx < 22 ? 10 : 11;
+    const tIns = 12;   /* v32f (A6-12): antes 10 y 11 px */
     L.push(new TextLayer({id:"insignias", data:ins, getPosition:d => [d.lng, d.lat], getText:d => d.g > 99 ? "99+" : String(d.g), getSize:tIns,
       getPixelOffset:d => [icoPx * d.k * .36, -icoPx * d.k * .4], getColor:[255,255,255,255], fontFamily:"Cabin, sans-serif", fontWeight:700, characterSet:"0123456789+", fontSettings:SDF,
       background:true, getBackgroundColor:K.guinda, backgroundPadding:[4, 1, 4, 1], backgroundBorderRadius:8, getBorderColor:[255,255,255,255], getBorderWidth:1.5,
       updateTriggers:{getText:verG, getPixelOffset:icoPx}}));
   }
+  L.push(...N);   /* A6-02: nombres encima de los árboles y de las insignias */
   // Nombres de calle ENCIMA de los árboles, de TODAS las colonias a la vista, sobre el eje y repetidos a lo largo de la calle (como Nueva York).
   // Con una calle elegida, las demás se atenúan y la elegida lleva etiqueta propia.
   if (z >= 14.8){   // las etiquetas de calle esquivan las de colonia (etqCol)
     const tc2 = trazoCalle(), hay = tc2.length > 0, qn = hay ? plano(calleAbierta) : "";
-    const tamC = Math.round((10.5 + 6.5 * (Math.pow(1.4, z - 10) - 1) / (Math.pow(1.4, 10) - 1)) * 10) / 10;
+    /* v32f (A6-12): nunca bajo 12 px (antes desde 11.4). A6-08: con una calle elegida, las demás ya no se atenúan: el gris atenuado daba
+       3.3 a 3.9:1 sobre manzana, parque y agua, y cualquier gris que llegue a 4.5 ya no se distingue del normal; la elegida se nota por su
+       letrero ámbar y su trazo. */
+    const tamC = Math.max(12, Math.round((10.5 + 6.5 * (Math.pow(1.4, z - 10) - 1) / (Math.pow(1.4, 10) - 1)) * 10) / 10);
     // Calles de las colonias a la vista y de media pantalla alrededor: las de la orilla ya están acomodadas cuando entran. Sin tope de
     // colonias (antes 60, en orden de catálogo y no de cercanía: en zonas de colonias chicas, partes de la pantalla quedaban sin nombres).
     const zz = zzE, ex = (vb[2] - vb[0]) * .5, ey = (vb[3] - vb[1]) * .5, vx = [vb[0] - ex, vb[1] - ey, vb[2] + ex, vb[3] + ey];
@@ -584,7 +618,7 @@ function capasArmar(){
       const cands = listas.flatMap(i => STL.get(i)).filter(d => d.pos[0] > vx[0] && d.pos[0] < vx[2] && d.pos[1] > vx[1] && d.pos[1] < vx[3] && (!hay || !(qn === plano(d.t) || qn.endsWith(" " + plano(d.t)))));
       ETQ_CALLE.k = clave; ETQ_CALLE.d = colocarEtiquetasCalle(cands, zz, tamC, obstCalle, ocupaSel);
     }
-    L.push(new TextLayer({id:"lbl-calles", data:ETQ_CALLE.d, getPosition:d => d.pos, getText:d => d.t, getAngle:d => d.ang, getSize:tamC, getColor:hay ? K.calleAten : K.calleNom, fontFamily:"Roboto, sans-serif", fontWeight:500, characterSet:CHARS(), outlineWidth:4, outlineColor:cA(K.haloCalle, 240), fontSettings:SDF}));
+    L.push(new TextLayer({id:"lbl-calles", data:ETQ_CALLE.d, getPosition:d => d.pos, getText:d => d.t, getAngle:d => d.ang, getSize:tamC, getColor:K.calleNom, fontFamily:"Roboto, sans-serif", fontWeight:500, characterSet:CHARS(), outlineWidth:4, outlineColor:cA(K.haloCalle, 240), fontSettings:SDF}));
   }
   if (etqSel) L.push(new TextLayer({id:"lbl-calle-sel", data:[{pos:etqSel, t:calleAbierta}], getPosition:d => d.pos, getText:d => d.t, getSize:15, getColor:[255,255,255,255], fontFamily:"Cabin, sans-serif", fontWeight:700, characterSet:CHARS(), fontSettings:SDF,
     background:true, getBackgroundColor:cA(K.ambar, 235), backgroundPadding:[10, 6], getPixelOffset:[0, -22]}));
@@ -705,8 +739,14 @@ function nombresProtegidas(z, vb, zz, ocupadas){
     if (cajas.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])) return;
     cajas.push(c);
     let tono = "hoja";
-    if (z < Z_ARB){ const kk = n + "|" + pos[0].toFixed(3) + "," + pos[1].toFixed(3); let cl = ANP_TONO.get(kk);
-      if (cl === undefined){ const ci = colEnPunto(pos), v = ci == null ? null : vCol(ci); cl = v == null ? 0 : CORTES_V.filter(x => v >= x).length; if (ANP_TONO.size > 500) ANP_TONO.clear(); ANP_TONO.set(kk, cl); }
+    if (z < Z_ARB){ const kk = n + "|" + pos[0].toFixed(3) + "," + pos[1].toFixed(3) + "|" + zz; let cl = ANP_TONO.get(kk);
+      /* v32f (auditoría del 20 oct, A6-04): el tono lo decide lo que hay debajo de toda la etiqueta (centro y cuatro esquinas), no un solo
+         punto: «Cerro de la Estrella» salía en tinta con la mitad sobre el verdor 5 (1.9:1). Gana lo que cubra más; con el halo (HALO) el
+         nombre se lee también en la parte que queda sobre el otro verde. */
+      if (cl === undefined){ const w = Math.max(...ls.map(l => l.length)) * T * .55, h = ls.length * T * 1.2, ml = mpp / (111320 * Math.cos(pos[1] * Math.PI / 180)), mt = mpp / 110540;
+        const clases = [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => { const ci = colEnPunto([pos[0] + sx * w / 2 * ml, pos[1] + sy * h / 2 * mt]), v = ci == null ? null : vCol(ci); return v == null ? 0 : CORTES_V.filter(x => v >= x).length; });
+        cl = clases.filter(c => c >= 3).length > clases.length / 2 ? 3 : 0;
+        if (ANP_TONO.size > 500) ANP_TONO.clear(); ANP_TONO.set(kk, cl); }
       /* v31g: sobre el verdor, el nombre ya no va en verde (se confundía con la rampa): tinta sobre 1 a 3, «sin dato» y fuera de colonias;
          blanco sobre 4 y 5. De cerca (desde Z_ARB, sin verdor) sigue en el verde de las áreas protegidas. */
       tono = cl <= 2 || z >= 14 ? "tinta" : "blanco"; }

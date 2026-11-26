@@ -190,7 +190,10 @@ function elegirArbol(a, op = {}){
     calleAbierta = k; if (a.calle) abrirCuadraDe(a); else cuadraAbierta = null;   /* v30: también sin calle (antes se quedaba abierta otra calle) */
   }
   pintarTarjeta(a); repintarPanel(); pintarMapa(); verArbolEnLista();
-  if (op.volar){ const d = .0012; volar([a.lng - d, a.lat - d, a.lng + d, a.lat + d], esTel() ? {top:40, left:20, right:20, bottom:Math.round(innerHeight * .45)} : {top:60, left:60, right:400, bottom:60}, Z_TOQUE + .3); }   // siempre lo bastante cerca para tocar los árboles vecinos los arbolitos
+  /* v32f (B1-02): con el teléfono acostado la ficha va a la derecha (estilos.css): el árbol se centra a la izquierda de la ficha y de los botones */
+  const acostado = esTel() && matchMedia("(max-height:500px)").matches;
+  if (op.volar){ const d = .0012; volar([a.lng - d, a.lat - d, a.lng + d, a.lat + d], acostado ? {top:30, left:20, right:Math.round(Math.min(400, innerWidth * .52)) + 70, bottom:30}
+    : esTel() ? {top:40, left:20, right:20, bottom:Math.round(innerHeight * .45)} : {top:60, left:60, right:400, bottom:60}, Z_TOQUE + .3); }   // siempre lo bastante cerca para tocar los árboles vecinos los arbolitos
   if (esTel()){ if (PANTALLA === "info") ARBOL_DESDE_INFO = true; else if (!RESTAURANDO) ARBOL_DESDE_INFO = false; verMapa(); }   /* v29: el árbol se ve en el mapa */
   const h = card.querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true});
   marcarHistoria();
