@@ -29,11 +29,18 @@ Bloque 3 (v32c):
 21. (E3-03, E3-04) Si la librería del QR llega cortada, la imagen se descarga y el mensaje dice que va sin el código; al volver a
     intentarlo con la librería bien, sale completa.
 22. (B5-07) Si la librería del QR no responde, «Preparando…» se termina a los 15 s y el PDF, pedido al mismo tiempo, también se descarga.
+Bloque 4 (v32d, decisiones 6 a 8 de Liber del 26 nov):
+23. (C1-05) Con …/?sesion: «Mis árboles» vacío y sin «Para probar», con las personas guardianas simuladas; sin ?sesion, todo sigue igual.
+24. (C1-02) «Ver mi reconocimiento» en otra visita dice «Ya cuidas este árbol» y por qué hay que escribir el nombre, sin casilla ni compromisos.
+25. (C1-03, C2-02) En 360, 390, 430 y 1440 px «Descargar» queda completo en la primera vista del paso 2; los formatos dicen su peso.
+26. (C1-04, C2-02, A6-06) Formulario: compromisos y casilla antes de los opcionales plegados, sin pie fijo; «Cuidar este árbol»; asterisco
+    guinda; liga al aviso de privacidad; formatos de la foto; el resumen dice la pregunta; la opción elegida con círculo, borde y fondo;
+    ningún botón con disabled.
 Uso: python auditoria2.py"""
 import base64, gzip, json, random, re, sys, time, unicodedata
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from pantallas import FLAGS, LISTO, VISTAS, SITIO, servidor, revisiones, boton_formato
+from pantallas import FLAGS, LISTO, VISTAS, TAMANOS, SITIO, servidor, revisiones, boton_formato
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / '02_fuente'))
@@ -123,7 +130,7 @@ with sync_playwright() as p:
     def cuidar(pg, nombre):
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         pg.fill('#f-nombre', nombre); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check()
-        pg.get_by_role('button', name='Confirmar: lo voy a cuidar').click(); pg.wait_for_function("/Paso 2 de 2/.test(document.getElementById('mc-cuidar').textContent)", timeout=20000)
+        pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_function("/Paso 2 de 2/.test(document.getElementById('mc-cuidar').textContent)", timeout=20000)
     def logra(f):   # True si f() termina sin error (una espera que se cumple); así una falla se reporta y la prueba sigue con lo demás
         try: f(); return True
         except Exception: return False
@@ -189,7 +196,7 @@ with sync_playwright() as p:
     VAL = "[document.getElementById('f-nombre').value, document.getElementById('f-arbol').value, document.getElementById('f-carta').value, (document.querySelector('#f-trato input:checked') || {}).value || null]"
     for cerrar in ('Escape', 'X'):
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-        pg.fill('#f-nombre', 'Ana ' + cerrar); pg.fill('#f-arbol', 'La Sombrita'); pg.fill('#f-carta', 'Gracias por la sombra'); pg.locator('#f-trato label').nth(1).click()
+        pg.fill('#f-nombre', 'Ana ' + cerrar); pg.evaluate("document.querySelector('#mc-cuidar .opcionales').open = true"); pg.fill('#f-arbol', 'La Sombrita'); pg.fill('#f-carta', 'Gracias por la sombra'); pg.locator('#f-trato label').nth(1).click()
         antes = pg.evaluate(VAL)
         if cerrar == 'Escape': pg.keyboard.press('Escape')
         else: pg.click('#mc-cuidar .close')
@@ -233,7 +240,7 @@ with sync_playwright() as p:
     for nombre, vista in (('zoom al 200 % (720 × 450)', {'viewport': {'width': 720, 'height': 450}}), ('1440 × 900', VISTAS['escritorio'])):
         ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-1491')
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-        pg.get_by_role('button', name='Confirmar: lo voy a cuidar').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
+        pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
         pg.locator('.resumen-errores-enlace').first.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(400)
         ok(pg.evaluate("document.activeElement.id") == 'f-nombre' and pg.evaluate(TAPADO) == 0, f'{nombre}: la liga del resumen lleva a «Tu nombre» y se ve completo')
         tapados = []
@@ -246,8 +253,8 @@ with sync_playwright() as p:
     print('11. Descargar con el teclado', flush=True)
     ctx, pg = pagina(accept_downloads=True); abrir(pg, '#arbol-MIH-029-1491'); cuidar(pg, 'Ana')
     bt = boton_formato(pg, 'Imagen'); bt.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(150)
-    ok(pg.evaluate("document.activeElement && document.activeElement.textContent.trim()") == 'Imagen', 'mientras prepara la imagen, el foco se queda en el botón')
-    pg.wait_for_function("/Listo/.test(document.querySelector('#mc-cuidar .recono-acc .estado').textContent)", timeout=30000)
+    ok(pg.evaluate("document.activeElement && document.activeElement.textContent.trim()").startswith('Imagen'), 'mientras prepara la imagen, el foco se queda en el botón')
+    pg.wait_for_function("/Listo/.test(document.querySelector('#mc-cuidar .recono > .estado').textContent)", timeout=30000)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     ok(pg.locator('#m-cuidar').is_hidden(), 'después, Escape cierra la ventana')
     ctx.close()
@@ -356,12 +363,12 @@ with sync_playwright() as p:
     ctx, pg = pagina(accept_downloads=True); corta = {'si': True}
     pg.route('**/vendor/qrcode-generator-*.js*', lambda r: r.fulfill(status=200, content_type='text/javascript', body='/* cortado */') if corta['si'] else r.continue_())
     abrir(pg, '#arbol-MIH-029-1491'); cuidar(pg, 'Ana')
-    estado = lambda: pg.inner_text('#mc-cuidar .recono-acc > .estado')
+    estado = lambda: pg.inner_text('#mc-cuidar .recono > .estado')
     boton_formato(pg, 'Imagen').click()
-    ok(logra(lambda: pg.wait_for_function("/^Listo/.test(document.querySelector('#mc-cuidar .recono-acc > .estado').textContent)", timeout=30000)) and 'sin el código' in estado(),
+    ok(logra(lambda: pg.wait_for_function("/^Listo/.test(document.querySelector('#mc-cuidar .recono > .estado').textContent)", timeout=30000)) and 'sin el código' in estado(),
        'la imagen se descarga y el mensaje dice que va sin el código: ' + estado()[:70])
     corta['si'] = False; pg.wait_for_timeout(300); boton_formato(pg, 'Imagen').click()
-    ok(logra(lambda: pg.wait_for_function("/^Listo: dos imágenes/.test(document.querySelector('#mc-cuidar .recono-acc > .estado').textContent)", timeout=30000))
+    ok(logra(lambda: pg.wait_for_function("/^Listo: dos imágenes/.test(document.querySelector('#mc-cuidar .recono > .estado').textContent)", timeout=30000))
        and pg.evaluate("typeof qrcode === 'function'"), 'con la librería bien, la siguiente descarga lleva el código (antes recordaba el archivo cortado): ' + estado()[:50])
     ctx.close()
 
@@ -369,10 +376,93 @@ with sync_playwright() as p:
     ctx, pg = pagina(accept_downloads=True)
     pg.route('**/vendor/qrcode-generator-*.js*', lambda r: None)   # nunca contesta
     abrir(pg, '#arbol-MIH-029-1491'); cuidar(pg, 'Ana')
-    boton_formato(pg, 'Imagen').click(); pg.wait_for_timeout(300); t0 = time.time(); pg.locator('#formatos').get_by_role('button', name='PDF', exact=True).click()
-    termino = logra(lambda: pg.wait_for_function("/^Listo/.test(document.querySelector('#mc-cuidar .recono-acc > .estado').textContent)", timeout=25000))
+    boton_formato(pg, 'Imagen').click(); pg.wait_for_timeout(300); t0 = time.time(); pg.locator('#formatos').get_by_role('button', name='PDF').click()
+    termino = logra(lambda: pg.wait_for_function("/^Listo/.test(document.querySelector('#mc-cuidar .recono > .estado').textContent)", timeout=25000))
     ok(termino and time.time() - t0 < 20, f'«Preparando…» termina (en {time.time() - t0:.0f} s; antes, nunca) y el PDF pedido al mismo tiempo también se descarga: ' + estado()[:60])
     pg.unroute_all(behavior='ignoreErrors'); ctx.close()   # la petición que nunca contestó se suelta sin error
+
+    print('23. (C1-05) La dirección de la sesión de prueba con personas', flush=True)
+    for vista in ('escritorio', 'cel'):
+        ctx, pg = pagina(vista); abrir(pg, '?sesion#arbol-MIH-029-1493'); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(800)
+        mis = pg.evaluate("[document.getElementById('mis-btn').hidden, document.getElementById('mis-n').textContent.trim()]")
+        probar = pg.evaluate("(() => { const p = document.getElementById('probar'); return !!p && !p.hidden && !!p.offsetParent; })()")
+        cifra = pg.inner_text('#card .cifra b').strip()
+        pg.evaluate("location.hash = '#arbol-MIH-029-1492'"); pg.wait_for_selector('#card:not([hidden])[data-idc="MIH-029-1492"]', timeout=60000); pg.wait_for_timeout(600)
+        ejemplo = pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').count()
+        ok(mis == [True, '0'] and not probar and cifra == '5' and not ejemplo and '?sesion' in pg.url,
+           f'{vista}: con ?sesion, «Mis árboles» oculto y en 0 ({mis}), sin «Para probar» ({not probar}), el árbol de ejemplo no es suyo ({not ejemplo}); '
+           f'las personas simuladas siguen ({cifra} en MIH-029-1493) y la dirección conserva ?sesion')
+        ctx.close()
+    ctx, pg = pagina(); abrir(pg)
+    ok(pg.evaluate("document.getElementById('mis-n').textContent.trim()") == '1' and pg.locator('#probar').is_visible(), 'sin ?sesion, el sitio de pruebas sigue con el árbol de ejemplo y «Para probar»')
+    ctx.close()
+
+    print('24. (C1-02) «Ver mi reconocimiento» en otra visita', flush=True)
+    for vista in ('escritorio', 'cel'):
+        ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-1491'); cuidar(pg, 'Ana'); pg.close()   # otra página del mismo navegador: el nombre ya no está
+        _, pg = pagina(vista, ctx=ctx); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_timeout(600)
+        pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        t, tit = pg.inner_text('#mc-cuidar'), pg.inner_text('#t-cuidar').strip()
+        sin = 'Vas a cuidar' not in t and 'Paso 1 de 2' not in t and not pg.locator('#mc-cuidar .acepto').count() and not pg.locator('#mc-cuidar .compromiso').count()
+        explica = 'por privacidad no lo guardamos' in t
+        pg.fill('#f-nombre', 'Ana'); pg.locator('.trato label').first.click(); pg.locator('#mc-cuidar').get_by_role('button', name='Ver mi reconocimiento').click()
+        llega = logra(lambda: pg.wait_for_function("/Paso 2 de 2/.test(document.getElementById('mc-cuidar').textContent)", timeout=20000))
+        ok(tit == 'Ya cuidas este árbol' and sin and explica and llega,
+           f'{vista}: título «{tit}», sin «Vas a cuidar», casilla ni compromisos ({sin}), dice por qué hay que escribir el nombre ({explica}) y «Ver mi reconocimiento» lleva al paso 2 ({llega})')
+        pg.locator('#mc-cuidar').get_by_role('button', name='Cambiar mis datos').click(); pg.wait_for_timeout(300)
+        ok(pg.inner_text('#t-cuidar').strip() == 'Ya cuidas este árbol' and not pg.locator('#mc-cuidar .ya-cuidas').count() and pg.input_value('#f-nombre') == 'Ana',
+           f'{vista}: «Cambiar mis datos» en la misma visita: «Ya cuidas este árbol», con el nombre y sin la explicación')
+        ctx.close()
+
+    print('25. (C1-03, C2-02) «Descargar» en la primera vista del paso 2, con formato y peso', flush=True)
+    for nombre in ('cel_360', 'cel_390', 'cel_430', 'escritorio_1440'):
+        ctx, pg = pagina(TAMANOS[nombre]); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_timeout(600); cuidar(pg, 'Mariana Hernández'); pg.wait_for_timeout(500)
+        r = pg.evaluate("""(() => { const b = document.querySelector('#mc-cuidar .descargar > .btn').getBoundingClientRect(), p = document.querySelector('#mc-cuidar .previa').getBoundingClientRect();
+            return [b.top >= 0 && b.bottom <= innerHeight, b.bottom <= p.top, Math.round(b.bottom), innerHeight]; })()""")
+        pg.locator('#mc-cuidar .descargar > .btn').click(); pg.wait_for_timeout(200)
+        pesos = [t.replace('\n', ' ') for t in pg.locator('#formatos .btn').all_inner_texts()]
+        ok(r[0] and r[1] and len(pesos) == 2 and all('KB' in t for t in pesos),
+           f'{nombre}: «Descargar» completo en la primera vista y antes del reconocimiento (termina en {r[2]} de {r[3]}); formatos con peso {pesos}')
+        ctx.close()
+
+    print('26. (C1-04, C2-02, A6-06) Formulario: orden, botón, asterisco, aviso, foto, mensajes y opción elegida', flush=True)
+    def contraste(a, b):
+        def lum(c):
+            v = [int(x) / 255 for x in re.findall(r'\d+', c)[:3]]; v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
+            return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]
+        l1, l2 = sorted((lum(a), lum(b)), reverse=True); return (l1 + .05) / (l2 + .05)
+    for vista in ('escritorio', 'cel'):
+        ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_timeout(600)
+        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        f = pg.evaluate("""(() => { const q = s => document.querySelector('#mc-cuidar ' + s), y = e => e.getBoundingClientRect().top;
+          const es = [q('#f-nombre'), q('#f-trato'), q('.compromiso'), q('.acepto'), q('.opcionales'), q('.enviar .btn')];
+          const fijo = [...document.querySelectorAll('#mc-cuidar *')].some(e => getComputedStyle(e).position === 'sticky' && !e.classList.contains('close'));
+          return {orden: es.every(Boolean) && es.every((e, i) => !i || y(es[i - 1]) < y(e)),
+            plegados: !q('.opcionales').open && !!q('.opcionales #f-foto') && !!q('.opcionales #f-arbol') && !!q('.opcionales #f-carta'),
+            fijo, boton: q('.enviar .btn').textContent.trim(), asterisco: getComputedStyle(q('.oblig')).color, aviso: !!q('.nota-simbolico button'),
+            foto: q('#foto-nota').textContent, resumenTxt: q('.opcionales > summary').textContent,
+            circulo: [...document.querySelectorAll('#f-trato input')].every(i => i.offsetWidth >= 16 && getComputedStyle(i).opacity === '1')}; })()""")
+        ok(f['orden'] and f['plegados'] and not f['fijo'],
+           f'{vista}: nombre › trato › compromisos › casilla › opcionales plegados (foto, nombre, mensaje) › botón, sin pie fijo ({f["orden"]}, {f["plegados"]}, fijo {f["fijo"]})')
+        ok(f['boton'] == 'Cuidar este árbol' and f['asterisco'] == 'rgb(157, 33, 72)' and f['aviso'] and f['foto'].startswith('JPG o PNG') and f['resumenTxt'].startswith('Agrega una foto'),
+           f'{vista}: botón «{f["boton"]}», asterisco guinda ({f["asterisco"]}), liga al aviso de privacidad ({f["aviso"]}), formatos de la foto («{f["foto"][:18]}…»), opcionales «{f["resumenTxt"][:30]}…»')
+        pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
+        res = pg.inner_text('#mc-cuidar .resumen-errores')
+        pg.locator('#mc-cuidar .nota-simbolico button').click(); priv = logra(lambda: pg.wait_for_selector('#m-priv:not([hidden])', timeout=5000))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+        sigue = pg.locator('#m-cuidar').is_visible() and pg.locator('#m-priv').is_hidden()
+        ok('cómo quieres que te nombremos' in res and priv and sigue,
+           f'{vista}: el resumen dice de qué pregunta se trata; el aviso de privacidad se abre encima del formulario y Escape regresa a él ({priv}, {sigue})')
+        pg.locator('.trato label').nth(2).click(); pg.wait_for_timeout(200)
+        el_ = pg.evaluate("""(() => { const ls = document.querySelectorAll('#f-trato label'), c = e => getComputedStyle(e);
+            return [document.querySelectorAll('#f-trato input')[2].checked, c(ls[2]).borderTopColor !== c(ls[0]).borderTopColor, c(ls[2]).backgroundColor !== c(ls[0]).backgroundColor,
+                    c(ls[0]).borderTopColor, c(ls[0]).backgroundColor]; })()""")
+        k = contraste(el_[3], el_[4])
+        ok(f['circulo'] and all(el_[:3]) and k >= 3, f'{vista}: cada opción de «¿Cómo te nombramos?» muestra su círculo; la elegida cambia de borde y fondo; borde {k:.1f}:1 (mínimo 3)')
+        ctx.close()
+    fuente = '\n'.join(x.read_text(encoding='utf-8') for x in (RAIZ / '02_fuente' / 'js').glob('*.js'))
+    ok(not re.search(r'\.disabled\s*=\s*true|[{,]\s*disabled\s*:\s*true', fuente), 'ningún botón se deshabilita con disabled (FRM-37): se usa aria-disabled')
+
     b.close()
 srv.shutdown()
 ok(not errs, f'sin errores de página ({errs[:2]})')

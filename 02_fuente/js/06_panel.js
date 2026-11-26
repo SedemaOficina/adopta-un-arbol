@@ -31,7 +31,7 @@ function casosPrueba(alElegir){
 /* v30g: control «Para probar» sobre el mapa: un botón junto a la tarjeta del lugar que abre la lista de casos. Se cierra al elegir uno,
    con Escape, con un toque fuera o con el mismo botón. En producción no existe (index.html lo marca solo-prueba). */
 (() => { const caja = $("probar"); if (!caja) return;
-  if (C.MODO !== "prueba" || !HAY_MAPA){ caja.hidden = true; return; }
+  if (C.MODO !== "prueba" || !HAY_MAPA || SESION){ caja.hidden = true; return; }   /* v32d: tampoco en la sesión de prueba con personas */
   const btn = $("probar-btn"), menu = $("probar-menu");
   const abrir = si => { menu.hidden = !si; btn.setAttribute("aria-expanded", String(si)); caja.parentElement.classList.toggle("con-menu", si);   /* encima de los botones del mapa */ if (si){ menu.replaceChildren(...casosPrueba(() => abrir(false))); const b = menu.querySelector("button"); if (b) b.focus(); } };
   btn.onclick = () => abrir(menu.hidden);
@@ -58,7 +58,7 @@ function vistaInicio(){
       el("li", {}, el("b", {texto:tx("panel.cuidalo")}), tx("panel.y_guarda_tu_reconocimiento_en")),
       el("li", {}, el("b", {texto:tx("panel.invita")}), tx("panel.a_tu_familia_y_a"))),
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
-    ...(C.MODO !== "prueba" || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
+    ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
     el("p", {class:"fuente", texto:tx("panel.fuentes", {registros:fmt.format(INV.registros)})}),
     el("p", {class:"fuente-priv"}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))));   /* v30j */
@@ -122,9 +122,10 @@ function cercaDeMi(boton){
   if (UBICANDO) return; UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
   /* Sin «largo» (ya se tiene la ubicación) solo cambia el botón y se quita el aviso: el resultado llega en un instante (decisión de Liber, 11 oct). */
   const paso = (corto, largo) => { if (boton) boton.replaceChildren(el("span", {class:"girando", "aria-hidden":"true"}), corto); if (largo) aviso(largo, "espera"); else $("aviso").hidden = true; };
-  if (boton){ boton.disabled = true; boton.setAttribute("aria-busy", "true"); boton.dataset.h = boton.innerHTML; }
+  /* v32d (C2-02, FRM-37): ocupado con aria-disabled y no disabled (un botón desactivado suelta el foco); UBICANDO ya evita la segunda búsqueda */
+  if (boton){ boton.setAttribute("aria-disabled", "true"); boton.setAttribute("aria-busy", "true"); boton.dataset.h = boton.innerHTML; }
   paso(tx("panel.buscando_tu_ubicacion"), tx("panel.buscando_tu_ubicacion_puede_tardar"));
-  const fin = () => { clearTimeout(limite); UBICANDO = false; if (boton){ boton.disabled = false; boton.removeAttribute("aria-busy"); boton.innerHTML = boton.dataset.h; } };
+  const fin = () => { clearTimeout(limite); UBICANDO = false; if (boton){ boton.removeAttribute("aria-disabled"); boton.removeAttribute("aria-busy"); boton.innerHTML = boton.dataset.h; } };
   /* v30 (auditoría): escribir en el buscador mientras tanto también es «otra cosa» (antes la ubicación borraba lo escrito) */
   const otraCosa = () => { if (TURNO === t0 && $("omni").value === texto0) return false; fin(); if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; return true; };
   /* v30: si el navegador nunca responde (la persona no contesta el permiso), a los 25 s se sueltan los botones y se quita el aviso */

@@ -17,8 +17,11 @@ let simuladas = () => 0;
 /* solo-prueba: casos fijos y ~20 % de árboles con guardianes (siempre los mismos, por su número) */
 const SIM_CASOS = {"MIH-029-1493":5, "MIH-029-1491":0, "MIH-029-1492":2, "MIH-047-1179":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
 const SIM_MIOS = ["MIH-029-1492"];
+/* v32d (auditoría del 20 oct, C1-05; decisión 6 de Liber, 26 nov): la dirección de la prueba con personas (…/?sesion) conserva las personas
+   guardianas simuladas, pero no mete el árbol de ejemplo «que tú ya cuidas» en «Mis árboles» ni muestra «Para probar» */
+const SESION = new URLSearchParams(location.search).has("sesion");
 if (C.SIMULAR_GUARDIANES){
-  for (const i of SIM_MIOS) PROPIOS.add(i);
+  if (!SESION) for (const i of SIM_MIOS) PROPIOS.add(i);
   simuladas = idc => {
     if (idc in SIM_CASOS) return SIM_CASOS[idc];
     let h = 2166136261; for (let i = 0; i < idc.length; i++){ h ^= idc.charCodeAt(i); h = Math.imul(h, 16777619); }

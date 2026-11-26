@@ -77,13 +77,14 @@ const abcBloque = abierto => el("details", {class:"abc", open:abierto || null}, 
   el("p", {class:"nota", texto:tx("guia.guia_por_validar_con_el")}));
 /* v31b (Liber): en la página del árbol adoptado, la guía de cuidado es una sección con título; toda la tarjeta abre la guía completa y el
    enlace se ve como botón (el teclado usa el botón; el toque en cualquier parte de la tarjeta hace lo mismo). */
-function guiaCuidado(){
-  const completa = el("div", {class:"abc guia-completa", id:"guia-completa", hidden:true}, ...guiaCompleta());
+function guiaCuidado(mini){   /* v32d (C1-03): mini, la vista previa de la guía en miniatura, va junto al título */
+  const completa =el("div", {class:"abc guia-completa", id:"guia-completa", hidden:true}, ...guiaCompleta());
   const bt = el("button", {type:"button", class:"btn guia-bt", "aria-expanded":"false", "aria-controls":"guia-completa", texto:tx("guia.ver_la_guia_completa"), onclick:() => {
     const abrir = completa.hidden; completa.hidden = !abrir; bt.setAttribute("aria-expanded", String(abrir));
     bt.textContent = abrir ? tx("guia.ocultar_la_guia_completa") : tx("guia.ver_la_guia_completa"); }});
   const tarjeta = el("div", {class:"abc guia-tarjeta", onclick:e => { if (!e.target.closest("button,a")) bt.click(); }}, abcCorto(), abcNo(), bt);
-  return el("section", {class:"guia-cuidado", "aria-labelledby":"t-guia"}, el("h3", {id:"t-guia", texto:tx("guia.como_cuidarlo_el_abc_de")}), tarjeta, completa,
+  return el("section", {class:"guia-cuidado", "aria-labelledby":"t-guia"},
+    el("div", {class:"guia-cab"}, mini || null, el("h3", {id:"t-guia", texto:tx("guia.como_cuidarlo_el_abc_de")})), tarjeta, completa,
     el("p", {class:"nota", texto:tx("guia.guia_por_validar_con_el")}));
 }
 const INDS = [

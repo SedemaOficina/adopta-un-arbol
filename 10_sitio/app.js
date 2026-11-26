@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"32c", FECHA_VERSION:"26 de noviembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0.min.js":"2eb6a1ae0d","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"32d", FECHA_VERSION:"26 de noviembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0.min.js":"2eb6a1ae0d","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -258,8 +258,11 @@ let simuladas = () => 0;
 /* solo-prueba: casos fijos y ~20 % de árboles con guardianes (siempre los mismos, por su número) */
 const SIM_CASOS = {"MIH-029-1493":5, "MIH-029-1491":0, "MIH-029-1492":2, "MIH-047-1179":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
 const SIM_MIOS = ["MIH-029-1492"];
+/* v32d (auditoría del 20 oct, C1-05; decisión 6 de Liber, 26 nov): la dirección de la prueba con personas (…/?sesion) conserva las personas
+   guardianas simuladas, pero no mete el árbol de ejemplo «que tú ya cuidas» en «Mis árboles» ni muestra «Para probar» */
+const SESION = new URLSearchParams(location.search).has("sesion");
 if (C.SIMULAR_GUARDIANES){
-  for (const i of SIM_MIOS) PROPIOS.add(i);
+  if (!SESION) for (const i of SIM_MIOS) PROPIOS.add(i);
   simuladas = idc => {
     if (idc in SIM_CASOS) return SIM_CASOS[idc];
     let h = 2166136261; for (let i = 0; i < idc.length; i++){ h ^= idc.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -367,13 +370,14 @@ const abcBloque = abierto => el("details", {class:"abc", open:abierto || null}, 
   el("p", {class:"nota", texto:tx("guia.guia_por_validar_con_el")}));
 /* v31b (Liber): en la página del árbol adoptado, la guía de cuidado es una sección con título; toda la tarjeta abre la guía completa y el
    enlace se ve como botón (el teclado usa el botón; el toque en cualquier parte de la tarjeta hace lo mismo). */
-function guiaCuidado(){
-  const completa = el("div", {class:"abc guia-completa", id:"guia-completa", hidden:true}, ...guiaCompleta());
+function guiaCuidado(mini){   /* v32d (C1-03): mini, la vista previa de la guía en miniatura, va junto al título */
+  const completa =el("div", {class:"abc guia-completa", id:"guia-completa", hidden:true}, ...guiaCompleta());
   const bt = el("button", {type:"button", class:"btn guia-bt", "aria-expanded":"false", "aria-controls":"guia-completa", texto:tx("guia.ver_la_guia_completa"), onclick:() => {
     const abrir = completa.hidden; completa.hidden = !abrir; bt.setAttribute("aria-expanded", String(abrir));
     bt.textContent = abrir ? tx("guia.ocultar_la_guia_completa") : tx("guia.ver_la_guia_completa"); }});
   const tarjeta = el("div", {class:"abc guia-tarjeta", onclick:e => { if (!e.target.closest("button,a")) bt.click(); }}, abcCorto(), abcNo(), bt);
-  return el("section", {class:"guia-cuidado", "aria-labelledby":"t-guia"}, el("h3", {id:"t-guia", texto:tx("guia.como_cuidarlo_el_abc_de")}), tarjeta, completa,
+  return el("section", {class:"guia-cuidado", "aria-labelledby":"t-guia"},
+    el("div", {class:"guia-cab"}, mini || null, el("h3", {id:"t-guia", texto:tx("guia.como_cuidarlo_el_abc_de")})), tarjeta, completa,
     el("p", {class:"nota", texto:tx("guia.guia_por_validar_con_el")}));
 }
 const INDS = [
@@ -1223,7 +1227,7 @@ function casosPrueba(alElegir){
 /* v30g: control «Para probar» sobre el mapa: un botón junto a la tarjeta del lugar que abre la lista de casos. Se cierra al elegir uno,
    con Escape, con un toque fuera o con el mismo botón. En producción no existe (index.html lo marca solo-prueba). */
 (() => { const caja = $("probar"); if (!caja) return;
-  if (C.MODO !== "prueba" || !HAY_MAPA){ caja.hidden = true; return; }
+  if (C.MODO !== "prueba" || !HAY_MAPA || SESION){ caja.hidden = true; return; }   /* v32d: tampoco en la sesión de prueba con personas */
   const btn = $("probar-btn"), menu = $("probar-menu");
   const abrir = si => { menu.hidden = !si; btn.setAttribute("aria-expanded", String(si)); caja.parentElement.classList.toggle("con-menu", si);   /* encima de los botones del mapa */ if (si){ menu.replaceChildren(...casosPrueba(() => abrir(false))); const b = menu.querySelector("button"); if (b) b.focus(); } };
   btn.onclick = () => abrir(menu.hidden);
@@ -1250,7 +1254,7 @@ function vistaInicio(){
       el("li", {}, el("b", {texto:tx("panel.cuidalo")}), tx("panel.y_guarda_tu_reconocimiento_en")),
       el("li", {}, el("b", {texto:tx("panel.invita")}), tx("panel.a_tu_familia_y_a"))),
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
-    ...(C.MODO !== "prueba" || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
+    ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
     el("p", {class:"fuente", texto:tx("panel.fuentes", {registros:fmt.format(INV.registros)})}),
     el("p", {class:"fuente-priv"}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))));   /* v30j */
@@ -1314,9 +1318,10 @@ function cercaDeMi(boton){
   if (UBICANDO) return; UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
   /* Sin «largo» (ya se tiene la ubicación) solo cambia el botón y se quita el aviso: el resultado llega en un instante (decisión de Liber, 11 oct). */
   const paso = (corto, largo) => { if (boton) boton.replaceChildren(el("span", {class:"girando", "aria-hidden":"true"}), corto); if (largo) aviso(largo, "espera"); else $("aviso").hidden = true; };
-  if (boton){ boton.disabled = true; boton.setAttribute("aria-busy", "true"); boton.dataset.h = boton.innerHTML; }
+  /* v32d (C2-02, FRM-37): ocupado con aria-disabled y no disabled (un botón desactivado suelta el foco); UBICANDO ya evita la segunda búsqueda */
+  if (boton){ boton.setAttribute("aria-disabled", "true"); boton.setAttribute("aria-busy", "true"); boton.dataset.h = boton.innerHTML; }
   paso(tx("panel.buscando_tu_ubicacion"), tx("panel.buscando_tu_ubicacion_puede_tardar"));
-  const fin = () => { clearTimeout(limite); UBICANDO = false; if (boton){ boton.disabled = false; boton.removeAttribute("aria-busy"); boton.innerHTML = boton.dataset.h; } };
+  const fin = () => { clearTimeout(limite); UBICANDO = false; if (boton){ boton.removeAttribute("aria-disabled"); boton.removeAttribute("aria-busy"); boton.innerHTML = boton.dataset.h; } };
   /* v30 (auditoría): escribir en el buscador mientras tanto también es «otra cosa» (antes la ubicación borraba lo escrito) */
   const otraCosa = () => { if (TURNO === t0 && $("omni").value === texto0) return false; fin(); if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; return true; };
   /* v30: si el navegador nunca responde (la persona no contesta el permiso), a los 25 s se sueltan los botones y se quita el aviso */
@@ -2208,7 +2213,7 @@ const fuentes = Promise.all(["700 76px Cabin", "400 30px Roboto", "500 30px Robo
 function abrirCuidar(a, paso){
   const m = $("m-cuidar"), mc = $("mc-cuidar"); borrador = borradorDe(a);
   /* solo-prueba: el árbol de ejemplo que «tú ya cuidas» abre con su reconocimiento lleno */
-  if (C.SIMULAR_GUARDIANES && SIM_MIOS.includes(a.idc) && !borrador.nombre) Object.assign(borrador, {nombre:tx("cuidar.ejemplo_nombre"), trato:"guardiana", nombreArbol:tx("cuidar.ej_la_sombrita").replace(/^Ej\.\s*/, ""), carta:tx("cuidar.ejemplo_mensaje")});
+  if (C.SIMULAR_GUARDIANES && !SESION && SIM_MIOS.includes(a.idc) && !borrador.nombre) Object.assign(borrador, {nombre:tx("cuidar.ejemplo_nombre"), trato:"guardiana", nombreArbol:tx("cuidar.ej_la_sombrita").replace(/^Ej\.\s*/, ""), carta:tx("cuidar.ejemplo_mensaje")});
   /* /solo-prueba */
   mc.classList.toggle("es-pat", !!a.pat);
   if (!paso) paso = PROPIOS.has(a.idc) && borrador.nombre ? 2 : 1;
@@ -2216,11 +2221,17 @@ function abrirCuidar(a, paso){
   const cab = (t) => [el("button", {class:"close", type:"button", "data-cerrar":"", "aria-label":tx("general.cerrar")}, linea("x")), el("p", {class:"paso", texto:t})];
   if (paso === 1){
     mc.classList.add("angosta");
-    const nombre = el("input", {type:"text", id:"f-nombre", maxlength:"60", autocomplete:"name", "aria-required":"true", placeholder:tx("cuidar.ej_fulana_de_tal"), value:borrador.nombre});
+    /* v32d (auditoría del 20 oct, C1-02; decisión 8 de Liber, 26 nov): quien ya cuida el árbol no vuelve a comprometerse. En lugar de «Paso 1 de 2 ·
+       Vas a cuidar este árbol», la ventana dice «Ya cuidas este árbol», sin compromisos ni casilla, y el botón es «Ver mi reconocimiento». Si
+       vuelve otro día, el nombre ya no está (regla 4: no se guarda) y se le dice por qué hay que escribirlo otra vez. La primera oración de
+       cuidar.ya_cuidas es el título; lo demás, la explicación. */
+    const yaCuida = PROPIOS.has(a.idc), otraVisita = yaCuida && !borrador.nombre;
+    const [yaTit, ...yaResto] = tx("cuidar.ya_cuidas").split(/(?<=[.!?])\s+/);
+    const nombre =el("input", {type:"text", id:"f-nombre", maxlength:"60", autocomplete:"name", "aria-required":"true", placeholder:tx("cuidar.ej_fulana_de_tal"), value:borrador.nombre});
     const arbol = el("input", {type:"text", id:"f-arbol", maxlength:"40", placeholder:tx("cuidar.ej_la_sombrita"), value:borrador.nombreArbol});
     const carta = el("textarea", {id:"f-carta", maxlength:"120", rows:"2", placeholder:tx("cuidar.ej_gracias_por_la_sombra"), "aria-describedby":"a-carta"}); carta.value = borrador.carta;
     const cuenta = el("small", {id:"a-carta", texto:tx("cuidar.caracteres", {n:carta.value.length})}); carta.addEventListener("input", () => { cuenta.textContent = tx("cuidar.caracteres", {n:carta.value.length}); crecer(); });
-    const crecer = () => { carta.style.height = "auto"; carta.style.height = carta.scrollHeight + "px"; };   /* v31: crece con lo que se escribe, sin barra (FRM-29) */
+    const crecer = () => { if (!carta.offsetParent) return; carta.style.height = "auto"; carta.style.height = carta.scrollHeight + "px"; };   /* v31: crece con lo que se escribe, sin barra; v32d: solo si se ve (plegado mide 0) */
     const foto = el("input", {type:"file", id:"f-foto", accept:"image/*", class:"foto-input", "aria-describedby":"foto-nota"});
     const acepto = el("input", {type:"checkbox", id:"f-acepto", "aria-required":"true"});
     const trato = el("div", {class:"trato", id:"f-trato", role:"radiogroup", "aria-labelledby":"etq-trato", "aria-required":"true"},   /* v30: el nombre lo da su etiqueta visible (antes se decía dos veces) */
@@ -2242,9 +2253,10 @@ function abrirCuidar(a, paso){
         r.onload = () => { const im = new Image(); im.onload = () => { borrador.foto = im; etiquetaFoto(); anunciar(tx("cuidar.foto_lista")); listo(); };
           im.onerror = () => { borrador.foto = null; foto.value = ""; etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; im.src = r.result; };
         r.onerror = () => { etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; r.readAsDataURL(f); }); });
-    /* v31 (Liber, con el Estándar de formularios del SIA): las obligatorias llevan asterisco y «obligatorio» para lectores de pantalla (FRM-30);
-       al confirmar con alguna sin contestar no se envía (FRM-38), cada una muestra su mensaje con aria-invalid y aria-describedby (FRM-34, 37)
-       y el foco va a la primera (pedido de Liber; el estándar pide un resumen arriba, FRM-33). El mensaje se quita al contestarla (FRM-36). */
+    /* v31 (Liber, con el Estándar de formularios del SIA): las obligatorias llevan asterisco y «obligatorio» para lectores de pantalla (FRM-10);
+       al confirmar con alguna sin contestar no se envía (FRM-32), cada una muestra su mensaje con aria-invalid y aria-describedby (FRM-27, 29)
+       y el foco va al resumen de arriba (FRM-28). El mensaje se quita al contestarla (FRM-26). v32d (C2-02): números del estándar vigente
+       (v31 a v31c citaban los del paquete A, que hoy son otras reglas); el asterisco es guinda (FRM-10). */
     const oblig = () => [el("span", {class:"oblig", "aria-hidden":"true", texto:" *"}), el("span", {class:"solo-lector", texto:tx("cuidar.obligatorio")})];
     const errDe = id => el("p", {class:"campo-error", id, hidden:true});
     const errNombre = errDe("e-nombre"), errTrato = errDe("e-trato"), errAcepto = errDe("e-acepto");
@@ -2252,15 +2264,16 @@ function abrirCuidar(a, paso){
       if (t){ err.replaceChildren(linea("alerta"), t); err.hidden = false; ctrl.setAttribute("aria-invalid", "true"); d.push(err.id); }
       else { err.hidden = true; err.replaceChildren(); ctrl.removeAttribute("aria-invalid"); }
       if (d.length) ctrl.setAttribute("aria-describedby", d.join(" ")); else ctrl.removeAttribute("aria-describedby"); };
-    /* v31c (Liber: «aplica el estándar»): resumen de errores arriba del formulario (FRM-33): recibe el foco, dice cuántas preguntas faltan y
+    /* v31c (Liber: «aplica el estándar»): resumen de errores arriba del formulario (FRM-28): recibe el foco, dice cuántas preguntas faltan y
        enlaza a cada una; se actualiza al contestarlas y se quita cuando ya no falta ninguna. */
     const resumen = el("div", {class:"resumen-errores", role:"alert", tabindex:"-1", hidden:true});
-    const PREG = [{ctrl:nombre, err:errNombre, foco:() => nombre}, {ctrl:trato, err:errTrato, foco:() => trato.querySelector("input")}, {ctrl:acepto, err:errAcepto, foco:() => acepto}];
+    const PREG = [{ctrl:nombre, err:errNombre, foco:() => nombre}, {ctrl:trato, err:errTrato, foco:() => trato.querySelector("input")},
+      ...(yaCuida ? [] : [{ctrl:acepto, err:errAcepto, foco:() => acepto}])];
     const pintarResumen = () => { const mal = PREG.filter(p => p.ctrl.getAttribute("aria-invalid") === "true");
       if (!mal.length){ resumen.hidden = true; resumen.replaceChildren(); return 0; }
       resumen.replaceChildren(el("strong", {class:"resumen-errores-titulo", texto:mal.length === 1 ? tx("cuidar.resumen_uno") : tx("cuidar.resumen_varios", {n:mal.length})}),
         el("ul", {class:"resumen-errores-lista"}, mal.map(p => el("li", {}, el("a", {class:"resumen-errores-enlace", href:"#" + p.ctrl.id, texto:p.err.textContent,
-          onclick:e => { e.preventDefault(); const f = p.foco(); f.focus({preventScroll:true}); f.scrollIntoView({block:"center"}); }})))));   /* v32 (B4-01): al centro, lejos del pie fijo */
+          onclick:e => { e.preventDefault(); const f = p.foco(); f.focus({preventScroll:true}); f.scrollIntoView({block:"center"}); }})))));   /* v32 (B4-01): al centro */
       resumen.hidden = false; return mal.length; };
     const alCambiar = () => { if (!resumen.hidden) pintarResumen(); };
     nombre.addEventListener("input", () => { if (nombre.value.trim()){ marcar(nombre, errNombre); alCambiar(); } });
@@ -2279,40 +2292,49 @@ function abrirCuidar(a, paso){
       borrador.nombre = nombre.value.trim(); borrador.nombreArbol = arbol.value.trim(); borrador.carta = carta.value.trim(); borrador.trato = tr ? tr.value : null;
       const revisar = [[!borrador.nombre, nombre, errNombre, tx("cuidar.escribe_tu_nombre_como_quieres"), nombre],
         [!tr, trato, errTrato, tx("cuidar.elige_una_opcion"), trato.querySelector("input")],
-        [!acepto.checked, acepto, errAcepto, tx("cuidar.marca_me_comprometo_a_cuidarlo"), acepto]];
+        ...(yaCuida ? [] : [[!acepto.checked, acepto, errAcepto, tx("cuidar.marca_me_comprometo_a_cuidarlo"), acepto]])];
       for (const [mal, ctrl, err, t] of revisar) marcar(ctrl, err, mal ? t : null);
-      if (pintarResumen()){ est.textContent = ""; resumen.focus(); return; }   /* FRM-33: el foco va al resumen */
-      est.textContent = tx("cuidar.guardando"); enviando = true;
+      if (pintarResumen()){ est.textContent = ""; resumen.focus(); return; }   /* FRM-28: el foco va al resumen */
+      /* v32d (C2-02, FRM-37): mientras guarda, el botón dice que está ocupado (aria-disabled y aria-busy) y conserva el foco */
+      est.textContent = tx("cuidar.guardando"); enviando = true; enviar.setAttribute("aria-disabled", "true"); enviar.setAttribute("aria-busy", "true");
       if (fotoCargando) await Promise.race([fotoCargando, new Promise(r => setTimeout(r, 8000))]);
-      const r = await registrarGuardian(a); enviando = false;
+      const r = yaCuida ? "ya" : await registrarGuardian(a); enviando = false;
       abrirCuidar(a, r === "nuevo" ? 2.1 : 2);
     };
-    const pie = el("div", {class:"fijo-abajo"}, el("label", {class:"acepto"}, acepto, el("span", {}, tx("cuidar.me_comprometo_a_cuidarlo"), oblig())), errAcepto,
-      el("button", {type:"submit", class:"btn grande", texto:tx("cuidar.confirmar_lo_voy_a_cuidar")}), est);
-    mc.replaceChildren(...cab(tx("cuidar.paso_1_de_2_tu")),
-      el("h2", {id:"t-cuidar", texto:a.pat ? tx("cuidar.vas_a_cuidar_patrimonial", {nombre:a.pat.nombre}) : tx("cuidar.vas_a_cuidar_este_arbol")}),
+    /* v32d (auditoría del 20 oct, C1-04 y C2-02; decisión 7 de Liber, 26 nov): orden nombre › trato › compromisos › casilla › opcionales plegados
+       (foto, nombre del árbol, mensaje) › botón. Antes los compromisos iban después de los opcionales y la casilla y «Confirmar» quedaban fijos
+       abajo, así que se aceptaba el compromiso sin verlo. Ya no hay pie fijo: la casilla va justo debajo de lo que acepta. El botón dice lo que
+       hace («Cuidar este árbol», FRM-36) y el aviso de privacidad se abre desde la nota de arriba del botón (FRM-56). */
+    const casilla = yaCuida ? null : el("div", {class:"campo campo-acepto"},
+      el("label", {class:"acepto"}, acepto, el("span", {}, tx("cuidar.me_comprometo_a_cuidarlo"), oblig())), errAcepto);
+    const opcionales = el("details", {class:"opcionales", open:borrador.nombreArbol || borrador.carta || borrador.foto ? true : null},
+      el("summary", {texto:tx("cuidar.personaliza_opcional")}),
+      el("div", {class:"campo campo-foto"}, el("span", {class:"etq-campo", texto:tx("cuidar.fotografia")}),
+        foto, el("label", {for:"f-foto", class:"foto-caja"}, icoFoto, mini, fotoT), nota, quitar),
+      el("div", {class:"campo"}, el("label", {for:"f-arbol", texto:tx("cuidar.ponle_nombre_a_tu_arbol")}), arbol),
+      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, cuenta));
+    opcionales.addEventListener("toggle", () => { if (opcionales.open) crecer(); });
+    const enviar = el("button", {type:"submit", class:"btn grande", texto:yaCuida ? tx("ficha.ver_mi_reconocimiento") : tx("cuidar.confirmar_lo_voy_a_cuidar")});
+    mc.replaceChildren(...cab(yaCuida ? tx("cuidar.tu_reconocimiento") : tx("cuidar.paso_1_de_2_tu")),
+      el("h2", {id:"t-cuidar", texto:yaCuida ? yaTit.replace(/\.$/, "") : a.pat ? tx("cuidar.vas_a_cuidar_patrimonial", {nombre:a.pat.nombre}) : tx("cuidar.vas_a_cuidar_este_arbol")}),
       el("p", {class:"sub", texto:calleTexto(a) + " · " + colTxt(a.col) + ", " + munNom(a.mun)}),
+      ...(otraVisita && yaResto.length ? [el("p", {class:"ya-cuidas", texto:yaResto.join(" ")})] : []),   /* replaceChildren no salta null */
       el("form", {novalidate:true, onsubmit:e => { e.preventDefault(); confirmar(); }},
         resumen,
         el("p", {class:"nota nota-oblig", texto:tx("cuidar.preguntas_obligatorias")}),
         el("div", {class:"campo"}, el("label", {for:"f-nombre"}, tx("cuidar.tu_nombre_como_quieres_que"), oblig()), nombre, errNombre),
         el("div", {class:"campo"}, el("span", {class:"etq-campo", id:"etq-trato"}, tx("cuidar.como_te_nombramos"), oblig()), trato, errTrato),
-        el("div", {class:"campo"}, el("label", {for:"f-arbol", texto:tx("cuidar.ponle_nombre_a_tu_arbol")}), arbol),
-        el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, cuenta),
-        el("div", {class:"campo campo-foto"}, el("span", {class:"etq-campo", texto:tx("cuidar.fotografia")}),
-          foto, el("label", {for:"f-foto", class:"foto-caja"}, icoFoto, mini, fotoT), nota, quitar),
-        el("div", {class:"compromiso"}, el("b", {texto:tx("cuidar.al_cuidarlo_me_propongo")}),
+        yaCuida ? null : el("div", {class:"compromiso"}, el("b", {texto:tx("cuidar.al_cuidarlo_me_propongo")}),
           el("ol", {class:"comp-lista"}, COMPROMISOS.map(c => el("li", {}, el("i", {"aria-hidden":"true", texto:c.l}), el("span", {}, el("strong", {texto:c.t}), " ", c.d))))),
-        el("p", {class:"nota nota-simbolico", texto:tx("cuidar.no_guardamos_tu_nombre_tu")}),   /* v31: arriba del pie fijo (abajo quedaba tapado por él) */
-        pie));
-    /* v32 (auditoría del 20 oct, B4-01, WCAG 2.4.11): el pie fijo tapaba por completo el campo con el foco (con zoom, el teléfono acostado o
-       los mensajes de error). La ventana reserva su alto al llevar un campo a la vista (scroll-padding-bottom con --pie-alto) y, en pantallas
-       bajas, el pie deja de ser fijo (estilos.css). */
-    if (window.ResizeObserver) new ResizeObserver(() => mc.style.setProperty("--pie-alto", pie.offsetHeight + "px")).observe(pie);
+        casilla,
+        opcionales,
+        el("p", {class:"nota nota-simbolico"}, tx("cuidar.no_guardamos_tu_nombre_tu") + " ",
+          el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))),
+        el("div", {class:"enviar"}, enviar, est)));
     abrirModal(m); requestAnimationFrame(crecer); return;
   }
-  mc.classList.remove("angosta"); mc.style.removeProperty("--pie-alto");
-  const lz = el("canvas", {class:"lienzo", width:"1650", height:"1275", role:"img", "aria-label":tx("cuidar.tu_reconocimiento")});
+  mc.classList.add("angosta");   /* v32d (C1-03): el paso 2 también en una columna */
+  const lz =el("canvas", {class:"lienzo", width:"1650", height:"1275", role:"img", "aria-label":tx("cuidar.tu_reconocimiento")});
   const lzG = el("canvas", {class:"lienzo lienzo-guia", width:"1275", height:"1650", role:"img", "aria-label":tx("cuidar.tu_guia_de_cuidado")});   /* v31b */
   const dib = () => { dibujar(lz, a, est); dibujarGuia(lzG, a); }, n = guardianes(a);
   const verbo = tratoTx(borrador.trato, true);
@@ -2322,7 +2344,7 @@ function abrirCuidar(a, paso){
   const bajando = new Set();
   /* v32 (auditoría del 20 oct, B4-03): mientras prepara, el botón se marca aria-disabled y no disabled: un botón desactivado suelta el foco,
      que caía a la página, y Escape ya no cerraba la ventana */
-  const descargar = formato => async ev => { if (bajando.has(formato)) return; bajando.add(formato); const bt = ev && ev.currentTarget; if (bt) bt.setAttribute("aria-disabled", "true"); est.textContent = tx("cuidar.preparando");
+  const descargar = formato => async ev => { if (bajando.has(formato)) return; bajando.add(formato); const bt = ev && ev.currentTarget; if (bt){ bt.setAttribute("aria-disabled", "true"); bt.setAttribute("aria-busy", "true"); } est.textContent = tx("cuidar.preparando");
     try {
       await Promise.allSettled([fuentes, imgLogo.decode(), cargarScript(LIB.qr, "qrcode")]); dib();
       const sinQR = typeof qrcode !== "function"; if (sinQR) est.textContent = tx("cuidar.sin_qr");
@@ -2334,13 +2356,14 @@ function abrirCuidar(a, paso){
         await new Promise(r => setTimeout(r, 700));   /* dos descargas seguidas: algunos navegadores no aceptan la segunda al mismo tiempo */
         ok = ok && await guardarArchivo(await png(lzG), "guia-de-cuidado-" + a.idc + ".png"); }
       if (ok) est.textContent = sinQR ? tx("cuidar.listo_sin_qr") : formato === "pdf" ? tx("cuidar.listo_tu_reconocimiento_quedo_guardado") : tx("cuidar.listo_imagenes");
-    } finally { bajando.delete(formato); if (bt) bt.removeAttribute("aria-disabled"); } };
+    } finally { bajando.delete(formato); if (bt){ bt.removeAttribute("aria-disabled"); bt.removeAttribute("aria-busy"); } } };   /* v32d: y aria-busy (FRM-37) */
   /* v31b (Liber): un solo botón «Descargar» que pregunta el formato (antes «Descargar imagen» y «Descargar PDF») */
   const formatos = el("div", {class:"formatos", id:"formatos", hidden:true},
     el("p", {class:"formatos-t", texto:tx("cuidar.en_que_formato")}),
     el("div", {class:"formatos-bts"},
-      el("button", {type:"button", class:"btn secondary grande", texto:tx("cuidar.formato_imagen"), onclick:descargar("png")}),
-      el("button", {type:"button", class:"btn secondary grande", texto:tx("cuidar.formato_pdf"), onclick:descargar("pdf")})),
+      /* v32d (C2-02, FRM-36): los botones de descarga dicen formato y peso */
+      el("button", {type:"button", class:"btn secondary grande", onclick:descargar("png")}, el("b", {texto:tx("cuidar.formato_imagen")}), el("small", {texto:tx("cuidar.formato_imagen_peso")})),
+      el("button", {type:"button", class:"btn secondary grande", onclick:descargar("pdf")}, el("b", {texto:tx("cuidar.formato_pdf")}), el("small", {texto:tx("cuidar.formato_pdf_peso")}))),
     el("p", {class:"nota", texto:tx("cuidar.incluye_la_guia")}));
   const btDesc = el("button", {type:"button", class:"btn grande", "aria-expanded":"false", "aria-controls":"formatos", texto:tx("cuidar.descargar"), onclick:() => {
     const abre = formatos.hidden; formatos.hidden = !abre; btDesc.setAttribute("aria-expanded", String(abre)); if (abre) formatos.querySelector("button").focus(); }});
@@ -2348,14 +2371,16 @@ function abrirCuidar(a, paso){
     el("h2", {id:"t-cuidar", texto:tx("cuidar.listo", {nombre:borrador.nombre, trato:verbo})}),
     el("p", {class:"sub", texto:n <= 1 ? tx("cuidar.eres_la_primera_persona_que") : tx("cuidar.ahora_lo_cuidan", {n})}),
     ...(NO_GUARDA ? [el("p", {class:"aviso-guardar", role:"alert"}, linea("alerta"), tx("mis.no_se_guarda"))] : []),   /* v32 (E3-01) */
+    /* v32d (auditoría del 20 oct, C1-03; decisión 8 de Liber, 26 nov): «Descargar» al principio. En el teléfono quedaba debajo de las dos
+       vistas previas, fuera de la primera vista (y = 858 con 844 de alto). Orden: título › «Descargar» › reconocimiento › compartir › guía en
+       miniatura con el ABC. */
     el("div", {class:"recono"},
-      el("div", {class:"previas"}, el("figure", {class:"previa"}, lz, el("figcaption", {texto:tx("cuidar.tu_reconocimiento")})),
-        el("figure", {class:"previa previa-guia"}, lzG, el("figcaption", {texto:tx("cuidar.guia_de_cuidado")}))),
-      el("div", {class:"recono-acc"},
-        el("div", {class:"descargar"}, btDesc, formatos), est, avisoSecas(),
-        el("div", {class:"cuentalo"}, el("div", {}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), el("p", {class:"nota", texto:tx("cuidar.publicalo_en_tus_redes_e")})), compartir(a, est, true)),
-        guiaCuidado(),
-        el("div", {class:"recono-links"}, el("button", {type:"button", class:"btn-txt", texto:tx("cuidar.cambiar_mis_datos"), onclick:() => abrirCuidar(a, 1)}), el("button", {type:"button", class:"btn-txt", "data-cerrar":"", texto:tx("cuidar.volver_al_mapa")})))));
+      el("div", {class:"descargar"}, btDesc, formatos), est,
+      el("figure", {class:"previa"}, lz, el("figcaption", {texto:tx("cuidar.tu_reconocimiento")})),
+      el("div", {class:"cuentalo"}, el("div", {}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), el("p", {class:"nota", texto:tx("cuidar.publicalo_en_tus_redes_e")})), compartir(a, est, true)),
+      avisoSecas(),
+      guiaCuidado(el("figure", {class:"previa-guia"}, lzG, el("figcaption", {texto:tx("cuidar.guia_de_cuidado")}))),
+      el("div", {class:"recono-links"}, el("button", {type:"button", class:"btn-txt", texto:tx("cuidar.cambiar_mis_datos"), onclick:() => abrirCuidar(a, 1)}), el("button", {type:"button", class:"btn-txt", "data-cerrar":"", texto:tx("cuidar.volver_al_mapa")}))));
   abrirModal(m); dib(); fuentes.then(dib); imgLogo.decode().then(dib, () => {});
   cargarScript(LIB.qr, "qrcode").then(dib, () => {});
   if (a.pat){ if (!imgEmblema.src) imgEmblema.src = EMBLEMA; imgEmblema.decode().then(dib, () => {}); }

@@ -51,7 +51,7 @@ def boton_formato(pg, formato):
     """v31b: «Descargar» abre la elección de formato; devuelve el botón «Imagen» o «PDF», con la elección ya abierta."""
     b = pg.locator('#mc-cuidar .descargar > .btn').first
     if b.get_attribute('aria-expanded') != 'true': b.click(); pg.wait_for_timeout(200)
-    return pg.locator('#formatos').get_by_role('button', name=formato, exact=True)
+    return pg.locator('#formatos').get_by_role('button', name=formato)   # v32d: el nombre lleva también el peso (FRM-36)
 
 def revisiones():
     """Devuelve ok(condición, texto), que imprime OK o FALLA, y fin(), que imprime «N de M revisiones bien» y termina con código 1 si alguna
