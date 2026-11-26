@@ -430,8 +430,12 @@ function capasArmar(){
   const vb = limitesVista();
   // v28k: alcaldías y colonias se funden entre 11.2 y 11.8, y las colonias se desvanecen hacia las manzanas entre 13.8 y 14.5 (OPACIDAD);
   // antes cambiaban de golpe y, al alejar, las colonias «aparecían de la nada».
-  if (z >= 11.2) L.unshift(new PolygonLayer({id:"col-fill", data:COL_POLY, getPolygon:d => d.p, getFillColor:d => [...colorV(vCol(d.i)), 225], stroked:false, filled:true, pickable:z >= Z_COL}));
-  if (z < 11.8) L.unshift(new PolygonLayer({id:"alc-fill", data:ALC_POLY, getPolygon:d => d.p, getFillColor:d => [...colorV(vAlc(d.cve)), 235], stroked:false, filled:true, pickable:z < Z_COL}));
+  /* v32e (auditoría del 20 oct, A6-01; decisión 9 de Liber, 26 nov): relleno opaco. Con 225/255 (colonias) y 235/255 (alcaldías) el suelo
+     claro aclaraba el verde: el blanco sobre el verdor 4 daba 4.04:1 en colonias y 4.34:1 en alcaldías (v31e lo midió contra el token puro,
+     5.0:1). Opaco, lo que se ve es el token. Las alcaldías siguen opacas mientras las colonias aparecen encima (OPACIDAD), para que en el
+     fundido tampoco se asome el suelo. */
+  if (z >= 11.2) L.unshift(new PolygonLayer({id:"col-fill", data:COL_POLY, getPolygon:d => d.p, getFillColor:d => [...colorV(vCol(d.i)), 255], stroked:false, filled:true, pickable:z >= Z_COL}));
+  if (z < 11.8) L.unshift(new PolygonLayer({id:"alc-fill", data:ALC_POLY, getPolygon:d => d.p, getFillColor:d => [...colorV(vAlc(d.cve)), 255], stroked:false, filled:true, pickable:z < Z_COL}));
   // Suelo claro solo dentro de la Ciudad: lo de alrededor queda en gris (fondo del contenedor).
   L.unshift(new PolygonLayer({id:"cdmx-base", data:ALC_POLY, getPolygon:d => d.p, getFillColor:hex(css("--map-ground")), stroked:false, filled:true}));
   if (selAlc !== null) L.push(new PathLayer({id:"alc-sel", data:ALC.find(a => a.cve === selAlc).polys.map(p => ({path:p})), getPath:d => d.path, getColor:selCol === null ? K.guinda : [...K.guinda.slice(0, 3), 120], getWidth:selCol === null ? 3 : 2, widthUnits:"pixels"}));
@@ -715,7 +719,7 @@ const ULT_CAPAS = {z:0, x:0, y:0, t:0};
    Mientras el dedo acerca o aleja, solo se ajustan estas (copias baratas de las capas ya hechas), cuadro por cuadro, sin rehacer lo demás. */
 const tramo = (z, pts) => { if (z <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (z <= pts[i][0]){ const [a, va] = pts[i - 1], [b, vb] = pts[i]; return va + (vb - va) * (z - a) / (b - a); } return pts[pts.length - 1][1]; };
 const OPACIDAD = [
-  [/^alc-fill$/, z => tramo(z, [[11.2, 1], [11.8, 0]])],
+  [/^alc-fill$/, z => 1],   /* v32e (A6-01): opaca hasta que las colonias la tapan del todo (11.8); antes se iba de 11.2 a 11.8 y asomaba el suelo */
   /* v31g: el verdor termina de irse antes de que lleguen el fondo, los parques y las áreas protegidas (antes se encimaban de 14 a 14.5
      y los parques en verde claro parecían colonias de la clase 1) */
   [/^col-fill$/, z => tramo(z, [[11.2, 0], [11.8, 1], [13.8, 1], [14.25, 0]])],

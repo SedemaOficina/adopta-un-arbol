@@ -36,6 +36,9 @@ Bloque 4 (v32d, decisiones 6 a 8 de Liber del 26 nov):
 26. (C1-04, C2-02, A6-06) Formulario: compromisos y casilla antes de los opcionales plegados, sin pie fijo; «Cuidar este árbol»; asterisco
     guinda; liga al aviso de privacidad; formatos de la foto; el resumen dice la pregunta; la opción elegida con círculo, borde y fondo;
     ningún botón con disabled.
+Bloque 5 (v32e, decisión 9 de Liber del 26 nov):
+27. (A6-01) El relleno del verdor se ve igual a su token (opaco) y los nombres llegan a 4.5:1 sobre lo que de verdad se ve (en v32d, el
+    blanco sobre el verdor 4 daba 4.04:1 en colonias y 4.34:1 en alcaldías).
 Uso: python auditoria2.py"""
 import base64, gzip, json, random, re, sys, time, unicodedata
 from pathlib import Path
@@ -232,7 +235,10 @@ with sync_playwright() as p:
     pide = pg.locator('#card .sv-pedir').is_visible()
     ok(not nuevos and pide, f'la ficha del árbol más cercano pide la foto con un toque ({len(nuevos)} peticiones a Google{": " + nuevos[0][:90] if nuevos else ""})')
     if pide:
-        pg.locator('#card .sv-pedir').click(); pg.wait_for_timeout(1500)
+        pg.locator('#card .sv-pedir').click()
+        for _ in range(20):   # v32e: hasta 10 s (antes 1.5 s fijos; con la computadora ocupada una vez no alcanzó)
+            pg.wait_for_timeout(500)
+            if len([u for u in pedidos if 'google' in u]) > antes: break
         ok(len([u for u in pedidos if 'google' in u]) > antes, 'al tocar «Ver la foto de la calle», sí se pide')
     ctx.close()
 
@@ -463,6 +469,31 @@ with sync_playwright() as p:
     fuente = '\n'.join(x.read_text(encoding='utf-8') for x in (RAIZ / '02_fuente' / 'js').glob('*.js'))
     ok(not re.search(r'\.disabled\s*=\s*true|[{,]\s*disabled\s*:\s*true', fuente), 'ningún botón se deshabilita con disabled (FRM-37): se usa aria-disabled')
 
+    print('27. (A6-01) El verdor como se ve en pantalla: relleno opaco y contraste de los nombres', flush=True)
+    from collections import Counter
+    from io import BytesIO
+    from PIL import Image
+    hx = lambda c: '#%02X%02X%02X' % tuple(c[:3])
+    rgb = lambda h: tuple(int(h.strip()[i:i + 2], 16) for i in (1, 3, 5))
+    ctx, pg = pagina(init='window.__ETQ = {};'); abrir(pg); pg.wait_for_timeout(1500)
+    tok = pg.evaluate("Object.fromEntries(['--verdor-1', '--verdor-2', '--verdor-3', '--verdor-4', '--verdor-5', '--mapa-sin-dato', '--mapa-tinta'].map(t => [t, getComputedStyle(document.documentElement).getPropertyValue(t).trim().toUpperCase()]))")
+    blanco, tinta = (255, 255, 255), rgb(tok['--mapa-tinta'])
+    # Con el relleno opaco, lo que se ve es el token: los nombres en tinta van sobre el verdor 1 a 3 y «sin dato», y en blanco sobre el 4 y el 5
+    cl = [(t, letra, contraste(str(letra), str(rgb(tok[t])))) for t, letra in [('--mapa-sin-dato', tinta), ('--verdor-1', tinta), ('--verdor-2', tinta), ('--verdor-3', tinta), ('--verdor-4', blanco), ('--verdor-5', blanco)]]
+    ok(all(k >= 4.5 for _, _, k in cl), 'nombres sobre cada clase (tinta en sin dato y 1 a 3; blanco en 4 y 5): ' + ', '.join(f'{t[2:]} {k:.2f}' for t, _, k in cl))
+    m = pg.locator('#map').bounding_box(); cx, cy = int(m['x'] + m['width'] / 2), int(m['y'] + m['height'] / 2)
+    def leer(lon, lat, z, caja):
+        pg.evaluate("([a, b, z]) => window.__ETQ.ir(a, b, z)", [lon, lat, z]); pg.wait_for_timeout(2500)
+        im = Image.open(BytesIO(pg.screenshot())).convert('RGB')
+        return Counter(im.crop(caja).getdata()).most_common(1)[0][0]   # el color que más se repite: el relleno, sin las letras
+    centro, abajo = (cx - 120, cy - 120, cx + 120, cy + 120), (cx - 160, cy + 30, cx + 160, cy + 140)
+    for nombre, lon, lat, z, t, letra, caja in [('Tlalpan, alcaldía del verdor 4 (z 10.6)', -99.17, 19.20, 10.6, '--verdor-4', blanco, centro),
+                                                ('CTM Culhuacán, colonia del verdor 4 (z 13)', -99.114626, 19.324778, 13, '--verdor-4', blanco, abajo),
+                                                ('Polanco, colonia del verdor 5 (z 13)', -99.194874, 19.432195, 13, '--verdor-5', blanco, abajo),
+                                                ('Obrera, colonia del verdor 3 (z 13)', -99.13914, 19.416338, 13, '--verdor-3', tinta, abajo)]:
+        c = leer(lon, lat, z, caja); k = contraste(str(letra), str(c)); igual = max(abs(a - b) for a, b in zip(c, rgb(tok[t]))) <= 2
+        ok(igual and k >= 4.5, f'{nombre}: se ve {hx(c)} (el token {t[2:]} es {tok[t]}); {"blanco" if letra == blanco else "tinta"} {k:.2f}:1 (mínimo 4.5; en v32d, 4.04 en colonias y 4.34 en alcaldías)')
+    ctx.close()
     b.close()
 srv.shutdown()
 ok(not errs, f'sin errores de página ({errs[:2]})')
