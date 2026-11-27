@@ -6,8 +6,14 @@ const ruta = location.hash.slice(1).split("-")[0];
 mapsum(); vistaInicio(); pintarMapa();
 requestAnimationFrame(() => { fijarMinZoom(); if (!location.hash) volar(CITY, padCiudad()); });   // ya con el tamaño final del mapa
 if (ruta) aplicarHash(location.hash, {inicio:true});   // #colonia-N (también el número viejo de una colonia unida), #alcaldia-CVE o #arbol-CLAVE
-/* v32c: las calles se piden ya (o, con la liga de una colonia o alcaldía, cuando llegan sus árboles; con la de un árbol, aplicarHash) */
-if (ruta !== "arbol") (selAlc ? cargarAlcaldia(selAlc).catch(() => {}) : Promise.resolve()).then(soltarCalles);
+/* v32g (D4-02): desde aquí el botón lo atiende la página; si la persona lo tocó antes, pronto.js ya pidió la ubicación y se sigue con ella */
+window.APP_LISTA = true;
+const ubicTemprana = window.UBICACION_TEMPRANA ? Promise.resolve(cercaDeMi($("usar-ubic"), window.UBICACION_TEMPRANA)) : null;
+/* y lo que se escribió en el buscador mientras tanto (pronto.js mostraba «Cargando…») ya da resultados */
+if (omni.value.trim() && document.activeElement === omni) buscar(); else { lista.hidden = true; omni.setAttribute("aria-expanded", "false"); }
+/* v32c: las calles se piden ya (o, con la liga de una colonia o alcaldía, cuando llegan sus árboles; con la de un árbol, aplicarHash).
+   v32g: si la persona ya pidió su ubicación, cuando lleguen los árboles de su alcaldía (con 4G lenta, las calles le quitaban la red). */
+if (ruta !== "arbol") (ubicTemprana || (selAlc ? cargarAlcaldia(selAlc).catch(() => {}) : Promise.resolve())).then(soltarCalles, soltarCalles);
 /* Calles: llegan después del panel. Se arman sus capas y se rehacen los índices que se calcularon sin ellas
    (cuadras, etiquetas, resaltado de la calle elegida y buscador de calles). */
 callesTexto.then(async ([t, nombres]) => {

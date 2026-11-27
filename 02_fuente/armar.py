@@ -2,6 +2,7 @@
   index.html          <- index.html (estructura de la página), con el modo, la versión y sus textos ({{clave}} desde textos.js)
   textos.js           <- textos.js (todos los textos que lee la persona)
   app.css             <- css/*.css, en orden
+  pronto.js           <- js/pronto.js (v32g: atiende «Usar mi ubicación» antes de que lleguen deck.gl y app.js)
   app.js              <- js/00_config.js y, dentro de una sola función (comparten variables), js/01_*.js … js/99_*.js y js/cierre.txt
   datos/colonias.txt  <- meta_g.b64 (colonias e indicadores);  datos/calles.txt <- calles.b64
   img/                <- logo institucional, emblema de Árboles Patrimoniales, íconos y tarjeta para compartir (los hace hacer_imagenes.py)
@@ -17,7 +18,7 @@ import hashlib, html as html_mod, json, re, shutil, subprocess, sys
 from pathlib import Path
 from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
 
-VERSION, FECHA_VERSION = '32f', '26 de noviembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
+VERSION, FECHA_VERSION = '32g', '26 de noviembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
 
 exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
 modo = 'produccion' if '--produccion' in sys.argv else 'prueba'
@@ -89,6 +90,7 @@ if modo == 'produccion':
 (destino / 'datos').mkdir(parents=True, exist_ok=True); (destino / 'img').mkdir(exist_ok=True)
 (destino / 'app.css').write_text(css, encoding='utf-8', newline='\n')
 shutil.copyfile(TEXTOS_JS, destino / 'textos.js')
+shutil.copyfile(JS_DIR / 'pronto.js', destino / 'pronto.js')   # v32g (D4-02): atiende «Usar mi ubicación» antes de que llegue lo demás
 shutil.copyfile(META_B64, destino / 'datos' / 'colonias.txt'); shutil.copyfile(CALLES_B64, destino / 'datos' / 'calles.txt')
 # v32c: los nombres de calle van aparte (la página los pide hasta que hacen falta: con las calles y con el primer archivo de árboles)
 shutil.copyfile(NOMBRES_B64, destino / 'datos' / 'nombres_calles.txt'); shutil.copyfile(CALLES_ARB_B64, destino / 'datos' / 'calles_arboles.txt')
@@ -135,7 +137,7 @@ if re.search(r'<script>|<style>| style="| on[a-z]+="', html): sys.exit('index.ht
 # Sintaxis de app.js y textos.js (si hay Node.js): un error aquí deja la página detenida en «Descomprimiendo datos…».
 NODE = shutil.which('node')
 if NODE:
-    for f in ('app.js', 'textos.js'):
+    for f in ('app.js', 'textos.js', 'pronto.js'):
         r = subprocess.run([NODE, '--check', str(destino / f)], capture_output=True, text=True, encoding='utf-8', errors='replace')
         if r.returncode: sys.exit(f'ERROR de sintaxis en {f}: la página no arrancaría. Revisa el archivo de 02_fuente/js que se indica abajo.\n' + r.stderr.strip()[:1500])
 else: print('Aviso: sin Node.js (https://nodejs.org) no se revisa la sintaxis de app.js.')

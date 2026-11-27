@@ -45,6 +45,9 @@ Resto del bloque 5 (v32f):
     solo en tokens.
 30. (B4-04, B1-01, B1-02, B1-03) Aro de foco en el mapa; la escala no se encima con los créditos; la ficha no tapa los botones (1440, 1366
     y teléfono acostado); el inicio ya no dice «null».
+Bloque D4-02 (v32g):
+31. (D4-02) Con 4G lenta, «Usar mi ubicación» responde antes de que cargue la página (antes, a los 8 s) y al terminar abre el árbol
+    más cercano sin otro toque; lo que se escribe en el buscador mientras tanto dice «Cargando…» y luego da resultados.
 Uso: python auditoria2.py"""
 import base64, gzip, json, random, re, sys, time, unicodedata
 from pathlib import Path
@@ -559,6 +562,29 @@ with sync_playwright() as p:
     bt = pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.bounding_box()
     ok(fi and bar and bt and fi[0] >= bar[2] and bt['y'] >= fi[1] and bt['y'] + bt['height'] <= 390 and fi[2] - fi[0] <= 844 * .55,
        f'teléfono acostado (844 × 390): la ficha va a la derecha ({fi and [round(v) for v in fi]}), sin tapar los botones del mapa, y su botón guinda se ve completo (antes, 14 px)')
+    ctx.close()
+    print('31. (D4-02) El panel responde antes de que llegue lo demás', flush=True)
+    RED = {'offline': False, 'latency': 562.5, 'downloadThroughput': 1.44e6 / 8, 'uploadThroughput': 675e3 / 8}   # 4G lenta (perfil de Chrome)
+    def lenta(pg):
+        cdp = pg.context.new_cdp_session(pg); cdp.send('Network.enable'); cdp.send('Network.setCacheDisabled', {'cacheDisabled': True}); cdp.send('Network.emulateNetworkConditions', RED)
+    ctx, pg = pagina('cel', geolocation={'latitude': 19.4316, 'longitude': -99.1925}, permissions=['geolocation']); lenta(pg)
+    t0 = time.time(); pg.goto(base, wait_until='commit', timeout=120000); pg.wait_for_selector('#usar-ubic', state='visible', timeout=60000)
+    responde = None
+    while time.time() - t0 < 60:
+        pg.locator('#usar-ubic').dispatch_event('click')
+        if pg.evaluate("document.getElementById('usar-ubic').getAttribute('aria-busy') === 'true'"): responde = time.time() - t0; break
+        pg.wait_for_timeout(200)
+    antes = not pg.evaluate("!!window.APP_LISTA")
+    abre = logra(lambda: pg.wait_for_selector('#card:not([hidden])', timeout=120000))
+    ok(responde is not None and responde < 4 and antes and abre,
+       f'con 4G lenta, «Usar mi ubicación» responde a los {responde if responde is None else round(responde, 1)} s, antes de que cargue la página ({antes}; antes, a los 8 s), y al terminar abre el árbol más cercano sin otro toque ({abre})')
+    ctx.close()
+    ctx, pg = pagina('cel'); lenta(pg)
+    pg.goto(base, wait_until='commit', timeout=120000); pg.wait_for_selector('#omni', state='visible', timeout=60000); pg.wait_for_timeout(1500)
+    pg.locator('#omni').fill('Narvarte'); pg.wait_for_timeout(300)
+    espera = pg.evaluate("[!window.APP_LISTA, !document.getElementById('omni-list').hidden, document.getElementById('omni-list').textContent]")
+    salen = logra(lambda: pg.wait_for_function("window.APP_LISTA && /Narvarte/.test(document.getElementById('omni-list').textContent) && !/Cargando/.test(document.getElementById('omni-list').textContent)", timeout=120000))
+    ok(espera[0] and espera[1] and 'Cargando' in espera[2] and salen, f'lo que se escribe antes de que cargue dice «{espera[2][:30]}» y, al cargar, salen los resultados ({salen})')
     ctx.close()
     b.close()
 srv.shutdown()

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="pronto.js" async></script>
 <title>{{general.nombre_del_sitio}}</title>
 <meta name="description" content="{{pagina.descripcion}}">
 <!-- solo-prueba: el sitio de pruebas no aparece en los buscadores -->
@@ -51,12 +52,12 @@
     <div class="panel-body" id="panel-body">
       <div class="query">
         <h2 class="entrada-t">{{pagina.donde_esta_tu_arbol}}</h2>
-        <button class="btn secondary" id="usar-ubic" type="button"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>{{pagina.usar_mi_ubicacion}}</button>
+        <button class="btn secondary" id="usar-ubic" type="button" data-buscando="{{panel.buscando_tu_ubicacion}}"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>{{pagina.usar_mi_ubicacion}}</button>
         <p class="nota entrada-n">{{pagina.te_llevamos_al_arbol_mas}}</p>
         <div class="combo">
           <label class="etq" for="omni">{{pagina.o_escribe_tu_calle_colonia}}</label>
           <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="omni" type="search" autocomplete="off" placeholder="{{pagina.ej_horacio_narvarte_o_03020}}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="omni-list">
+          <input id="omni" type="search" autocomplete="off" data-cargando="{{buscador.cargando}}" placeholder="{{pagina.ej_horacio_narvarte_o_03020}}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="omni-list">
           <button class="clear" id="omni-clear" type="button" aria-label="{{pagina.borrar_busqueda}}" hidden><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           <ul class="combo-list" id="omni-list" role="listbox" aria-label="{{pagina.colonias}}" hidden></ul>
         </div>

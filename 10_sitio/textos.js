@@ -205,6 +205,7 @@ window.TEXTOS = {
   "buscador.alc_colonias": "{n} colonias · {arboles}",
   "buscador.calles_no_llegaron": "No pudimos cargar las calles. Por ahora busca tu colonia o tu código postal; para buscar tu calle, vuelve a cargar la página.",
   "buscador.cargando_calles": "Cargando calles…",
+  "buscador.cargando": "Cargando… En un momento salen los resultados.",
   "buscador.no_encontramos_esa_calle_o": "No encontramos esa calle o colonia. Prueba con otra forma de escribirla o con el código postal.",
   "buscador.en_colonia": "en {colonia}",
   "buscador.cp_arboles": "C.P. {cp} · {arboles}",

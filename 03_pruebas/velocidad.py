@@ -2,8 +2,10 @@
 675 kbit/s de subida, 562.5 ms de latencia, los perfiles de Chrome), procesador 4 veces más lento, celular de 390 × 844, sin caché y con el
 sitio comprimido (como GitHub Pages):
 1. La liga de un árbol (la que llega por WhatsApp o el QR) muestra su ficha en 15 s o menos, y mientras tanto la página dice que el árbol viene.
-2. (Solo informa, hasta resolver D4-02) Cuánto tarda el panel en responder; el presupuesto es de 6 s. En v32c tarda de 9 a 13 s: la página
-   no empieza hasta que llega deck.gl (563 KB) y luego tiene unos 5 s de trabajo del procesador.
+2. (Solo informa) Cuánto tarda la página entera en quedar lista. En v32c, de 9 a 13 s; en v32f, unos 8 s: lo que más tarda en llegar es
+   deck.gl (563 KB) y luego hay ~1 s de trabajo del procesador.
+3. (D4-02, v32g) «Usar mi ubicación» responde en 6 s o menos (presupuesto de Liber del 20 oct; es el tiempo que mide la guía de la prueba
+   con personas): pronto.js lo atiende antes de que llegue lo demás. En v32f respondía a los 8.1 a 8.4 s.
 Se mide un árbol de Iztapalapa (el archivo de alcaldía más pesado) y uno de Miguel Hidalgo. Los tiempos dependen del equipo: sirven para
 comparar versiones en la misma computadora (v32b: ficha a 33-43 s; v32c: 14 s). No va en probar.py: tarda unos 3 minutos y con la
 computadora ocupada se alarga; correrlo antes de cada versión que toque la carga.
@@ -35,11 +37,24 @@ with sync_playwright() as p:
         rs = [medir(h) for _ in range(VUELTAS)]
         panel = max(r['panel'] for r in rs)
         print(f'{nombre}: panel ' + ', '.join(f"{r['panel']:.1f}" for r in rs) + ' s' + (' · ficha ' + ', '.join(f"{r['ficha']:.1f}" for r in rs) + ' s' if h else ''), flush=True)
-        print(f'  INFO  {nombre}: el panel responde en {panel:.1f} s (presupuesto {PANEL_MAX:.0f} s, pendiente D4-02)', flush=True)
+        print(f'  INFO  {nombre}: la página entera queda lista en {panel:.1f} s (el panel ya respondía antes: ver «Usar mi ubicación» abajo)', flush=True)
         if h:
             ficha = max(r['ficha'] for r in rs)
             ok(ficha <= FICHA_MAX, f'{nombre}: la ficha sale en {ficha:.1f} s (máximo {FICHA_MAX:.0f} s)')
             ok(all(r['espera'] for r in rs), f'{nombre}: al terminar de cargar la página, ya dice que el árbol viene (o ya se ve)')
+    def ubicacion():
+        ctx = b.new_context(locale='es-MX', viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True,
+                            geolocation={'latitude': 19.4316, 'longitude': -99.1925}, permissions=['geolocation']); pg = ctx.new_page()
+        cdp = ctx.new_cdp_session(pg); cdp.send('Network.enable'); cdp.send('Network.setCacheDisabled', {'cacheDisabled': True})
+        cdp.send('Network.emulateNetworkConditions', RED); cdp.send('Emulation.setCPUThrottlingRate', {'rate': 4})
+        t0 = time.time(); pg.goto(base, wait_until='commit', timeout=300000); pg.wait_for_selector('#usar-ubic', state='visible', timeout=300000)
+        while time.time() - t0 < 120:   # se toca cada 0.3 s desde que se ve, como la persona impaciente
+            pg.locator('#usar-ubic').dispatch_event('click')
+            if pg.evaluate("document.getElementById('usar-ubic').getAttribute('aria-busy') === 'true'"): break
+            pg.wait_for_timeout(300)
+        r = time.time() - t0; ctx.close(); return r
+    us = [ubicacion() for _ in range(VUELTAS)]
+    ok(max(us) <= PANEL_MAX, '«Usar mi ubicación» responde en ' + ', '.join(f'{u:.1f}' for u in us) + f' s (presupuesto {PANEL_MAX:.0f} s; en v32f, 8.1 a 8.4 s)')
     b.close()
 srv.shutdown()
 fin()

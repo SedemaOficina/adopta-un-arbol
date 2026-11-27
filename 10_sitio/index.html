@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="es-MX" data-modo="prueba" data-version="32f">
+<html lang="es-MX" data-modo="prueba" data-version="32g">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="pronto.js?v=2933d491bd" async></script>
 <title>Guardianes de árboles</title>
 <meta name="description" content="Consulta qué tan verde es tu colonia y cuida un árbol de tu calle: vuélvete su guardián o guardiana. Secretaría del Medio Ambiente de la Ciudad de México.">
 <!-- solo-prueba: el sitio de pruebas no aparece en los buscadores -->
@@ -51,12 +52,12 @@
     <div class="panel-body" id="panel-body">
       <div class="query">
         <h2 class="entrada-t">¿Dónde está tu árbol?</h2>
-        <button class="btn secondary" id="usar-ubic" type="button"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Usar mi ubicación</button>
+        <button class="btn secondary" id="usar-ubic" type="button" data-buscando="Buscando tu ubicación…"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Usar mi ubicación</button>
         <p class="nota entrada-n">Te llevamos al árbol más cercano que espera quien lo cuide. No guardamos tu ubicación.</p>
         <div class="combo">
           <label class="etq" for="omni">O escribe tu calle, colonia o código postal</label>
           <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="omni" type="search" autocomplete="off" placeholder="Ej. Horacio, Narvarte o 03020" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="omni-list">
+          <input id="omni" type="search" autocomplete="off" data-cargando="Cargando… En un momento salen los resultados." placeholder="Ej. Horacio, Narvarte o 03020" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="omni-list">
           <button class="clear" id="omni-clear" type="button" aria-label="Borrar búsqueda" hidden><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           <ul class="combo-list" id="omni-list" role="listbox" aria-label="Resultados de la búsqueda" hidden></ul>
         </div>
@@ -106,7 +107,7 @@
 </div>
 
 <script src="vendor/deck.gl-9.4.0.min.js?v=2eb6a1ae0d"></script>
-<script src="textos.js?v=5cd3efc894"></script>
-<script src="app.js?v=2e74efb57f"></script>
+<script src="textos.js?v=7099346c51"></script>
+<script src="app.js?v=5893a8adcd"></script>
 </body>
 </html>
