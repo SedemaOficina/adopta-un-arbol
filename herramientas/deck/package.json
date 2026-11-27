@@ -1,0 +1,16 @@
+{
+  "name": "deck-a-la-medida",
+  "private": true,
+  "description": "deck.gl solo con lo que usa Guardianes de árboles (v32h, D4-02). Ver LEEME.md.",
+  "scripts": {
+    "armar": "node armar.mjs"
+  },
+  "dependencies": {
+    "@deck.gl/core": "9.4.0",
+    "@deck.gl/extensions": "9.4.0",
+    "@deck.gl/layers": "9.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}
