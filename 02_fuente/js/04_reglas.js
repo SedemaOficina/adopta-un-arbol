@@ -24,6 +24,11 @@ const nomCol = c => COLONIAS[c] ? COLONIAS[c].n : tx("guia.fuera_del_catalogo_de
 const SIN_COL = /^(Col\.|Colonia|Barrio|Pueblo|U\. H\.|Unidad|Conjunto|Ejido|Campamento|Fraccionamiento|Aeropuerto|Ciudad Universitaria|Zona Federal)(\s|$)/;
 const conCol = n => !n || SIN_COL.test(n) ? n : tx("general.colonia_con_col", {colonia:n});
 const colTxt = c => COLONIAS[c] ? conCol(COLONIAS[c].n) : tx("guia.fuera_del_catalogo_de_colonias");
+/* v32i (auditoría del 20 oct, C5-01; Liber, 27 nov): un árbol que no cae en ninguna colonia del catálogo se nombra por su alcaldía en la ficha,
+   el reconocimiento y lo que se comparte (antes «Árbol de Fuera del catálogo de colonias»). colOAlc: la colonia o, sin ella, la alcaldía;
+   lugarArbol: «Col. X, Alcaldía» o solo la alcaldía. */
+const colOAlc = a => COLONIAS[a.col] ? colTxt(a.col) : munNom(a.mun);
+const lugarArbol = a => COLONIAS[a.col] ? colTxt(a.col) + ", " + munNom(a.mun) : munNom(a.mun);
 /* El ABC del cuidado (aprobado el 9 oct 2026). Sin cantidades hasta que el área técnica las valide; canal de aviso por definir. */
 const ABC = [
   {l:"A", t:tx("guia.agua_en_secas"), corto:tx("guia.despacio_y_al_pie_una"),

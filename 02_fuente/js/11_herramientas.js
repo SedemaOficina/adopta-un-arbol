@@ -13,13 +13,16 @@ mapEl.addEventListener("wheel", e => {
   irA({longitude:c.longitude, latitude:c.latitude, zoom:z, pitch:0, bearing:0, transitionDuration:0});
   escala(); clearTimeout(T_CAPAS); T_CAPAS = setTimeout(pintarCapas, 120);
 }, {capture:true, passive:false});
-const zoomA = d => irA({...vista, zoom:Math.max(MINZ, Math.min(20.5, vista.zoom + d)), transitionDuration:250});   /* v30: el mínimo es MINZ (antes 9: en el celular «−» podía acercar) */
+/* v30: el mínimo es MINZ (antes 9: en el celular «−» podía acercar). v32i (B4-05): sin animación con «reducir movimiento» (y entonces la escala y
+   las capas se ponen al día con alSaltar, 05_mapa.js) */
+const zoomA = d => { const quieto = sinMovimiento(); irA({...vista, zoom:Math.max(MINZ, Math.min(20.5, vista.zoom + d)), transitionDuration:quieto ? 0 : 250}); if (quieto) alSaltar(); };
 $("zin").onclick = () => zoomA(1); $("zout").onclick = () => zoomA(-1);
 $("zcity").onclick = () => volar(CITY, padCiudad());
 /* Lejos, los árboles se enciman: al tocar uno, el mapa se acerca ahí para tocarlo de nuevo. */
 function acercarParaElegir(c){
-  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducido = sinMovimiento();
   irA({...vista, longitude:c[0], latitude:c[1], zoom:Math.max(vista.zoom || 10, Z_TOQUE + .5), transitionDuration:reducido ? 0 : 700, transitionInterpolator:reducido ? undefined : new FlyToInterpolator()});   // sin aviso: acercarse ya se entiende solo (decisión de Liber, 11 oct)
+  if (reducido) alSaltar();
 }
 /* El aviso va justo debajo de la tarjeta del lugar (arriba a la izquierda), alineado con ella: antes quedaba centrado y se encimaba con la tarjeta. */
 function colocarAviso(a){

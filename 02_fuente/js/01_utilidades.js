@@ -11,7 +11,14 @@ const T = window.TEXTOS || {};
 const tx = (k, d) => { const s = T[k]; if (s == null){ console.error("Falta el texto «" + k + "» en textos.js"); return k; }
   return d ? s.replace(/\{(\w+)\}/g, (m, n) => n in d ? String(d[n]) : m) : s; };
 const fmt = new Intl.NumberFormat("es-MX"), fmt0 = new Intl.NumberFormat("es-MX", {maximumFractionDigits:0}), fmt1 = new Intl.NumberFormat("es-MX", {minimumFractionDigits:1, maximumFractionDigits:1});
-const fechaHoy = () => { const d = new Date(); return tx("general.fecha", {dia:d.getDate(), mes:tx("general.meses").split(",")[d.getMonth()], anio:d.getFullYear()}); };
+/* v32i (decisión 14 de la auditoría del 20 oct, E3-09; Liber, 27 nov): la fecha del reconocimiento es la de la Ciudad de México (antes, la de la
+   zona horaria del teléfono). Si el navegador no conoce la zona, se usa la del equipo. */
+const fechaHoy = () => { const d = new Date(); let dia = d.getDate(), mes = d.getMonth() + 1, anio = d.getFullYear();
+  try { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone:"America/Mexico_City", year:"numeric", month:"numeric", day:"numeric"}).formatToParts(d).map(x => [x.type, x.value]));
+    dia = +p.day; mes = +p.month; anio = +p.year; } catch {}
+  return tx("general.fecha", {dia, mes:tx("general.meses").split(",")[mes - 1], anio}); };
+/* v32i (auditoría del 20 oct, B4-05): «reducir movimiento» del sistema; con él, el mapa y la ficha cambian sin animación */
+const sinMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* v30: «1 árbol» en singular (antes «1 árboles») */
 const nArb = n => n === 1 ? tx("general.un_arbol") : !n ? tx("general.sin_arboles") : tx("general.n_arboles", {n:fmt.format(n)});   /* v30h: con 0, «aún sin árboles» (decisión de Liber) */
 const plano = t => (t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();

@@ -87,20 +87,20 @@ function abrirCuidar(a, paso){
           onclick:e => { e.preventDefault(); const f = p.foco(); f.focus({preventScroll:true}); f.scrollIntoView({block:"center"}); }})))));   /* v32 (B4-01): al centro */
       resumen.hidden = false; return mal.length; };
     const alCambiar = () => { if (!resumen.hidden) pintarResumen(); };
-    nombre.addEventListener("input", () => { if (nombre.value.trim()){ marcar(nombre, errNombre); alCambiar(); } });
+    nombre.addEventListener("input", () => { if (limpiar(nombre.value)){ marcar(nombre, errNombre); alCambiar(); } });
     trato.addEventListener("change", () => { marcar(trato, errTrato); alCambiar(); });
     /* v32 (auditoría del 20 oct, C2-03): lo escrito pasa al borrador al escribirlo (solo en la memoria de la página): al cerrar la ventana sin
        querer (Escape, la X, un toque fuera o «atrás») y volver a abrirla, sigue ahí (antes se perdía todo menos la foto) */
-    nombre.addEventListener("input", () => { borrador.nombre = nombre.value.trim(); });
-    arbol.addEventListener("input", () => { borrador.nombreArbol = arbol.value.trim(); });
-    carta.addEventListener("input", () => { borrador.carta = carta.value.trim(); });
+    nombre.addEventListener("input", () => { borrador.nombre = limpiar(nombre.value); });
+    arbol.addEventListener("input", () => { borrador.nombreArbol = limpiar(arbol.value); });
+    carta.addEventListener("input", () => { borrador.carta = limpiar(carta.value); });
     trato.addEventListener("change", () => { const t = trato.querySelector("input:checked"); borrador.trato = t ? t.value : null; });
     acepto.addEventListener("change", () => { if (acepto.checked){ marcar(acepto, errAcepto); alCambiar(); } });
     let enviando = false;
     const confirmar = async () => {
       if (enviando) return;   /* v30: un doble toque no confirma dos veces (en la etapa 2 contaría doble) */
       const tr = trato.querySelector("input:checked");
-      borrador.nombre = nombre.value.trim(); borrador.nombreArbol = arbol.value.trim(); borrador.carta = carta.value.trim(); borrador.trato = tr ? tr.value : null;
+      borrador.nombre = limpiar(nombre.value); borrador.nombreArbol = limpiar(arbol.value); borrador.carta = limpiar(carta.value); borrador.trato = tr ? tr.value : null;
       const revisar = [[!borrador.nombre, nombre, errNombre, tx("cuidar.escribe_tu_nombre_como_quieres"), nombre],
         [!tr, trato, errTrato, tx("cuidar.elige_una_opcion"), trato.querySelector("input")],
         ...(yaCuida ? [] : [[!acepto.checked, acepto, errAcepto, tx("cuidar.marca_me_comprometo_a_cuidarlo"), acepto]])];
@@ -128,7 +128,7 @@ function abrirCuidar(a, paso){
     const enviar = el("button", {type:"submit", class:"btn grande", texto:yaCuida ? tx("ficha.ver_mi_reconocimiento") : tx("cuidar.confirmar_lo_voy_a_cuidar")});
     mc.replaceChildren(...cab(yaCuida ? tx("cuidar.tu_reconocimiento") : tx("cuidar.paso_1_de_2_tu")),
       el("h2", {id:"t-cuidar", texto:yaCuida ? yaTit.replace(/\.$/, "") : a.pat ? tx("cuidar.vas_a_cuidar_patrimonial", {nombre:a.pat.nombre}) : tx("cuidar.vas_a_cuidar_este_arbol")}),
-      el("p", {class:"sub", texto:calleTexto(a) + " · " + colTxt(a.col) + ", " + munNom(a.mun)}),
+      el("p", {class:"sub", texto:(calleTexto(a) ? calleTexto(a) + " · " : "") + lugarArbol(a)}),
       ...(otraVisita && yaResto.length ? [el("p", {class:"ya-cuidas", texto:yaResto.join(" ")})] : []),   /* replaceChildren no salta null */
       el("form", {novalidate:true, onsubmit:e => { e.preventDefault(); confirmar(); }},
         resumen,
@@ -197,7 +197,14 @@ function abrirCuidar(a, paso){
   if (a.pat){ if (!imgEmblema.src) imgEmblema.src = EMBLEMA; imgEmblema.decode().then(dib, () => {}); }
   if (paso === 2.1) est.textContent = "";
 }
-function lineas(cx, t, ancho){ const out = []; let l = ""; for (const w of t.split(/\s+/)){ const p = l ? l + " " + w : w; if (cx.measureText(p).width > ancho && l){ out.push(l); l = w; } else l = p; } if (l) out.push(l); return out; }
+/* v32i (auditoría del 20 oct, E3-05): lo que solo tiene espacios o caracteres invisibles (U+200B y otros de formato, el relleno coreano)
+   cuenta como vacío; antes un nombre de un solo U+200B pasaba como escrito y el reconocimiento salía sin nombre. */
+function limpiar(s){ return /^[\s\p{Cf}ᅟᅠㅤﾠ]*$/u.test(s) ? "" : s.trim(); }
+/* v32i (E3-05): una palabra más ancha que el renglón (un nombre o un mensaje sin espacios) se parte por letras; antes se salía del reconocimiento */
+function lineas(cx, t, ancho){ const out = []; let l = "";
+  const partir = w => { const ps = []; let p = ""; for (const ch of w){ if (p && cx.measureText(p + ch).width > ancho){ ps.push(p); p = ch; } else p += ch; } if (p) ps.push(p); return ps; };
+  for (const w0 of t.split(/\s+/)) for (const w of cx.measureText(w0).width > ancho ? partir(w0) : [w0]){ const p = l ? l + " " + w : w; if (cx.measureText(p).width > ancho && l){ out.push(l); l = w; } else l = p; }
+  if (l) out.push(l); return out; }
 function escribir(cx, t, x, y, fuente, color, ancho, inter = 40, max = 0){ cx.font = fuente; cx.fillStyle = color; let ls = lineas(cx, t, ancho);
   if (max && ls.length > max){ ls = ls.slice(0, max); ls[max - 1] = ls[max - 1].replace(/»$/, "") + (t.endsWith("»") ? "…»" : "…"); }   /* v30: conserva las comillas de cierre */ ls.forEach((l, i) => cx.fillText(l, x, y + i * inter)); return y + (ls.length - 1) * inter; }
 function dibujarQR(cx, url, x, y, tam){
@@ -238,7 +245,7 @@ function dibujarCon(lz, a, k){
   const nombreArbol = b.nombreArbol || (a.pat ? a.pat.nombre : "");
   let y = 548 + dy;
   if (nombreArbol){ y = centro("«" + nombreArbol + "»", 628 + dy, `700 ${f(60)}px Cabin`, IMG.tinta, 1300); }
-  const lugar = (a.pat ? tx("general.arbol_patrimonial") : "") + (a.calle ? a.calle + " · " : "") + colTxt(a.col) + ", " + munNom(a.mun);
+  const lugar = (a.pat ? tx("general.arbol_patrimonial") : "") + (a.calle ? a.calle + " · " : "") + lugarArbol(a);
   y = centro(lugar, y + 56, "400 26px Roboto", IMG.gris, 1300, 32, 2);
   if (b.carta){ y = centro("«" + b.carta + "»", y + 64, `italic 400 ${f(32)}px Roboto`, IMG.tinta, 1100, f(42), 2); }
   // foto (opcional), en círculo a la derecha del nombre
@@ -274,7 +281,7 @@ async function guardarPDF(lz, a, est){
   doc.setDrawColor(ACC); doc.setLineWidth(1); doc.line(20, 20, W - 20, 20);
   doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.setTextColor(ACC); doc.text(tx("general.el_abc_de_tu_arbol"), 20, 34);
   doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(GRIS);
-  doc.text((calleTexto(a) ? calleTexto(a) + ", " : "") + colTxt(a.col) + ", " + munNom(a.mun) + ".", 20, 43, {maxWidth:W - 40});
+  doc.text((calleTexto(a) ? calleTexto(a) + ", " : "") + lugarArbol(a) + ".", 20, 43, {maxWidth:W - 40});
   let y = 56;
   for (const r of ABC){
     doc.setFillColor(css("--hoja")); doc.circle(26, y - 1.5, 5.5, "F");
@@ -316,7 +323,7 @@ function dibujarGuia(cv, a){
     if (pintar){ cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cv.width, cv.height); cx.strokeStyle = ACC; cx.lineWidth = s; cx.beginPath(); cx.moveTo(20 * s, 20 * s); cx.lineTo((W - 20) * s, 20 * s); cx.stroke(); }
     cx.textBaseline = "alphabetic";
     txt(tx("general.el_abc_de_tu_arbol"), 20, 34, f("700", 22, "Cabin"), ACC);
-    const lugar = (calleTexto(a) ? calleTexto(a) + ", " : "") + colTxt(a.col) + ", " + munNom(a.mun) + ".";
+    const lugar = (calleTexto(a) ? calleTexto(a) + ", " : "") + lugarArbol(a) + ".";
     let y = 43 + (parrafo(lugar, 20, 43, W - 40, f("400", 11, "Roboto"), GRIS, 5) - 1) * 5 + 13;
     for (const r of ABC){
       if (pintar){ cx.fillStyle = css("--hoja"); cx.beginPath(); cx.arc(26 * s, (y - 1.5) * s, 5.5 * s, 0, 2 * Math.PI); cx.fill();

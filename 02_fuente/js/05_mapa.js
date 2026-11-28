@@ -96,9 +96,10 @@ let VUELOS = 0;
 function irA(v){ vista = {...v, _n:++VUELOS}; dk.setProps({initialViewState:vista}); }
 function volar(b, pad, zmin){
   if (!b) return;
-  const reducido = matchMedia("(prefers-reduced-motion: reduce)").matches, e = encuadre(b, pad);
+  const reducido = sinMovimiento(), e = encuadre(b, pad);
   if (zmin && e.zoom < zmin) e.zoom = zmin;
   irA({...e, transitionDuration:reducido ? 0 : 800, transitionInterpolator:reducido ? undefined : new FlyToInterpolator()});
+  if (reducido) alSaltar();
 }
 /* Calles en bloques por alcaldía (vienen ordenadas así): solo se dibujan las que están a la vista. */
 /* Calles del mapa: ejes de vialidad INEGI (Marco Geoestadístico 2025), una línea por calle. Por alcaldía y clase (0 peatonal, 1 calle, 2 avenida, 3 vía rápida). */
@@ -557,7 +558,9 @@ function capasArmar(){
     if (A) L.push(...trazoConFunda("alc-resalta", A.polys, K.dorado, 3));
   }
   const tc = trazoCalle();
-  if (tc.length) L.push(new PathLayer({id:"calle-sel", data:tc, getPath:d => d.path, getColor:cA(K.dorado, 200), getWidth:4, widthUnits:"meters", widthMinPixels:3, widthMaxPixels:7, capRounded:true, jointRounded:true}));
+  /* v32i (auditoría del 20 oct, A6-05; Liber, 27 nov): la calle elegida con la funda tinta y blanca de la colonia elegida (antes dorado a 200/255
+     de 3 a 7 px: 1.2 a 2.3:1 sobre calle, manzana y verdor) */
+  if (tc.length) L.push(...trazoConFunda("calle-sel", tc.map(d => d.path), K.dorado, 4));
   // Tamaño del arbolito en pantalla: 12 m de alto, entre 19 y 38 px; el patrimonial, 1.35 veces.
   const mppA = 156543.03 * Math.cos(19.4 * Math.PI / 180) / Math.pow(2, z), icoPx = Math.min(38, Math.max(19, 12 / mppA));
   // El atlas de arbolitos se sube a la tarjeta gráfica una sola vez, cuando el mapa ya tiene dispositivo; antes de eso se ven puntos.
@@ -657,6 +660,9 @@ function leyendaContenido(){
     fila(ico ? arbolitoSVG(true) : [el("i", {class:"mk mk-pat-sin"}), el("i", {class:"mk mk-pat-con"})], tx("mapa.patrimonial")));
 }
 let T_CAPAS = 0;
+/* v32i (auditoría del 20 oct, B4-05): un cambio de vista sin animación (con «reducir movimiento») no pasa por onViewStateChange (deck.gl solo lo
+   llama durante una transición): la escala y las capas se ponen al día aquí, como al pellizcar (antes la escala se quedaba con el zoom anterior) */
+const alSaltar = () => { escala(); clearTimeout(T_CAPAS); T_CAPAS = setTimeout(pintarCapas, 120); };
 /* ===== Fondo del mapa (v28h; decisión de Liber del 11 oct, tras la prueba en la rama prueba-mapa-base-osm) =====
    Manzanas del Catastro de la CDMX (las que usó el CIGA para ubicar los árboles: casi ningún árbol cae dentro de una), parques y jardines
    del Inventario de Áreas Verdes 2017 de SEDEMA (solo parques, arboledas, alamedas, jardines públicos, vegetación reminiscente, viveros y

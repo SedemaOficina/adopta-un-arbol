@@ -5,7 +5,11 @@ function mapsum(){
   const s = $("mapsum");
   if (selCol === null && selAlc === null){ s.replaceChildren(el("b", {texto:tx("general.ciudad_de_mexico")}), el("small", {texto:tx("panel.toca_tu_alcaldia_en_el")})); return; }
   const cargando = !ARB_ALC.has(selAlc) && !FALLO_ALC.has(selAlc) ? tx("panel.cargando_sus_arboles") : "";
-  if (selCol === null){ s.replaceChildren(el("b", {texto:munNom(selAlc)}), el("small", {texto:tx("panel.alcaldia_resumen", {n:fmt.format(nAlc(selAlc)), colonias:fmt.format(coloniasDe(selAlc).length)}) + cargando})); return; }
+  /* v32i (auditoría del 20 oct, B2-02; Liber, 27 nov): si parte de los árboles de la alcaldía no cae en ninguna de sus colonias, se dice cuántos
+     sí («124,141 árboles; 113,645 en sus 238 colonias»; antes «124,141 árboles en 238 colonias», como si todos estuvieran en ellas) */
+  if (selCol === null){ const cols = coloniasDe(selAlc), n = nAlc(selAlc), enCols = cols.reduce((s, i) => s + nCol(i), 0);
+    const res = enCols < n ? tx("panel.alcaldia_resumen_parte", {n:fmt.format(n), en:fmt.format(enCols), colonias:fmt.format(cols.length)}) : tx("panel.alcaldia_resumen", {n:fmt.format(n), colonias:fmt.format(cols.length)});
+    s.replaceChildren(el("b", {texto:munNom(selAlc)}), el("small", {texto:res + cargando})); return; }
   s.replaceChildren(el("b", {texto:colTxt(selCol)}), el("small", {texto:nCol(selCol) ? (nCol(selCol) === 1 ? tx("panel.colonia_resumen_1") : tx("panel.colonia_resumen", {n:fmt.format(nCol(selCol))})) + cargando : tx("panel.sin_arboles_registrados")}));
 }
 function migas(){
@@ -61,7 +65,7 @@ function vistaInicio(){
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
     ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
-    el("p", {class:"fuente", texto:tx("panel.fuentes", {registros:fmt.format(INV.registros)})}),
+    el("p", {class:"fuente", texto:tx("panel.fuentes", {arboles:fmt.format(TOTAL), registros:fmt.format(INV.registros)})}),   /* v32i (C5-02): los dos totales, explicados */
     el("p", {class:"fuente-priv"}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))));   /* v30j */
 }
 function bloqueHeroe(n, nG, accion){
@@ -95,7 +99,7 @@ function bloqueComparar(x, n, nG, esCol){
   }
   if (x.a != null) filas.push(fila(tx("panel.banqueta_con_arboles"), fmt0.format(x.a) + " %", "var(--arbol)", x.a, p.a,
     tx("panel.banqueta", {a:fmt0.format(x.a), ciudad:fmt0.format(p.a)}), "var(--hoja)"));
-  if (n) filas.push(fila(tx("panel.arboles_ya_cuidados"), fmt0.format(nG / n * 100) + " %", "var(--guinda)", nG / n * 100, TOTAL ? gCiudad() / TOTAL * 100 : 0,
+  if (n && nG != null) filas.push(fila(tx("panel.arboles_ya_cuidados"), fmt0.format(nG / n * 100) + " %", "var(--guinda)", nG / n * 100, TOTAL ? gCiudad() / TOTAL * 100 : 0,
     tx("panel.guardianes_frase", {g:fmt.format(nG), n:fmt.format(n)}) + (C.SIMULAR_GUARDIANES ? tx("panel.simulado") : "")));
   return el("div", {class:"condicion"},
     el("h3", {class:"sec-tit", texto:esCol ? tx("panel.tu_colonia_frente_a_la") : tx("panel.la_alcaldia_frente_a_la")}),
@@ -137,6 +141,9 @@ function cercaDeMi(boton, temprana){
     if (otraCosa()) return;
     miPos = [p.coords.longitude, p.coords.latitude]; const c = coloniaEn(miPos);
     if (c === null){ fin(); aviso(tx("general.tu_ubicacion_esta_fuera_de"), "guia"); pintarMapa(); return; }
+    /* v32i (auditoría del 20 oct, B6-01): con más de 150 m de margen la ubicación no sirve para decir «a unos 10 m» de un árbol (con 5 km lo decía):
+       se muestra la colonia donde parece estar la persona y se avisa que es aproximada */
+    if (p.coords.accuracy > 150){ fin(); limpiarBusqueda(); elegirColonia(c, {volar:true}); aviso(tx("panel.ubicacion_aproximada", {d:distTxt(p.coords.accuracy)}), "guia"); return; }
     paso(tx("panel.buscando_el_arbol_mas_cercano"));
     const r = .005, propia = COLONIAS[c].m, vecinas = ALC.map(A => A.cve).filter(k => { const b = ALC_BB.get(k); return k !== propia && b[0] < miPos[0] + r && b[2] > miPos[0] - r && b[1] < miPos[1] + r && b[3] > miPos[1] - r; });
     try { await Promise.all([cargarAlcaldia(propia), ...vecinas.map(k => cargarAlcaldia(k).catch(() => null))]); } catch (e){ if (otraCosa()) return; fin(); aviso(e.message, "error"); return; }
@@ -156,8 +163,10 @@ function cercaDeMi(boton, temprana){
     if (d > 500){ elegirColonia(c, {volar:true}); aviso(tx("panel.ubicacion_lejos", {d:distTxt(d)}), "guia", {t:tx("panel.verlo"), f:verlo}); return; }
     verlo();
   };
-  const falla = () => { if (otraCosa()) return; fin(); aviso(tx("general.no_pudimos_usar_tu_ubicacion"), "error", {t:tx("panel.volver_a_intentar"), f:() => cercaDeMi(boton)}); };   /* v32b (C2-04 del revisor 3): se queda con «Volver a intentar» */
-  if (temprana) return temprana.promesa.then(() => temprana.pos ? llega(temprana.pos) : falla());   /* termina cuando ya llegaron los árboles (99_arranque.js suelta las calles) */
+  /* v32b (C2-04 del revisor 3): se queda con «Volver a intentar». v32i (auditoría del 20 oct, B6-02): si la ubicación tardó o no está disponible
+     (códigos 2 y 3), el aviso ya no culpa al permiso; solo el código 1 es un permiso negado */
+  const falla = er => { if (otraCosa()) return; fin(); aviso(tx(er && er.code > 1 ? "general.ubicacion_no_llego" : "general.no_pudimos_usar_tu_ubicacion"), "error", {t:tx("panel.volver_a_intentar"), f:() => cercaDeMi(boton)}); };
+  if (temprana) return temprana.promesa.then(() => temprana.pos ? llega(temprana.pos) : falla(temprana.error));   /* termina cuando ya llegaron los árboles (99_arranque.js suelta las calles) */
   else navigator.geolocation.getCurrentPosition(llega, falla, {timeout:12000, maximumAge:120000, enableHighAccuracy:false});   /* v30: si ya se eligió otra cosa, se quita el aviso de espera */
 }
 const decimos = r => { const k = Math.round(r * 10); return k >= 10 ? tx("panel.estan_entre_las_mas_verdes") : k <= 0 ? tx("panel.estan_entre_las_menos_verdes") : tx("panel.mas_verdes_que_k", {k}); };
@@ -170,7 +179,7 @@ function vistaAlcaldia(){
     el("ul", {class:"lista lista-col", "aria-label":tx("panel.colonias_de", {alcaldia:munNom(selAlc)})},
       vis.map(i => el("li", {}, el("button", {type:"button", onclick:() => elegirColonia(i, {volar:true, foco:true})}, el("span", {class:"n", texto:COLONIAS[i].n}), el("span", {class:"c", texto:nArb(nCol(i))}))))),
     cols.length > vis.length ? el("button", {type:"button", class:"btn secondary", texto:tx("panel.ver_las_colonias", {n:fmt.format(cols.length)}), onclick:() => { verCols = true; vistaAlcaldia(); enfocarN(".lista-col button", 15); }}) : "",
-    bloqueComparar(P.alcInd[selAlc], nAlc(selAlc), conGuardianAlc(selAlc), false));
+    bloqueComparar(P.alcInd[selAlc], nAlc(selAlc), SERVIDOR || ARB_ALC.has(selAlc) ? conGuardianAlc(selAlc) : null, false));   /* v32i (C4-05): sin «0 ya cuidados» mientras cargan */
 }
 function eligeUno(arb){
   const libres = arb.filter(a => guardianes(a) === 0 && sePuedeCuidar(a)); if (!libres.length) return;
@@ -211,7 +220,8 @@ function sinArboles(i){
 let SOLO_LISTA = false;   /* v30d: la caja de calle pide rehacer solo la lista */
 function vistaColonia(){
   const c = COLONIAS[selCol], arb = arbolesDe(selCol);
-  const nCon = SERVIDOR ? conGuardianCol(selCol) : arb.filter(a => guardianes(a) > 0).length;
+  /* v32i (auditoría del 20 oct, C4-05): mientras cargan los árboles de la alcaldía no se sabe cuántos ya se cuidan (antes decía «0 de 12,802») */
+  const nCon = SERVIDOR ? conGuardianCol(selCol) : ARB_ALC.has(c.m) ? arb.filter(a => guardianes(a) > 0).length : null;
   let cuerpo;
   if (!ARB_ALC.has(c.m)) cuerpo = FALLO_ALC.has(c.m)
     ? [el("p", {class:"nota", texto:tx("carga.error_arboles", {alcaldia:munNom(c.m)})}),

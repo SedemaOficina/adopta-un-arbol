@@ -18,7 +18,7 @@ import hashlib, html as html_mod, json, re, shutil, subprocess, sys
 from pathlib import Path
 from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
 
-VERSION, FECHA_VERSION = '32h', '26 de noviembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
+VERSION, FECHA_VERSION = '32i', '27 de noviembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
 
 exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
 modo = 'produccion' if '--produccion' in sys.argv else 'prueba'
@@ -44,7 +44,7 @@ if sin_liga: sys.exit('Estos textos para compartir perdieron {LIGA}: ' + ', '.jo
 try: antes = subprocess.run(['git', 'show', 'HEAD:02_fuente/textos.js'], capture_output=True, cwd=TEXTOS_JS.parent, encoding='utf-8')
 except OSError: antes = None
 if antes is not None and antes.returncode == 0:
-    for k, v0, v1 in marcas_cambiadas(leer_textos(antes.stdout), TEXTOS): print(f'  AVISO: el texto «{k}» cambió sus marcas: {v0} → {v1}')
+    for k, v0, v1 in marcas_cambiadas(leer_textos(antes.stdout), TEXTOS): print(f'  AVISO: el texto «{k}» cambió sus marcas: {v0} -> {v1}')   # v32i: sin flecha (la consola de Windows en cp1252 no la puede escribir y armar.py se detenía)
 
 # Totales de control (CLAUDE.md). Si cambian los datos a propósito (capa final del inventario), se actualizan aquí.
 TOTALES_ESPERADOS = {'árboles': 961_318, 'ejes de calles': 177_715, 'colonias en el catálogo': 2_244, 'alcaldías': 16, 'archivos de árboles': 16}

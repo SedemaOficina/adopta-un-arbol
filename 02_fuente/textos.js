@@ -27,6 +27,8 @@ window.TEXTOS = {
   "general.arbol_no_encontrado": "No encontramos ese árbol: la liga puede estar incompleta. Busca su calle o su colonia.",
   "general.este_navegador_no_puede_ubicarte": "Este navegador no puede ubicarte. Escribe tu calle o tu colonia.",
   "general.no_pudimos_usar_tu_ubicacion": "No pudimos usar tu ubicación. Revisa el permiso de ubicación del navegador, o escribe tu calle.",
+  // v32i (auditoría del 20 oct, B6-02): la ubicación tardó o no está disponible (no es el permiso). Por confirmar con Liber.
+  "general.ubicacion_no_llego": "No pudimos saber dónde estás: tu ubicación tardó demasiado o no está disponible. Vuelve a intentarlo o escribe tu calle.",
   "general.cerrar_aviso": "Cerrar aviso",
   "general.n_arboles": "{n} árboles",
   "general.un_arbol": "1 árbol",
@@ -158,12 +160,15 @@ window.TEXTOS = {
   "panel.elige_un_arbol_que_espera": "Elige un árbol que espera quien lo cuide",
   "panel.en_que_calle_vives": "¿En qué calle vives?",
   "panel.alcaldia_resumen": "{n} árboles en {colonias} colonias",
+  // v32i (auditoría del 20 oct, B2-02; aprobado por Liber el 27 nov): cuando parte de los árboles no cae en ninguna colonia del catálogo
+  "panel.alcaldia_resumen_parte": "{n} árboles; {en} en sus {colonias} colonias",
   "panel.n_colonias": "{n} colonias",
   "panel.una_colonia": "1 colonia",
   "panel.colonia_resumen": "{n} árboles en el inventario",
   "panel.colonia_resumen_1": "1 árbol en el inventario",
   "panel.prueba_una_colonia": "Una colonia: {colonia}",
-  "panel.fuentes": "Árboles: inventario de arbolado urbano de la Ciudad de México (SEDEMA y CIGA-UNAM), octubre de 2026, {registros} registros. Colonias: catálogo de colonias de SEDEMA. Calles: INEGI, Marco Geoestadístico 2025. Árboles en banqueta: INEGI, Características del Entorno Urbano 2020. Verdor: SEDEMA-SIA (noviembre de 2025). Calor: WRI a partir de Landsat 2023-2025 (CC BY 4.0). Fondo del mapa: manzanas del Catastro de la Ciudad de México (las que usó el CIGA-UNAM); parques y jardines del Inventario de Áreas Verdes 2017, áreas naturales protegidas y áreas de valor ambiental, y cuerpos de agua de SEDEMA.",
+  // v32i (auditoría del 20 oct, C5-02; Liber, 27 nov: «el inventario falta completarlo»): los dos totales explicados y que es un avance
+  "panel.fuentes": "Árboles: inventario de arbolado urbano de la Ciudad de México (SEDEMA y CIGA-UNAM), avance de octubre de 2026: {arboles} árboles (de {registros} registros; los demás no son árboles). El inventario se sigue completando. Colonias: catálogo de colonias de SEDEMA. Calles: INEGI, Marco Geoestadístico 2025. Árboles en banqueta: INEGI, Características del Entorno Urbano 2020. Verdor: SEDEMA-SIA (noviembre de 2025). Calor: WRI a partir de Landsat 2023-2025 (CC BY 4.0). Fondo del mapa: manzanas del Catastro de la Ciudad de México (las que usó el CIGA-UNAM); parques y jardines del Inventario de Áreas Verdes 2017, áreas naturales protegidas y áreas de valor ambiental, y cuerpos de agua de SEDEMA.",
   "panel.barra_guardianes": "{g} de {n} árboles ya tienen quien los cuide",
   "panel.verdor_ciudad": " Ciudad: {v} %.",
   "panel.verdor_promedio": "{comparacion} que el promedio de la ciudad ({v} %).",
@@ -173,6 +178,8 @@ window.TEXTOS = {
   "panel.guardianes_frase": "{g} de {n} árboles ya tienen quien los cuide.",
   "panel.fuente": "Fuente: {fuente}",
   "panel.ubicacion_lejos": "El árbol más cercano a ti que espera quien lo cuide está a {d}. Te mostramos tu colonia.",
+  // v32i (auditoría del 20 oct, B6-01): ubicación con más de 150 m de margen. Por confirmar con Liber.
+  "panel.ubicacion_aproximada": "Tu ubicación es aproximada (con un margen de unos {d}): te mostramos la colonia donde parece que estás. Si no es la tuya, escribe tu calle.",
   // v29: en la ficha (antes, aviso flotante sobre el mapa)
   "ficha.cerca_minutos": "El más cercano a ti: a unos {m} metros, {min} minutos caminando.",
   "ficha.cerca": "El más cercano a ti: a unos {m} metros.",
@@ -253,18 +260,23 @@ window.TEXTOS = {
   "ficha.este_arbol_necesita_atencion_especializada": "Este árbol necesita atención especializada.",
   "ficha.su_cuidado_corresponde_al_personal": "Su cuidado corresponde al personal técnico. Puedes cuidar otro árbol de tu calle.",
   "ficha.invitar_a_alguien_a_cuidarlo": "Invitar a alguien a cuidarlo",
+  // v32i (auditoría del 20 oct, C1-06; aprobado por Liber el 27 nov): liga bajo el botón guinda de la ficha compacta del teléfono
+  "ficha.invitar_a_alguien": "Invitar a alguien",
   "ficha.como_cuidarlo": "Cómo cuidarlo",
   "ficha.street_view_titulo": "Foto de la calle del árbol en {calle}",
   "ficha.ver_la_foto_de_la_calle": "Ver la foto de la calle",
   "ficha.sv_aviso": "La foto es de Google Street View. Al pedirla, Google recibe tu conexión y el lugar de la foto; en esta visita, la de los demás árboles saldrá sola.",
   "ficha.arbol_de": "Árbol de {colonia}",
+  // v32i (auditoría del 20 oct, C5-01; aprobado por Liber el 27 nov): árbol que no cae en ninguna colonia del catálogo
+  "ficha.arbol_en": "Árbol en {alcaldia}",
   "ficha.numero": "Árbol {arbol}",
   "ficha.persona_guardiana": "persona guardiana",
   "ficha.personas_guardianas": "personas guardianas",
 
   // ===== Cuidar: compromiso y reconocimiento (imagen y PDF) =====
   "cuidar.le_doy_agua_en_secas": "Le doy agua en secas.",
-  "cuidar.despacio_y_al_pie_una": "Despacio y al pie, una vez por semana, cuando la tierra está seca.",
+  // v32i (Liber, 27 nov): sin «una vez por semana» ni «de noviembre a mayo» hasta que el área técnica valide el ABC (pendiente 14)
+  "cuidar.despacio_y_al_pie_una": "Despacio y al pie, cuando la tierra está seca.",
   "cuidar.cuido_que_su_cajete_respire": "Cuido que su cajete respire.",
   "cuidar.sin_basura_sin_cemento_sin": "Sin basura, sin cemento, sin tierra de más.",
   "cuidar.le_dejo_su_hojarasca": "Le dejo su hojarasca.",
@@ -377,7 +389,8 @@ window.TEXTOS = {
   "mis.guarda_esta_pagina_para_volver": "Guarda esta página para volver a tu árbol. ",
   "mis.en_el_celular_abre_el": "En el celular, abre el menú del navegador y elige «Agregar a la pantalla de inicio»; en la computadora, presiona Ctrl + D (Cmd + D en Mac).",
   "mis.en_temporada_de_secas": "En temporada de secas, ",
-  "mis.recuerda_darle_agua_despacio_y": "recuerda darle agua: despacio y al pie, una vez por semana.",
+  // v32i (Liber, 27 nov): sin frecuencia hasta que el área técnica valide el ABC (pendiente 14)
+  "mis.recuerda_darle_agua_despacio_y": "recuerda darle agua: despacio y al pie, cuando la tierra esté seca.",
   "mis.buscando_tu_arbol": "Buscando tu árbol…",
   "mis.arbol_sin_calle_registrada": "Árbol en una calle sin nombre registrado",
   "mis.ver_en_el_mapa": "Ver en el mapa",
@@ -392,8 +405,9 @@ window.TEXTOS = {
   "guia.calle_sin_nombre_registrado": "Calle sin nombre registrado",
   "guia.fuera_del_catalogo_de_colonias": "Fuera del catálogo de colonias",
   "guia.agua_en_secas": "Agua en secas",
-  "guia.despacio_y_al_pie_una": "Despacio y al pie, una vez por semana. Si la tierra está húmeda, no riegues.",
-  "guia.de_noviembre_a_mayo_riegalo": "De noviembre a mayo, riégalo una vez por semana, despacio y al pie, temprano o al caer la tarde, para que el agua llegue hondo. Antes, toca la tierra: si está húmeda, no riegues. Usa agua reutilizada sin jabón ni cloro, como la que sale mientras se calienta la regadera o la de lavar verduras. Los árboles jóvenes son los que más la necesitan. En lluvias, solo obsérvalo.",
+  // v32i (Liber, 27 nov): sin frecuencia ni meses hasta que el área técnica valide el ABC (pendiente 14)
+  "guia.despacio_y_al_pie_una": "Despacio y al pie. Si la tierra está húmeda, no riegues.",
+  "guia.de_noviembre_a_mayo_riegalo": "En secas, riégalo despacio y al pie, temprano o al caer la tarde, para que el agua llegue hondo. Antes, toca la tierra: si está húmeda, no riegues. Usa agua reutilizada sin jabón ni cloro, como la que sale mientras se calienta la regadera o la de lavar verduras. Los árboles jóvenes son los que más la necesitan. En lluvias, solo obsérvalo.",
   "guia.base_que_respira": "Base que respira",
   "guia.su_cajete_sin_basura_cemento": "Su cajete, sin basura, cemento ni tierra de más. No lo pises ni estaciones encima.",
   "guia.retira_basura_cascajo_heces_y": "Retira basura, cascajo, heces y hierba. Afloja solo la superficie con una herramienta de mano, sin tocar raíces. No estaciones, apiles ni camines sobre el cajete: cada pisada aprieta la tierra y le quita aire.",

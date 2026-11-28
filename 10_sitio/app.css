@@ -765,6 +765,8 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
   .ficha-grip i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
   .card.es-pat .ficha-grip{color:var(--pat-ficha-texto)}
   .card:not(.amplia) .verlo,.card:not(.amplia) .verlo-link,.card:not(.amplia) .ficha-links,.card:not(.amplia) .desplegado{display:none}
+  /* v32i (C1-06): «Invitar a alguien» bajo el botón guinda de la ficha compacta; es una liga, no un segundo botón principal */
+  .card .invitar-rapido{display:flex;gap:8px;justify-content:center;width:100%;min-height:44px;margin-top:6px;color:inherit}
   .card{position:fixed;left:0;right:0;bottom:0;width:auto;border-radius:12px 12px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));max-height:calc(var(--vvh, 100dvh) - 120px)}
   .card.amplia{max-height:calc(var(--vvh, 100dvh) - var(--encabezado-fin, 56px) - 8px)}   /* v28j: empieza debajo del encabezado (antes tapaba el aviso de prueba y parte del encabezado) */
   .card .close{top:6px;right:8px}

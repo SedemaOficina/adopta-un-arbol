@@ -48,6 +48,17 @@ Resto del bloque 5 (v32f):
 Bloque D4-02 (v32g):
 31. (D4-02) Con 4G lenta, «Usar mi ubicación» responde antes de que cargue la página (antes, a los 8 s) y al terminar abre el árbol
     más cercano sin otro toque; lo que se escribe en el buscador mientras tanto dice «Cargando…» y luego da resultados.
+v32i (decisiones de Liber del 27 nov y detalles del bloque 6):
+32. (C1-06) En el teléfono, «Invitar a alguien» se ve bajo el botón guinda de la ficha compacta y abre las formas de compartir; en la
+    computadora no se repite.
+33. (C5-01, C5-02, B2-02) Árbol sin colonia: «Árbol en Iztapalapa» en la ficha, el formulario y el mensaje para compartir; las fuentes del
+    inicio explican los dos totales; el encabezado de Gustavo A. Madero dice cuántos árboles están en sus colonias.
+34. (A6-05) La calle elegida lleva la funda tinta y blanca; textos de riego sin frecuencia ni meses (pendiente 14).
+35. (E3-09, E3-05) La fecha del reconocimiento es la de la Ciudad de México aunque el teléfono esté en otra zona; un nombre de solo
+    caracteres invisibles no cuenta y uno sin espacios no se sale del reconocimiento.
+36. (B6-01, B6-02) Con una ubicación imprecisa (5 km) no se dice «a unos 10 m»: se muestra la colonia y se avisa; si la ubicación tarda,
+    el aviso no culpa al permiso.
+37. (C4-05, B4-05) Mientras cargan los árboles, la colonia no dice «0 ya cuidados»; con «reducir movimiento», «+» cambia el zoom sin animación.
 Uso: python auditoria2.py"""
 import base64, gzip, json, random, re, sys, time, unicodedata
 from pathlib import Path
@@ -585,6 +596,117 @@ with sync_playwright() as p:
     espera = pg.evaluate("[!window.APP_LISTA, !document.getElementById('omni-list').hidden, document.getElementById('omni-list').textContent]")
     salen = logra(lambda: pg.wait_for_function("window.APP_LISTA && /Narvarte/.test(document.getElementById('omni-list').textContent) && !/Cargando/.test(document.getElementById('omni-list').textContent)", timeout=120000))
     ok(espera[0] and espera[1] and 'Cargando' in espera[2] and salen, f'lo que se escribe antes de que cargue dice «{espera[2][:30]}» y, al cargar, salen los resultados ({salen})')
+    ctx.close()
+
+    print('32. (C1-06) «Invitar a alguien» en la ficha compacta del teléfono', flush=True)
+    for nombre in ('cel_360', 'cel_390', 'cel_430'):
+        ctx, pg = pagina(TAMANOS[nombre]); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_timeout(1500)
+        alto = TAMANOS[nombre]['viewport']['height']
+        inv, bt = pg.locator('#card .invitar-rapido'), pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first
+        ci, cb = (inv.bounding_box() if inv.count() else None), bt.bounding_box()
+        compacta = not pg.evaluate("document.getElementById('card').classList.contains('amplia')")
+        visible = bool(ci and cb and compacta and ci['y'] >= cb['y'] + cb['height'] - 1 and ci['y'] + ci['height'] <= alto and ci['height'] >= 44)
+        if inv.count(): inv.click(); pg.wait_for_timeout(1500)
+        iconos = pg.locator('#card .desplegado .ic-btn').count()
+        foco = pg.evaluate("document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k || null : null")
+        ok(visible and iconos >= 4 and foco == 'inv',
+           f'{nombre}: «Invitar a alguien» se ve en la ficha compacta, bajo el botón guinda y dentro de la pantalla ({ci and round(ci["y"])} de {alto}); '
+           f'al tocarlo, {iconos} formas de compartir y el foco en «Invitar a alguien a cuidarlo» ({foco})')
+        ctx.close()
+    ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_timeout(800)
+    ok(not pg.locator('#card .invitar-rapido').count() and pg.locator('#card .ficha-link[data-k="inv"]').is_visible(), 'en la computadora no se repite: sigue «Invitar a alguien a cuidarlo» en la ficha')
+    ctx.close()
+
+    print('33. (C5-01, C5-02, B2-02) Árbol sin colonia, totales del inicio y encabezado de la alcaldía', flush=True)
+    ctx, pg = pagina('cel'); abrir(pg, '#arbol-IZP-020-0003'); pg.wait_for_timeout(1000)
+    tit, sub, todo = pg.inner_text('#card h2.calle-t').strip(), pg.locator('#card p.sub').first.inner_text().strip(), pg.inner_text('#card')
+    ok(tit == 'Árbol en Iztapalapa' and sub.startswith('Iztapalapa · ') and 'Fuera del catálogo' not in todo, f'ficha: «{tit}» y «{sub}» (antes «Árbol de Fuera del catálogo de colonias»)')
+    ctx.close()
+    ctx, pg = pagina(); abrir(pg, '#arbol-IZP-020-0003'); pg.wait_for_timeout(1000)
+    pg.locator('#card .ficha-link[data-k="inv"]').click(); pg.wait_for_timeout(1200)
+    wa = pg.evaluate("(() => { const a = document.querySelector('#card .desplegado a[href*=\"wa.me\"]'); return a ? decodeURIComponent(a.href) : ''; })()")
+    ok('Este árbol de Iztapalapa' in wa and 'Fuera' not in wa, f'mensaje para compartir: «{wa.split("text=")[-1][:70]}»')
+    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    t = pg.inner_text('#mc-cuidar')
+    ok('Iztapalapa' in t and 'Fuera del catálogo' not in t, 'el formulario dice «Iztapalapa» como lugar del árbol')
+    ctx.close()
+    ctx, pg = pagina(); abrir(pg)
+    fu = pg.inner_text('#answer p.fuente')
+    ok('avance de octubre de 2026: 961,318 árboles (de 1,024,216 registros; los demás no son árboles). El inventario se sigue completando.' in fu,
+       f'inicio: las fuentes explican los dos totales y que es un avance («{fu[90:230]}…»)')
+    pg.evaluate("location.hash = '#alcaldia-005'")
+    enc = logra(lambda: pg.wait_for_function("/124,141 árboles; 113,645 en sus 238 colonias/.test(document.getElementById('mapsum').textContent)", timeout=30000))
+    ok(enc, f'encabezado de Gustavo A. Madero: «{pg.inner_text("#mapsum").strip()}» (antes «124,141 árboles en 238 colonias»)')
+    ctx.close()
+
+    print('34. (A6-05) La calle elegida con funda; riego sin frecuencia ni meses', flush=True)
+    ctx, pg = pagina(init='window.__ETQ = {};'); abrir(pg, '#arbol-MIH-029-1491')
+    logra(lambda: pg.wait_for_function("window.__ETQ.capas && window.__ETQ.capas.includes('calle-sel')", timeout=30000))
+    ids = pg.evaluate("window.__ETQ.capas || []")
+    orden = [ids.index(x) if x in ids else -1 for x in ('calle-sel-funda', 'calle-sel-blanco', 'calle-sel')]
+    ok(-1 not in orden and orden == sorted(orden), f'la calle elegida se dibuja con franja tinta, franja blanca y el dorado encima (lugares {orden} entre las capas)')
+    ctx.close()
+    T2 = leer_textos(); riego = [k for k, v in T2.items() if 'una vez por semana' in v or 'noviembre a mayo' in v.lower()]
+    ok(not riego, f'ningún texto dice «una vez por semana» ni «de noviembre a mayo» hasta validar el ABC ({riego})')
+
+    print('35. (E3-09, E3-05) Fecha de la Ciudad de México; nombres invisibles o sin espacios', flush=True)
+    REG = ("window.__TXT = []; (() => { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function(t, x, y, ...r){"
+           " window.__TXT.push([String(t), x, this.measureText(String(t)).width, this.textAlign, this.canvas.width]); return f.call(this, t, x, y, ...r); }; })();")
+    ctx, pg = pagina(init=REG, timezone_id='Pacific/Kiritimati')
+    pg.clock.set_fixed_time('2026-11-28T02:00:00Z')   # 27 nov a las 20:00 en la Ciudad de México; 28 nov a las 16:00 en Kiritimati (UTC+14)
+    abrir(pg, '#arbol-MIH-029-1491'); cuidar(pg, 'Ana'); pg.wait_for_timeout(2000)
+    txt = [x[0] for x in pg.evaluate('window.__TXT')]
+    ok('27 de noviembre de 2026' in txt and '28 de noviembre de 2026' not in txt, f'con el teléfono en otra zona (28 nov allá), el reconocimiento dice la fecha de la Ciudad de México ({[x for x in txt if "noviembre" in x][:1]})')
+    ctx.close()
+    ctx, pg = pagina(init=REG); abrir(pg, '#arbol-MIH-029-1491')
+    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    pg.fill('#f-nombre', '​​'); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check()
+    pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(1200)
+    invisible = 'Paso 2 de 2' not in pg.inner_text('#mc-cuidar') and pg.get_attribute('#f-nombre', 'aria-invalid') == 'true'
+    ok(invisible, 'un nombre de solo caracteres invisibles (U+200B) no cuenta como escrito: se pide el nombre (antes pasaba y el reconocimiento salía sin nombre)')
+    ctx.close()
+    largo = 'Maximilianoalejandrogutierrezdelavegaysantamariadelosangeles' * 2
+    ctx, pg = pagina(init=REG); abrir(pg, '#arbol-MIH-029-1491')
+    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    pg.fill('#f-nombre', largo); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check(); pg.evaluate('window.__TXT = []')
+    pg.get_by_role('button', name='Cuidar este árbol').click()
+    llega = logra(lambda: pg.wait_for_function("/Paso 2 de 2/.test(document.getElementById('mc-cuidar').textContent)", timeout=20000)); pg.wait_for_timeout(1500)
+    trozos = [x for x in pg.evaluate('window.__TXT') if len(x[0]) > 3 and x[0].rstrip('…') in largo]
+    fuera = [round(x[1] - x[2] / 2) for x in trozos if x[3] == 'center' and (x[1] - x[2] / 2 < 62 or x[1] + x[2] / 2 > x[4] - 62)]
+    ok(llega and len(trozos) >= 2 and not fuera, f'un nombre de {len(largo)} letras sin espacios se parte en renglones dentro del marco ({len(trozos)} trozos dibujados, {len(fuera)} fuera; antes se salía)')
+    ctx.close()
+
+    print('36. (B6-01, B6-02) Ubicación imprecisa y ubicación que tarda', flush=True)
+    ctx, pg = pagina('cel', geolocation={'latitude': 19.4316, 'longitude': -99.1925, 'accuracy': 5000}, permissions=['geolocation']); abrir(pg); pg.wait_for_timeout(500)
+    pg.click('#usar-ubic')
+    av = logra(lambda: pg.wait_for_function("/aproximada/.test(document.getElementById('aviso').textContent)", timeout=60000)); pg.wait_for_timeout(800)
+    sin_ficha, col, t = pg.evaluate("document.getElementById('card').hidden"), pg.inner_text('#mapsum'), pg.inner_text('#aviso')
+    ok(av and sin_ficha and 'Col.' in col and '5.0 km' in t, f'con 5 km de margen: «{t.strip()[:70]}…», sin ficha de un árbol «a unos 10 m» ({sin_ficha}) y con la colonia ({col.splitlines()[0] if col else ""})')
+    ctx.close()
+    FALLA = "navigator.geolocation.getCurrentPosition = (bien, mal) => setTimeout(() => mal({code: 3, message: 'Timeout expired'}), 300);"
+    ctx, pg = pagina('cel', init=FALLA); abrir(pg); pg.wait_for_timeout(500)
+    pg.click('#usar-ubic')
+    av = logra(lambda: pg.wait_for_function("/tardó demasiado/.test(document.getElementById('aviso').textContent)", timeout=30000))
+    t = pg.inner_text('#aviso')
+    ok(av and 'permiso' not in t and 'Volver a intentar' in t, f'si la ubicación tarda: «{t.strip()[:70]}…», sin culpar al permiso y con «Volver a intentar»')
+    ctx.close()
+
+    print('37. (C4-05, B4-05) Mientras cargan los árboles; «reducir movimiento»', flush=True)
+    base2, srv2 = servidor(demoras={'/datos/arboles_016.txt': 10})
+    ctx, pg = pagina(); pg.goto(base2 + '#colonia-1693')
+    cargando = logra(lambda: pg.wait_for_function("/Cargando/.test(document.getElementById('answer').textContent) && /Polanco/.test(document.getElementById('answer').textContent)", timeout=60000))
+    t = pg.inner_text('#answer')
+    llegan = logra(lambda: pg.wait_for_function("/Árboles ya cuidados/.test(document.getElementById('answer').textContent)", timeout=60000))
+    ok(cargando and 'ya tienen quien los cuide' not in t and 'Árboles ya cuidados' not in t and llegan,
+       f'mientras cargan los árboles de Miguel Hidalgo, Polanco no dice «0 de 12,802 ya tienen quien los cuide» ({cargando}); al llegar, sí dice cuántos ({llegan})')
+    ctx.close(); srv2.shutdown()
+    ctx, pg = pagina(reduced_motion='reduce'); abrir(pg); pg.wait_for_timeout(800)
+    # Cada vez que cambia la escala se anota su ancho y su rótulo: sin animación, solo se ve el estado final (con un zoom entero el ancho puede repetirse)
+    antes = pg.evaluate("(() => { const e = document.querySelector('#escala'); return e.firstChild.style.width + ' ' + e.lastChild.textContent; })()")
+    pg.evaluate("window.__ESC = []; const e = document.querySelector('#escala'); new MutationObserver(() => window.__ESC.push(e.firstChild.style.width + ' ' + e.lastChild.textContent)).observe(e, {attributes: true, childList: true, characterData: true, subtree: true})")
+    pg.click('#zin'); pg.wait_for_timeout(1200)
+    pasos = list(dict.fromkeys(x for x in pg.evaluate('window.__ESC') if x != antes))
+    ok(len(pasos) == 1, f'con «reducir movimiento», «+» cambia el zoom de una vez (escala: {antes} → {pasos}; antes, una animación de 250 ms con pasos intermedios)')
     ctx.close()
     b.close()
 srv.shutdown()
