@@ -255,7 +255,7 @@ function vistaColonia(){
         return el("li", {class:abierta ? "abierta" : ""},
           el("button", {type:"button", class:"calle-btn", "data-foco":"calle:" + k, "aria-expanded":String(abierta), onclick:() => {
               calleAbierta = abierta ? null : k; cuadraAbierta = null; nCalle = 40; vistaColonia(); enfocar("calle:" + k);
-              if (!abierta){ const xs = as.map(a => a.lng), ys = as.map(a => a.lat); volar([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], padMapa()); } }},
+              if (!abierta){ const cc = centroDe(as.map(a => [a.lng, a.lat])); volar(cc.b, padMapa(), Z_CALLE, cc.c); } }},   /* v32j: sobre la calle (crítica del 8 dic, punto 1) */
             el("span", {class:"n", texto:k}), el("span", {class:"k", texto:fmt.format(as.length) + (as.length === 1 ? tx("panel.arbol_2") : tx("panel.arboles_2"))}),
             (() => { const g = as.filter(a => guardianes(a) > 0).length;
               return el("span", {class:"calle-g"}, el("span", {class:"barrita g", "aria-hidden":"true"}, el("i", {style:"width:" + (g ? Math.max(3, g / as.length * 100) : 0) + "%"})),

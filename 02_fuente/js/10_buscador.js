@@ -118,9 +118,11 @@ function escoger(n){
 function irACalle(x){
   elegirColonia(x.i, {volar:false, limpiar:true});
   filtroCalle = P.names[x.calle]; calleAuto = true; vistaColonia();
-  let b = [180, 90, -180, -90];
-  for (const f of frentesDe(x.i)) if (FN[f] === x.calle) for (let v = FS[f]; v < FS[f + 1]; v++){ const X = FPOS[2*v], Y = FPOS[2*v+1]; b = [Math.min(b[0], X), Math.min(b[1], Y), Math.max(b[2], X), Math.max(b[3], Y)]; }
-  volar(b[0] < b[2] ? [b[0] - .0008, b[1] - .0008, b[2] + .0008, b[3] + .0008] : bbox(COL_GEO.get(x.i)), padMapa());
+  const pts = [];
+  for (const f of frentesDe(x.i)) if (FN[f] === x.calle) for (let v = FS[f]; v < FS[f + 1]; v++) pts.push([FPOS[2*v], FPOS[2*v+1]]);
+  /* v32j (crítica del 8 dic, punto 1): sobre la calle y a Z_CALLE como mínimo (antes, la calle entera: una avenida larga dejaba ver la colonia completa) */
+  const cc = centroDe(pts), b = cc && cc.b;
+  volar(b && b[0] < b[2] ? [b[0] - .0008, b[1] - .0008, b[2] + .0008, b[3] + .0008] : bbox(COL_GEO.get(x.i)), padMapa(), cc ? Z_CALLE : undefined, cc && cc.c);
   $("omni").value = P.names[x.calle] + ", " + COLONIAS[x.i].n;
 }
 omni.addEventListener("input", () => { verMasBusq = false; buscar(); });

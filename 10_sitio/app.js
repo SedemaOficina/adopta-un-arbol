@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"32i", FECHA_VERSION:"27 de noviembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"32j", FECHA_VERSION:"8 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -501,13 +501,31 @@ addEventListener("resize", () => requestAnimationFrame(fijarMinZoom));
    cambio de vista pasa por irA, que le pone un número distinto a cada envío. */
 let VUELOS = 0;
 function irA(v){ vista = {...v, _n:++VUELOS}; dk.setProps({initialViewState:vista}); }
-function volar(b, pad, zmin){
+/* v32j (crítica del 8 dic, punto 1): con `centro`, si el encuadre queda más lejos que zmin, se acerca a zmin sobre ese punto (con los
+   mismos márgenes) en lugar de quedarse en el centro de la caja: una calle larga (Avenida Horacio cruza todo Polanco) dejaba el mapa del
+   celular a zoom 13, con la colonia entera y la calle perdida entre sus árboles. */
+function volar(b, pad, zmin, centro){
   if (!b) return;
-  const reducido = sinMovimiento(), e = encuadre(b, pad);
+  const reducido = sinMovimiento();
+  let e = encuadre(b, pad);
+  if (zmin && e.zoom < zmin && centro){ const w = mapEl.clientWidth || 800, h = mapEl.clientHeight || 600, k = 360 / (512 * 2 ** zmin) * .45;
+    e = encuadre([centro[0] - w * k, centro[1] - h * k * Math.cos(centro[1] * Math.PI / 180), centro[0] + w * k, centro[1] + h * k * Math.cos(centro[1] * Math.PI / 180)], pad); }
   if (zmin && e.zoom < zmin) e.zoom = zmin;
   irA({...e, transitionDuration:reducido ? 0 : 800, transitionInterpolator:reducido ? undefined : new FlyToInterpolator()});
   if (reducido) alSaltar();
 }
+/* v32j: el punto de una lista ([lng, lat]) más cercano al centro de su caja: para acercarse a una calle sobre la calle misma (el centro de
+   la caja de una calle curva puede caer fuera de ella). Devuelve también la caja. */
+function centroDe(pts){
+  if (!pts.length) return null;
+  const b = pts.reduce((m, p) => [Math.min(m[0], p[0]), Math.min(m[1], p[1]), Math.max(m[2], p[0]), Math.max(m[3], p[1])], [180, 90, -180, -90]);
+  const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+  let c = pts[0], dm = Infinity;
+  for (const p of pts){ const d = (p[0] - cx) ** 2 + (p[1] - cy) ** 2; if (d < dm){ dm = d; c = p; } }
+  return {b, c};
+}
+/* v32j: zoom mínimo al elegir una calle: sus árboles ya como puntos, uno por uno (Z_ARB es 14.5) */
+const Z_CALLE = 15;
 /* Calles en bloques por alcaldía (vienen ordenadas así): solo se dibujan las que están a la vista. */
 /* Calles del mapa: ejes de vialidad INEGI (Marco Geoestadístico 2025), una línea por calle. Por alcaldía y clase (0 peatonal, 1 calle, 2 avenida, 3 vía rápida). */
 const CALLES = [];   // se llena al llegar las calles (armarCapasCalles)
@@ -786,7 +804,12 @@ const est = (a, E = EST) => { if (a._v !== verG){ a._v = verG; a._c = guardianes
 /* v32f (auditoría del 20 oct, A6-03): sobre el verdor (árboles de la colonia elegida, zoom 12.5 a 13.8) el aro va según el verde de la
    colonia: tinta sobre «sin dato» y los verdores 1 a 3 (4.8 a 11.9:1) y blanco sobre el 4 y el 5 (5.0 y 9.4:1). Antes, el aro hoja de los
    que esperan daba 1.5 y 1.2:1 sobre el 4 y el 5. Los estilos son fijos (un objeto por tipo), como EST. */
-const conAro = s => Object.fromEntries(Object.entries(EST).map(([k, v]) => [k, {...v, s}]));
+/* v32j (crítica del 8 dic, punto 1): de lejos, los que esperan son un punto lleno del color del aro, sin aro, y los demás llevan el aro
+   delgado: con el aro de 1.2 a 1.5 px en cada árbol, los miles de una colonia (12,802 en Polanco) se volvían una mancha blanca en el
+   celular. El punto es del color que contrasta con el verdor, a 190/255 para que la colonia se lea como textura y no como mancha
+   (medido contra el color del verdor: tinta 3.2 a 5.6:1 sobre «sin dato» y los verdores 1 a 3, blanco 3.5 y 6.0:1 sobre el 4 y el 5;
+   el mínimo para un elemento gráfico es 3:1). */
+const conAro = s => Object.fromEntries(Object.entries(EST).map(([k, v]) => [k, k === "sin" ? {...v, f:cA(s, 190), s, r:2.2, w:0} : {...v, s, w:1}]));
 const EST_VERDOR = {claro:conAro(K.tinta), oscuro:conAro(K.blanco)};
 /* v32f (A6-09, A6-10): un contorno que se lee sobre cualquier fondo: franja tinta por fuera, blanca por dentro y el color en medio. */
 const trazoConFunda = (id, anillos, color, ancho, a = 255) => { const data = anillos.map(path => ({path})), base = {data, getPath:d => d.path, widthUnits:"pixels", jointRounded:true};
@@ -967,17 +990,20 @@ function capasArmar(){
   const tc = trazoCalle();
   /* v32i (auditoría del 20 oct, A6-05; Liber, 27 nov): la calle elegida con la funda tinta y blanca de la colonia elegida (antes dorado a 200/255
      de 3 a 7 px: 1.2 a 2.3:1 sobre calle, manzana y verdor) */
-  if (tc.length) L.push(...trazoConFunda("calle-sel", tc.map(d => d.path), K.dorado, 4));
   // Tamaño del arbolito en pantalla: 12 m de alto, entre 19 y 38 px; el patrimonial, 1.35 veces.
   const mppA = 156543.03 * Math.cos(19.4 * Math.PI / 180) / Math.pow(2, z), icoPx = Math.min(38, Math.max(19, 12 / mppA));
   // El atlas de arbolitos se sube a la tarjeta gráfica una sola vez, cuando el mapa ya tiene dispositivo; antes de eso se ven puntos.
   if (!ATLAS.tex && z >= Z_ARB){ try { const dv = dk.device; if (dv){ if (!ATLAS.img) crearAtlas(); ATLAS.tex = dv.createTexture({data:ATLAS.img, width:ATLAS.img.width, height:ATLAS.img.height, mipmaps:true, sampler:{minFilter:"linear", magFilter:"linear", mipmapFilter:"linear"}}); } } catch (e) { ATLAS.tex = null; } }
   const conIcono = z >= Z_ICO && !!ATLAS.tex;
   // Puntos (de media distancia) y arbolitos (de cerca) conviven; solo cambia cuál se ve.
+  const iE = E => E === EST ? 0 : E === EST_VERDOR.claro ? 1 : 2;
   for (const [id, datos, ve, E = EST] of capasArb) L.push(new ScatterplotLayer({id, data:datos, visible:ve && !conIcono, pickable:true, getPosition:a => [a.lng, a.lat],
-    getFillColor:a => est(a).f, getLineColor:a => est(a, E).s, getRadius:a => est(a).r, getLineWidth:a => est(a).w,
-    radiusUnits:"meters", radiusMinPixels:2.5, radiusMaxPixels:11, lineWidthUnits:"pixels", stroked:true, filled:true,
-    updateTriggers:{getFillColor:verG, getLineColor:[verG, E === EST ? 0 : E === EST_VERDOR.claro ? 1 : 2], getLineWidth:verG}}));
+    getFillColor:a => est(a, E).f, getLineColor:a => est(a, E).s, getRadius:a => est(a, E).r, getLineWidth:a => est(a, E).w,
+    radiusUnits:"meters", radiusMinPixels:E === EST ? 2.5 : 1.2, radiusMaxPixels:11, lineWidthUnits:"pixels", stroked:true, filled:true,
+    updateTriggers:{getFillColor:[verG, iE(E)], getLineColor:[verG, iE(E)], getRadius:[verG, iE(E)], getLineWidth:[verG, iE(E)]}}));
+  /* v32j (crítica del 8 dic, punto 1): la calle elegida encima de los puntos de los árboles (antes quedaba debajo y, de lejos, desaparecía);
+     los arbolitos de cerca (IconLayer, más abajo) siguen encima de ella. */
+  if (tc.length) L.push(...trazoConFunda("calle-sel", tc.map(d => d.path), K.dorado, 4));
   L.push(new ScatterplotLayer({id:"patrimoniales", data:PAT, visible:z >= Z_ARB && !conIcono, pickable:true, getPosition:p => [p.lng, p.lat], getFillColor:p => est(patA(p)).f, getLineColor:p => est(patA(p)).s, getLineWidth:p => est(patA(p)).w, lineWidthUnits:"pixels", stroked:true, getRadius:6, radiusUnits:"meters", radiusMinPixels:5, radiusMaxPixels:12,
     updateTriggers:{getFillColor:verG, getLineColor:verG, getLineWidth:verG}}));
   if (ATLAS.tex){
@@ -1513,7 +1539,7 @@ function vistaColonia(){
         return el("li", {class:abierta ? "abierta" : ""},
           el("button", {type:"button", class:"calle-btn", "data-foco":"calle:" + k, "aria-expanded":String(abierta), onclick:() => {
               calleAbierta = abierta ? null : k; cuadraAbierta = null; nCalle = 40; vistaColonia(); enfocar("calle:" + k);
-              if (!abierta){ const xs = as.map(a => a.lng), ys = as.map(a => a.lat); volar([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], padMapa()); } }},
+              if (!abierta){ const cc = centroDe(as.map(a => [a.lng, a.lat])); volar(cc.b, padMapa(), Z_CALLE, cc.c); } }},   /* v32j: sobre la calle (crítica del 8 dic, punto 1) */
             el("span", {class:"n", texto:k}), el("span", {class:"k", texto:fmt.format(as.length) + (as.length === 1 ? tx("panel.arbol_2") : tx("panel.arboles_2"))}),
             (() => { const g = as.filter(a => guardianes(a) > 0).length;
               return el("span", {class:"calle-g"}, el("span", {class:"barrita g", "aria-hidden":"true"}, el("i", {style:"width:" + (g ? Math.max(3, g / as.length * 100) : 0) + "%"})),
@@ -2090,9 +2116,11 @@ function escoger(n){
 function irACalle(x){
   elegirColonia(x.i, {volar:false, limpiar:true});
   filtroCalle = P.names[x.calle]; calleAuto = true; vistaColonia();
-  let b = [180, 90, -180, -90];
-  for (const f of frentesDe(x.i)) if (FN[f] === x.calle) for (let v = FS[f]; v < FS[f + 1]; v++){ const X = FPOS[2*v], Y = FPOS[2*v+1]; b = [Math.min(b[0], X), Math.min(b[1], Y), Math.max(b[2], X), Math.max(b[3], Y)]; }
-  volar(b[0] < b[2] ? [b[0] - .0008, b[1] - .0008, b[2] + .0008, b[3] + .0008] : bbox(COL_GEO.get(x.i)), padMapa());
+  const pts = [];
+  for (const f of frentesDe(x.i)) if (FN[f] === x.calle) for (let v = FS[f]; v < FS[f + 1]; v++) pts.push([FPOS[2*v], FPOS[2*v+1]]);
+  /* v32j (crítica del 8 dic, punto 1): sobre la calle y a Z_CALLE como mínimo (antes, la calle entera: una avenida larga dejaba ver la colonia completa) */
+  const cc = centroDe(pts), b = cc && cc.b;
+  volar(b && b[0] < b[2] ? [b[0] - .0008, b[1] - .0008, b[2] + .0008, b[3] + .0008] : bbox(COL_GEO.get(x.i)), padMapa(), cc ? Z_CALLE : undefined, cc && cc.c);
   $("omni").value = P.names[x.calle] + ", " + COLONIAS[x.i].n;
 }
 omni.addEventListener("input", () => { verMasBusq = false; buscar(); });
