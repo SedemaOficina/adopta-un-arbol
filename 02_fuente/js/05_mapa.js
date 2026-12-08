@@ -686,6 +686,10 @@ function capasArmar(){
   if (selArb) L.push(conIcono
     ? new ScatterplotLayer({id:"arbol-sel", data:[selArb], getPosition:a => [a.lng, a.lat], getRadius:icoPx * (selArb.pat ? 1.35 : 1) * .66, radiusUnits:"pixels", filled:true, getFillColor:cA(K.ink, 28), stroked:true, getLineColor:K.ink, getLineWidth:2.5, lineWidthUnits:"pixels"})
     : new ScatterplotLayer({id:"arbol-sel", data:[selArb], getPosition:a => [a.lng, a.lat], getRadius:7, radiusUnits:"meters", radiusMinPixels:10, filled:false, stroked:true, getLineColor:K.ink, getLineWidth:3, lineWidthUnits:"pixels"}));
+  /* v32m (crítica del 8 dic, punto 4): el árbol del renglón que tiene el puntero o el foco en la lista, con un aro dorado sobre blanco */
+  if (arbResalta && (!selArb || arbResalta.idc !== selArb.idc)){ const aro = {data:[arbResalta], getPosition:a => [a.lng, a.lat], radiusUnits:"pixels", filled:false, stroked:true, lineWidthUnits:"pixels"};
+    L.push(new ScatterplotLayer({...aro, id:"arbol-resalta-blanco", getRadius:13, getLineColor:K.blanco, getLineWidth:6}),
+      new ScatterplotLayer({...aro, id:"arbol-resalta", getRadius:13, getLineColor:K.dorado, getLineWidth:3})); }
   if (miPos) L.push(new ScatterplotLayer({id:"yo", data:[miPos], getPosition:d => d, getRadius:6, radiusUnits:"pixels", getFillColor:K.loc, getLineColor:K.blanco, getLineWidth:2, lineWidthUnits:"pixels", stroked:true}));
   return L;
 }
@@ -906,4 +910,6 @@ if (HAY_MAPA){
   addEventListener("blur", () => soltar()); document.addEventListener("visibilitychange", () => { if (document.hidden) soltar(); });
 }
 const pintarMapa = () => { escala(); pintarCapas(); };
+let arbResalta = null;
+function resaltarArb(a){ if ((a && a.idc) === (arbResalta && arbResalta.idc)) return; arbResalta = a; pintarCapas(); }   /* v32m: renglón de la lista con puntero o foco */
 

@@ -192,7 +192,9 @@ function eligeUno(arb){
 function filaArbol(a, lugar, enSuCalle){
   const g = guardianes(a), pat = a.pat ? tx("panel.arbol_patrimonial_nombre", {nombre:a.pat.nombre}) : null;
   const estado = PROPIOS.has(a.idc) ? tx("panel.tu_lo_cuidas") : g ? (g === 1 ? tx("panel.lo_cuida_1_persona") : tx("panel.lo_cuidan_n", {n:g})) : tx("general.espera_quien_lo_cuide");
-  return el("li", {}, el("button", {type:"button", "data-idc":a.idc, "aria-pressed":String(selArb === a), onclick:() => elegirArbol(a, {volar:true, desdeLista:true})},
+  /* v32m (crítica del 8 dic, punto 4): al pasar el puntero o el foco por el renglón, el árbol se marca en el mapa */
+  return el("li", {}, el("button", {type:"button", "data-idc":a.idc, "aria-pressed":String(selArb === a), onclick:() => elegirArbol(a, {volar:true, desdeLista:true}),
+      onmouseenter:() => resaltarArb(a), onmouseleave:() => resaltarArb(null), onfocus:() => resaltarArb(a), onblur:() => resaltarArb(null)},
     el("i", {class:"mk " + (a.pat ? "mk-pat-" : "mk-arbol-") + (g ? "con" : "sin"), "aria-hidden":"true"}),
     el("span", {class:"n", texto:lugar || estado}),
     (lugar || pat || !enSuCalle) ? el("span", {class:"c", texto:lugar ? (pat ? estado + " · " + pat : estado) : pat || calleTexto(a)}) : null));
@@ -336,10 +338,13 @@ function cuadrasDe(calle, arbs){
   const DIR = cs.length > 1 ? unidad(cs[0], cs[cs.length - 1]) : largo ? [1, 0] : [0, 1];   // dirección de toda la calle
   const res = [...grupos.entries()].sort((p, q) => p[0] - q[0]).map(([i, as]) => {
     const A = nom(cs[i - 1]), B = nom(cs[i]);
-    as.sort((p, q) => med(p.lng, p.lat) - med(q.lng, q.lat));
     // Dónde está cada árbol: a cuántos metros de la esquina más cercana, para encontrarlo en la calle. Se mide A LO LARGO de la cuadra
     // (de esquina a esquina; en las de la orilla, la dirección de toda la calle): en avenidas con camellón, lo ancho no cuenta.
     const u = A && B ? unidad(cs[i - 1], cs[i]) : DIR;
+    /* v32m (crítica del 8 dic, punto 4): los árboles van en el orden en que se encuentran al caminar la cuadra, con la misma medida que su
+       distancia (antes se ordenaban de oeste a este o de sur a norte: en calles en diagonal o con camellón salía «25 m, 15 m, 15 m, 20 m»). */
+    const ref = cs[i - 1] || cs[i], aLoLargo = a => (a.lng - ref.x) * KX * u[0] + (a.lat - ref.y) * KY * u[1];
+    as.sort((p, q) => aLoLargo(p) - aLoLargo(q));
     const dist = (a, c) => c ? Math.abs((a.lng - c.x) * KX * u[0] + (a.lat - c.y) * KY * u[1]) : Infinity;
     const lugar = a => { const dA = A ? dist(a, cs[i - 1]) : Infinity, dB = B ? dist(a, cs[i]) : Infinity, d = Math.min(dA, dB), calle = dA <= dB ? A : B;
       return d < 10 ? tx("panel.en_la_esquina_con", {calle}) : tx("panel.a_m_de_calle", {m:fmt.format(Math.round(d / 5) * 5), calle}); };
