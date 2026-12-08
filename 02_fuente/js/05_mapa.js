@@ -541,6 +541,38 @@ function capasArmar(){
         const tm = d.chica ? tc : chico ? 12 : t, ls = texto(d).split("\n"), [x, y] = vpE.project(d.pos);
         const w = Math.max(...ls.map(l => l.length)) * tm * .5 + 2, h = ls.length * tm * 1.05 + 2, c = [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
         if (cajas.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])) return false; cajas.push(c); return true; });
+    /* v32l (crítica del 8 dic, punto 3): en el celular, las seis alcaldías chicas del centro llevan su nombre completo afuera, a la izquierda
+       o a la derecha de la ciudad, con una línea fina que apunta a cada una (antes no tenían nombre: no caben dentro a 12 px). Se acomodan
+       en la pantalla, de arriba abajo en el orden de sus puntos, sin encimarse con los demás nombres. */
+    if (chico && aMano){
+      const W = mapEl.clientWidth || 360, H = mapEl.clientHeight || 700, tm = 12, paso = 19, mg = 8, choca = c => cajas.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]);
+      const fuera = [];
+      /* a la izquierda las dos del poniente; a la derecha las cuatro restantes (a la izquierda, Benito Juárez chocaba con Álvaro Obregón y Cuajimalpa) */
+      for (const [izq, cves] of [[true, ["002", "016"]], [false, ["015", "017", "006", "014"]]]){
+        const lado = cves.map(cve => { const [ax, ay] = vpE.project(CENTRO[cve]); return {t:ALC_LBL.find(d => d.cve === cve).t, ancla:CENTRO[cve], ax, ay}; }).sort((a, b) => a.ay - b.ay);
+        /* cada nombre a la altura de su punto; si dos quedan a menos de un renglón, se separan por igual hacia arriba y hacia abajo
+           (así las líneas no se cruzan ni pasan por el punto de la vecina) */
+        const ys = lado.map(d => d.ay);
+        for (let v = 0; v < 30; v++) for (let i = 1; i < ys.length; i++) if (ys[i] - ys[i - 1] < paso){ const m = (ys[i] + ys[i - 1]) / 2; ys[i - 1] = m - paso / 2; ys[i] = m + paso / 2; }
+        for (const [i, d] of lado.entries()){
+          const w = d.t.length * tm * .56 + 4, x0 = izq ? mg : W - mg - w, caja = y => [x0 - 2, y - tm * .75, x0 + w + 2, y + tm * .75];
+          let y = ys[i];
+          for (let k = 1; k < 12 && choca(caja(y)); k++) y = ys[i] + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 3;
+          if (y < 100 || y > H - 90 || choca(caja(y))) continue;
+          cajas.push(caja(y));
+          const borde = izq ? x0 + w + 3 : x0 - 3;
+          fuera.push({t:d.t, izq, pos:vpE.unproject([izq ? x0 : W - mg, y]), path:[vpE.unproject([borde, y]), d.ancla], ancla:d.ancla});
+        }
+      }
+      if (fuera.length){
+        const lin = {data:fuera, getPath:d => d.path, widthUnits:"pixels", capRounded:true};
+        N.push(new PathLayer({...lin, id:"alc-guia-blanco", getColor:cA(K.blanco, 230), getWidth:3}),
+          new PathLayer({...lin, id:"alc-guia", getColor:K.tinta, getWidth:1.2}),
+          new ScatterplotLayer({id:"alc-guia-punto", data:fuera, getPosition:d => d.ancla, getRadius:2.5, radiusUnits:"pixels", getFillColor:K.tinta, stroked:true, getLineColor:K.blanco, getLineWidth:1.5, lineWidthUnits:"pixels"}),
+          new TextLayer({id:"lbl-alc-fuera", data:fuera, getPosition:d => d.pos, getText:d => d.t, getSize:tm, getTextAnchor:d => d.izq ? "start" : "end", getAlignmentBaseline:"center",
+            fontFamily:"Cabin, sans-serif", fontWeight:700, characterSet:CHARS(), fontSettings:SDF, outlineWidth:HALO.nombre, outlineColor:cA(K.blanco, 240), getColor:K.tinta}));
+      }
+    }
     for (const claro of [true, false]){
       const tinta = claro ? K.tinta : K.blanco, halo = claro ? cA(K.blanco, 240) : cA(K.haloOsc, 240);
       const base = {getPosition:d => d.pos, fontFamily:"Cabin, sans-serif", fontWeight:700, characterSet:CHARS(), fontSettings:SDF, outlineWidth:HALO.nombre, outlineColor:halo, getColor:tinta, lineHeight:1.05};
