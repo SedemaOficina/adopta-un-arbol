@@ -55,9 +55,7 @@ function pintarTarjeta(a){
   if (a.pat) partes.push(el("a", {class:"btn-pat", href:urlPatrimonial(a), target:"_blank", rel:"noopener"}, el("img", {class:"btn-pat-sello", src:EMBLEMA, alt:""}), el("span", {}, el("b", {texto:tx("ficha.ver_su_ficha_de_arbol")}), el("small", {texto:tx("ficha.historia_medidas_y_decreto")})), linea("externa")));
   else if (a.esp) partes.push(el("p", {class:"sub", texto:a.esp + " (" + a.cien + ")"}));
   if (CERCA && CERCA.idc === a.idc) partes.push(el("p", {class:"cerca"}, linea("hoja"), CERCA.t));
-  const iVerlo = partes.length;
-  partes.push(sv ? el("div", {class:"verlo"}, sv) : el("a", {class:"btn secondary verlo-link", style:"margin-top:14px", href:urlStreetView(a), target:"_blank", rel:"noopener", texto:tx("ficha.es_este_verlo_en_street")}));
-  // Contador de guardianes: lo primero que se lee después de la foto. Cero también se dice, con círculos vacíos.
+  /* Contador de guardianes y botón guinda, antes de la foto de la calle. Cero también se dice, con círculos vacíos. */
   const otros = mio ? g - 1 : g, vis = Math.min(g, 6);
   partes.push(el("div", {class:"contador " + (mio ? "mio" : g ? "con" : "cero")},
     el("div", {class:"cifra"}, el("b", {texto:String(g)}), el("span", {texto:g === 1 ? tx("ficha.persona_guardiana") : tx("ficha.personas_guardianas")})),
@@ -72,6 +70,10 @@ function pintarTarjeta(a){
      en la ficha amplia, detrás de «Ver la foto de la calle y más»); abre la ficha amplia con las formas de compartir desplegadas. */
   if (esTel() && !fichaAmplia) partes.push(el("button", {type:"button", class:"btn-txt invitar-rapido", onclick:() => { fichaExtra = "inv"; fichaAmplia = true; pintarTarjeta(a);
     const b = card.querySelector('.ficha-link[data-k="inv"]'); if (b) b.focus(); }}, linea("compartir"), tx("ficha.invitar_a_alguien")));
+  /* v32k (crítica del 8 dic, punto 2): la foto de la calle y su aviso de Google van después del estado y del botón guinda (antes, justo
+     bajo el título: lo primero que se leía era el permiso de Google y no cuidar el árbol). */
+  const iVerlo = partes.length;
+  partes.push(sv ? el("div", {class:"verlo"}, sv) : el("a", {class:"btn secondary verlo-link", style:"margin-top:14px", href:urlStreetView(a), target:"_blank", rel:"noopener", texto:tx("ficha.es_este_verlo_en_street")}));
   partes.push(el("div", {class:"ficha-links"},
     extra("inv", tx("ficha.invitar_a_alguien_a_cuidarlo"), icoInv), fichaExtra === "inv" ? el("div", {class:"desplegado"}, compartir(a, est), est) : null,
     extra("abc", tx("ficha.como_cuidarlo"), icoAbc), fichaExtra === "abc" ? el("div", {class:"desplegado"}, abcBloque(true)) : null));
