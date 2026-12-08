@@ -629,6 +629,11 @@ function capasArmar(){
   /* v32j (crítica del 8 dic, punto 1): la calle elegida encima de los puntos de los árboles (antes quedaba debajo y, de lejos, desaparecía);
      los arbolitos de cerca (IconLayer, más abajo) siguen encima de ella. */
   if (tc.length) L.push(...trazoConFunda("calle-sel", tc.map(d => d.path), K.dorado, 4));
+  /* v32o (crítica del 8 dic, punto 6): los árboles que cuida la persona llevan un aro guinda grueso sobre blanco, desde que se ven las
+     colonias (antes su árbol era un arbolito con «1» como miles). Va debajo de los arbolitos y de su número guinda. Solo de las alcaldías ya cargadas: en el navegador no se guarda su lugar. */
+  if (z >= Z_COL && PROPIOS.size){ const mios = misArbolesEnMapa();
+    if (mios.length){ const r = conIcono ? icoPx * .72 : z >= Z_ARB ? 10 : 7, aro = {data:mios, getPosition:a => [a.lng, a.lat], getRadius:r, radiusUnits:"pixels", filled:false, stroked:true, lineWidthUnits:"pixels", updateTriggers:{getRadius:r}};
+      L.push(new ScatterplotLayer({...aro, id:"mios-blanco", getLineColor:K.blanco, getLineWidth:7}), new ScatterplotLayer({...aro, id:"mios", getLineColor:K.guinda, getLineWidth:3.5})); } }
   L.push(new ScatterplotLayer({id:"patrimoniales", data:PAT, visible:z >= Z_ARB && !conIcono, pickable:true, getPosition:p => [p.lng, p.lat], getFillColor:p => est(patA(p)).f, getLineColor:p => est(patA(p)).s, getLineWidth:p => est(patA(p)).w, lineWidthUnits:"pixels", stroked:true, getRadius:6, radiusUnits:"meters", radiusMinPixels:5, radiusMaxPixels:12,
     updateTriggers:{getFillColor:verG, getLineColor:verG, getLineWidth:verG}}));
   if (ATLAS.tex){
@@ -709,7 +714,7 @@ const SIN_MOUSE = matchMedia("(hover: none)");
 const TIP = {font:"12px Roboto,sans-serif", background:"#fff", color:css("--ink"), border:"1px solid " + css("--tip-borde"), borderRadius:"6px", padding:"6px 8px", whiteSpace:"pre"};
 let LEY_ABIERTA = false;
 let LEY_K = "";
-function leyenda(){ const z = vista.zoom || 10, k = [z < Z_ARB, z >= Z_ICO, LEY_ABIERTA].join("|");
+function leyenda(){ const z = vista.zoom || 10, k = [z < Z_ARB, z >= Z_ICO, LEY_ABIERTA, PROPIOS.size > 0].join("|");
   if (k === LEY_K) return; LEY_K = k;   /* v28j: antes se rehacía en cada repintado del mapa */
   const conFoco = !!(document.activeElement && document.activeElement.classList.contains("lg-btn"));   /* v28k: al rehacerse no se pierde el foco */
   leyendaContenido(); const lg = $("legend");
@@ -729,7 +734,8 @@ function leyendaContenido(){
   const ico = z >= Z_ICO;
   lg.replaceChildren(fila(ico ? arbolitoSVG(false) : el("i", {class:"mk mk-arbol-sin"}), tx("general.espera_quien_lo_cuide")),
     fila(ico ? arbolitoSVG(false, 3) : el("i", {class:"mk mk-arbol-con"}), tx("mapa.ya_lo_cuidan")),
-    fila(ico ? arbolitoSVG(true) : [el("i", {class:"mk mk-pat-sin"}), el("i", {class:"mk mk-pat-con"})], tx("mapa.patrimonial")));
+    fila(ico ? arbolitoSVG(true) : [el("i", {class:"mk mk-pat-sin"}), el("i", {class:"mk mk-pat-con"})], tx("mapa.patrimonial")),
+    ...(PROPIOS.size ? [fila(el("i", {class:"mk mk-mio"}), tx("panel.tu_lo_cuidas"))] : []));   /* v32o: el aro de los árboles propios */
 }
 let T_CAPAS = 0;
 /* v32i (auditoría del 20 oct, B4-05): un cambio de vista sin animación (con «reducir movimiento») no pasa por onViewStateChange (deck.gl solo lo
@@ -921,6 +927,17 @@ if (HAY_MAPA){
   addEventListener("blur", () => soltar()); document.addEventListener("visibilitychange", () => { if (document.hidden) soltar(); });
 }
 const pintarMapa = () => { escala(); pintarCapas(); };
+/* v32o: los árboles propios que ya están en la página (alcaldías cargadas); se rehace solo si cambian la lista o las alcaldías cargadas */
+const MIOS_MAPA = {k:"", d:[]};
+function misArbolesEnMapa(){
+  const k = [...PROPIOS].join() + "|" + ARB_ALC.size;
+  if (k === MIOS_MAPA.k) return MIOS_MAPA.d;
+  const d = [];
+  for (const idc of PROPIOS){
+    const p = PAT.find(x => x.id === idc || x.inv === idc); if (p){ d.push({lng:p.lng, lat:p.lat}); continue; }
+    for (const arr of ARB_ALC.values()){ const t = arr.find(x => x.idc === idc); if (t){ d.push(t); break; } } }
+  MIOS_MAPA.k = k; MIOS_MAPA.d = d; return d;
+}
 let arbResalta = null;
 function resaltarArb(a){ if ((a && a.idc) === (arbResalta && arbResalta.idc)) return; arbResalta = a; pintarCapas(); }   /* v32m: renglón de la lista con puntero o foco */
 
