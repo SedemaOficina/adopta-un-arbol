@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"32m", FECHA_VERSION:"8 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"32n", FECHA_VERSION:"8 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -442,8 +442,9 @@ const K = {patLuz:hex(css("--pat-luz")), guinda:hex(css("--guinda")), dorado:hex
   calle:hex(css("--map-calle")), col:hex(css("--map-col")), alc:hex(css("--map-alc")), foco:hex(css("--focus")), loc:hex(css("--loc")),
   /* v30 (auditoría): los colores que estaban escritos a mano en las capas, como tokens (mismos valores) */
   tinta:hex(css("--mapa-tinta")), haloOsc:hex(css("--mapa-halo-oscuro")), limCol:hex(css("--mapa-limite-colonia")), limAlc:hex(css("--mapa-limite-alcaldia")), haloGris:hex(css("--mapa-halo-gris")),
-  calleNom:hex(css("--mapa-calle-nombre")), haloCalle:hex(css("--mapa-halo-calle")), ink:hex(css("--ink")), ambar:hex(css("--tinta-ambar"))};
-const cA = (c, a) => [c[0], c[1], c[2], a];   /* el mismo color con otra opacidad */
+  calleNom:hex(css("--mapa-calle-nombre")), haloCalle:hex(css("--mapa-halo-calle")), ink:hex(css("--ink")), ambar:hex(css("--tinta-ambar")), suelo:hex(css("--map-ground"))};
+const cA = (c, a) => [c[0], c[1], c[2], a];
+const VELO = {i:null, d:null};   /* v32n: polígono «todo menos la colonia elegida» (se rehace solo al cambiar de colonia) */   /* el mismo color con otra opacidad */
 const CITY = [-99.365, 19.048, -98.940, 19.593];
 const mapEl = $("map");
 function encuadre(b, pad){
@@ -892,8 +893,7 @@ function capasArmar(){
   /* v32f (auditoría del 20 oct, A6-09): el contorno de la colonia elegida lleva funda doble, tinta por fuera y blanco por dentro, con el
      guinda en medio. Sobre el verdor 4 el guinda daba 1.5:1 y la funda blanca semitransparente 2.4:1; ahora siempre hay una franja de 3:1
      o más contra lo de atrás (tinta sobre los verdes claros, blanco sobre los oscuros) y el guinda resalta sobre el blanco (7.7:1). */
-  if (selCol !== null){ const a = z < 16 ? 255 : z < 17 ? 120 : 0;
-    if (a) L.push(...trazoConFunda("col-sel", COL_GEO.get(selCol) || [], K.guinda, 2.5, a)); }
+  /* v32n: el contorno de la colonia elegida se dibuja más abajo, encima del velo de lo que queda fuera (crítica del 8 dic, punto 5) */
   const conCifra = (t, n) => t + "\n" + nArb(n || 0);
   // Una etiqueta solo aparece si su pieza mide en pantalla lo suficiente a este zoom; además no se enciman (filtro de colisión).
   const mpp = 156543.03 * Math.cos(19.4 * Math.PI / 180) / Math.pow(2, z), cabe = (d, px) => d.w / mpp > px && d.h / mpp > px * .5;
@@ -1055,6 +1055,16 @@ function capasArmar(){
       background:true, getBackgroundColor:K.guinda, backgroundPadding:[4, 1, 4, 1], backgroundBorderRadius:8, getBorderColor:[255,255,255,255], getBorderWidth:1.5,
       updateTriggers:{getText:verG, getPixelOffset:icoPx}}));
   }
+  /* v32n (crítica del 8 dic, punto 5): de cerca (desde 14.25, cuando ya no está el verdor y se ven los árboles), lo que queda fuera de la
+     colonia elegida va bajo un velo del color del suelo: sus árboles se ven más tenues y la colonia de la persona resalta (antes los árboles
+     de la colonia vecina se veían idénticos y eran lo más denso de la vista). El velo no se puede tocar: los árboles de debajo sí. */
+  if (selCol !== null && z >= 14){
+    if (VELO.i !== selCol){ const m = 1; VELO.i = selCol;
+      VELO.d = [{p:[[[CITY[0] - m, CITY[1] - m], [CITY[2] + m, CITY[1] - m], [CITY[2] + m, CITY[3] + m], [CITY[0] - m, CITY[3] + m]], ...(COL_GEO.get(selCol) || [])]}]; }
+    L.push(new PolygonLayer({id:"velo-col", data:VELO.d, getPolygon:d => d.p, getFillColor:cA(K.suelo, 165), stroked:false, filled:true, pickable:false}));
+  }
+  if (selCol !== null){ const a = z < 16 ? 255 : z < 17 ? 120 : 0;
+    if (a) L.push(...trazoConFunda("col-sel", COL_GEO.get(selCol) || [], K.guinda, 2.5, a)); }
   L.push(...N);   /* A6-02: nombres encima de los árboles y de las insignias */
   // Nombres de calle ENCIMA de los árboles, de TODAS las colonias a la vista, sobre el eje y repetidos a lo largo de la calle (como Nueva York).
   // Con una calle elegida, las demás se atenúan y la elegida lleva etiqueta propia.
@@ -1237,6 +1247,7 @@ const OPACIDAD = [
   [/^alc-fill$/, z => 1],   /* v32e (A6-01): opaca hasta que las colonias la tapan del todo (11.8); antes se iba de 11.2 a 11.8 y asomaba el suelo */
   /* v31g: el verdor termina de irse antes de que lleguen el fondo, los parques y las áreas protegidas (antes se encimaban de 14 a 14.5
      y los parques en verde claro parecían colonias de la clase 1) */
+  [/^velo-col$/, z => tramo(z, [[14, 0], [14.5, 1]])],   /* v32n: entra con los árboles, mientras se va el verdor */
   [/^col-fill$/, z => tramo(z, [[11.2, 0], [11.8, 1], [13.8, 1], [14.25, 0]])],
   [/^fondo-(mz-|verde$|agua$|protegida$)/, z => tramo(z, [[14.25, 0], [14.5, 1]])],
   [/^colonias-funda$/, z => tramo(z, [[14.5, 150], [16, 110], [17, 50], [17.3, 0]]) / 255],

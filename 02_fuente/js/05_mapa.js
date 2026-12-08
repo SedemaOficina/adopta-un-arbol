@@ -35,8 +35,9 @@ const K = {patLuz:hex(css("--pat-luz")), guinda:hex(css("--guinda")), dorado:hex
   calle:hex(css("--map-calle")), col:hex(css("--map-col")), alc:hex(css("--map-alc")), foco:hex(css("--focus")), loc:hex(css("--loc")),
   /* v30 (auditoría): los colores que estaban escritos a mano en las capas, como tokens (mismos valores) */
   tinta:hex(css("--mapa-tinta")), haloOsc:hex(css("--mapa-halo-oscuro")), limCol:hex(css("--mapa-limite-colonia")), limAlc:hex(css("--mapa-limite-alcaldia")), haloGris:hex(css("--mapa-halo-gris")),
-  calleNom:hex(css("--mapa-calle-nombre")), haloCalle:hex(css("--mapa-halo-calle")), ink:hex(css("--ink")), ambar:hex(css("--tinta-ambar"))};
-const cA = (c, a) => [c[0], c[1], c[2], a];   /* el mismo color con otra opacidad */
+  calleNom:hex(css("--mapa-calle-nombre")), haloCalle:hex(css("--mapa-halo-calle")), ink:hex(css("--ink")), ambar:hex(css("--tinta-ambar")), suelo:hex(css("--map-ground"))};
+const cA = (c, a) => [c[0], c[1], c[2], a];
+const VELO = {i:null, d:null};   /* v32n: polígono «todo menos la colonia elegida» (se rehace solo al cambiar de colonia) */   /* el mismo color con otra opacidad */
 const CITY = [-99.365, 19.048, -98.940, 19.593];
 const mapEl = $("map");
 function encuadre(b, pad){
@@ -485,8 +486,7 @@ function capasArmar(){
   /* v32f (auditoría del 20 oct, A6-09): el contorno de la colonia elegida lleva funda doble, tinta por fuera y blanco por dentro, con el
      guinda en medio. Sobre el verdor 4 el guinda daba 1.5:1 y la funda blanca semitransparente 2.4:1; ahora siempre hay una franja de 3:1
      o más contra lo de atrás (tinta sobre los verdes claros, blanco sobre los oscuros) y el guinda resalta sobre el blanco (7.7:1). */
-  if (selCol !== null){ const a = z < 16 ? 255 : z < 17 ? 120 : 0;
-    if (a) L.push(...trazoConFunda("col-sel", COL_GEO.get(selCol) || [], K.guinda, 2.5, a)); }
+  /* v32n: el contorno de la colonia elegida se dibuja más abajo, encima del velo de lo que queda fuera (crítica del 8 dic, punto 5) */
   const conCifra = (t, n) => t + "\n" + nArb(n || 0);
   // Una etiqueta solo aparece si su pieza mide en pantalla lo suficiente a este zoom; además no se enciman (filtro de colisión).
   const mpp = 156543.03 * Math.cos(19.4 * Math.PI / 180) / Math.pow(2, z), cabe = (d, px) => d.w / mpp > px && d.h / mpp > px * .5;
@@ -648,6 +648,16 @@ function capasArmar(){
       background:true, getBackgroundColor:K.guinda, backgroundPadding:[4, 1, 4, 1], backgroundBorderRadius:8, getBorderColor:[255,255,255,255], getBorderWidth:1.5,
       updateTriggers:{getText:verG, getPixelOffset:icoPx}}));
   }
+  /* v32n (crítica del 8 dic, punto 5): de cerca (desde 14.25, cuando ya no está el verdor y se ven los árboles), lo que queda fuera de la
+     colonia elegida va bajo un velo del color del suelo: sus árboles se ven más tenues y la colonia de la persona resalta (antes los árboles
+     de la colonia vecina se veían idénticos y eran lo más denso de la vista). El velo no se puede tocar: los árboles de debajo sí. */
+  if (selCol !== null && z >= 14){
+    if (VELO.i !== selCol){ const m = 1; VELO.i = selCol;
+      VELO.d = [{p:[[[CITY[0] - m, CITY[1] - m], [CITY[2] + m, CITY[1] - m], [CITY[2] + m, CITY[3] + m], [CITY[0] - m, CITY[3] + m]], ...(COL_GEO.get(selCol) || [])]}]; }
+    L.push(new PolygonLayer({id:"velo-col", data:VELO.d, getPolygon:d => d.p, getFillColor:cA(K.suelo, 165), stroked:false, filled:true, pickable:false}));
+  }
+  if (selCol !== null){ const a = z < 16 ? 255 : z < 17 ? 120 : 0;
+    if (a) L.push(...trazoConFunda("col-sel", COL_GEO.get(selCol) || [], K.guinda, 2.5, a)); }
   L.push(...N);   /* A6-02: nombres encima de los árboles y de las insignias */
   // Nombres de calle ENCIMA de los árboles, de TODAS las colonias a la vista, sobre el eje y repetidos a lo largo de la calle (como Nueva York).
   // Con una calle elegida, las demás se atenúan y la elegida lleva etiqueta propia.
@@ -830,6 +840,7 @@ const OPACIDAD = [
   [/^alc-fill$/, z => 1],   /* v32e (A6-01): opaca hasta que las colonias la tapan del todo (11.8); antes se iba de 11.2 a 11.8 y asomaba el suelo */
   /* v31g: el verdor termina de irse antes de que lleguen el fondo, los parques y las áreas protegidas (antes se encimaban de 14 a 14.5
      y los parques en verde claro parecían colonias de la clase 1) */
+  [/^velo-col$/, z => tramo(z, [[14, 0], [14.5, 1]])],   /* v32n: entra con los árboles, mientras se va el verdor */
   [/^col-fill$/, z => tramo(z, [[11.2, 0], [11.8, 1], [13.8, 1], [14.25, 0]])],
   [/^fondo-(mz-|verde$|agua$|protegida$)/, z => tramo(z, [[14.25, 0], [14.5, 1]])],
   [/^colonias-funda$/, z => tramo(z, [[14.5, 150], [16, 110], [17, 50], [17.3, 0]]) / 255],
