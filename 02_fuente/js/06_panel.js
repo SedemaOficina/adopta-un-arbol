@@ -14,6 +14,7 @@ function mapsum(){
 }
 function migas(){
   const n = $("crumb");
+  n.parentElement.classList.toggle("plegada", selAlc !== null);   /* v32p (crítica del 8 dic, punto 8): en el celular la entrada se pliega a un renglón */
   if (selAlc === null){ n.hidden = true; return; }
   n.hidden = false;
   const sep = () => el("span", {"aria-hidden":"true", texto:"›"});

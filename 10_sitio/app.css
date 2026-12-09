@@ -678,6 +678,17 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
 .query > .btn{width:100%}
 .query .btn .ico-svg{width:20px;height:20px}
 .entrada-n{margin:-4px 0 4px}
+/* v32p (crítica del 8 dic, punto 8): en el celular, con un lugar elegido, la entrada se pliega a un renglón: «Usar mi ubicación» como botón
+   redondo (su texto sigue ahí, en tamaño 0, para los lectores de pantalla) y el buscador al lado; sin el título ni la nota. Antes ocupaba ~300 px. */
+@media (max-width:860px){
+  .query.plegada{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:8px;padding-top:10px}
+  .query.plegada .entrada-t,.query.plegada .entrada-n{display:none}
+  .query.plegada .etq{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+  .query.plegada > .btn{width:48px;height:48px;padding:0;gap:0;font-size:0}
+  .query.plegada > .btn .girando{margin-right:0}
+  .query.plegada .crumb{grid-column:1 / -1}
+  .query.plegada .combo-list{left:-56px}   /* los resultados, a todo el ancho (también debajo del botón redondo) */
+}
 .mis-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;font:600 15px Cabin,sans-serif;color:var(--hoja)}
 .mis-btn[hidden]{display:none}
 .mis-btn b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--guinda);color:#FFFFFF;font:700 12px/22px Cabin,sans-serif;text-align:center}
