@@ -563,7 +563,9 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .card :focus-visible{outline-color:#FFFFFF}
 .combo input:focus,.campo input:focus,.campo textarea:focus,.filtro:focus{outline:3px solid transparent;box-shadow:0 0 0 2px #FFFFFF,0 0 0 5px var(--hoja)}
-.filtro-calle{min-height:48px;box-shadow:inset 0 0 0 1.5px var(--hoja);font-size:16px}
+/* v32q (crítica del 8 dic, punto 9): la caja de la colonia se ve como filtro de la lista de calles (rectangular, blanca, borde fino y pegada
+   a la lista) y no como un segundo buscador (antes, píldora verde como el buscador general). Borde --ink-3: 5.6:1 sobre blanco. */
+.filtro-calle{min-height:44px;border:1px solid var(--ink-3);border-radius:6px;background:var(--panel);padding:8px 12px;font:400 16px Roboto,sans-serif;color:var(--ink);margin-bottom:-4px}
 .mk-ico b{position:absolute;right:-8px;top:-5px;box-sizing:border-box;text-align:center;box-shadow:0 0 0 1.5px #fff;font-size:12px;line-height:16px;height:16px;min-width:16px}
 /* solo-prueba: banner de prueba, un solo renglón */
 .banner-prueba{padding:6px 16px;font-size:13px}
