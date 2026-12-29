@@ -20,7 +20,7 @@
   /* videos de cuidado (los demás usan verdor, calor y arbol-tronco) */
   --video-riego:#3B7BA8;--video-residuos:#8A6B45;
   /* texto y apoyo */
-  --tinta-suave:#34443B;--error:#B3261E;--error-bg:#FDF3F2;--error-txt:#8C1D18;--mapa-tinta:#183424;--mapa-halo-oscuro:#143021;--mapa-limite-colonia:#183022;--mapa-limite-alcaldia:#263E30;--mapa-halo-gris:#ECE8E1;--mapa-calle-nombre:#545658;--mapa-halo-calle:#FAFAFA;--mapa-sin-dato:#9A9A96;--guinda-velo:#FBEFF3;--ambar-velo:#FFF6E5;--video-sombra:rgba(0,0,0,.35);--tinta-ambar:#6B4E1E;--resaltado:#FCE7A8;--tip-borde:#E2DDD5;--gris-borde:#B5BCB7;--arbol-tronco:#2E6B42;
+  --tinta-suave:#34443B;--error:#B3261E;--error-bg:#FDF3F2;--error-txt:#8C1D18;--mapa-tinta:#183424;--mapa-halo-oscuro:#143021;--mapa-limite-colonia:#183022;--mapa-limite-alcaldia:#263E30;--mapa-halo-gris:#ECE8E1;--mapa-calle-nombre:#545658;--mapa-halo-calle:#FAFAFA;--mapa-sin-dato:#9A9A96;--guinda-velo:#FBEFF3;--video-sombra:rgba(0,0,0,.35);--tinta-ambar:#6B4E1E;--resaltado:#FCE7A8;--tip-borde:#E2DDD5;--gris-borde:#B5BCB7;--arbol-tronco:#2E6B42;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -149,8 +149,6 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 .abc-cols p{margin:6px 0 0}
 .abc-nohacer{background:var(--pat-niebla)}
 .abc-nohacer > b{color:var(--guinda);font-family:Cabin,sans-serif}
-.abc-avisa{background:var(--pat-crema)}
-.abc-avisa > b{color:var(--tinta-ambar);font-family:Cabin,sans-serif}
 .comp-lista{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
 .comp-lista li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start;font-size:13px;line-height:1.45;color:var(--tinta-suave)}
 .comp-lista li i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--hoja);display:grid;place-items:center;font:700 13px/1 Cabin,sans-serif;font-style:normal}
@@ -352,7 +350,8 @@ body.con-ficha .acciones-col .btn:hover{background:var(--menta-2);border-color:v
 .sv-pedir .ico{display:flex;width:20px;height:20px}
 /* v30j: aviso de Google bajo la franja de la foto y aviso de privacidad */
 .sv-aviso{margin:8px 2px 0;font-size:13px;line-height:1.4}
-.sv-aviso .btn-txt,.fuente-priv .btn-txt,#mc-cuidar .nota-simbolico .btn-txt{min-height:0;font-size:inherit;display:inline;padding:0}
+/* v32r (B1-05): en su propio renglón y de 44 px de alto, con la misma letra (antes, dentro del párrafo, medía 17 a 19 px) */
+.sv-aviso .btn-txt,.fuente-priv .btn-txt,#mc-cuidar .nota-simbolico .btn-txt{display:flex;min-height:44px;font-size:inherit}
 .card .sv-aviso .btn-txt{color:var(--ficha-enlace)}
 .card.es-pat .sv-aviso .btn-txt{color:var(--pat-luz)}
 .fuente-priv{margin:8px 0 0;font-size:12px}
@@ -735,7 +734,7 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
 .resumen-errores[hidden]{display:none}
 .resumen-errores-titulo{display:block;margin-bottom:6px;font:600 15px Cabin,sans-serif;color:var(--error)}
 .resumen-errores-lista{margin:0 0 0 18px;padding:0;font-size:15px;line-height:1.45;list-style:disc}
-.resumen-errores-enlace{font-weight:500;color:var(--error)}
+.resumen-errores-enlace{display:flex;align-items:center;min-height:44px;font-weight:500;color:var(--error)}   /* v32r (B1-05): 44 px también con el mensaje en un renglón */
 .resumen-errores:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #mc-cuidar .campo textarea{resize:none;overflow:hidden}
 @media (max-width:860px){
@@ -838,8 +837,6 @@ html,body{height:var(--alto, 100%)}
 .vid-acolchado{background:linear-gradient(135deg,var(--dorado),var(--verde-musgo-claro))}
 .vid-lastimes{background:linear-gradient(135deg,var(--guinda),var(--ink-2))}
 .vid-conoce{background:linear-gradient(135deg,var(--arbol),var(--hoja))}
-.vid-riesgo{background:linear-gradient(135deg,var(--calor-caliente),var(--calor-igual-ink))}
-.vid-letrero{background:linear-gradient(135deg,var(--ink-3),var(--ink))}
 .videos .btn-txt{margin-top:8px;min-height:44px}
 /* dentro de las fichas oscuras */
 .card .abc .abc-largo b{color:#FFFFFF}
@@ -960,4 +957,13 @@ body.sin-mapa .toolbar,body.sin-mapa .legend,body.sin-mapa .escala,body.sin-mapa
   .card,.card.amplia{left:auto;top:var(--encabezado-fin, 56px);width:min(400px, 52%);max-height:none;border-radius:12px 0 0 0}
   body.con-ficha .toolbar{right:calc(min(400px, 52%) + 10px)}
   body.con-ficha .btn-info{right:calc(min(400px, 52%) + 10px)}
+}
+/* v32r (B1-04): con «Mis árboles» en la barra, a 360 y 320 px «Cómo funciona» quedaba cortado: menos espacio y logotipo un poco más chico,
+   sin quitar ninguno de los dos nombres institucionales */
+@media (max-width:380px){
+  .barra{gap:8px}
+  .barra .logo-inst{--h:28px}
+}
+@media (max-width:340px){
+  .barra .logo-inst{--h:24px}
 }

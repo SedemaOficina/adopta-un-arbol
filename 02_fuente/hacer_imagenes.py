@@ -25,7 +25,7 @@ def iconos(b):
         print(f'icono-{lado}.png', (ICONOS / f'icono-{lado}.png').stat().st_size, 'bytes')
 
 def tarjeta(b, tmp):
-    subprocess.run([sys.executable, '-X', 'utf8', str(FUENTE / 'armar.py'), '--produccion', '--destino', str(tmp)], check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([sys.executable, '-X', 'utf8', str(FUENTE / 'armar.py'), '--produccion', '--ensayo', '--destino', str(tmp)], check=True, stdout=subprocess.DEVNULL)
     base, srv = servidor(tmp)
     # 1. Recorte del mapa: el árbol de ejemplo de Avenida Horacio, sin su ficha y un paso más lejos, sin botones ni avisos encima
     ctx = b.new_context(viewport={'width': 1280, 'height': 800}); pg = ctx.new_page()

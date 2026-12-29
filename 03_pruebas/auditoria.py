@@ -127,7 +127,7 @@ with sync_playwright() as p:
             return [!c.hidden, document.querySelector('.guia-bt').getAttribute('aria-expanded'), c.querySelectorAll('.abc-largo .vid-incr').length,
                     c.querySelectorAll('.vid.pronto a, a.vid.pronto').length, c.querySelectorAll('.vid.pronto').length]; })()""")
         formatos = [f.split('\n')[0].strip() for f in formatos]   # v32d: debajo de cada formato va su peso
-        ok(r == [2, 1, True, True, True] and sin_textos and formatos == ['Imagen', 'PDF'] and g[:2] == [True, 'true'] and g[2] == 5 and g[3] == 0 and g[4] == 7,
+        ok(r == [2, 1, True, True, True] and sin_textos and formatos == ['Imagen', 'PDF'] and g[:2] == [True, 'true'] and g[2] == 4 and g[3] == 0 and g[4] == 5,
            f'{vista}: previas, un «Descargar», formato oculto, aviso de secas, guía cerrada {r}; sin textos quitados ({sin_textos}); formatos {formatos}; guía abierta y videos {g}')
         ctx.close()
 

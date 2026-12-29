@@ -4,7 +4,8 @@ huella de su contenido (v31d), y la prueba en Chromium con compresión y con los
 de seguridad propuestos para el SIA (04_sia/encabezados.conf), igual que los serviría su servidor.
 Uso: python produccion.py [--paquete]
   --paquete  además, 04_sia/paquetes/adopta-un-arbol-v<versión>.zip y su huella SHA-256 (.sha256), listos para entregar al SIA.
-Recordatorio (decisión de Liber, 11 oct 2026): se publica en producción solo con el servicio de conteo del SIA listo (pendiente 7)."""
+Se publica en producción solo con el servicio de conteo del SIA listo (pendiente 7; decisiones de Liber del 11 oct y del 29 dic 2026): sin él,
+armar.py se niega. Esta prueba lo arma con --ensayo; con --paquete nunca se usa --ensayo, así que sin conteo no hay paquete."""
 import hashlib, json, os, re, subprocess, sys, tempfile, time, zipfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -17,6 +18,8 @@ VERSION = re.search(r"VERSION, FECHA_VERSION = '([^']+)'", (RAIZ / '02_fuente' /
 URL_SIA = re.search(r'produccion:\s*\{URL_SITIO:\s*"([^"]+)"', (RAIZ / '02_fuente' / 'js' / '00_config.js').read_text(encoding='utf-8')).group(1)
 LISTO = "document.getElementById('loader').hidden && document.documentElement.dataset.calles === 'listas'"
 ok, fin = revisiones()
+PAQUETE = '--paquete' in sys.argv
+if PAQUETE and '--ensayo' in sys.argv: sys.exit('--paquete no acepta --ensayo: sin el servicio de conteo no hay paquete para el SIA.')
 
 def existe_exacto(base, rel):
     """En Linux importan las mayúsculas y en Windows no: revisa cada parte de la ruta con su nombre exacto."""
@@ -35,7 +38,7 @@ def esperar(pg, expr, seg=120):   # sin wait_for_function: usa eval, que la pol�
 
 with tempfile.TemporaryDirectory() as tmp:
     sitio = Path(tmp) / f'adopta-un-arbol-v{VERSION}'   # mismo nombre que su carpeta en el servidor
-    r = subprocess.run([sys.executable, '-X', 'utf8', str(RAIZ / '02_fuente' / 'armar.py'), '--produccion', '--destino', str(sitio)],
+    r = subprocess.run([sys.executable, '-X', 'utf8', str(RAIZ / '02_fuente' / 'armar.py'), '--produccion', *([] if PAQUETE else ['--ensayo']), '--destino', str(sitio)],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-500:], flush=True)
     if r.returncode: sys.exit('armar.py --produccion falló:\n' + r.stderr[-1500:])
@@ -124,7 +127,7 @@ with tempfile.TemporaryDirectory() as tmp:
         b.close()
     srv.shutdown()
 
-    if '--paquete' in sys.argv:
+    if PAQUETE:
         dest = RAIZ / '04_sia' / 'paquetes'; dest.mkdir(parents=True, exist_ok=True)
         zp = dest / f'{sitio.name}.zip'; i = 2
         while zp.exists(): zp = dest / f'{sitio.name}_{i}.zip'; i += 1   # nunca se reemplaza un paquete anterior
