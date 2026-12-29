@@ -12,11 +12,11 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"32q", FECHA_VERSION:"29 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"32s", FECHA_VERSION:"29 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
-    CORTE_INVENTARIO: "octubre de 2026"
+    CORTE_INVENTARIO: "diciembre de 2026"
   };
 })();
 (async function(){
@@ -148,7 +148,7 @@ function coloniaEn(pt){ for (const c of COLS) for (const p of c.paths) if (dentr
 function alcaldiaEn(pt){ for (const a of ALC) for (const p of a.polys) if (dentro(pt, p)) return a.cve; return null; }
 
 /* ================= inventario de arbolado (real) ================= */
-/* Avance de la capa arbolado_cdmx_sep. Un archivo por alcaldía (datos/arboles_<cve>.txt) que se descarga solo al abrirla.
+/* Capa arbolado_cdmx (corte de diciembre de 2026; claves de cinco dígitos). Un archivo por alcaldía (datos/arboles_<cve>.txt) que se descarga solo al abrirla.
    Por árbol: colonia, posición, UGA y consecutivo (= número del árbol), calle (frente INEGI más cercano) y la toma de Street View. */
 const INV = P.inv, ABR2MUN = {"AZC":"002","COY":"003","CUJ":"004","GAM":"005","IZC":"006","IZP":"007","MAC":"008","MLP":"009","AOB":"010","TLH":"011","TLP":"012","XOC":"013","BJU":"014","CUH":"015","MIH":"016","VCA":"017"};
 const ARB_ALC = new Map(), CARGANDO = new Map(), FALLO_ALC = new Set();   // FALLO_ALC: alcaldías cuyos árboles no se pudieron descargar (sin internet)
@@ -166,7 +166,7 @@ async function leerArboles(t, cve){
   const n = v(), out = new Array(n), pausa = ratos(); let c = 0, x = 0, y = 0;
   for (let i = 0; i < n; i++){ if ((i & 1023) === 0) await pausa();
     c += v(); x += v(); y += v(); const u = v(), s = v(), calle = v(), cx = v(), cy = v(), h = v(), pt = v(), f = v();
-    out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(4, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? nombres[calle] : null,
+    out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(5, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? nombres[calle] : null,
       cam:[(x + cx) / 1e6, (y + cy) / 1e6], rumbo:h, incl:pt, fecha:INV.fechas[f], pat:null};
   }
   return out;
@@ -263,8 +263,8 @@ const patA = p => ({idc:p.inv || p.id, pat:p});   // el patrimonial se cuenta co
    producción (armar.py --produccion lo quita y revisa que no quede ningún nombre suyo); ahí simuladas() siempre da 0. */
 let simuladas = () => 0;
 /* solo-prueba: casos fijos y ~20 % de árboles con guardianes (siempre los mismos, por su número) */
-const SIM_CASOS = {"MIH-029-1493":5, "MIH-029-1491":0, "MIH-029-1492":2, "MIH-047-1179":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
-const SIM_MIOS = ["MIH-029-1492"];
+const SIM_CASOS = {"MIH-029-01545":5, "MIH-029-01535":0, "MIH-029-01536":2, "MIH-047-01509":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
+const SIM_MIOS = ["MIH-029-01536"];
 /* v32d (auditoría del 20 oct, C1-05; decisión 6 de Liber, 26 nov): la dirección de la prueba con personas (…/?sesion) conserva las personas
    guardianas simuladas, pero no mete el árbol de ejemplo «que tú ya cuidas» en «Mis árboles» ni muestra «Para probar» */
 const SESION = new URLSearchParams(location.search).has("sesion");
@@ -1371,8 +1371,8 @@ function migas(){
 /* solo-prueba: casos para probar, en el control «Para probar» del mapa o, sin mapa, al final del panel de inicio */
 function casosPrueba(alElegir){
   const listo = () => { if (alElegir) alElegir(); };
-  return [[["MIH-029-1493", tx("panel.arbol_que_cuidan_5_personas"), tx("panel.polanco_avenida_horacio")], ["MIH-029-1491", tx("panel.arbol_que_espera_quien_lo"), tx("panel.polanco_avenida_horacio")],
-     ["MIH-029-1492", tx("panel.arbol_que_tu_ya_cuidas"), tx("panel.abre_tu_reconocimiento_y_descarga")], ["25-MIH-TAX-19405GIMNO-0001", tx("panel.arbol_patrimonial_que_cuidan_4"), tx("panel.miguel_hidalgo")],
+  return [[["MIH-029-01545", tx("panel.arbol_que_cuidan_5_personas"), tx("panel.polanco_avenida_horacio")], ["MIH-029-01535", tx("panel.arbol_que_espera_quien_lo"), tx("panel.polanco_avenida_horacio")],
+     ["MIH-029-01536", tx("panel.arbol_que_tu_ya_cuidas"), tx("panel.abre_tu_reconocimiento_y_descarga")], ["25-MIH-TAX-19405GIMNO-0001", tx("panel.arbol_patrimonial_que_cuidan_4"), tx("panel.miguel_hidalgo")],
      ["25-CUH-TAX-19405GIMNO-0002", tx("panel.arbol_patrimonial_que_espera_quien"), tx("panel.jardin_san_fernando_cuauhtemoc")]].map(([idc, t, d]) =>
       el("button", {type:"button", class:"fila-btn", onclick:() => { listo(); const t0 = TURNO; buscarIdc(idc).then(a => { if (t0 !== TURNO) return; if (a) elegirArbol(a, {volar:true}); else if (a === null) aviso(tx("general.arbol_no_encontrado", {arbol:idc}), "error"); }); }},
         el("b", {texto:t}), el("small", {texto:d}), el("span", {class:"k", texto:tx("panel.ver")}))),

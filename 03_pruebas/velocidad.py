@@ -32,7 +32,7 @@ with sync_playwright() as p:
             espera = pg.evaluate("(() => { const a = document.getElementById('aviso'); return !!a && !a.hidden && /árbol/i.test(a.textContent) || !document.getElementById('card').hidden; })()")
             pg.wait_for_selector('#card:not([hidden])', timeout=300000); r.update(ficha=time.time() - t0, espera=espera)
         ctx.close(); return r
-    casos = [('inicio', ''), ('liga de un árbol de Iztapalapa', '#arbol-IZP-096-1001'), ('liga de un árbol de Miguel Hidalgo', '#arbol-MIH-029-1491')]
+    casos = [('inicio', ''), ('liga de un árbol de Iztapalapa', '#arbol-IZP-096-00921'), ('liga de un árbol de Miguel Hidalgo', '#arbol-MIH-029-01535')]
     for nombre, h in casos:
         rs = [medir(h) for _ in range(VUELTAS)]
         panel = max(r['panel'] for r in rs)

@@ -15,8 +15,8 @@ const patA = p => ({idc:p.inv || p.id, pat:p});   // el patrimonial se cuenta co
    producción (armar.py --produccion lo quita y revisa que no quede ningún nombre suyo); ahí simuladas() siempre da 0. */
 let simuladas = () => 0;
 /* solo-prueba: casos fijos y ~20 % de árboles con guardianes (siempre los mismos, por su número) */
-const SIM_CASOS = {"MIH-029-1493":5, "MIH-029-1491":0, "MIH-029-1492":2, "MIH-047-1179":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
-const SIM_MIOS = ["MIH-029-1492"];
+const SIM_CASOS = {"MIH-029-01545":5, "MIH-029-01535":0, "MIH-029-01536":2, "MIH-047-01509":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
+const SIM_MIOS = ["MIH-029-01536"];
 /* v32d (auditoría del 20 oct, C1-05; decisión 6 de Liber, 26 nov): la dirección de la prueba con personas (…/?sesion) conserva las personas
    guardianas simuladas, pero no mete el árbol de ejemplo «que tú ya cuidas» en «Mis árboles» ni muestra «Para probar» */
 const SESION = new URLSearchParams(location.search).has("sesion");

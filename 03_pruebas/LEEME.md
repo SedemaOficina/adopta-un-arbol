@@ -30,7 +30,7 @@ Antes de publicar un cambio en la página se corre al menos `--rapido`; si el ca
 
 | Prueba | Archivo | Revisa |
 |---|---|---|
-| Rápidas (v32r) | `rapidas.py` | Sin navegador y sin instalar nada: palabras retiradas de los textos, expresiones que los iPhone sin actualizar rechazan, totales (961,318 árboles, 2,019 colonias, 16 alcaldías) y que `10_sitio/` sea igual a lo que arma `armar.py`. GitHub la corre antes de publicar; si falla, no se publica |
+| Rápidas (v32r) | `rapidas.py` | Sin navegador y sin instalar nada: palabras retiradas de los textos, expresiones que los iPhone sin actualizar rechazan, totales (1,639,606 árboles, 2,019 colonias, 16 alcaldías) y que `10_sitio/` sea igual a lo que arma `armar.py`. GitHub la corre antes de publicar; si falla, no se publica |
 | Tamaños | `tamanos.py` | Computadora de 1440 px y celular de 360, 390 y 430 px: abre en modo estándar y en español, sin barra horizontal; la liga directa abre la ficha; el reconocimiento se descarga en PDF e imagen; no llama a otros sitios (salvo Google para Street View). Con `--medir`, cuánto tarda el panel con red de celular lenta |
 | Flujos | `flujos.py` | Cuidar un árbol (paso 1 y 2), «Mis árboles», «Usar mi ubicación» y que un navegador con las claves anteriores a v27 no pierda sus árboles. En el navegador solo se guardan claves de árboles, nunca el nombre |
 | Calles | `calles.py` | Las calles llegan después del panel: si tardan, si no llegan y si llegan normal |

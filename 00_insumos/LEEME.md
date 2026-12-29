@@ -4,8 +4,8 @@ Capas y archivos de origen. **Solo en la copia local:** no se publican en GitHub
 
 | Ruta | Contenido | Lo usa |
 |---|---|---|
-| `arbolado/arbolado_cdmx_sep.csv` | Inventario de arbolado urbano del CIGA-UNAM, corte del 25 sep 2026 (CSV con `idc`, `lat`, `lng`, `registro`, `uga`, `pano_*`; 1,024,216 registros). Descargado por Liber el 9 oct 2026 de `miide.veogeo.net` (bajó como `result.csv`); de dónde salió, copias y ligas: `05_documentacion/procedencia-inventario.md`. **Colocarlo a mano** (pesa ~350 MB). Al recibir la entrega final, reemplazarlo con el mismo nombre y anotar su procedencia en ese archivo | `leer_inventario.py` |
-| `ciga/LimitesAlcaldia_MGN2025.zip` | Límite de alcaldías MGN 2025, capa que usa el CIGA-UNAM | revisión de la entrega final (pendiente 25) |
+| `arbolado/total.gpkg.zip` | Inventario de arbolado urbano del CIGA-UNAM, corte de diciembre de 2026 (GeoPackage, capa `arbolado_cdmx`; 1,753,870 registros, 1,639,606 árboles). Descargado por Liber el 29 dic 2026 de la plataforma del CIGA-UNAM, «Descargar datos», «Total»; procedencia: `05_documentacion/procedencia-inventario.md`. **Colocarlo a mano** (323 MB), sin descomprimir. Si llega otra entrega, reemplazarlo con el mismo nombre y anotar su procedencia en ese archivo | `leer_inventario.py` |
+| `ciga/LimitesAlcaldia_MGN2025.zip` | Límite de alcaldías MGN 2025, capa que usa el CIGA-UNAM | `inventario.py` (alcaldía de los árboles sin colonia) |
 | `ciga/vialidades_MGN2025.zip` | Vialidades INEGI MGN 2025, capa que usa el CIGA-UNAM: las calles del sitio desde v28f | `vialidades.py` (lo usan `construir_datos.py`, `inventario.py` y `hacer_pmtiles.py`) |
 | `ciga/catastro_manzanas/Catastro_CDMX_Manzanas.zip` | Manzanas del Catastro de la Ciudad de México (53 MB), de la liga del anexo I del informe del CIGA-UNAM. Colocarla a mano | `hacer_fondo.py` (fondo del mapa) y revisión de la entrega final |
 | `contexto/Inventario de Áreas Verdes 2017.*` | Inventario de Áreas Verdes 2017 de SEDEMA (shapefile, UTF-8). Solo se usan parques, arboledas, alamedas, jardines públicos, vegetación reminiscente, viveros y forestación | `hacer_fondo.py` |

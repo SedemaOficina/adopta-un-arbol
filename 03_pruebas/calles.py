@@ -25,7 +25,7 @@ with sync_playwright() as p:
 
     print('A. Liga a un árbol con las calles retrasadas', flush=True)
     DEMORA['/datos/calles.txt'] = 8; ctx, pg = pagina()
-    pg.goto(base + '#arbol-MIH-029-1493'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])', timeout=60000)
+    pg.goto(base + '#arbol-MIH-029-01545'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])', timeout=60000)
     ok(not pg.evaluate(CALLES), 'el árbol se abre antes de que lleguen las calles')
     ok(not EN_CUADRA.search(pg.inner_text('#answer')), 'sin calles, la lista va sin cuadras')
     pg.screenshot(path=str(CAP / 'A1_arbol_sin_calles.png'))

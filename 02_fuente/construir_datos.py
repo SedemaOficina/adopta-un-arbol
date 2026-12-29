@@ -1,7 +1,7 @@
 """Datos de Guardianes de árboles (versión de prueba), a partir del paquete de Calles prioritarias y de la capa
 frentes_manzanas_verdes (INEGI CEU 2020 + SEDEMA-SIA, nov. 2025).
 REALES: colonias, calles, verdor de las calles (p_ndvi) y calles con árboles (INEGI, ARBOLES).
-INVENTARIO: avance de la capa arbolado_cdmx_sep (9 oct 2026), preparado por inventario.py; aquí solo se agregan sus conteos.
+INVENTARIO: capa arbolado_cdmx (corte de diciembre de 2026), preparado por inventario.py; aquí solo se agregan sus conteos.
 PENDIENTE: calor (temperatura superficial 2024, SIA)."""
 from rutas import META, FRENTES_PKL, INDICADORES_NPZ, INV_META, TEMPERATURA, VIALIDADES_MGN2025, PATRIMONIALES, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, exigir
 exigir(META, FRENTES_PKL, INDICADORES_NPZ, INV_META, TEMPERATURA, VIALIDADES_MGN2025, PATRIMONIALES)

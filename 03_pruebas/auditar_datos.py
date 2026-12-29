@@ -25,7 +25,7 @@ def leer(cve):
     n = v(); out = np.zeros((n, 4), np.int64); ids = []; c = x = y = 0
     for i in range(n):
         c += v(); x += v(); y += v(); u, s, calle = v(), v(), v(); v(); v(); v(); v(); v()
-        out[i] = (c, x, y, calle); ids.append(INV['ugas'][u] + '-' + str(s).zfill(4))
+        out[i] = (c, x, y, calle); ids.append(INV['ugas'][u] + '-' + str(s).zfill(5))
     return out, ids
 
 # Límite de la Ciudad (MGN 2025, Web Mercator) -> polígono en metros de Web Mercator

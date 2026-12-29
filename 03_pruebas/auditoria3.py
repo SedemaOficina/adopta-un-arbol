@@ -44,7 +44,7 @@ with sync_playwright() as p:
     if quiere(2):
         print('2. (B1-04) La barra con un árbol cuidado', flush=True)
         for ancho in (320, 360, 390):
-            ctx, pg = pagina(ancho, 740, init="localStorage.setItem('gda:v1:arboles', '[\"MIH-029-1491\"]')"); abrir(pg)
+            ctx, pg = pagina(ancho, 740, init="localStorage.setItem('gda:v1:arboles', '[\"MIH-029-01535\"]')"); abrir(pg)
             info, mis, logo = (pg.evaluate(CAJA, s) for s in ('#abrir-info', '#mis-btn', '.barra .logo-inst'))
             ok(all(x[0] >= 44 and x[1] >= 44 and x[2] >= 0 and x[3] <= ancho for x in (info, mis)) and logo[2] >= 0 and logo[3] <= mis[2] <= info[2] and mis[3] <= info[2],
                f'{ancho} px: «Cómo funciona» {info}, «Mis árboles» {mis} y logotipo {logo} (ancho, alto, izquierda, derecha)')
@@ -90,7 +90,7 @@ with sync_playwright() as p:
         for ancho, alto in ((390, 844), (320, 740), (844, 390), (1440, 900)):
             ctx, pg = pagina(ancho, alto, movil=ancho < 1000); abrir(pg); alto_de = lambda s: pg.evaluate("s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().height * 10) / 10)", s)
             m = {'inicio': alto_de('.fuente-priv .btn-txt')}
-            pg.evaluate("location.hash = '#arbol-MIH-029-1491'"); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(1500)
+            pg.evaluate("location.hash = '#arbol-MIH-029-01535'"); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(1500)
             g = pg.get_by_role('button', name='Ver la foto de la calle y más')
             if g.count() and g.first.is_visible(): g.first.click(); pg.wait_for_timeout(700)
             m['foto'] = alto_de('.sv-aviso .btn-txt')
@@ -108,7 +108,7 @@ with sync_playwright() as p:
 
     if quiere(7):
         print('7. La guía', flush=True)
-        ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-1492')
+        ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01536')
         pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(1200)
         pg.locator('.guia-bt').click(); pg.wait_for_timeout(400); t = pg.inner_text('#guia-completa')
         v = pg.evaluate("[...document.querySelectorAll('#guia-completa .abc-largo > li')].map(l => l.querySelectorAll('.vid').length)")

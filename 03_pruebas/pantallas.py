@@ -90,9 +90,9 @@ def recorrer(ctx, base, vista, al_llegar, errores=None, solo=None):
             pg.wait_for_function("!/Cargando/.test(document.getElementById('answer').textContent)", timeout=120000); al_llegar(pg, '03_alcaldia')
         pg.close()
     if quiere('04_arbol_con_guardianes'):
-        pg = abrir('#arbol-MIH-029-1493'); ficha_amplia(pg); desplegar(pg, 'Invitar a alguien a cuidarlo', 'Cómo cuidarlo'); al_llegar(pg, '04_arbol_con_guardianes'); pg.close()
+        pg = abrir('#arbol-MIH-029-01545'); ficha_amplia(pg); desplegar(pg, 'Invitar a alguien a cuidarlo', 'Cómo cuidarlo'); al_llegar(pg, '04_arbol_con_guardianes'); pg.close()
     if quiere('05_arbol_espera') or quiere('06_cuidar_paso1'):
-        pg = abrir('#arbol-MIH-029-1491'); ficha_amplia(pg); desplegar(pg, 'Invitar a alguien a cuidarlo')
+        pg = abrir('#arbol-MIH-029-01535'); ficha_amplia(pg); desplegar(pg, 'Invitar a alguien a cuidarlo')
         if quiere('05_arbol_espera'): al_llegar(pg, '05_arbol_espera')
         if quiere('06_cuidar_paso1'):
             pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(800)
@@ -103,7 +103,7 @@ def recorrer(ctx, base, vista, al_llegar, errores=None, solo=None):
     if quiere('08_patrimonial_cuidan'):
         pg = abrir('#arbol-25-MIH-TAX-19405GIMNO-0001'); ficha_amplia(pg); desplegar(pg, 'Invitar a alguien a cuidarlo'); al_llegar(pg, '08_patrimonial_cuidan'); pg.close()
     if quiere('09_reconocimiento'):
-        pg = abrir('#arbol-MIH-029-1492'); pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click()
+        pg = abrir('#arbol-MIH-029-01536'); pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click()
         pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(2500); al_llegar(pg, '09_reconocimiento'); pg.close()
     if quiere('10_mis_arboles'):
         pg = abrir(); pg.click('#mis-btn'); pg.wait_for_selector('#m-mis:not([hidden])'); pg.wait_for_timeout(600); al_llegar(pg, '10_mis_arboles'); pg.close()

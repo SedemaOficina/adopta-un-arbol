@@ -26,7 +26,7 @@ Doble clic en `10_sitio/abrir-sitio-local.bat` (levanta un servidor local y abre
 
 | Paso | Script | Hace |
 |---|---|---|
-| 1 | `leer_inventario.py` | Lee el inventario de arbolado (CSV) |
+| 1 | `leer_inventario.py` | Lee el inventario de arbolado (GeoPackage) |
 | 2 | `inventario.py` | Asigna colonia y calle a cada árbol y escribe `10_sitio/datos/` |
 | 3 | `patrimoniales.py` | Árboles patrimoniales (solo la hoja pública del padrón) |
 | 4 | `temperatura.py` | Temperatura superficial por colonia |

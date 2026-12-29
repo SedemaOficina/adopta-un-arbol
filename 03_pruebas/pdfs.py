@@ -17,7 +17,7 @@ def resumen(datos):
             'texto': [p.extract_text() for p in r.pages], 'imagenes': [len(p.images) for p in r.pages], 'kb': len(datos) // 1024}
 with sync_playwright() as p:
     b = p.chromium.launch(args=FLAGS); ctx = b.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True); res = {}
-    for nombre, h, accion in [('comun', '#arbol-MIH-029-1492', 'ver'), ('patrimonial', '#arbol-25-CUH-TAX-19405GIMNO-0002', 'cuidar')]:
+    for nombre, h, accion in [('comun', '#arbol-MIH-029-01536', 'ver'), ('patrimonial', '#arbol-25-CUH-TAX-19405GIMNO-0002', 'cuidar')]:
         pg = ctx.new_page(); pg.goto(base + h); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1500)
         if accion == 'ver': pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click()
         else:
@@ -30,7 +30,7 @@ with sync_playwright() as p:
 srv.shutdown()
 (OUT / 'resumen.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
 ok, fin = revisiones()
-CALLE = {'comun': 'Avenida Horacio', 'patrimonial': 'Eje 1 Poniente Guerrero'}
+CALLE = {'comun': 'Avenida Horacio', 'patrimonial': 'Eje Vial 1 Poniente (Guerrero)'}
 for k, v in res.items():
     ok(v['tamanos'] == [[792.0, 612.0], [612.0, 792.0]] and v['imagenes'][0] == 1 and v['kb'] < 1024,
        f"{k}: reconocimiento en carta horizontal y el ABC en carta vertical, {v['kb']} KB")

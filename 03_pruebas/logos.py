@@ -40,7 +40,7 @@ with sync_playwright() as p:
             d.value.save_as(str(CAP / 'reconocimiento_patrimonial.png'))
         pg.close()
         if vista == 'escritorio':
-            pg = abrir('#arbol-MIH-029-1492'); pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click(); pg.wait_for_timeout(2500)
+            pg = abrir('#arbol-MIH-029-01536'); pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click(); pg.wait_for_timeout(2500)
             with pg.expect_download() as d: boton_formato(pg, 'Imagen').click()
             d.value.save_as(str(CAP / 'reconocimiento_comun.png')); pg.close()
         ctx.close()

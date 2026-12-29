@@ -1,10 +1,10 @@
-"""Prepara el inventario de arbolado (capa arbolado_cdmx_sep, avance entregado por Liber el 9 oct 2026) para Guardianes de árboles.
+"""Prepara el inventario de arbolado (capa arbolado_cdmx, corte de diciembre de 2026, entregada por Liber el 29 dic 2026) para Guardianes de árboles.
 Solo registros 'Árbol'. A cada árbol se le asigna su colonia (punto en polígono) y su calle (la de su frente de manzana INEGI 2020, con su nombre vigente
 en las vialidades INEGI MGN 2025; ver calles_2025()).
 Salida: un archivo binario comprimido por alcaldía (se descarga solo al abrir esa alcaldía) y conteos reales por colonia y alcaldía."""
 import base64
-from rutas import META, FRENTES_PKL, INV_PKL, INV_META, DATOS, exigir
-exigir(META, FRENTES_PKL, INV_PKL); DATOS.mkdir(parents=True, exist_ok=True)
+from rutas import META, FRENTES_PKL, INV_PKL, INV_META, DATOS, LIMITES_MGN2025, exigir
+exigir(META, FRENTES_PKL, INV_PKL, LIMITES_MGN2025); DATOS.mkdir(parents=True, exist_ok=True)
 import pandas as pd, numpy as np, json, pickle, gzip, re
 from shapely import points, linestrings, polygons, STRtree
 m = json.load(open(META, encoding='utf-8')); Q = m['Q']
@@ -79,35 +79,52 @@ ugas = sorted(df.uga.unique()); uidx = {u: i for i, u in enumerate(ugas)}
 seq = df.idc.str.rsplit('-', n=1).str[1].astype(int).values
 mun_col = {i: c['m'] for i, c in enumerate(m['colonias'])}
 mun = np.array([mun_col.get(int(c), '') if c >= 0 else '' for c in col])
-# alcaldía de los árboles sin colonia: la de su UGA
+# alcaldía de los árboles sin colonia: la del límite MGN 2025 donde están (pendiente 25); la de su UGA solo si caen fuera de la Ciudad
 ABR2MUN = {'AZC':'002','COY':'003','CUJ':'004','GAM':'005','IZC':'006','IZP':'007','MAC':'008','MLP':'009','AOB':'010','TLH':'011','TLP':'012','XOC':'013','BJU':'014','CUH':'015','MIH':'016','VCA':'017'}
-sin = mun == ''; mun[sin] = [ABR2MUN[u.split('-')[0]] for u in df.uga.values[sin]]
+def alcaldia_por_lugar(ii):
+    """Clave de alcaldía (002 a 017) de los árboles ii según el límite MGN 2025; vacía si caen fuera."""
+    import io, zipfile, shapefile
+    from pyproj import Transformer
+    from shapely import transform
+    from shapely.geometry import shape
+    z = zipfile.ZipFile(LIMITES_MGN2025); lee = lambda e: io.BytesIO(z.read('LimitesAlcaldia.' + e))
+    rd = shapefile.Reader(shp=lee('shp'), dbf=lee('dbf'), shx=lee('shx'), encoding='latin-1')
+    T = Transformer.from_crs('EPSG:3857', 'EPSG:4326', always_xy=True)
+    alc = [transform(shape(s.shape.__geo_interface__), lambda a: np.c_[T.transform(a[:, 0], a[:, 1])]).buffer(0) for s in rd.iterShapeRecords()]
+    cve = [str(r['CVEMUN_05'])[-3:] for r in rd.records()]
+    out = np.full(len(ii), '', dtype='<U3'); q, k = STRtree(alc).query(points(np.c_[df.lng.values[ii], df.lat.values[ii]]), predicate='within')
+    out[q] = np.array(cve)[k]; return out
+sin = np.flatnonzero(mun == ''); lugar = alcaldia_por_lugar(sin); uga3 = np.array([ABR2MUN[u.split('-')[0]] for u in df.uga.values[sin]])
+mun[sin] = np.where(lugar != '', lugar, uga3)
+print('sin colonia: alcaldía por su lugar', int((lugar != '').sum()), '(distinta de la de su UGA', int(((lugar != '') & (lugar != uga3)).sum()), ') | por su UGA', int((lugar == '').sum()))
 # v32 (auditoría del 20 oct 2026, B2-01): la clave del árbol empieza con su UGA, pero el árbol va en el archivo de la alcaldía de su colonia,
 # y 55,176 árboles son de una UGA que cruza el límite. Para cada UGA, las alcaldías donde tiene árboles (la de más árboles primero): ahí
 # busca la página la liga de un árbol (antes solo en la de las tres letras de la clave, y esas ligas decían «No encontramos ese árbol»).
 cuenta = pd.crosstab(df.uga.values, mun)
 uga_alc = [[k for k, n in cuenta.loc[u].sort_values(ascending=False, kind='stable').items() if n > 0] for u in ugas]
 print('UGA con árboles en más de una alcaldía', sum(len(x) > 1 for x in uga_alc), 'de', len(ugas))
-def zz(v): return v*2 if v >= 0 else -v*2-1
-def enc(o, v):
-    v = zz(int(v))
-    while True:
-        b = v & 0x7f; v >>= 7
-        if v: o.append(b | 0x80)
-        else: o.append(b); break
+def varints(v):
+    """Enteros con signo en zigzag y de 7 en 7 bits (el formato que lee 02_datos.js), todos a la vez."""
+    v = np.asarray(v, np.int64); v = np.where(v >= 0, v * 2, -v * 2 - 1)
+    largo = np.ones(len(v), np.int64)
+    for k in range(1, 9): largo += v >= (1 << (7 * k))
+    ini = np.cumsum(largo) - largo; o = np.zeros(int(largo.sum()), np.uint8)
+    for k in range(int(largo.max())):
+        q = largo > k; o[ini[q] + k] = ((v[q] >> (7 * k)) & 0x7f) | np.where(largo[q] > k + 1, 0x80, 0)
+    return o.tobytes()
 E = 1e6
+uga_n = df.uga.map(uidx).values; fecha_n = df.pano_date.map(fidx).values
+if np.isnan(pv).any(): raise SystemExit(f'{int(np.isnan(pv).any(1).sum())} árboles sin toma de Street View legible en pano_url')
 conteo_col, conteo_alc, tamanos = {}, {}, {}
 def codificar(idx):
     """Los árboles idx en el formato que lee la página (02_datos.js, leerArboles), comprimido."""
     idx = idx[np.lexsort((df.lng.values[idx], df.lat.values[idx], col[idx]))]
-    o = bytearray(); enc(o, len(idx)); px = py = 0; pc = 0
-    for i in idx:
-        x = round(df.lng.values[i] * E); y = round(df.lat.values[i] * E)
-        enc(o, col[i] - pc); pc = col[i]
-        enc(o, x - px); enc(o, y - py); px, py = x, y
-        enc(o, uidx[df.uga.values[i]]); enc(o, seq[i]); enc(o, calle[i])
-        enc(o, round(pv[i, 1] * E) - x); enc(o, round(pv[i, 0] * E) - y); enc(o, round(pv[i, 2]) % 360); enc(o, round(pv[i, 3])); enc(o, fidx[df.pano_date.values[i]])
-    return gzip.compress(bytes(o), 9, mtime=0)
+    ent = lambda x: np.rint(x).astype(np.int64); dif = lambda x: np.diff(x, prepend=0)
+    x, y = ent(df.lng.values[idx] * E), ent(df.lat.values[idx] * E); p = pv[idx]
+    t = np.c_[dif(col[idx].astype(np.int64)), dif(x), dif(y), uga_n[idx], seq[idx], calle[idx],
+              ent(p[:, 1] * E) - x, ent(p[:, 0] * E) - y, ent(p[:, 2]) % 360, ent(p[:, 3]), fecha_n[idx]]
+    o = varints(np.r_[len(idx), t.ravel()])
+    return gzip.compress(o, 9, mtime=0)
 for cve in sorted(set(mun)):
     idx = np.flatnonzero(mun == cve)
     g = codificar(idx); (DATOS / f'arboles_{cve}.txt').write_text(base64.b64encode(g).decode()); tamanos[cve] = len(g)   # la página lee el gzip en base64

@@ -68,10 +68,10 @@ with sync_playwright() as p:
     ctx.close()
 
     print('5. Un borrador por árbol', flush=True)
-    ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_selector('#card:not([hidden])')
+    ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])')
     pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     pg.fill('#f-nombre', 'Ana Prueba'); pg.locator('#mc-cuidar .opcionales > summary').click(); pg.fill('#f-arbol', 'Primero'); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
-    pg.evaluate("location.hash = '#arbol-MIH-029-1490'"); pg.wait_for_timeout(2500)
+    pg.evaluate("location.hash = '#arbol-MIH-029-01619'"); pg.wait_for_timeout(2500)
     bt = pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo')
     if bt.count():
         bt.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
@@ -86,7 +86,7 @@ with sync_playwright() as p:
     except Exception as e: ok(False, 'con «{}» en la lista de árboles la página no abre: ' + str(e)[:80])
     ctx.close()
     print('8 y 9. Caja de calle y cuadras de Avenida Horacio', flush=True)
-    ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-1493'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1500)
+    ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01545'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1500)
     ets = pg.locator('.cuadra-t b').all_inner_texts(); dobles = sorted({e for e in ets if ets.count(e) > 1})
     ok(len(ets) > 10 and not dobles, f'{len(ets)} cuadras en Avenida Horacio, ninguna con el mismo nombre' + (f': {dobles}' if dobles else ''))
     pg.locator('.cuadra-t').nth(3).click(); pg.wait_for_timeout(800)
@@ -100,7 +100,7 @@ with sync_playwright() as p:
     ctx.close()
 
     print('10. Fotografía del reconocimiento', flush=True)
-    ctx, pg = pagina('cel'); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_selector('#card:not([hidden])')
+    ctx, pg = pagina('cel'); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])')
     pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     pg.locator('#mc-cuidar .opcionales > summary').click(); pg.wait_for_timeout(200)   # v32d: la foto va con los opcionales, plegados
     q0 = pg.locator('.foto-quitar').is_visible(); t0 = pg.inner_text('.foto-caja')
@@ -114,7 +114,7 @@ with sync_playwright() as p:
 
     print('14. Página del árbol adoptado', flush=True)
     for vista in ('escritorio', 'cel'):
-        ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-1492'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(800)
+        ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01536'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(800)
         pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(1500)
         txt = pg.inner_text('#mc-cuidar')
         r = pg.evaluate("""(() => { const m = document.getElementById('mc-cuidar');
@@ -133,7 +133,7 @@ with sync_playwright() as p:
 
     print('13. Formulario de adopción', flush=True)
     for vista in ('escritorio', 'cel'):
-        ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(800)
+        ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(800)
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(500)
         sin = pg.evaluate("!document.querySelector('.trato input:checked')"); ast = pg.locator('#mc-cuidar .oblig').count()
         pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(400)
@@ -157,13 +157,13 @@ with sync_playwright() as p:
         ctx.close()
 
     print('12. Foto de la calle una vez por visita y aviso de privacidad', flush=True)
-    ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-1491'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1000)
+    ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1000)
     antes = pg.evaluate("[!!document.querySelector('#card .sv-pedir'), !!document.querySelector('#card iframe'), (document.querySelector('#card .sv-aviso') || {}).innerText || '']")
     pg.locator('#card .sv-aviso .btn-txt').click(); pg.wait_for_selector('#m-priv:not([hidden])', timeout=10000)
     priv = pg.inner_text('#m-priv'); pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
     pg.locator('#card .sv-pedir').click(); pg.wait_for_timeout(800)
     pedida = pg.evaluate("!!document.querySelector('#card iframe')")
-    pg.evaluate("location.hash = '#arbol-MIH-029-1493'"); pg.wait_for_timeout(2500)
+    pg.evaluate("location.hash = '#arbol-MIH-029-01545'"); pg.wait_for_timeout(2500)
     otra = pg.evaluate("[!!document.querySelector('#card iframe'), !!document.querySelector('#card .sv-pedir'), (document.querySelector('#card h2') || {}).innerText]")
     ok(antes[0] and not antes[1] and 'Google' in antes[2] and pedida and otra[0] and not otra[1],
        f'la primera ficha pide la foto con el aviso de Google; pedida, otra ficha la trae sola ({antes[:2]} → {pedida} → {otra})')

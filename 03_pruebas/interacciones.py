@@ -27,7 +27,7 @@ def arboles(cve):
     for _ in range(n):
         col += v(); x += v(); y += v(); u = v(); seq = v(); v()
         for _ in range(5): v()
-        out.append((col, x / 1e6, y / 1e6, UGAS[u] + '-' + str(seq).zfill(4)))
+        out.append((col, x / 1e6, y / 1e6, UGAS[u] + '-' + str(seq).zfill(5)))
     return out
 COY = arboles('003')
 en_reyes = [a for a in COY if a[0] == 158]

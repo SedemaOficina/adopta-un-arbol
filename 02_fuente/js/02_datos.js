@@ -69,7 +69,7 @@ function coloniaEn(pt){ for (const c of COLS) for (const p of c.paths) if (dentr
 function alcaldiaEn(pt){ for (const a of ALC) for (const p of a.polys) if (dentro(pt, p)) return a.cve; return null; }
 
 /* ================= inventario de arbolado (real) ================= */
-/* Avance de la capa arbolado_cdmx_sep. Un archivo por alcaldía (datos/arboles_<cve>.txt) que se descarga solo al abrirla.
+/* Capa arbolado_cdmx (corte de diciembre de 2026; claves de cinco dígitos). Un archivo por alcaldía (datos/arboles_<cve>.txt) que se descarga solo al abrirla.
    Por árbol: colonia, posición, UGA y consecutivo (= número del árbol), calle (frente INEGI más cercano) y la toma de Street View. */
 const INV = P.inv, ABR2MUN = {"AZC":"002","COY":"003","CUJ":"004","GAM":"005","IZC":"006","IZP":"007","MAC":"008","MLP":"009","AOB":"010","TLH":"011","TLP":"012","XOC":"013","BJU":"014","CUH":"015","MIH":"016","VCA":"017"};
 const ARB_ALC = new Map(), CARGANDO = new Map(), FALLO_ALC = new Set();   // FALLO_ALC: alcaldías cuyos árboles no se pudieron descargar (sin internet)
@@ -87,7 +87,7 @@ async function leerArboles(t, cve){
   const n = v(), out = new Array(n), pausa = ratos(); let c = 0, x = 0, y = 0;
   for (let i = 0; i < n; i++){ if ((i & 1023) === 0) await pausa();
     c += v(); x += v(); y += v(); const u = v(), s = v(), calle = v(), cx = v(), cy = v(), h = v(), pt = v(), f = v();
-    out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(4, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? nombres[calle] : null,
+    out[i] = {idc:INV.ugas[u] + "-" + String(s).padStart(5, "0"), lng:x / 1e6, lat:y / 1e6, col:c, mun:cve, calle:calle >= 0 ? nombres[calle] : null,
       cam:[(x + cx) / 1e6, (y + cy) / 1e6], rumbo:h, incl:pt, fecha:INV.fechas[f], pat:null};
   }
   return out;

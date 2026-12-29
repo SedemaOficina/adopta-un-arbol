@@ -33,7 +33,7 @@ with sync_playwright() as p:
     ok(not any('jspdf' in u or 'qrcode' in u for u in pedidos), 'jsPDF y el QR no se descargan al abrir la página')
     ok(pg.evaluate("document.cookie") == '' and not ctx.cookies(), 'no guarda cookies')
     print('2. Lo que escribe la persona')
-    pg.goto(base + '#arbol-MIH-029-1491'); pg.reload(); esperar(pg, LISTO); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1200)
+    pg.goto(base + '#arbol-MIH-029-01535'); pg.reload(); esperar(pg, LISTO); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1200)
     pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     pg.fill('#f-nombre', CEBO); pg.evaluate("document.querySelector('#mc-cuidar .opcionales').open = true"); pg.fill('#f-arbol', CEBO); pg.fill('#f-carta', CEBO[:110]); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check()
     pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(3000)

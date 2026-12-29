@@ -29,7 +29,7 @@ def tarjeta(b, tmp):
     base, srv = servidor(tmp)
     # 1. Recorte del mapa: el árbol de ejemplo de Avenida Horacio, sin su ficha y un paso más lejos, sin botones ni avisos encima
     ctx = b.new_context(viewport={'width': 1280, 'height': 800}); pg = ctx.new_page()
-    pg.goto(base + '#arbol-MIH-029-1491'); pg.wait_for_function(LISTO, timeout=180000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(2500)
+    pg.goto(base + '#arbol-MIH-029-01535'); pg.wait_for_function(LISTO, timeout=180000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(2500)
     pg.locator('#card .close').first.click(); pg.wait_for_timeout(800); pg.locator('#zout').dispatch_event('click'); pg.wait_for_timeout(2500)
     pg.add_style_tag(content='.toolbar,.legend,.mapbar,.escala,.norte,.attrib,.card,.aviso,.globo{display:none !important}'); pg.wait_for_timeout(1500)
     m = pg.locator('#map').bounding_box()

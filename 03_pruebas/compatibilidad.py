@@ -23,7 +23,7 @@ def cuidar(pg, nombre='Ana'):
 with sync_playwright() as p:
     print('1. Safari en iPhone (WebKit)')
     wk = p.webkit.launch(); ctx, pg, errs = pagina(wk, p.devices['iPhone 14'])
-    pg.goto(base + '#arbol-MIH-029-1491'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1500)
+    pg.goto(base + '#arbol-MIH-029-01535'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1500)
     ok(True, 'abre la página y la liga directa a un árbol')
     b_ = pg.get_by_role('button', name='Ver la foto de la calle y más')
     if b_.count(): b_.first.click(); pg.wait_for_timeout(600)
@@ -52,7 +52,7 @@ with sync_playwright() as p:
 
     print('3. Almacenamiento bloqueado (incógnito estricto)')
     ctx, pg, errs = pagina(ch, dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True), SIN_ALM)
-    pg.goto(base + '#arbol-MIH-029-1491'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1200)
+    pg.goto(base + '#arbol-MIH-029-01535'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1200)
     b_ = pg.get_by_role('button', name='Ver la foto de la calle y más')
     if b_.count(): b_.first.click(); pg.wait_for_timeout(600)
     ok(cuidar(pg), 'cuida un árbol aunque el navegador no deje guardar nada'); ok(not errs, 'sin errores de página: ' + '; '.join(errs[:2])); ctx.close()
@@ -72,7 +72,7 @@ with sync_playwright() as p:
 
     print('5. Persona que regresa')
     ctx = ch.new_context(viewport={'width': 1440, 'height': 900}); ctx.add_init_script(
-        "if (!sessionStorage.getItem('s')){ sessionStorage.setItem('s','1'); localStorage.setItem('gda:v1:arboles', JSON.stringify(['MIH-029-1491'])); localStorage.setItem('gda:v1:lugares', JSON.stringify({'MIH-029-1491':{calle:'Avenida Horacio', col:1583, mun:'016', pat:null}})); }")
+        "if (!sessionStorage.getItem('s')){ sessionStorage.setItem('s','1'); localStorage.setItem('gda:v1:arboles', JSON.stringify(['MIH-029-01535'])); localStorage.setItem('gda:v1:lugares', JSON.stringify({'MIH-029-01535':{calle:'Avenida Horacio', col:1583, mun:'016', pat:null}})); }")
     pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)[:200]))
     pg.goto(base); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_timeout(800)
     esperado = 1 + (1 if pg.evaluate('CONFIG.SIMULAR_GUARDIANES') else 0)   # en modo prueba se suma el árbol simulado «que tú cuidas»

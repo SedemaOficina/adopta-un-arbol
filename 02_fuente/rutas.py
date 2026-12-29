@@ -10,7 +10,7 @@ SITIO = RAIZ / '10_sitio'
 DATOS = SITIO / 'datos'                  # árboles por alcaldía que la página descarga al abrir cada una
 
 # Insumos de origen (pesados: se quedan en la copia local, no van a GitHub)
-ARBOLADO_CSV = INSUMOS / 'arbolado' / 'arbolado_cdmx_sep.csv'                          # inventario del CIGA-UNAM
+ARBOLADO_ZIP = INSUMOS / 'arbolado' / 'total.gpkg.zip'                                 # inventario del CIGA-UNAM (GeoPackage «Total», corte de diciembre de 2026)
 LIMITES_MGN2025 = INSUMOS / 'ciga' / 'LimitesAlcaldia_MGN2025.zip'                    # límite de alcaldías que usa el CIGA
 VIALIDADES_MGN2025 = INSUMOS / 'ciga' / 'vialidades_MGN2025.zip'                       # vialidades INEGI MGN 2025: las calles del sitio desde v28f (vialidades.py)
 PATRIMONIALES_CSV = INSUMOS / 'patrimoniales' / 'salida_publica.csv'                  # copia local de la hoja (la escribe patrimoniales.py)

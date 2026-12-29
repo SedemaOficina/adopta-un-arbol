@@ -3,7 +3,7 @@ GitHub las corre antes de publicar (.github/workflows/publicar.yml): si una fall
 1. Ningún texto de textos.js usa palabras retiradas (los criterios de cuidado del 29 dic y «avisa», porque no hay canal para avisar).
 2. El código no usa expresiones que miran atrás, (?<= y (?<!: los iPhone anteriores a iOS 16.4 rechazan el archivo completo y no sale ni el
    aviso de que su navegador no puede abrir la página.
-3. Totales: 961,318 árboles, 2,019 colonias en el sitio y 16 alcaldías.
+3. Totales: 1,639,606 árboles, 2,019 colonias en el sitio y 16 alcaldías.
 4. 10_sitio/ es igual, archivo por archivo, a lo que arma armar.py.
 Uso: python rapidas.py"""
 import base64, gzip, json, subprocess, sys, tempfile
@@ -36,7 +36,7 @@ def primero(b):   # el primer número de cada archivo de árboles es cuántos tr
         if not x & 0x80: return r // 2
 P = json.loads(datos('colonias.txt')); archivos = sorted((SITIO / 'datos').glob('arboles_*.txt'))
 hay = (sum(primero(datos(f.name)) for f in archivos), sum(x['arb'] for x in P['inv']['alc'].values()), sum(c is not None for c in P['colonias']), len(P['alc']), len(archivos))
-ok(hay == (961_318, 961_318, 2_019, 16, 16), f'{hay[0]:,} árboles en sus archivos y {hay[1]:,} en el panel, {hay[2]:,} colonias, {hay[3]} alcaldías y {hay[4]} archivos de alcaldía')
+ok(hay == (1_639_606, 1_639_606, 2_019, 16, 16), f'{hay[0]:,} árboles en sus archivos y {hay[1]:,} en el panel, {hay[2]:,} colonias, {hay[3]} alcaldías y {hay[4]} archivos de alcaldía')
 
 print('4. 10_sitio/ es lo que arma armar.py', flush=True)
 crlf = [f.relative_to(SITIO).as_posix() for f in SITIO.rglob('*') if f.suffix in ('.html', '.css', '.js') and b'\r\n' in f.read_bytes()]
