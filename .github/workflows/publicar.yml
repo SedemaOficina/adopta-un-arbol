@@ -26,6 +26,9 @@ jobs:
       url: ${{ steps.despliegue.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      # v32r (decisión 13 de Liber, 29 dic 2026): revisiones sin navegador; si una falla, no se publica
+      - name: Pruebas rápidas
+        run: python3 03_pruebas/rapidas.py
       # v30: solo se publica el modo prueba, y sin los archivos para abrir el sitio en la computadora de Liber
       - name: Revisar el sitio
         run: |

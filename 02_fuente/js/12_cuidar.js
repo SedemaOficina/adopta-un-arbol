@@ -37,7 +37,8 @@ function abrirCuidar(a, paso){
        vuelve otro día, el nombre ya no está (regla 4: no se guarda) y se le dice por qué hay que escribirlo otra vez. La primera oración de
        cuidar.ya_cuidas es el título; lo demás, la explicación. */
     const yaCuida = PROPIOS.has(a.idc), otraVisita = yaCuida && !borrador.nombre;
-    const [yaTit, ...yaResto] = tx("cuidar.ya_cuidas").split(/(?<=[.!?])\s+/);
+    /* v32r (B8-01): sin «mirar atrás» en la expresión: los iPhone anteriores a iOS 16.4 rechazaban todo app.js y su aviso nunca salía */
+    const [yaTit, ...yaResto] = (tx("cuidar.ya_cuidas").match(/[^.!?]+[.!?]+/g) || [tx("cuidar.ya_cuidas")]).map(s => s.trim());
     const nombre =el("input", {type:"text", id:"f-nombre", maxlength:"60", autocomplete:"name", "aria-required":"true", placeholder:tx("cuidar.ej_fulana_de_tal"), value:borrador.nombre});
     const arbol = el("input", {type:"text", id:"f-arbol", maxlength:"40", placeholder:tx("cuidar.ej_la_sombrita"), value:borrador.nombreArbol});
     const carta = el("textarea", {id:"f-carta", maxlength:"120", rows:"2", placeholder:tx("cuidar.ej_gracias_por_la_sombra"), "aria-describedby":"a-carta"}); carta.value = borrador.carta;
@@ -290,21 +291,18 @@ async function guardarPDF(lz, a, est){
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(GRIS);
     const ls = doc.splitTextToSize(r.largo, W - 57); doc.text(ls, 37, y + 5.5); y += 12 + ls.length * 4.4;
   }
-  // Dos recuadros: lo que no se hace y cuándo avisar
-  const caja = (x, w, titulo, items, color, fondo, pie) => {
-    const alto = 11 + items.length * 4.6 + (pie ? 7 : 0);
+  // Recuadro con lo que no se hace, a todo el ancho (v32r: sin «Avisa si ves»; en media caja el renglón de la poda no cabe: aquí el texto no se parte)
+  const caja = (x, w, titulo, items, color, fondo) => {
+    const alto = 11 + items.length * 4.6;
     doc.setFillColor(fondo); doc.roundedRect(x, y, w, alto, 3, 3, "F");
     doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(color); doc.text(titulo, x + 4, y + 6.5);
     doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(css("--tinta-suave"));
     items.forEach((t, i) => doc.text("· " + t, x + 4, y + 12 + i * 4.6));
-    if (pie){ doc.setFont("helvetica", "bold"); doc.text(pie, x + 4, y + 13 + items.length * 4.6); }
     return alto;
   };
   if (y > 212){ doc.addPage("letter", "portrait"); y = 28; }
   y += 2;
-  const ancho = (W - 46) / 2, h1 = caja(20, ancho, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo")),
-    h2 = caja(26 + ancho, ancho, tx("general.avisa_si_ves"), AVISAR, css("--tinta-ambar"), css("--ambar-velo"), tx("cuidar.a_quien", {canal:CANAL_AVISO || tx("cuidar.canal_por_definir")}));
-  y += Math.max(h1, h2);
+  y += caja(20, W - 40, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo"));
   doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(GRIS);
   doc.text(tx("cuidar.reconocimiento_simbolico_no_otorga_derechos_2"), 20, 262, {maxWidth:W - 40});
   doc.text(tx("cuidar.secretaria_del_medio_ambiente_de"), 20, 270);
@@ -332,17 +330,14 @@ function dibujarGuia(cv, a){
       y += 12 + parrafo(r.largo, 37, y + 5.5, W - 57, f("400", 10, "Roboto"), GRIS, 4.4) * 4.4;
     }
     y += 2;
-    const caja = (x, w, titulo, items, color, fondo, pie) => {
+    const caja = (x, w, titulo, items, color, fondo) => {
       cx.font = f("400", 9.5, "Roboto"); const ls = items.map(t => lineas(cx, "· " + t, (w - 8) * s)), nl = ls.reduce((n, l) => n + l.length, 0);
-      const alto = 13 + nl * 4.6 + (pie ? 7 : 0);
+      const alto = 13 + nl * 4.6;
       if (pintar){ cx.fillStyle = fondo; cx.beginPath(); if (cx.roundRect) cx.roundRect(x * s, y * s, w * s, alto * s, 3 * s); else cx.rect(x * s, y * s, w * s, alto * s); cx.fill(); }
       txt(titulo, x + 4, y + 6.5, f("700", 10.5, "Cabin"), color);
       let k = 0; for (const l of ls) for (const ln of l){ txt(ln, x + 4, y + 12 + k * 4.6, f("400", 9.5, "Roboto"), SUAVE); k++; }
-      if (pie) txt(pie, x + 4, y + 13 + nl * 4.6, f("700", 9.5, "Roboto"), SUAVE);
       return alto; };
-    const ancho = (W - 46) / 2, h1 = caja(20, ancho, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo")),
-      h2 = caja(26 + ancho, ancho, tx("general.avisa_si_ves"), AVISAR, css("--tinta-ambar"), css("--ambar-velo"), tx("cuidar.a_quien", {canal:CANAL_AVISO || tx("cuidar.canal_por_definir")}));
-    y += Math.max(h1, h2) + 10;
+    y += caja(20, W - 40, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo")) + 10;
     y += (parrafo(tx("cuidar.reconocimiento_simbolico_no_otorga_derechos_2"), 20, y, W - 40, f("400", 8.5, "Roboto"), GRIS, 4) - 1) * 4 + 6;
     txt(tx("cuidar.secretaria_del_medio_ambiente_de"), 20, y, f("400", 8.5, "Roboto"), GRIS);
     y += 6;

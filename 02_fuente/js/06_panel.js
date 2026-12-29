@@ -126,7 +126,7 @@ let UBICANDO = false;
 /* v32g (auditoría del 20 oct, D4-02): «temprana» es la ubicación que pronto.js ya pidió porque la persona tocó el botón antes de que
    terminara de cargar la página; se sigue con ella en lugar de pedirla otra vez (el botón ya está marcado como ocupado). */
 function cercaDeMi(boton, temprana){
-  if (!navigator.geolocation) return aviso(tx("general.este_navegador_no_puede_ubicarte"), "error");
+  if (!navigator.geolocation) return aviso(tx("general.este_navegador_no_puede_ubicarte"), "error", null, true);
   if (UBICANDO) return; UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
   /* Sin «largo» (ya se tiene la ubicación) solo cambia el botón y se quita el aviso: el resultado llega en un instante (decisión de Liber, 11 oct). */
   const paso = (corto, largo) => { if (boton) boton.replaceChildren(el("span", {class:"girando", "aria-hidden":"true"}), corto); if (largo) aviso(largo, "espera"); else $("aviso").hidden = true; };
@@ -136,10 +136,14 @@ function cercaDeMi(boton, temprana){
   const fin = () => { clearTimeout(limite); UBICANDO = false; if (boton){ boton.removeAttribute("aria-disabled"); boton.removeAttribute("aria-busy"); boton.innerHTML = boton.dataset.h; } };
   /* v30 (auditoría): escribir en el buscador mientras tanto también es «otra cosa» (antes la ubicación borraba lo escrito) */
   const otraCosa = () => { if (TURNO === t0 && $("omni").value === texto0) return false; fin(); if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; return true; };
-  /* v30: si el navegador nunca responde (la persona no contesta el permiso), a los 25 s se sueltan los botones y se quita el aviso */
-  const limite = setTimeout(() => { if (UBICANDO){ fin(); if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; } }, 25000);
+  /* v30: si el navegador nunca responde (la persona no contesta el permiso), a los 25 s se sueltan los botones. v32r (B6-03): y se dice que la
+     ubicación no llegó, con «Volver a intentar» (antes el aviso se iba sin explicar). Si ya llegó y lo que tarda son los árboles, solo se sueltan. */
+  let respondio = false;
+  const reintentar = {t:tx("panel.volver_a_intentar"), f:() => cercaDeMi(boton)};
+  const limite = setTimeout(() => { if (!UBICANDO || otraCosa()) return; fin();
+    if (respondio){ if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; } else aviso(tx("general.ubicacion_no_llego"), "error", reintentar, true); }, 25000);
   const llega = async p => {
-    if (otraCosa()) return;
+    respondio = true; if (otraCosa()) return;
     miPos = [p.coords.longitude, p.coords.latitude]; const c = coloniaEn(miPos);
     if (c === null){ fin(); aviso(tx("general.tu_ubicacion_esta_fuera_de"), "guia"); pintarMapa(); return; }
     /* v32i (auditoría del 20 oct, B6-01): con más de 150 m de margen la ubicación no sirve para decir «a unos 10 m» de un árbol (con 5 km lo decía):
@@ -147,7 +151,7 @@ function cercaDeMi(boton, temprana){
     if (p.coords.accuracy > 150){ fin(); limpiarBusqueda(); elegirColonia(c, {volar:true}); aviso(tx("panel.ubicacion_aproximada", {d:distTxt(p.coords.accuracy)}), "guia"); return; }
     paso(tx("panel.buscando_el_arbol_mas_cercano"));
     const r = .005, propia = COLONIAS[c].m, vecinas = ALC.map(A => A.cve).filter(k => { const b = ALC_BB.get(k); return k !== propia && b[0] < miPos[0] + r && b[2] > miPos[0] - r && b[1] < miPos[1] + r && b[3] > miPos[1] - r; });
-    try { await Promise.all([cargarAlcaldia(propia), ...vecinas.map(k => cargarAlcaldia(k).catch(() => null))]); } catch (e){ if (otraCosa()) return; fin(); aviso(e.message, "error"); return; }
+    try { await Promise.all([cargarAlcaldia(propia), ...vecinas.map(k => cargarAlcaldia(k).catch(() => null))]); } catch (e){ if (otraCosa()) return; fin(); aviso(e.message, "error", null, true); return; }
     await new Promise(r => setTimeout(r, 30));
     if (otraCosa()) return;
     const [a, d] = arbolLibreCerca(miPos); fin();
@@ -166,7 +170,7 @@ function cercaDeMi(boton, temprana){
   };
   /* v32b (C2-04 del revisor 3): se queda con «Volver a intentar». v32i (auditoría del 20 oct, B6-02): si la ubicación tardó o no está disponible
      (códigos 2 y 3), el aviso ya no culpa al permiso; solo el código 1 es un permiso negado */
-  const falla = er => { if (otraCosa()) return; fin(); aviso(tx(er && er.code > 1 ? "general.ubicacion_no_llego" : "general.no_pudimos_usar_tu_ubicacion"), "error", {t:tx("panel.volver_a_intentar"), f:() => cercaDeMi(boton)}); };
+  const falla = er => { if (otraCosa()) return; fin(); aviso(tx(er && er.code > 1 ? "general.ubicacion_no_llego" : "general.no_pudimos_usar_tu_ubicacion"), "error", reintentar, true); };
   if (temprana) return temprana.promesa.then(() => temprana.pos ? llega(temprana.pos) : falla(temprana.error));   /* termina cuando ya llegaron los árboles (99_arranque.js suelta las calles) */
   else navigator.geolocation.getCurrentPosition(llega, falla, {timeout:12000, maximumAge:120000, enableHighAccuracy:false});   /* v30: si ya se eligió otra cosa, se quita el aviso de espera */
 }

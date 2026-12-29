@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"32q", FECHA_VERSION:"10 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"32q", FECHA_VERSION:"29 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"47208c2eac","datos/arboles_003.txt":"d97b99516c","datos/arboles_004.txt":"46da27ff51","datos/arboles_005.txt":"a3d5333f93","datos/arboles_006.txt":"8ef4e0c0e0","datos/arboles_007.txt":"c26dd646de","datos/arboles_008.txt":"646342d14c","datos/arboles_009.txt":"a9aa055696","datos/arboles_010.txt":"9b69609c69","datos/arboles_011.txt":"7951980567","datos/arboles_012.txt":"91d9218d68","datos/arboles_013.txt":"22ebfa8b36","datos/arboles_014.txt":"64bd9df4ab","datos/arboles_015.txt":"324c3822cf","datos/arboles_016.txt":"3fdc31a64f","datos/arboles_017.txt":"086e3caf5b","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"702b14b5ef","datos/colonias.txt":"ad88ad7e86","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"05a66e96c3","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3efce62255"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -186,7 +186,7 @@ function cargarAlcaldia(cve){
       if (t) t.pat = p;
       else out.push({idc:p.id, lng:p.lng, lat:p.lat, col:p.col, mun:cve, calle:p.calle, cam:null, rumbo:0, incl:0, fecha:null, pat:p});
     }
-    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); cambiarParciales(out); return out;
+    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); quitarError(tx("carga.error_arboles", {alcaldia:munNom(cve)})); cambiarParciales(out); return out;
   })();
   CARGANDO.set(cve, pr); pr.catch(() => { CARGANDO.delete(cve); FALLO_ALC.add(cve); });
   return pr;
@@ -329,7 +329,8 @@ const colTxt = c => COLONIAS[c] ? conCol(COLONIAS[c].n) : tx("guia.fuera_del_cat
    lugarArbol: «Col. X, Alcaldía» o solo la alcaldía. */
 const colOAlc = a => COLONIAS[a.col] ? colTxt(a.col) : munNom(a.mun);
 const lugarArbol = a => COLONIAS[a.col] ? colTxt(a.col) + ", " + munNom(a.mun) : munNom(a.mun);
-/* El ABC del cuidado (aprobado el 9 oct 2026). Sin cantidades hasta que el área técnica las valide; canal de aviso por definir. */
+/* El ABC del cuidado (aprobado el 9 oct 2026). Sin cantidades hasta que el área técnica las valide.
+   v32r (Liber, 29 dic): sin «Avisa si ves», porque no hay canal para avisar (pendiente 15); si un día se define, se recupera del historial. */
 const ABC = [
   {l:"A", t:tx("guia.agua_en_secas"), corto:tx("guia.despacio_y_al_pie_una"),
     largo:tx("guia.de_noviembre_a_mayo_riegalo")},
@@ -342,17 +343,14 @@ const ABC = [
   {l:"E", t:tx("guia.encuentrate_con_el_y_avisa"), corto:tx("guia.pasa_a_verlo_nota_sus"),
     largo:tx("guia.observalo_en_cada_temporada_y")}];
 const NO_HACER = [tx("guia.podarlo_requiere_autorizacion_de_tu"), tx("guia.cementar_o_reducir_su_cajete"), tx("guia.hacerle_jardinera_o_echarle_tierra"), tx("guia.amontonar_hojas_contra_el_tronco"), tx("guia.encalar_o_pintar_el_tronco"), tx("guia.usar_fertilizantes_o_herbicidas"), tx("guia.clavarle_amarrarle_o_colgarle_cosas")];
-const AVISAR = [tx("guia.ramas_rotas_o_colgando"), tx("guia.una_inclinacion_nueva"), tx("guia.raices_cortadas_por_una_obra"), tx("guia.su_cajete_encementado"), tx("guia.poda_o_derribo_sin_aviso"), tx("guia.una_plaga_evidente"), tx("guia.el_arbol_seco")];
-const CANAL_AVISO = null;   // pendiente: micrositio, alcaldía o PAOT (uno solo)
-/* Videos cortos de cuidado (pendiente 22). url:null = aún no grabado: se muestra «Próximamente». Al tener la liga (YouTube o propia), basta con ponerla aquí. */
+/* Videos cortos de cuidado (pendiente 22). url:null = aún no grabado: se muestra «Próximamente». Al tener la liga (YouTube o propia), basta con ponerla aquí.
+   v32r (Liber, 29 dic): cinco; «Señales de riesgo» está detenido y «Ponle un letrero» se quitó, así que la letra E va sin video. */
 const VIDEOS = [
   {id:"riego", letra:"A", t:tx("guia.riego"), d:tx("guia.cuando_y_como_darle_agua"), url:null},
   {id:"residuos", letra:"B", t:tx("guia.retira_los_residuos"), d:tx("guia.su_cajete_limpio_sin_basura"), url:null},
   {id:"acolchado", letra:"C", t:tx("guia.acolchado"), d:tx("guia.sus_hojas_como_cobija_en"), url:null},
   {id:"lastimes", letra:"D", t:tx("guia.no_lo_lastimes"), d:tx("guia.nada_clavado_amarrado_colgado_ni_2"), url:null},
-  {id:"conoce", letra:null, t:tx("guia.conoce_tu_arbol"), d:tx("guia.sus_partes_y_como_cambia"), url:null},
-  {id:"riesgo", letra:"E", t:tx("guia.senales_de_riesgo_y_a"), d:tx("guia.que_mirar_y_a_quien"), url:null},
-  {id:"letrero", letra:null, t:tx("guia.ponle_un_letrero_sin_lastimarlo"), d:tx("guia.como_nombrarlo_sin_clavos_ni"), url:null}];
+  {id:"conoce", letra:null, t:tx("guia.conoce_tu_arbol"), d:tx("guia.sus_partes_y_como_cambia"), url:null}];
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="' + css("--video-sombra") + '"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg>';
 /* v31b (Liber): en la guía completa cada video va incrustado con su vista previa (miniatura con botón de reproducir). Mientras no exista,
    la miniatura dice «Próximamente» y no se puede reproducir. Con la liga, la miniatura la abre; para verlo dentro de la página hay que
@@ -373,9 +371,7 @@ const guiaCompleta = () => [
   el("ol", {class:"abc-largo"}, ABC.map(r => el("li", {}, el("i", {"aria-hidden":"true", texto:r.l}),
     el("div", {}, el("b", {texto:r.t}), el("p", {texto:r.largo}), miniVideo(VIDEOS.find(v => v.letra === r.l)))))),
   el("div", {class:"abc-cols"},
-    el("div", {class:"abc-nohacer"}, el("b", {texto:tx("general.aunque_parezca_cuidado_no")}), el("ul", {}, NO_HACER.map(t => el("li", {texto:t})))),
-    el("div", {class:"abc-avisa"}, el("b", {texto:tx("general.avisa_si_ves")}), el("ul", {}, AVISAR.map(t => el("li", {texto:t}))),
-      el("p", {}, el("b", {texto:tx("guia.a_quien")}), CANAL_AVISO || tx("guia.canal_de_aviso_por_definir")))),
+    el("div", {class:"abc-nohacer"}, el("b", {texto:tx("general.aunque_parezca_cuidado_no")}), el("ul", {}, NO_HACER.map(t => el("li", {texto:t}))))),
   galeriaVideos()];
 const abcBloque = abierto => el("details", {class:"abc", open:abierto || null}, el("summary", {texto:tx("guia.como_cuidarlo_el_abc_de")}),
   abcCorto(), abcNo(), el("details", {class:"abc-mas"}, el("summary", {texto:tx("guia.ver_la_guia_completa")}), ...guiaCompleta()),
@@ -1476,7 +1472,7 @@ let UBICANDO = false;
 /* v32g (auditoría del 20 oct, D4-02): «temprana» es la ubicación que pronto.js ya pidió porque la persona tocó el botón antes de que
    terminara de cargar la página; se sigue con ella en lugar de pedirla otra vez (el botón ya está marcado como ocupado). */
 function cercaDeMi(boton, temprana){
-  if (!navigator.geolocation) return aviso(tx("general.este_navegador_no_puede_ubicarte"), "error");
+  if (!navigator.geolocation) return aviso(tx("general.este_navegador_no_puede_ubicarte"), "error", null, true);
   if (UBICANDO) return; UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
   /* Sin «largo» (ya se tiene la ubicación) solo cambia el botón y se quita el aviso: el resultado llega en un instante (decisión de Liber, 11 oct). */
   const paso = (corto, largo) => { if (boton) boton.replaceChildren(el("span", {class:"girando", "aria-hidden":"true"}), corto); if (largo) aviso(largo, "espera"); else $("aviso").hidden = true; };
@@ -1486,10 +1482,14 @@ function cercaDeMi(boton, temprana){
   const fin = () => { clearTimeout(limite); UBICANDO = false; if (boton){ boton.removeAttribute("aria-disabled"); boton.removeAttribute("aria-busy"); boton.innerHTML = boton.dataset.h; } };
   /* v30 (auditoría): escribir en el buscador mientras tanto también es «otra cosa» (antes la ubicación borraba lo escrito) */
   const otraCosa = () => { if (TURNO === t0 && $("omni").value === texto0) return false; fin(); if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; return true; };
-  /* v30: si el navegador nunca responde (la persona no contesta el permiso), a los 25 s se sueltan los botones y se quita el aviso */
-  const limite = setTimeout(() => { if (UBICANDO){ fin(); if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; } }, 25000);
+  /* v30: si el navegador nunca responde (la persona no contesta el permiso), a los 25 s se sueltan los botones. v32r (B6-03): y se dice que la
+     ubicación no llegó, con «Volver a intentar» (antes el aviso se iba sin explicar). Si ya llegó y lo que tarda son los árboles, solo se sueltan. */
+  let respondio = false;
+  const reintentar = {t:tx("panel.volver_a_intentar"), f:() => cercaDeMi(boton)};
+  const limite = setTimeout(() => { if (!UBICANDO || otraCosa()) return; fin();
+    if (respondio){ if ($("aviso").classList.contains("t-espera")) $("aviso").hidden = true; } else aviso(tx("general.ubicacion_no_llego"), "error", reintentar, true); }, 25000);
   const llega = async p => {
-    if (otraCosa()) return;
+    respondio = true; if (otraCosa()) return;
     miPos = [p.coords.longitude, p.coords.latitude]; const c = coloniaEn(miPos);
     if (c === null){ fin(); aviso(tx("general.tu_ubicacion_esta_fuera_de"), "guia"); pintarMapa(); return; }
     /* v32i (auditoría del 20 oct, B6-01): con más de 150 m de margen la ubicación no sirve para decir «a unos 10 m» de un árbol (con 5 km lo decía):
@@ -1497,7 +1497,7 @@ function cercaDeMi(boton, temprana){
     if (p.coords.accuracy > 150){ fin(); limpiarBusqueda(); elegirColonia(c, {volar:true}); aviso(tx("panel.ubicacion_aproximada", {d:distTxt(p.coords.accuracy)}), "guia"); return; }
     paso(tx("panel.buscando_el_arbol_mas_cercano"));
     const r = .005, propia = COLONIAS[c].m, vecinas = ALC.map(A => A.cve).filter(k => { const b = ALC_BB.get(k); return k !== propia && b[0] < miPos[0] + r && b[2] > miPos[0] - r && b[1] < miPos[1] + r && b[3] > miPos[1] - r; });
-    try { await Promise.all([cargarAlcaldia(propia), ...vecinas.map(k => cargarAlcaldia(k).catch(() => null))]); } catch (e){ if (otraCosa()) return; fin(); aviso(e.message, "error"); return; }
+    try { await Promise.all([cargarAlcaldia(propia), ...vecinas.map(k => cargarAlcaldia(k).catch(() => null))]); } catch (e){ if (otraCosa()) return; fin(); aviso(e.message, "error", null, true); return; }
     await new Promise(r => setTimeout(r, 30));
     if (otraCosa()) return;
     const [a, d] = arbolLibreCerca(miPos); fin();
@@ -1516,7 +1516,7 @@ function cercaDeMi(boton, temprana){
   };
   /* v32b (C2-04 del revisor 3): se queda con «Volver a intentar». v32i (auditoría del 20 oct, B6-02): si la ubicación tardó o no está disponible
      (códigos 2 y 3), el aviso ya no culpa al permiso; solo el código 1 es un permiso negado */
-  const falla = er => { if (otraCosa()) return; fin(); aviso(tx(er && er.code > 1 ? "general.ubicacion_no_llego" : "general.no_pudimos_usar_tu_ubicacion"), "error", {t:tx("panel.volver_a_intentar"), f:() => cercaDeMi(boton)}); };
+  const falla = er => { if (otraCosa()) return; fin(); aviso(tx(er && er.code > 1 ? "general.ubicacion_no_llego" : "general.no_pudimos_usar_tu_ubicacion"), "error", reintentar, true); };
   if (temprana) return temprana.promesa.then(() => temprana.pos ? llega(temprana.pos) : falla(temprana.error));   /* termina cuando ya llegaron los árboles (99_arranque.js suelta las calles) */
   else navigator.geolocation.getCurrentPosition(llega, falla, {timeout:12000, maximumAge:120000, enableHighAccuracy:false});   /* v30: si ya se eligió otra cosa, se quita el aviso de espera */
 }
@@ -1772,7 +1772,7 @@ function abrirMis(rehacer){
     const x = a ? {calle:a.calle, col:a.col, mun:a.mun, pat:a.pat ? a.pat.nombre : null} : meta[idc];
     const titulo = !x ? tx("mis.buscando_tu_arbol") : x.pat ? "«" + x.pat + "»" : (x.calle || tx("mis.arbol_sin_calle_registrada"));
     const lugar = x ? [x.col >= 0 && COLONIAS[colQueda(x.col)] ? colTxt(colQueda(x.col)) : null, x.mun ? munNom(x.mun) : null].filter(Boolean).join(", ") : "";
-    const ir = async paso => { const t0 = TURNO, t = a || await buscarIdc(idc); await cerrarModal(m); if (t0 !== TURNO) return; if (!t) return t === null ? aviso(tx("general.arbol_no_encontrado"), "error") : null; if (paso) abrirCuidar(t); else elegirArbol(t, {volar:true}); };
+    const ir = async paso => { const t0 = TURNO, t = a || await buscarIdc(idc); await cerrarModal(m); if (t0 !== TURNO) return; if (!t) return t === null ? aviso(tx("general.arbol_no_encontrado"), "error", null, true) : null; if (paso) abrirCuidar(t); else elegirArbol(t, {volar:true}); };
     return el("li", {}, el("b", {texto:titulo}), lugar ? el("span", {texto:lugar}) : null,
       el("div", {class:"mis-acc"}, el("button", {type:"button", class:"btn-txt", texto:tx("mis.ver_en_el_mapa"), onclick:() => ir(0)}), el("button", {type:"button", class:"btn-txt", texto:tx("mis.mi_reconocimiento"), onclick:() => ir(1)})));
   };
@@ -2014,7 +2014,7 @@ function enfocarTitulo(){ const h = answer.querySelector(".cab h2"); if (h){ h.s
 /* ================= acciones principales ================= */
 function inicio(){ elegirAlcaldia(null); }
 function elegirAlcaldia(cve, op = {}){
-  TURNO++;
+  TURNO++; quitarError();
   selAlc = cve || null; selCol = null; selArb = null; card.hidden = true; verCols = false;
   filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; ARRIBA = null;   // lo de la colonia anterior ya no aplica
   if (selAlc) cargarAlcaldia(selAlc).then(() => { if (selAlc === cve){ mapsum(); pintarMapa(); repintarPanel(); } }, e => { aviso(e.message, "error"); if (selAlc === cve) mapsum(); });
@@ -2026,7 +2026,7 @@ function elegirAlcaldia(cve, op = {}){
   if (op.foco) enfocarTitulo();
 }
 function elegirColonia(i, op = {}){
-  TURNO++;
+  TURNO++; quitarError();
   // Otra colonia, o la misma elegida otra vez desde el buscador («limpiar»): se borra lo de antes (calle, cuadra, filtro, árbol de arriba).
   if (selCol !== i || op.limpiar){ tab = "arboles"; filtroCalle = ""; filtroG = "todos"; verTodos = false; calleAbierta = null; cuadraAbierta = null; ARRIBA = null; verCalles = false; nCalle = 40; calleAuto = false; }
   selCol = i; selArb = null; card.hidden = true; selAlc = COLONIAS[i].m;
@@ -2052,7 +2052,7 @@ function elegirArbol(a, op = {}){
     // Fuera del catálogo de colonias (4.5 % de los árboles): el panel muestra su alcaldía (antes se quedaba en la colonia anterior).
     else if (a.col < 0 && (selCol !== null || selAlc !== a.mun)) elegirAlcaldia(a.mun, {volar:false});
   } finally { HISTORIA_PAUSA = false; }
-  TURNO++;
+  TURNO++; quitarError();
   if (!op.desdeLista) ARRIBA = a;   // llegó por ubicación, mapa, liga o «Mis árboles»: va primero en su lista (después de cambiar de colonia, que lo borra)
   if (selArb !== a) fichaExtra = null; selArb = a;
   if (CERCA && CERCA.idc !== a.idc) CERCA = null;   /* v30: «el más cercano» solo para el árbol que se encontró con la ubicación */
@@ -2254,19 +2254,29 @@ function colocarAviso(a){
   par.classList.toggle("aviso-largo", !!lg && fin + 44 > lg.offsetTop);
 }
 /* Avisos del mapa. Tipos: «espera» (con círculo; se queda hasta que termina lo que se espera), «ok» (encontró un árbol),
-   «guia» (orientación, o una búsqueda sin árbol cercano) y «error» (no se pudo). Los demás se quitan solos (7 s; 10 s si el texto es largo) o con su botón. */
+   «guia» (orientación, o una búsqueda sin árbol cercano) y «error» (no se pudo). Los de «ok» y «guia» se quitan solos (8 s; 10 s si el
+   texto es largo) o con su botón. v32r (C2-09): los de «error» no se quitan solos: se van con su X, cuando la persona elige otro lugar o árbol,
+   o cuando lo que falló ya cargó (quitarError). */
 const AV_ICONO = {ok:"hoja", guia:"info", error:"alerta"};   // hoja: la misma de «Mis árboles»
 /* v32b (auditoría del 20 oct, C1-01 y C2-04 del revisor 3): accion = {t, f}: un botón con lo que se puede hacer («Verlo», «Volver a
    intentar»). Un aviso con acción se queda hasta que la persona lo usa o lo cierra (antes todos se iban solos a los 7 o 10 s). */
-function aviso(t, tipo = "error", accion = null){ const a = $("aviso"), s = String(t), espera = tipo === "espera";
+/* v32r (C2-09): foco = true cuando el aviso responde a un botón: el foco va al aviso (se lee y sus botones quedan a un Tab) y, al cerrarlo,
+   regresa a donde estaba. No se le quita el foco a quien ya está escribiendo o abrió una ventana. */
+function aviso(t, tipo = "error", accion = null, foco = false){ const a = $("aviso"), s = String(t), espera = tipo === "espera";
+  const antes = document.activeElement, enfocar = foco && !VENTANAS.length && !(antes && antes.matches("input,textarea"));
+  const cerrar = () => { const dentro = a.contains(document.activeElement); a.hidden = true;
+    if (dentro && enfocar && antes && antes !== document.body && antes.isConnected && !a.contains(antes)) antes.focus(); };
   a.replaceChildren(espera ? el("span", {class:"girando", "aria-hidden":"true"}) : linea(AV_ICONO[tipo] || "alerta"),
-    el("span", {class:"av-tx"}, s, accion ? el("button", {type:"button", class:"av-accion", onclick:() => { a.hidden = true; accion.f(); }}, accion.t) : null),
-    ...(espera ? [] : [el("button", {type:"button", class:"av-x", "aria-label":tx("general.cerrar_aviso"), onclick:() => { a.hidden = true; }}, linea("x"))]));
-  a.className = "aviso t-" + tipo; a.hidden = false; colocarAviso(a);
+    el("span", {class:"av-tx"}, s, accion ? el("button", {type:"button", class:"av-accion", onclick:() => { cerrar(); accion.f(); }}, accion.t) : null),
+    ...(espera ? [] : [el("button", {type:"button", class:"av-x", "aria-label":tx("general.cerrar_aviso"), onclick:cerrar}, linea("x"))]));
+  a.className = "aviso t-" + tipo; a.hidden = false; aviso.texto = s; colocarAviso(a);
   clearTimeout(aviso.c); aviso.c = setTimeout(() => { if (!a.hidden) colocarAviso(a); }, 500);   /* otra vez cuando el panel o el mapa terminan de moverse */
-  if (!espera) anunciar(s);   /* v30: un role=status que aparece y cambia de texto a la vez a veces no se lee */
-  clearTimeout(aviso.t); if (!espera && !accion) aviso.t = setTimeout(() => a.hidden = true, s.length > 90 ? 10000 : 7000);
+  if (enfocar){ a.setAttribute("tabindex", "-1"); a.focus({preventScroll:true}); }
+  else if (!espera) anunciar(s);   /* v30: un role=status que aparece y cambia de texto a la vez a veces no se lee */
+  clearTimeout(aviso.t); if (!espera && !accion && tipo !== "error") aviso.t = setTimeout(() => a.hidden = true, s.length > 90 ? 10000 : 8000);
 }
+/* Quita el aviso de error que está a la vista; con un texto, solo si es ese. */
+function quitarError(t){ const a = $("aviso"); if (!a.hidden && a.classList.contains("t-error") && (t === undefined || aviso.texto === t)) a.hidden = true; }
 /* Una búsqueda nueva (ubicación, mapa) borra la anterior: la calle buscada, su cuadra y el texto del buscador. */
 function limpiarBusqueda(){ filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; verCalles = false; nCalle = 40; calleAuto = false; CERCA = null; $("omni").value = ""; $("omni-clear").hidden = true; }
 $("zloc").onclick = () => cercaDeMi(null);   // v28i: hace lo mismo que «Usar mi ubicación» (antes solo llevaba a la colonia, con otros tiempos)
@@ -2417,7 +2427,8 @@ function abrirCuidar(a, paso){
        vuelve otro día, el nombre ya no está (regla 4: no se guarda) y se le dice por qué hay que escribirlo otra vez. La primera oración de
        cuidar.ya_cuidas es el título; lo demás, la explicación. */
     const yaCuida = PROPIOS.has(a.idc), otraVisita = yaCuida && !borrador.nombre;
-    const [yaTit, ...yaResto] = tx("cuidar.ya_cuidas").split(/(?<=[.!?])\s+/);
+    /* v32r (B8-01): sin «mirar atrás» en la expresión: los iPhone anteriores a iOS 16.4 rechazaban todo app.js y su aviso nunca salía */
+    const [yaTit, ...yaResto] = (tx("cuidar.ya_cuidas").match(/[^.!?]+[.!?]+/g) || [tx("cuidar.ya_cuidas")]).map(s => s.trim());
     const nombre =el("input", {type:"text", id:"f-nombre", maxlength:"60", autocomplete:"name", "aria-required":"true", placeholder:tx("cuidar.ej_fulana_de_tal"), value:borrador.nombre});
     const arbol = el("input", {type:"text", id:"f-arbol", maxlength:"40", placeholder:tx("cuidar.ej_la_sombrita"), value:borrador.nombreArbol});
     const carta = el("textarea", {id:"f-carta", maxlength:"120", rows:"2", placeholder:tx("cuidar.ej_gracias_por_la_sombra"), "aria-describedby":"a-carta"}); carta.value = borrador.carta;
@@ -2670,21 +2681,18 @@ async function guardarPDF(lz, a, est){
     doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(GRIS);
     const ls = doc.splitTextToSize(r.largo, W - 57); doc.text(ls, 37, y + 5.5); y += 12 + ls.length * 4.4;
   }
-  // Dos recuadros: lo que no se hace y cuándo avisar
-  const caja = (x, w, titulo, items, color, fondo, pie) => {
-    const alto = 11 + items.length * 4.6 + (pie ? 7 : 0);
+  // Recuadro con lo que no se hace, a todo el ancho (v32r: sin «Avisa si ves»; en media caja el renglón de la poda no cabe: aquí el texto no se parte)
+  const caja = (x, w, titulo, items, color, fondo) => {
+    const alto = 11 + items.length * 4.6;
     doc.setFillColor(fondo); doc.roundedRect(x, y, w, alto, 3, 3, "F");
     doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(color); doc.text(titulo, x + 4, y + 6.5);
     doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(css("--tinta-suave"));
     items.forEach((t, i) => doc.text("· " + t, x + 4, y + 12 + i * 4.6));
-    if (pie){ doc.setFont("helvetica", "bold"); doc.text(pie, x + 4, y + 13 + items.length * 4.6); }
     return alto;
   };
   if (y > 212){ doc.addPage("letter", "portrait"); y = 28; }
   y += 2;
-  const ancho = (W - 46) / 2, h1 = caja(20, ancho, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo")),
-    h2 = caja(26 + ancho, ancho, tx("general.avisa_si_ves"), AVISAR, css("--tinta-ambar"), css("--ambar-velo"), tx("cuidar.a_quien", {canal:CANAL_AVISO || tx("cuidar.canal_por_definir")}));
-  y += Math.max(h1, h2);
+  y += caja(20, W - 40, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo"));
   doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(GRIS);
   doc.text(tx("cuidar.reconocimiento_simbolico_no_otorga_derechos_2"), 20, 262, {maxWidth:W - 40});
   doc.text(tx("cuidar.secretaria_del_medio_ambiente_de"), 20, 270);
@@ -2712,17 +2720,14 @@ function dibujarGuia(cv, a){
       y += 12 + parrafo(r.largo, 37, y + 5.5, W - 57, f("400", 10, "Roboto"), GRIS, 4.4) * 4.4;
     }
     y += 2;
-    const caja = (x, w, titulo, items, color, fondo, pie) => {
+    const caja = (x, w, titulo, items, color, fondo) => {
       cx.font = f("400", 9.5, "Roboto"); const ls = items.map(t => lineas(cx, "· " + t, (w - 8) * s)), nl = ls.reduce((n, l) => n + l.length, 0);
-      const alto = 13 + nl * 4.6 + (pie ? 7 : 0);
+      const alto = 13 + nl * 4.6;
       if (pintar){ cx.fillStyle = fondo; cx.beginPath(); if (cx.roundRect) cx.roundRect(x * s, y * s, w * s, alto * s, 3 * s); else cx.rect(x * s, y * s, w * s, alto * s); cx.fill(); }
       txt(titulo, x + 4, y + 6.5, f("700", 10.5, "Cabin"), color);
       let k = 0; for (const l of ls) for (const ln of l){ txt(ln, x + 4, y + 12 + k * 4.6, f("400", 9.5, "Roboto"), SUAVE); k++; }
-      if (pie) txt(pie, x + 4, y + 13 + nl * 4.6, f("700", 9.5, "Roboto"), SUAVE);
       return alto; };
-    const ancho = (W - 46) / 2, h1 = caja(20, ancho, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo")),
-      h2 = caja(26 + ancho, ancho, tx("general.avisa_si_ves"), AVISAR, css("--tinta-ambar"), css("--ambar-velo"), tx("cuidar.a_quien", {canal:CANAL_AVISO || tx("cuidar.canal_por_definir")}));
-    y += Math.max(h1, h2) + 10;
+    y += caja(20, W - 40, tx("general.aunque_parezca_cuidado_no"), NO_HACER, ACC, css("--guinda-velo")) + 10;
     y += (parrafo(tx("cuidar.reconocimiento_simbolico_no_otorga_derechos_2"), 20, y, W - 40, f("400", 8.5, "Roboto"), GRIS, 4) - 1) * 4 + 6;
     txt(tx("cuidar.secretaria_del_medio_ambiente_de"), 20, y, f("400", 8.5, "Roboto"), GRIS);
     y += 6;

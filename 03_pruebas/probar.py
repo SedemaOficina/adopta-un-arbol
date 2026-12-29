@@ -14,6 +14,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8', errors='replace')   # v28j: con la salida a un archivo, Windows usaba cp1252 y una «→» detenía todo
 AQUI = Path(__file__).resolve().parent; RES = AQUI / 'resultados'; RES.mkdir(exist_ok=True)
 PRUEBAS = [   # (nombre, script, qué revisa)
+    ('rapidas', 'rapidas.py', 'Sin navegador (las corre GitHub antes de publicar): palabras retiradas, iPhone, totales, 10_sitio igual a su armado'),
     ('tamanos', 'tamanos.py', 'Computadora de 1440 px y celular de 360, 390 y 430 px'),
     ('flujos', 'flujos.py', 'Cuidar un árbol, «Mis árboles», «Usar mi ubicación», claves anteriores'),
     ('calles', 'calles.py', 'Calles que llegan tarde o no llegan'),
@@ -22,6 +23,7 @@ PRUEBAS = [   # (nombre, script, qué revisa)
     ('celular', 'celular.py', 'Celular (iPhone y 360 px): dos pantallas, información y mapa; nada encimado; ficha, manija y «atrás»'),
     ('auditoria', 'auditoria.py', 'Errores de la auditoría v30 que no deben volver: «Ciudad», ficha que se cerraba, «atrás» con ventana, avisos, borradores'),
     ('auditoria2', 'auditoria2.py', 'Errores de la auditoría del 20 oct (v32): ligas de árbol, dos pestañas, almacenamiento lleno, «atrás» desde una liga, foco, foto y ubicación'),
+    ('auditoria3', 'auditoria3.py', 'Lo que se corrigió en v32r: textos retirados, guía sin «Avisa si ves», barra a 320 px, avisos de error, ubicación sin respuesta, 44 px, armado sin conteo'),
     ('pdfs', 'pdfs.py', 'PDF del reconocimiento, común y patrimonial'),
     ('seguridad', 'seguridad.py', 'Código escondido, terceros, cookies, política estricta (CSP)'),
     ('compatibilidad', 'compatibilidad.py', 'Safari de iPhone, sin WebGL, sin almacenamiento, sin internet'),
@@ -29,7 +31,7 @@ PRUEBAS = [   # (nombre, script, qué revisa)
     ('produccion', 'produccion.py', 'Versión para el SIA: sin nada de prueba, con su política de seguridad'),
     ('logos', 'logos.py', 'Capturas de los logos (resultados/logos/) para revisarlas a ojo'),
 ]
-RAPIDO = ['tamanos', 'flujos', 'seguridad']
+RAPIDO = ['rapidas', 'tamanos', 'flujos', 'seguridad']
 arg = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
 if '--gpu' in sys.argv: import os; os.environ['PRUEBAS_GPU'] = '1'   # pantallas.py: tarjeta gráfica real en lugar de WebGL por software
 lista = arg('--solo').split(',') if arg('--solo') else RAPIDO if '--rapido' in sys.argv else [n for n, _, _ in PRUEBAS]

@@ -12,13 +12,14 @@ v31d (Lote 7): cada archivo se pide con la huella de su contenido (?v=<huella>):
 pide el código salen de CONFIG.HUELLAS. En producción quita lo marcado solo-prueba en index.html, app.css y app.js.
 Uso:  python armar.py                  -> modo prueba (personas guardianas simuladas, aviso de prueba, «Para probar»)
       python armar.py --produccion --destino <dir> -> modo producción (sin simulación ni avisos de prueba), siempre en otra carpeta:
-                                       10_sitio/ es lo que publica GitHub Pages y va siempre en modo prueba (v30)
+                                       10_sitio/ es lo que publica GitHub Pages y va siempre en modo prueba (v30). Se detiene mientras no
+                                       exista el servicio de conteo del SIA (v32r); con --ensayo se permite, solo para pruebas
       python armar.py --destino <dir>  -> arma en otra carpeta (para pruebas); copia también vendor/ y datos/arboles_*.txt"""
 import hashlib, html as html_mod, json, re, shutil, subprocess, sys
 from pathlib import Path
 from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
 
-VERSION, FECHA_VERSION = '32q', '10 de diciembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
+VERSION, FECHA_VERSION = '32q', '29 de diciembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
 
 exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
 modo = 'produccion' if '--produccion' in sys.argv else 'prueba'
@@ -27,6 +28,14 @@ destino = Path(sys.argv[sys.argv.index('--destino') + 1]) if '--destino' in sys.
 # prueba, sin «noindex» y con QR y ligas a la dirección del SIA, que aún no existe (los reconocimientos quedarían con un QR roto).
 if modo == 'produccion' and destino.resolve() == SITIO.resolve():
     sys.exit('El modo producción se arma en otra carpeta: python armar.py --produccion --destino <carpeta> (10_sitio/ va siempre en modo prueba).')
+
+# v32r (decisión 4 de Liber, 29 dic; F4-01): sin el servicio de conteo del SIA, el sitio diría «Nadie lo cuida todavía» de un árbol que otra
+# persona ya cuida. No se arma producción mientras SERVIDOR empiece en null (js/03_registro.js), salvo con --ensayo (03_pruebas y tarjeta).
+if modo == 'produccion' and '--ensayo' not in sys.argv:
+    servidor = re.search(r'\bSERVIDOR\s*=\s*([^,;\s]+)', re.sub(r'/\*.*?\*/', '', (JS_DIR / '03_registro.js').read_text(encoding='utf-8'), flags=re.S))
+    if not servidor or servidor.group(1) in ('null', 'undefined', 'false'):
+        sys.exit('No se arma la versión para el SIA: falta el servicio de conteo (SERVIDOR es null en 02_fuente/js/03_registro.js). Sin él, el sitio diría '
+                 '«Nadie lo cuida todavía» aunque alguien ya cuide el árbol (decisión de Liber, 29 dic 2026). Solo para pruebas: --ensayo.')
 
 # Dirección pública del sitio en cada modo: la misma de js/00_config.js (liga para compartir, QR y etiquetas para redes)
 URL_SITIO = re.search(modo + r':\s*\{URL_SITIO:\s*"([^"]+)"', (JS_DIR / '00_config.js').read_text(encoding='utf-8')).group(1)
@@ -142,5 +151,5 @@ if NODE:
         if r.returncode: sys.exit(f'ERROR de sintaxis en {f}: la página no arrancaría. Revisa el archivo de 02_fuente/js que se indica abajo.\n' + r.stderr.strip()[:1500])
 else: print('Aviso: sin Node.js (https://nodejs.org) no se revisa la sintaxis de app.js.')
 kb = lambda p: (destino / p).stat().st_size // 1024
-print(f'v{VERSION}, modo {modo} -> {destino}: index.html {kb("index.html")} KB, app.css {kb("app.css")} KB, app.js {kb("app.js")} KB, '
+print(f'v{VERSION}, modo {modo}{" (ensayo: no se entrega)" if "--ensayo" in sys.argv else ""} -> {destino}: index.html {kb("index.html")} KB, app.css {kb("app.css")} KB, app.js {kb("app.js")} KB, '
       f'textos.js {len(TEXTOS)} textos, datos/colonias.txt {kb("datos/colonias.txt")} KB, datos/calles.txt {kb("datos/calles.txt")} KB')

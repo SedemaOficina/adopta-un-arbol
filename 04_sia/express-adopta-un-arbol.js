@@ -16,7 +16,7 @@ const ENCABEZADOS = Object.fromEntries(
 
 module.exports = function montar(app){
   const r = express.Router();
-  r.use(compression());   // al abrir se descargan 3 MB en lugar de 5.5 MB
+  r.use(compression());   // al abrir se descargan 2.6 MB en lugar de 4 MB
   r.use((req, res, next) => { res.set(ENCABEZADOS); next(); });
   r.use(express.static(CARPETA, {
     redirect: true,   // 301 de /adopta-un-arbol a /adopta-un-arbol/: las rutas del sitio son relativas
@@ -24,7 +24,7 @@ module.exports = function montar(app){
     setHeaders(res, ruta){
       const rel = path.relative(CARPETA, ruta).split(path.sep).join('/');
       // Llevan ?v=<huella de su contenido> (desde v31d): un año; si cambian, cambia su dirección
-      if (/^(app\.js|app\.css|textos\.js|datos\/[a-z0-9_]+\.(txt|json)|datos\/uga\/[A-Z0-9-]+\.txt|img\/[a-z0-9_.-]+|vendor\/[a-z0-9_.-]+\.js|vendor\/fonts\/fuentes\.css)$/.test(rel)) res.set('Cache-Control', 'public, max-age=31536000, immutable');   // v32c: y datos/uga/
+      if (/^(app\.js|pronto\.js|app\.css|textos\.js|datos\/[a-z0-9_]+\.(txt|json)|datos\/uga\/[A-Z0-9-]+\.txt|img\/[a-z0-9_.-]+|vendor\/[a-z0-9_.-]+\.js|vendor\/fonts\/fuentes\.css)$/.test(rel)) res.set('Cache-Control', 'public, max-age=31536000, immutable');   // v32c: y datos/uga/
       else if (/^vendor\//.test(rel)) res.set('Cache-Control', 'public, max-age=2592000');   // letras (fuentes.css las pide sin huella): 30 días
       else res.set('Cache-Control', 'no-cache');   // index.html: se revisa cada vez (304 si no cambió)
     },

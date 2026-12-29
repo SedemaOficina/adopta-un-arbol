@@ -151,7 +151,7 @@ function enfocarTitulo(){ const h = answer.querySelector(".cab h2"); if (h){ h.s
 /* ================= acciones principales ================= */
 function inicio(){ elegirAlcaldia(null); }
 function elegirAlcaldia(cve, op = {}){
-  TURNO++;
+  TURNO++; quitarError();
   selAlc = cve || null; selCol = null; selArb = null; card.hidden = true; verCols = false;
   filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; ARRIBA = null;   // lo de la colonia anterior ya no aplica
   if (selAlc) cargarAlcaldia(selAlc).then(() => { if (selAlc === cve){ mapsum(); pintarMapa(); repintarPanel(); } }, e => { aviso(e.message, "error"); if (selAlc === cve) mapsum(); });
@@ -163,7 +163,7 @@ function elegirAlcaldia(cve, op = {}){
   if (op.foco) enfocarTitulo();
 }
 function elegirColonia(i, op = {}){
-  TURNO++;
+  TURNO++; quitarError();
   // Otra colonia, o la misma elegida otra vez desde el buscador («limpiar»): se borra lo de antes (calle, cuadra, filtro, árbol de arriba).
   if (selCol !== i || op.limpiar){ tab = "arboles"; filtroCalle = ""; filtroG = "todos"; verTodos = false; calleAbierta = null; cuadraAbierta = null; ARRIBA = null; verCalles = false; nCalle = 40; calleAuto = false; }
   selCol = i; selArb = null; card.hidden = true; selAlc = COLONIAS[i].m;
@@ -189,7 +189,7 @@ function elegirArbol(a, op = {}){
     // Fuera del catálogo de colonias (4.5 % de los árboles): el panel muestra su alcaldía (antes se quedaba en la colonia anterior).
     else if (a.col < 0 && (selCol !== null || selAlc !== a.mun)) elegirAlcaldia(a.mun, {volar:false});
   } finally { HISTORIA_PAUSA = false; }
-  TURNO++;
+  TURNO++; quitarError();
   if (!op.desdeLista) ARRIBA = a;   // llegó por ubicación, mapa, liga o «Mis árboles»: va primero en su lista (después de cambiar de colonia, que lo borra)
   if (selArb !== a) fichaExtra = null; selArb = a;
   if (CERCA && CERCA.idc !== a.idc) CERCA = null;   /* v30: «el más cercano» solo para el árbol que se encontró con la ubicación */

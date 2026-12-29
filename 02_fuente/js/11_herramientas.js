@@ -39,19 +39,29 @@ function colocarAviso(a){
   par.classList.toggle("aviso-largo", !!lg && fin + 44 > lg.offsetTop);
 }
 /* Avisos del mapa. Tipos: «espera» (con círculo; se queda hasta que termina lo que se espera), «ok» (encontró un árbol),
-   «guia» (orientación, o una búsqueda sin árbol cercano) y «error» (no se pudo). Los demás se quitan solos (7 s; 10 s si el texto es largo) o con su botón. */
+   «guia» (orientación, o una búsqueda sin árbol cercano) y «error» (no se pudo). Los de «ok» y «guia» se quitan solos (8 s; 10 s si el
+   texto es largo) o con su botón. v32r (C2-09): los de «error» no se quitan solos: se van con su X, cuando la persona elige otro lugar o árbol,
+   o cuando lo que falló ya cargó (quitarError). */
 const AV_ICONO = {ok:"hoja", guia:"info", error:"alerta"};   // hoja: la misma de «Mis árboles»
 /* v32b (auditoría del 20 oct, C1-01 y C2-04 del revisor 3): accion = {t, f}: un botón con lo que se puede hacer («Verlo», «Volver a
    intentar»). Un aviso con acción se queda hasta que la persona lo usa o lo cierra (antes todos se iban solos a los 7 o 10 s). */
-function aviso(t, tipo = "error", accion = null){ const a = $("aviso"), s = String(t), espera = tipo === "espera";
+/* v32r (C2-09): foco = true cuando el aviso responde a un botón: el foco va al aviso (se lee y sus botones quedan a un Tab) y, al cerrarlo,
+   regresa a donde estaba. No se le quita el foco a quien ya está escribiendo o abrió una ventana. */
+function aviso(t, tipo = "error", accion = null, foco = false){ const a = $("aviso"), s = String(t), espera = tipo === "espera";
+  const antes = document.activeElement, enfocar = foco && !VENTANAS.length && !(antes && antes.matches("input,textarea"));
+  const cerrar = () => { const dentro = a.contains(document.activeElement); a.hidden = true;
+    if (dentro && enfocar && antes && antes !== document.body && antes.isConnected && !a.contains(antes)) antes.focus(); };
   a.replaceChildren(espera ? el("span", {class:"girando", "aria-hidden":"true"}) : linea(AV_ICONO[tipo] || "alerta"),
-    el("span", {class:"av-tx"}, s, accion ? el("button", {type:"button", class:"av-accion", onclick:() => { a.hidden = true; accion.f(); }}, accion.t) : null),
-    ...(espera ? [] : [el("button", {type:"button", class:"av-x", "aria-label":tx("general.cerrar_aviso"), onclick:() => { a.hidden = true; }}, linea("x"))]));
-  a.className = "aviso t-" + tipo; a.hidden = false; colocarAviso(a);
+    el("span", {class:"av-tx"}, s, accion ? el("button", {type:"button", class:"av-accion", onclick:() => { cerrar(); accion.f(); }}, accion.t) : null),
+    ...(espera ? [] : [el("button", {type:"button", class:"av-x", "aria-label":tx("general.cerrar_aviso"), onclick:cerrar}, linea("x"))]));
+  a.className = "aviso t-" + tipo; a.hidden = false; aviso.texto = s; colocarAviso(a);
   clearTimeout(aviso.c); aviso.c = setTimeout(() => { if (!a.hidden) colocarAviso(a); }, 500);   /* otra vez cuando el panel o el mapa terminan de moverse */
-  if (!espera) anunciar(s);   /* v30: un role=status que aparece y cambia de texto a la vez a veces no se lee */
-  clearTimeout(aviso.t); if (!espera && !accion) aviso.t = setTimeout(() => a.hidden = true, s.length > 90 ? 10000 : 7000);
+  if (enfocar){ a.setAttribute("tabindex", "-1"); a.focus({preventScroll:true}); }
+  else if (!espera) anunciar(s);   /* v30: un role=status que aparece y cambia de texto a la vez a veces no se lee */
+  clearTimeout(aviso.t); if (!espera && !accion && tipo !== "error") aviso.t = setTimeout(() => a.hidden = true, s.length > 90 ? 10000 : 8000);
 }
+/* Quita el aviso de error que está a la vista; con un texto, solo si es ese. */
+function quitarError(t){ const a = $("aviso"); if (!a.hidden && a.classList.contains("t-error") && (t === undefined || aviso.texto === t)) a.hidden = true; }
 /* Una búsqueda nueva (ubicación, mapa) borra la anterior: la calle buscada, su cuadra y el texto del buscador. */
 function limpiarBusqueda(){ filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; verCalles = false; nCalle = 40; calleAuto = false; CERCA = null; $("omni").value = ""; $("omni-clear").hidden = true; }
 $("zloc").onclick = () => cercaDeMi(null);   // v28i: hace lo mismo que «Usar mi ubicación» (antes solo llevaba a la colonia, con otros tiempos)

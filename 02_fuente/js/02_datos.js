@@ -107,7 +107,7 @@ function cargarAlcaldia(cve){
       if (t) t.pat = p;
       else out.push({idc:p.id, lng:p.lng, lat:p.lat, col:p.col, mun:cve, calle:p.calle, cam:null, rumbo:0, incl:0, fecha:null, pat:p});
     }
-    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); cambiarParciales(out); return out;
+    ARB_ALC.set(cve, out); FALLO_ALC.delete(cve); quitarError(tx("carga.error_arboles", {alcaldia:munNom(cve)})); cambiarParciales(out); return out;
   })();
   CARGANDO.set(cve, pr); pr.catch(() => { CARGANDO.delete(cve); FALLO_ALC.add(cve); });
   return pr;
