@@ -129,7 +129,7 @@ function abrirCuidar(a, paso){
     const enviar = el("button", {type:"submit", class:"btn grande", texto:yaCuida ? tx("ficha.ver_mi_reconocimiento") : tx("cuidar.confirmar_lo_voy_a_cuidar")});
     mc.replaceChildren(...cab(yaCuida ? tx("cuidar.tu_reconocimiento") : tx("cuidar.paso_1_de_2_tu")),
       el("h2", {id:"t-cuidar", texto:yaCuida ? yaTit.replace(/\.$/, "") : a.pat ? tx("cuidar.vas_a_cuidar_patrimonial", {nombre:a.pat.nombre}) : tx("cuidar.vas_a_cuidar_este_arbol")}),
-      el("p", {class:"sub", texto:(calleTexto(a) ? calleTexto(a) + " · " : "") + lugarArbol(a)}),
+      el("p", {class:"sub", texto:(calleVerTexto(a) ? calleVerTexto(a) + " · " : "") + lugarArbol(a)}),
       ...(otraVisita && yaResto.length ? [el("p", {class:"ya-cuidas", texto:yaResto.join(" ")})] : []),   /* replaceChildren no salta null */
       el("form", {novalidate:true, onsubmit:e => { e.preventDefault(); confirmar(); }},
         resumen,
@@ -246,7 +246,7 @@ function dibujarCon(lz, a, k){
   const nombreArbol = b.nombreArbol || (a.pat ? a.pat.nombre : "");
   let y = 548 + dy;
   if (nombreArbol){ y = centro("«" + nombreArbol + "»", 628 + dy, `700 ${f(60)}px Cabin`, IMG.tinta, 1300); }
-  const lugar = (a.pat ? tx("general.arbol_patrimonial") : "") + (a.calle ? a.calle + " · " : "") + lugarArbol(a);
+  const lugar = (a.pat ? tx("general.arbol_patrimonial") : "") + (calleVer(a) ? calleVer(a) + " · " : "") + lugarArbol(a);
   y = centro(lugar, y + 56, "400 26px Roboto", IMG.gris, 1300, 32, 2);
   if (b.carta){ y = centro("«" + b.carta + "»", y + 64, `italic 400 ${f(32)}px Roboto`, IMG.tinta, 1100, f(42), 2); }
   // foto (opcional), en círculo a la derecha del nombre
@@ -282,7 +282,7 @@ async function guardarPDF(lz, a, est){
   doc.setDrawColor(ACC); doc.setLineWidth(1); doc.line(20, 20, W - 20, 20);
   doc.setFont("helvetica", "bold"); doc.setFontSize(22); doc.setTextColor(ACC); doc.text(tx("general.el_abc_de_tu_arbol"), 20, 34);
   doc.setFont("helvetica", "normal"); doc.setFontSize(11); doc.setTextColor(GRIS);
-  doc.text((calleTexto(a) ? calleTexto(a) + ", " : "") + lugarArbol(a) + ".", 20, 43, {maxWidth:W - 40});
+  doc.text((calleVerTexto(a) ? calleVerTexto(a) + ", " : "") + lugarArbol(a) + ".", 20, 43, {maxWidth:W - 40});
   let y = 56;
   for (const r of ABC){
     doc.setFillColor(css("--hoja")); doc.circle(26, y - 1.5, 5.5, "F");
@@ -321,7 +321,7 @@ function dibujarGuia(cv, a){
     if (pintar){ cx.fillStyle = "#FFFFFF"; cx.fillRect(0, 0, cv.width, cv.height); cx.strokeStyle = ACC; cx.lineWidth = s; cx.beginPath(); cx.moveTo(20 * s, 20 * s); cx.lineTo((W - 20) * s, 20 * s); cx.stroke(); }
     cx.textBaseline = "alphabetic";
     txt(tx("general.el_abc_de_tu_arbol"), 20, 34, f("700", 22, "Cabin"), ACC);
-    const lugar = (calleTexto(a) ? calleTexto(a) + ", " : "") + lugarArbol(a) + ".";
+    const lugar = (calleVerTexto(a) ? calleVerTexto(a) + ", " : "") + lugarArbol(a) + ".";
     let y = 43 + (parrafo(lugar, 20, 43, W - 40, f("400", 11, "Roboto"), GRIS, 5) - 1) * 5 + 13;
     for (const r of ABC){
       if (pintar){ cx.fillStyle = css("--hoja"); cx.beginPath(); cx.arc(26 * s, (y - 1.5) * s, 5.5 * s, 0, 2 * Math.PI); cx.fill();

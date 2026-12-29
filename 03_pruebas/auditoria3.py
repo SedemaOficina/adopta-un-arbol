@@ -7,8 +7,9 @@
 5. (B1-05) «Aviso de privacidad» y las ligas del resumen de errores miden 44 px, también con el teléfono acostado.
 6. (B8-01) Sin DecompressionStream (iOS anterior a 16.4) sale el aviso para actualizar.
 7. (decisión 10) La guía no lleva «Avisa si ves»; son cinco videos y la letra E va sin video.
+8. (v32t) La ficha de un árbol patrimonial dice la calle del padrón y no la calculada; en la lista sigue en su cuadra.
 Uso: python auditoria3.py [2,4]   (los números de las partes; sin nada, todas)"""
-import subprocess, sys, tempfile
+import base64, gzip, json, subprocess, sys, tempfile
 from playwright.sync_api import sync_playwright
 from pantallas import FLAGS, LISTO, RAIZ, VISTAS, servidor, revisiones
 ok, fin = revisiones()
@@ -114,6 +115,26 @@ with sync_playwright() as p:
         v = pg.evaluate("[...document.querySelectorAll('#guia-completa .abc-largo > li')].map(l => l.querySelectorAll('.vid').length)")
         n = pg.locator('#guia-completa .vid').count()
         ok('avisa' not in t.lower() and '¿a quién?' not in t.lower() and v == [1, 1, 1, 1, 0] and n == 5, f'sin «Avisa si ves»; videos por letra {v}, {n} en total')
+        ctx.close()
+    if quiere(8):
+        print('8. La calle de los árboles patrimoniales es la del padrón', flush=True)
+        pat = json.loads(gzip.decompress(base64.b64decode((RAIZ / '10_sitio' / 'datos' / 'colonias.txt').read_text(encoding='ascii').strip())))['pat']
+        ctx, pg = pagina(1440, 900, movil=False); abrir(pg); mal = []
+        for x in pat:
+            pg.evaluate(f"location.hash = '#arbol-{x['id']}'")
+            try: pg.wait_for_function("n => !document.getElementById('card').hidden && document.getElementById('card').innerText.includes(n)", arg='«' + x['nombre'] + '»', timeout=60000)
+            except Exception: mal.append(x['nombre'] + ' (no abre)'); continue
+            sub = pg.locator('#card p.sub').first.inner_text()
+            if ' · ' + x['calle'] + ' · ' not in sub: mal.append(f"{x['nombre']}: {sub}")
+        ok(len(pat) > 15 and not mal, f'{len(pat)} fichas con la calle del padrón: ' + ('; '.join(mal) or 'todas'))
+        x = next(x for x in pat if x['nombre'] == 'Laureano'); pg.evaluate(f"location.hash = '#arbol-{x['id']}'")
+        pg.wait_for_function("document.getElementById('card').innerText.includes('«Laureano»')", timeout=60000)
+        try: pg.wait_for_selector('.lista button[aria-pressed="true"][data-idc]', timeout=30000); marcado = True
+        except Exception: marcado = False
+        ok(marcado, 'y el árbol sigue marcado en la lista del panel, dentro de su cuadra')
+        pg.locator('#card .ficha-link[data-k="inv"]').click(); pg.wait_for_selector('#card .desplegado a[href*="wa.me"]')
+        wa = pg.evaluate("decodeURIComponent(document.querySelector('#card .desplegado a[href*=\"wa.me\"]').href)")
+        ok('Fresas' not in wa, f"el mensaje para compartir no usa la calle calculada: «{wa.split('text=')[-1][:90]}»")
         ctx.close()
     b.close()
 srv.shutdown()

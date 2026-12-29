@@ -30,7 +30,7 @@ with sync_playwright() as p:
 srv.shutdown()
 (OUT / 'resumen.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
 ok, fin = revisiones()
-CALLE = {'comun': 'Avenida Horacio', 'patrimonial': 'Eje Vial 1 Poniente (Guerrero)'}
+CALLE = {'comun': 'Avenida Horacio', 'patrimonial': 'Eje 1 Poniente Guerrero'}
 for k, v in res.items():
     ok(v['tamanos'] == [[792.0, 612.0], [612.0, 792.0]] and v['imagenes'][0] == 1 and v['kb'] < 1024,
        f"{k}: reconocimiento en carta horizontal y el ABC en carta vertical, {v['kb']} KB")

@@ -42,7 +42,11 @@ with sync_playwright() as p:
     m = pg.locator('#map').bounding_box(); pg.mouse.move(m['x'] + m['width'] / 2, m['y'] + m['height'] / 2)
     for _ in range(8): pg.mouse.wheel(0, -120); pg.wait_for_timeout(80)
     pg.wait_for_timeout(1500); z1 = pg.evaluate("window.__ETQ.vista.z")
-    pg.click('#zcity'); pg.wait_for_timeout(2500); z2 = pg.evaluate("window.__ETQ.vista.z")
+    pg.click('#zcity')   # v32t: hasta 15 s (con el equipo ocupado, el vuelo del mapa tarda más de los 2.5 s de antes)
+    for _ in range(60):
+        pg.wait_for_timeout(250)
+        if abs(pg.evaluate("window.__ETQ.vista.z") - z0) < .05: break
+    z2 = pg.evaluate("window.__ETQ.vista.z")
     ok(z1 > z0 + .8 and abs(z2 - z0) < .3, f'«Ciudad» regresa a la ciudad después de acercar a mano (zoom {z0:.2f} → {z1:.2f} → {z2:.2f})')
     ctx.close()
 
