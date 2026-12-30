@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"33b", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"34", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -1433,6 +1433,9 @@ function vistaInicio(){
       el("li", {}, el("b", {texto:tx("panel.encuentra_un_arbol")}), tx("panel.de_tu_calle_confirmalo_en")),
       el("li", {}, el("b", {texto:tx("panel.cuidalo")}), tx("panel.y_guarda_tu_reconocimiento_en")),
       el("li", {}, el("b", {texto:tx("panel.invita")}), tx("panel.a_tu_familia_y_a"))),
+    /* v34 (Liber, 30 dic): un dato curioso que lleva al buscador */
+    el("div", {class:"dato"}, el("p", {class:"dato-t", texto:tx("panel.dato_titulo")}), el("p", {class:"dato-x", texto:tx("panel.dato_calle")}),
+      el("button", {type:"button", class:"btn secondary", texto:tx("panel.dato_calle_boton"), onclick:() => { const o = $("omni"); o.scrollIntoView({block:"center"}); o.focus({preventScroll:true}); }})),
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
     ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
@@ -1653,7 +1656,9 @@ function vistaColonia(){
     viejo.parentNode.append(...cuerpo.slice(1));
   } else answer.replaceChildren(
     cabecera(conCol(c.n), tx("panel.colonia_sub", {alcaldia:munNom(c.m), cp:c.cp}), nCol(selCol)),
-    hayLibres ? el("div", {class:"acciones-col"}, el("button", {type:"button", class:"btn", texto:tx("panel.elige_un_arbol_que_espera"), onclick:() => eligeUno(arb)})) : "",
+    hayLibres || arb.length >= RETRATO_MIN ? el("div", {class:"acciones-col"},
+      hayLibres ? el("button", {type:"button", class:"btn", texto:tx("panel.elige_un_arbol_que_espera"), onclick:() => eligeUno(arb)}) : null,
+      arb.length >= RETRATO_MIN ? el("button", {type:"button", class:"btn secondary", onclick:() => abrirRetrato(selCol)}, linea("compartir"), tx("panel.retrato_boton")) : null) : "",
     arb.length || !ARB_ALC.has(c.m) ? el("h3", {class:"sec-tit", texto:tx("panel.en_que_calle_vives")}) : "",   /* v32b: sin árboles, sin la pregunta (no hay caja para contestarla) */
     el("div", {class:"tabpanel", id:"tp"}, cuerpo),
     bloqueComparar(c, nCol(selCol), nCon, true));
@@ -1881,6 +1886,10 @@ function compartir(a, est, propio){
              : tx("compartir.invitar_espera", {donde}));
   const msj = plantilla.replace("{LIGA}", url);                                   // WhatsApp, X y copiar: la liga va dentro del texto
   const msjSinLiga = plantilla.replace(/:?\s*\{LIGA\}/, "").replace(/\s+$/, "");    // menú de compartir del teléfono: la liga va aparte
+  return botonesCompartir(msj, msjSinLiga, url, est);
+}
+/* Los cuatro íconos (WhatsApp, X, Facebook, copiar), para un árbol o para el retrato de una colonia (13_retrato.js). */
+function botonesCompartir(msj, msjSinLiga, url, est){
   const msjWa = msj.replace(/\s*🌳/g, "");   // WhatsApp de escritorio en Windows convierte el emoji en un signo de interrogación al abrir la liga
   const ir = (k, t, href) => el("a", {class:"ic-btn", href, target:"_blank", rel:"noopener", "aria-label":t, title:t}, icono(k));
   /* v30i: en el celular también van los íconos (Liber probó en v30h un solo botón con el menú del teléfono y prefirió los íconos) */
@@ -2823,6 +2832,55 @@ async function guardarArchivo(blob, archivo){
   return true;
 }
 
+/* ================= retrato de la colonia (v34; Liber, 30 dic 2026) ================= */
+/* La forma de la colonia dibujada solo con sus árboles, en una imagen para compartir (1080 × 1350), con un QR que trae a esa colonia.
+   Se comparte la imagen porque WhatsApp y Facebook muestran la misma vista previa para todas las ligas (no leen lo que va después de «#»).
+   Se dibuja en el navegador con los árboles ya cargados: no pide nada más que la librería del QR. */
+const RETRATO_MIN = 300;   // con menos árboles salen puntos sueltos, no la forma de la colonia, y no se ofrece
+const urlColonia = i => C.URL_SITIO + "#colonia-" + i;
+function dibujarRetrato(lz, i){
+  const cx = lz.getContext("2d"), W = 1080, H = 1350, PIE = 1130, arb = arbolesDe(i), noche = css("--ficha-noche"), punto = css("--ficha-acento");
+  cx.fillStyle = noche; cx.fillRect(0, 0, W, H); cx.fillStyle = "#FFFFFF"; cx.fillRect(0, PIE, W, H - PIE); cx.textBaseline = "alphabetic";
+  const nom = COLONIAS[i].n; let tam = 84; cx.font = `700 ${tam}px Cabin`;
+  while (tam > 52 && cx.measureText(nom).width > W - 128){ tam -= 4; cx.font = `700 ${tam}px Cabin`; }
+  const y0 = escribir(cx, nom, 64, 128, `700 ${tam}px Cabin`, "#FFFFFF", W - 128, 60, 2);
+  escribir(cx, tx("retrato.imagen", {n:fmt.format(arb.length)}), 64, y0 + 58, "400 36px Roboto", "#FFFFFF", W - 128);
+  /* Unos cuantos árboles mal ubicados, lejos de los demás, no deben encoger el retrato: se encuadra sin el 0.2 % de cada orilla */
+  const kx = Math.cos(arb[0].lat * Math.PI / 180), xs = arb.map(a => a.lng * kx).sort((a, b) => a - b), ys = arb.map(a => a.lat).sort((a, b) => a - b);
+  const c = Math.floor(arb.length * .002), x0 = xs[c], x1 = xs[xs.length - 1 - c], b0 = ys[c], b1 = ys[ys.length - 1 - c];
+  const ar = y0 + 100, al = PIE - 40 - ar, an = W - 120, k = Math.min(an / Math.max(x1 - x0, 1e-6), al / Math.max(b1 - b0, 1e-6));
+  const ox = (W - (x1 - x0) * k) / 2, oy = ar + (al - (b1 - b0) * k) / 2;
+  const r = Math.max(1.6, Math.min(6, Math.sqrt((x1 - x0) * (b1 - b0) * k * k / arb.length) * .28));
+  cx.fillStyle = punto;
+  for (const a of arb){ const x = ox + (a.lng * kx - x0) * k, y = oy + (b1 - a.lat) * k; if (x < 20 || x > W - 20 || y < ar - 20 || y > PIE - 20) continue;
+    cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill(); }
+  if (imgLogo.complete && imgLogo.naturalWidth) cx.drawImage(imgLogo, 64, PIE + 36, 700, 700 * imgLogo.naturalHeight / imgLogo.naturalWidth);
+  escribir(cx, tx("retrato.invita"), 64, PIE + 172, "600 36px Cabin", IMG.hoja, 700);
+  dibujarQR(cx, urlColonia(i), W - 64 - 180, PIE + 20, 180);
+}
+function abrirRetrato(i){
+  const n = fmt.format(arbolesDe(i).length), colonia = conCol(COLONIAS[i].n), url = urlColonia(i);
+  const est = el("p", {class:"nota", role:"status"}), estLiga = el("p", {class:"nota", role:"status"});
+  const lz = el("canvas", {class:"lienzo", width:"1080", height:"1350", role:"img", "aria-label":tx("retrato.alt", {colonia, n})}), dib = () => dibujarRetrato(lz, i);
+  let bajando = false;
+  const bajar = async ev => { if (bajando) return; bajando = true; const bt = ev.currentTarget; bt.setAttribute("aria-disabled", "true"); bt.setAttribute("aria-busy", "true"); est.textContent = tx("retrato.preparando");
+    try {
+      await Promise.allSettled([fuentes, imgLogo.decode(), cargarScript(LIB.qr, "qrcode")]); dib();
+      const blob = await new Promise((r, mal) => { setTimeout(() => mal(new Error("El lienzo tardó demasiado")), 60000); lz.toBlob(x => x ? r(x) : mal(new Error("Lienzo sin archivo")), "image/png"); });
+      await guardarArchivo(blob, "retrato-" + plano(COLONIAS[i].n).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".png");
+      est.textContent = tx(typeof qrcode === "function" ? "retrato.listo" : "retrato.listo_sin_qr");
+    } catch (e) { console.error(e); est.textContent = tx("cuidar.no_se_pudo_la_imagen"); }
+    finally { bajando = false; bt.removeAttribute("aria-disabled"); bt.removeAttribute("aria-busy"); } };
+  const plantilla = tx("retrato.mensaje", {colonia, n});
+  $("mc-retrato").replaceChildren(
+    el("button", {class:"close", type:"button", "data-cerrar":"", "aria-label":tx("general.cerrar")}, linea("x")),
+    el("h2", {id:"t-retrato", texto:tx("retrato.titulo")}), el("p", {class:"sub", texto:tx("retrato.explica")}),
+    el("div", {class:"retrato"}, lz, el("div", {class:"retrato-ac"},
+      el("button", {type:"button", class:"btn grande", texto:tx("retrato.descargar"), onclick:bajar}), est,
+      el("p", {class:"etq-campo", texto:tx("retrato.solo_la_liga")}),
+      botonesCompartir(plantilla.replace("{LIGA}", url), plantilla.replace(/:?\s*\{LIGA\}/, ""), url, estLiga), estLiga)));
+  abrirModal($("m-retrato")); dib(); fuentes.then(dib); imgLogo.decode().then(dib, () => {}); cargarScript(LIB.qr, "qrcode").then(dib, () => {});
+}
 /* ================= arranque ================= */
 $("usar-ubic").onclick = () => cercaDeMi($("usar-ubic"));
 $("mis-btn").onclick = abrirMis; actualizarMis();

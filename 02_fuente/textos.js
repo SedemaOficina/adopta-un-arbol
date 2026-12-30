@@ -385,6 +385,24 @@ window.TEXTOS = {
   "compartir.invitar_espera": "Este árbol de {donde} todavía no tiene quien lo cuide. ¿Te animas a ser su guardián o guardiana? 🌳 {LIGA}",
   "compartir.no_se_pudo_copiar": "No se pudo copiar. La liga es: {liga}",
 
+  // ===== Retrato de la colonia y dato del inicio (v34; Liber, 30 dic 2026) =====
+  // Paseo de la Reforma: 9,329 árboles en el inventario con corte de diciembre de 2026. Si cambia el inventario, se revisa.
+  "panel.dato_titulo": "¿Sabías que…?",
+  "panel.dato_calle": "Paseo de la Reforma tiene 9,329 árboles. ¿Cuántos hay en tu calle?",
+  "panel.dato_calle_boton": "Buscar mi calle",
+  "panel.retrato_boton": "Comparte el retrato de tu colonia",
+  "retrato.titulo": "El retrato de tu colonia",
+  "retrato.explica": "Cada punto es un árbol del inventario.",
+  "retrato.alt": "Retrato de {colonia}: {n} puntos, uno por cada árbol, dibujan su forma.",
+  "retrato.imagen": "Un retrato hecho con sus {n} árboles",
+  "retrato.invita": "Encuentra el tuyo y cuídalo",
+  "retrato.descargar": "Descargar la imagen",
+  "retrato.preparando": "Preparando la imagen…",
+  "retrato.listo": "Listo. Envíala a tu familia o a tus vecinos: el código los trae a esta colonia.",
+  "retrato.listo_sin_qr": "Listo, pero sin el código. Revisa tu conexión a internet y descárgala otra vez.",
+  "retrato.solo_la_liga": "O comparte solo la liga",
+  "retrato.mensaje": "{colonia} tiene {n} árboles. Encuentra el tuyo y cuídalo: {LIGA}",
+
   // ===== Mis árboles =====
   "mis.guarda_esta_pagina_para_volver": "Guarda esta página para volver a tu árbol. ",
   "mis.en_el_celular_abre_el": "En el celular, abre el menú del navegador y elige «Agregar a la pantalla de inicio»; en la computadora, presiona Ctrl + D (Cmd + D en Mac).",

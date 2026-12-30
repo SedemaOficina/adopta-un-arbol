@@ -35,6 +35,10 @@ function compartir(a, est, propio){
              : tx("compartir.invitar_espera", {donde}));
   const msj = plantilla.replace("{LIGA}", url);                                   // WhatsApp, X y copiar: la liga va dentro del texto
   const msjSinLiga = plantilla.replace(/:?\s*\{LIGA\}/, "").replace(/\s+$/, "");    // menú de compartir del teléfono: la liga va aparte
+  return botonesCompartir(msj, msjSinLiga, url, est);
+}
+/* Los cuatro íconos (WhatsApp, X, Facebook, copiar), para un árbol o para el retrato de una colonia (13_retrato.js). */
+function botonesCompartir(msj, msjSinLiga, url, est){
   const msjWa = msj.replace(/\s*🌳/g, "");   // WhatsApp de escritorio en Windows convierte el emoji en un signo de interrogación al abrir la liga
   const ir = (k, t, href) => el("a", {class:"ic-btn", href, target:"_blank", rel:"noopener", "aria-label":t, title:t}, icono(k));
   /* v30i: en el celular también van los íconos (Liber probó en v30h un solo botón con el menú del teléfono y prefirió los íconos) */

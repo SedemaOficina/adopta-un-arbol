@@ -63,6 +63,9 @@ function vistaInicio(){
       el("li", {}, el("b", {texto:tx("panel.encuentra_un_arbol")}), tx("panel.de_tu_calle_confirmalo_en")),
       el("li", {}, el("b", {texto:tx("panel.cuidalo")}), tx("panel.y_guarda_tu_reconocimiento_en")),
       el("li", {}, el("b", {texto:tx("panel.invita")}), tx("panel.a_tu_familia_y_a"))),
+    /* v34 (Liber, 30 dic): un dato curioso que lleva al buscador */
+    el("div", {class:"dato"}, el("p", {class:"dato-t", texto:tx("panel.dato_titulo")}), el("p", {class:"dato-x", texto:tx("panel.dato_calle")}),
+      el("button", {type:"button", class:"btn secondary", texto:tx("panel.dato_calle_boton"), onclick:() => { const o = $("omni"); o.scrollIntoView({block:"center"}); o.focus({preventScroll:true}); }})),
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
     ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
@@ -283,7 +286,9 @@ function vistaColonia(){
     viejo.parentNode.append(...cuerpo.slice(1));
   } else answer.replaceChildren(
     cabecera(conCol(c.n), tx("panel.colonia_sub", {alcaldia:munNom(c.m), cp:c.cp}), nCol(selCol)),
-    hayLibres ? el("div", {class:"acciones-col"}, el("button", {type:"button", class:"btn", texto:tx("panel.elige_un_arbol_que_espera"), onclick:() => eligeUno(arb)})) : "",
+    hayLibres || arb.length >= RETRATO_MIN ? el("div", {class:"acciones-col"},
+      hayLibres ? el("button", {type:"button", class:"btn", texto:tx("panel.elige_un_arbol_que_espera"), onclick:() => eligeUno(arb)}) : null,
+      arb.length >= RETRATO_MIN ? el("button", {type:"button", class:"btn secondary", onclick:() => abrirRetrato(selCol)}, linea("compartir"), tx("panel.retrato_boton")) : null) : "",
     arb.length || !ARB_ALC.has(c.m) ? el("h3", {class:"sec-tit", texto:tx("panel.en_que_calle_vives")}) : "",   /* v32b: sin árboles, sin la pregunta (no hay caja para contestarla) */
     el("div", {class:"tabpanel", id:"tp"}, cuerpo),
     bloqueComparar(c, nCol(selCol), nCon, true));

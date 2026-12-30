@@ -26,6 +26,7 @@ PRUEBAS = [   # (nombre, script, qué revisa)
     ('auditoria3', 'auditoria3.py', 'Lo que se corrigió en v32r: textos retirados, guía sin «Avisa si ves», barra a 320 px, avisos de error, ubicación sin respuesta, 44 px, armado sin conteo'),
     ('auditoria4', 'auditoria4.py', 'Fallas de carga y datos dañados (v32u): archivos que no llegan, árboles guardados que ya no existen, red que vuelve, fotos'),
     ('buscador', 'buscador.py', 'El buscador perdona una letra equivocada (v33) y lo bien escrito no cambia'),
+    ('retrato', 'retrato.py', 'Retrato de la colonia y dato del inicio (v34)'),
     ('pdfs', 'pdfs.py', 'PDF del reconocimiento, común y patrimonial'),
     ('seguridad', 'seguridad.py', 'Código escondido, terceros, cookies, política estricta (CSP)'),
     ('compatibilidad', 'compatibilidad.py', 'Safari de iPhone, sin WebGL, sin almacenamiento, sin internet'),
