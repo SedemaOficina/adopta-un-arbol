@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"32u", FECHA_VERSION:"29 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"33", FECHA_VERSION:"29 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -1618,6 +1618,10 @@ function vistaColonia(){
     const qt = palabrasClave(filtroCalle), grupos = new Map();
     for (const a of arb) if (pasa(a)){ const k = grupoCalle(a); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(a); }
     let calles = [...grupos.entries()].map(([k, as]) => [k, as, q ? compararPalabras(qt, palabrasClave(k)) : 0]).filter(x => x[2] !== null).sort((x, y) => x[2] - y[2] || y[1].length - x[1].length);
+    /* v33: con un error de escritura, si la calle bien escrita no está ni aquí ni en otra colonia (así «Horacio» no se cambia por una calle parecida) */
+    let casi = false;
+    if (q.length > 3 && !calles.length && CALLES_LISTAS && !buscarCalles(q, centroCol(selCol)).length){ const memo = new Map();
+      calles = [...grupos.entries()].map(([k, as]) => [k, as, compararCasi(qt, palabrasClave(k), null, memo)]).filter(x => x[2] !== null).sort((x, y) => x[2] - y[2] || y[1].length - x[1].length); casi = calles.length > 0; }
     const porNumero = q && !calles.length && /\d/.test(q) ? arb.filter(a => pasa(a) && plano(a.idc).includes(q)) : [];
     let lista;
     if (porNumero.length) lista = el("ul", {class:"lista", "aria-label":tx("panel.arboles_que_coinciden")}, porNumero.slice(0, 40).map(a => filaArbol(a)));
@@ -1641,7 +1645,7 @@ function vistaColonia(){
       }), !verCalles && !q && total > 8 ? el("li", {}, el("button", {type:"button", class:"btn secondary", style:"width:100%;margin-top:10px", texto:tx("panel.ver_las_calles", {n:fmt.format(total)}), onclick:() => { verCalles = true; vistaColonia(); enfocarN(".calle-btn", 8); }})) : null)
         : sinCoincidencias(q);
     }
-    cuerpo = [filtro, lista];
+    cuerpo = casi ? [filtro, el("p", {class:"nota", texto:tx("buscador.quiza", {texto:filtroCalle.trim()})}), lista] : [filtro, lista];
   }
   const hayLibres = arb.some(a => guardianes(a) === 0 && sePuedeCuidar(a)), viejo = $("filtro");
   if (SOLO_LISTA && viejo && viejo.parentNode && viejo.parentNode.id === "tp" && cuerpo[0] && cuerpo[0].id === "filtro"){
@@ -1747,9 +1751,10 @@ function sinCoincidencias(q){
   if (!q || (/^\d+$/.test(q) ? q.length > 4 : q.length < 3) || !CALLES_LISTAS) return nota(tx("panel.ninguna_calle_o_arbol_coincide"));
   const qt = palabrasClave(q);   /* v32b: por palabras, como el buscador */
   if (frentesDe(selCol).some(f => FN[f] >= 0 && compararPalabras(qt, palabrasClave(P.names[FN[f]] || "")) !== null)) return nota(tx("panel.calle_sin_arboles", {colonia:colTxt(selCol)}));
-  const otros = buscarCalles(q, centroCol(selCol), x => x.i !== selCol).slice(0, 5);
+  let otros = buscarCalles(q, centroCol(selCol), x => x.i !== selCol).slice(0, 5); const casi = !otros.length;
+  if (casi) otros = buscarCalles(q, centroCol(selCol), x => x.i !== selCol, true).slice(0, 5);
   if (!otros.length) return nota(tx("panel.ninguna_calle_o_arbol_coincide"));
-  return el("div", {class:"en-otra"}, nota(tx("panel.no_esta_en", {colonia:colTxt(selCol)})),
+  return el("div", {class:"en-otra"}, nota(casi ? tx("buscador.quiza", {texto:filtroCalle.trim()}) : tx("panel.no_esta_en", {colonia:colTxt(selCol)})),
     el("ul", {class:"lista"}, otros.map(x => el("li", {}, el("button", {type:"button", onclick:() => { irACalle(x); enfocarTitulo(); }}, el("span", {class:"n", texto:P.names[x.calle]}),
       el("span", {class:"c", texto:tx("panel.en_colonia_alcaldia", {colonia:colTxt(x.i), alcaldia:munNom(COLONIAS[x.i].m)})}))))));
 }
@@ -2111,8 +2116,7 @@ const omni = $("omni"), lista = $("omni-list");
    abreviaturas y sin artículos ni preposiciones, de los dos lados (lo escrito y el nombre). Antes la búsqueda pedía el texto seguido y el
    nombre de INEGI viene sin el tipo: «Avenida Horacio», «Av. Horacio», «Loma Alta Batalla» o «Eje 8 Sur» no daban nada, aunque la ficha
    dice «Avenida Horacio». También se encuentran las alcaldías y, con una palabra más, la colonia de una calle («Horacio Polanco»).
-   Cada palabra escrita puede ir a medias («hora» encuentra «Horacio»). Tolerar una letra equivocada queda para después de la prueba con
-   personas (decisión de Liber). */
+   Cada palabra escrita puede ir a medias («hora» encuentra «Horacio»). */
 const TIPO_VIA = new Set(("avenida av ave avda calle c cll calzada calz cerrada cda cerr privada priv prv pvda andador and callejon cjon callejoncito " +
   "prolongacion prol circuito cto peatonal retorno ret continuacion cont carretera carr periferico perif autopista diagonal diag boulevard blvd bulevar " +
   "boul viaducto corredor pasaje psje ampliacion ampl camino cam eje vial col colonia alcaldia").split(" "));
@@ -2136,15 +2140,48 @@ function compararPalabras(qt, nt, extra){
   const enOrden = enNombre === qt.length && qt.every((p, i) => nt[i] === p);
   return enOrden && nt.length === qt.length ? 0 : enOrden ? 1 : 2;
 }
+/* v33: una letra equivocada (C2-01; decisión de Liber del 29 dic). Solo cuando nada coincide tal cual: lo bien escrito se busca como siempre.
+   Se perdona un solo error en toda la búsqueda: una letra cambiada, de más, de menos o dos en otro orden, en una palabra de 4 letras o más
+   («Batala» → «Batalla»); también en el tipo de vía («Cale Horacio»). Nunca en números: «Eje 8» no es «Eje 6». */
+function unaLetra(a, b){
+  if (a.length < b.length) [a, b] = [b, a];
+  if (a.length - b.length > 1) return false;
+  let i = 0; while (i < b.length && a[i] === b[i]) i++;
+  if (a.length > b.length) return a.slice(i + 1) === b.slice(i);
+  return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+/* 0 no se parecen, 1 es la palabra con un error, 2 es el principio de la palabra con un error (desde 5 letras escritas). */
+function parecida(p, x){
+  if (p.length < 4 || x.length < 3 || x.length < p.length - 1 || (p[0] !== x[0] && p[1] !== x[1] && p[0] !== x[1] && p[1] !== x[0])) return 0;   /* descarta rápido: con un solo error, algo del principio coincide */
+  let v = unaLetra(p, x) ? 1 : 0;
+  if (!v && p.length > 4) for (let l = p.length - 1; l <= p.length + 1 && l < x.length; l++) if (unaLetra(p, x.slice(0, l))){ v = 2; break; }
+  return v && !/\d/.test(p + x) ? v : 0;
+}
+/* Como compararPalabras, con un error: null o 4 a 7 (los mismos 0 a 3, ya corregida la palabra). memo: lo ya comparado en esta búsqueda. */
+function compararCasi(qt, nt, extra, memo){
+  const casi = (p, ws) => { let m = memo.get(p), hay = null; if (!m) memo.set(p, m = new Map());
+    for (const x of ws){ let v = m.get(x); if (v === undefined) m.set(x, v = parecida(p, x)); if (v === 1) return x; if (v) hay = x; } return hay; };
+  let mal = -1;
+  for (let i = 0; i < qt.length; i++){ const p = qt[i];
+    if (nt.some(x => x.startsWith(p)) || (extra && extra.some(x => x.startsWith(p)))) continue;
+    if (mal >= 0) return null;
+    mal = i; }
+  if (mal < 0) return null;
+  const p = qt[mal], bien = casi(p, nt) || (extra && casi(p, extra));
+  const via = !bien && qt.length > 1 ? casi(p, TIPO_VIA) : null;
+  if (!bien && !(via && memo.get(p).get(via) === 1)) return null;
+  const s = compararPalabras(bien ? qt.map((x, i) => i === mal ? bien : x) : qt.filter((x, i) => i !== mal), nt, extra);
+  return s === null ? null : bien && memo.get(p).get(bien) === 2 ? 7 : 4 + s;
+}
 /* Cuántas de las palabras escritas tal cual (con tipo) están en el nombre: desempata «Ampliación Gabriel Hernández» de «Gabriel Hernández». */
 const tal = (qw, t) => qw.filter(p => palabrasDe(t).some(x => x.startsWith(p))).length;
 const IDX = COLONIAS.map((c, i) => c ? {i, t:palabrasClave(c.n), cp:c.cp} : null).filter(Boolean);
 const IDX_ALC = ALC.map(a => ({m:a.cve, t:palabrasClave(a.nom)}));
 let activo = -1, res = [], verMasBusq = false;
-/* Resalta en el nombre el principio de cada palabra que coincide con una buscada. */
-function marcar(t, qw){
+/* Resalta en el nombre el principio de cada palabra que coincide con una buscada (casi: y entera la que se parece). */
+function marcar(t, qw, casi){
   const out = []; let u = 0;
-  for (const m of t.matchAll(/[\p{L}\p{N}]+/gu)){ const p = plano(m[0]), q = qw.filter(x => p.startsWith(x)).sort((a, b) => b.length - a.length)[0]; if (!q) continue;
+  for (const m of t.matchAll(/[\p{L}\p{N}]+/gu)){ const p = plano(m[0]), q = qw.filter(x => p.startsWith(x)).sort((a, b) => b.length - a.length)[0] || (casi && qw.some(x => parecida(x, p)) ? p : ""); if (!q) continue;
     out.push(t.slice(u, m.index), el("mark", {texto:m[0].slice(0, q.length)})); u = m.index + q.length; }
   return out.length ? [...out, t.slice(u)] : t; }
 /* Índice de calles: un renglón por calle y colonia (frentes de manzana INEGI). La gente busca su calle, no su colonia. */
@@ -2158,10 +2195,10 @@ function indiceCalles(){
   return IDX_CALLES = [...vistos.values()];
 }
 /* Calles que coinciden con lo escrito, de la mejor a la peor y, entre iguales, de la más cercana a ref a la más lejana. */
-function buscarCalles(q, ref, filtro){
+function buscarCalles(q, ref, filtro, casi){
   const qt = palabrasClave(q), qw = palabrasDe(q), lejos = i => { const c = centroCol(i); return Math.hypot(c[0] - ref[0], (c[1] - ref[1]) * 1.06); };
-  const r = [];
-  for (const x of indiceCalles()){ if (filtro && !filtro(x)) continue; const s = compararPalabras(qt, x.t, x.ct); if (s !== null) r.push({...x, s, d:lejos(x.i), w:tal(qw, P.names[x.calle])}); }
+  const r = [], memo = new Map();
+  for (const x of indiceCalles()){ if (filtro && !filtro(x)) continue; const s = casi ? compararCasi(qt, x.t, x.ct, memo) : compararPalabras(qt, x.t, x.ct); if (s !== null) r.push({...x, s, d:lejos(x.i), w:tal(qw, P.names[x.calle])}); }
   return r.sort((a, b) => a.s - b.s || b.w - a.w || a.d - b.d || P.names[a.calle].length - P.names[b.calle].length);
 }
 function buscar(){
@@ -2175,14 +2212,21 @@ function buscar(){
   const ref = miPos || (selCol !== null ? centroCol(selCol) : [vista.longitude, vista.latitude]), lejos = i => { const c = centroCol(i); return Math.hypot(c[0] - ref[0], (c[1] - ref[1]) * 1.06); };
   const nC = verMasBusq ? 40 : 8, nK = verMasBusq ? 60 : 14, esNum = /^\d+$/.test(q), esCP = esNum && q.length >= 4;
   const qt = palabrasClave(q), qw = palabrasDe(q), pideCalle = qw.some(x => TIPO_VIA.has(x) && !["col", "colonia", "alcaldia"].includes(x));
-  const alcs = esNum ? [] : IDX_ALC.map(x => ({...x, s:compararPalabras(qt, x.t)})).filter(x => x.s !== null).map(x => ({...x, tipo:"alc"}));
-  const colsT = IDX.map(x => ({...x, s:esNum ? (x.cp.startsWith(q) ? (x.cp === q ? 0 : 1) : null) : compararPalabras(qt, x.t)})).filter(x => x.s !== null)
+  const conCalles = esNum ? q.length <= 4 : q.length >= 3, memo = new Map();
+  const hallar = casi => { const comparar = t => casi ? compararCasi(qt, t, null, memo) : compararPalabras(qt, t);
+  const alcs = esNum ? [] : IDX_ALC.map(x => ({...x, s:comparar(x.t)})).filter(x => x.s !== null).map(x => ({...x, tipo:"alc"}));
+  const colsT = IDX.map(x => ({...x, s:esNum ? (x.cp.startsWith(q) ? (x.cp === q ? 0 : 1) : null) : comparar(x.t)})).filter(x => x.s !== null)
     .map(x => ({...x, w:tal(qw, COLONIAS[x.i].n), d:lejos(x.i)}))
     .sort((a, b) => esCP ? nCol(b.i) - nCol(a.i) : a.s - b.s || b.w - a.w || a.d - b.d || COLONIAS[a.i].n.localeCompare(COLONIAS[b.i].n));
-  const callesT = (esNum ? q.length <= 4 : q.length >= 3) && CALLES_LISTAS ? buscarCalles(q, ref) : [];
+  const callesT = conCalles && CALLES_LISTAS ? buscarCalles(q, ref, null, casi) : [];
+  return {alcs, colsT, callesT, hay:alcs.length + colsT.length + callesT.length > 0}; };
+  /* v33: con un error de escritura, solo si nada coincide y las calles ya llegaron (si no, «Horacio» daría colonias parecidas mientras cargan) */
+  let h = hallar(false), casi = false;
+  if (!h.hay && !esNum && (CALLES_LISTAS || CALLES_FALLO)){ const o = hallar(true); if (o.hay){ h = o; casi = true; } }
+  const {alcs, colsT, callesT} = h;
   const cols = colsT.slice(0, nC).map(x => ({...x, tipo:"col"})), calles = callesT.slice(0, nK).map(x => ({...x, tipo:"calle"}));
   const faltan = colsT.length - cols.length + callesT.length - calles.length;
-  const ORDEN = pideCalle || (esNum && !esCP) ? {calle:0, col:1, alc:2} : {alc:0, col:1, calle:2}, peso = x => esCP && x.tipo === "col" ? 0 : x.s >= 3 ? 1 : 0;
+  const ORDEN = pideCalle || (esNum && !esCP) ? {calle:0, col:1, alc:2} : {alc:0, col:1, calle:2}, peso = x => esCP && x.tipo === "col" ? 0 : x.s >= 7 ? 2 : x.s >= 3 ? 1 : 0;
   const todos = [...alcs, ...calles, ...cols].sort((a, b) => peso(a) - peso(b) || ORDEN[a.tipo] - ORDEN[b.tipo]);   /* estable: dentro de cada tipo, su orden */
   // Sin alcaldía elegida, los resultados se agrupan por alcaldía (y se resalta en el mapa al pasar por ella).
   const alcDe = x => x.tipo === "alc" ? x.m : COLONIAS[x.i].m;
@@ -2190,18 +2234,17 @@ function buscar(){
   const ordenAlc = [...grupos.keys()];
   res = ordenAlc.flatMap(m => grupos.get(m));
   activo = -1; omni.removeAttribute("aria-activedescendant");   /* v30: antes apuntaba a una opción vieja */
-  const filas = []; let n = 0;
+  const filas = casi ? [el("li", {class:"empty", role:"option", "aria-disabled":"true", texto:tx("buscador.quiza", {texto:omni.value.trim()})})] : []; let n = 0;
   const fila = x => { const m = alcDe(x), c = x.tipo === "alc" ? null : COLONIAS[x.i], k = n++;
     const [tipo, nombre, sub] = x.tipo === "alc" ? [tx("buscador.alcaldia"), munNom(m), tx("buscador.alc_colonias", {n:fmt.format(coloniasDe(m).length), arboles:nArb(nAlc(m))})]
       : x.tipo === "calle" ? [tx("buscador.calle"), P.names[x.calle], tx("buscador.en_colonia", {colonia:c.n})] : [tx("buscador.colonia"), c.n, tx("buscador.cp_arboles", {cp:c.cp, arboles:nArb(nCol(x.i))})];
     return el("li", {role:"option", id:"op-" + k, "aria-selected":"false", "data-alc":m, onmousedown:e => { e.preventDefault(); escoger(k); }, onmouseenter:() => resaltarAlc(m)},
-      el("span", {}, el("span", {class:"tipo-r", texto:tipo}), marcar(nombre, qt)), el("span", {class:"m", texto:sub})); };
+      el("span", {}, el("span", {class:"tipo-r", texto:tipo}), marcar(nombre, qt, casi)), el("span", {class:"m", texto:sub})); };
   for (const m of ordenAlc){ const g = grupos.get(m);
     filas.push(el("li", {class:"grupo-t alc-t", role:"presentation", onmouseenter:() => resaltarAlc(m)}, el("span", {texto:munNom(m)}), el("small", {texto:g.length === 1 ? tx("buscador.un_resultado") : tx("buscador.n_resultados", {n:fmt.format(g.length)})})));
     for (const x of g) filas.push(fila(x)); }
   if (faltan > 0){ const k = n++; res.push({tipo:"mas"});
     filas.push(el("li", {role:"option", id:"op-" + k, class:"ver-mas", "aria-selected":"false", onmousedown:e => { e.preventDefault(); escoger(k); }}, el("span", {texto:faltan === 1 ? tx("buscador.ver_uno_mas") : tx("buscador.ver_mas", {n:fmt.format(faltan)})}))); }
-  const conCalles = esNum ? q.length <= 4 : q.length >= 3;
   const esperaCalles = !CALLES_LISTAS && !CALLES_FALLO && conCalles;   /* v30: si no llegaron, no se espera para siempre */   // las calles llegan después del panel; al llegar se repite la búsqueda
   if (esperaCalles) filas.push(el("li", {class:"empty", role:"option", "aria-disabled":"true", texto:tx("buscador.cargando_calles")}));
   /* v32b (B5-03 del revisor 8): si las calles no llegaron, se dice siempre (antes el aviso duraba 7 s y luego «No encontramos esa calle»
@@ -2245,7 +2288,7 @@ omni.addEventListener("keydown", e => {
 omni.addEventListener("blur", () => setTimeout(() => { lista.hidden = true; omni.setAttribute("aria-expanded", "false"); omni.removeAttribute("aria-activedescendant"); resaltarAlc(null); }, 150));
 $("omni-clear").addEventListener("click", () => { omni.value = ""; omni.focus(); buscar(); });
 /* solo-prueba: 03_pruebas/auditoria2.py hace cientos de búsquedas sin escribir en la caja: calles que coinciden, [nombre, colonia] */
-window.__BUSCAR = q => CALLES_LISTAS ? buscarCalles(q, [vista.longitude, vista.latitude]).map(x => [P.names[x.calle], x.i]) : null;
+window.__BUSCAR = (q, casi) => CALLES_LISTAS ? buscarCalles(q, [vista.longitude, vista.latitude], null, casi).map(x => [P.names[x.calle], x.i]) : null;
 /* /solo-prueba */
 
 /* ================= herramientas del mapa ================= */

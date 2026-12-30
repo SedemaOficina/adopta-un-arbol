@@ -248,6 +248,10 @@ function vistaColonia(){
     const qt = palabrasClave(filtroCalle), grupos = new Map();
     for (const a of arb) if (pasa(a)){ const k = grupoCalle(a); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(a); }
     let calles = [...grupos.entries()].map(([k, as]) => [k, as, q ? compararPalabras(qt, palabrasClave(k)) : 0]).filter(x => x[2] !== null).sort((x, y) => x[2] - y[2] || y[1].length - x[1].length);
+    /* v33: con un error de escritura, si la calle bien escrita no está ni aquí ni en otra colonia (así «Horacio» no se cambia por una calle parecida) */
+    let casi = false;
+    if (q.length > 3 && !calles.length && CALLES_LISTAS && !buscarCalles(q, centroCol(selCol)).length){ const memo = new Map();
+      calles = [...grupos.entries()].map(([k, as]) => [k, as, compararCasi(qt, palabrasClave(k), null, memo)]).filter(x => x[2] !== null).sort((x, y) => x[2] - y[2] || y[1].length - x[1].length); casi = calles.length > 0; }
     const porNumero = q && !calles.length && /\d/.test(q) ? arb.filter(a => pasa(a) && plano(a.idc).includes(q)) : [];
     let lista;
     if (porNumero.length) lista = el("ul", {class:"lista", "aria-label":tx("panel.arboles_que_coinciden")}, porNumero.slice(0, 40).map(a => filaArbol(a)));
@@ -271,7 +275,7 @@ function vistaColonia(){
       }), !verCalles && !q && total > 8 ? el("li", {}, el("button", {type:"button", class:"btn secondary", style:"width:100%;margin-top:10px", texto:tx("panel.ver_las_calles", {n:fmt.format(total)}), onclick:() => { verCalles = true; vistaColonia(); enfocarN(".calle-btn", 8); }})) : null)
         : sinCoincidencias(q);
     }
-    cuerpo = [filtro, lista];
+    cuerpo = casi ? [filtro, el("p", {class:"nota", texto:tx("buscador.quiza", {texto:filtroCalle.trim()})}), lista] : [filtro, lista];
   }
   const hayLibres = arb.some(a => guardianes(a) === 0 && sePuedeCuidar(a)), viejo = $("filtro");
   if (SOLO_LISTA && viejo && viejo.parentNode && viejo.parentNode.id === "tp" && cuerpo[0] && cuerpo[0].id === "filtro"){
@@ -377,9 +381,10 @@ function sinCoincidencias(q){
   if (!q || (/^\d+$/.test(q) ? q.length > 4 : q.length < 3) || !CALLES_LISTAS) return nota(tx("panel.ninguna_calle_o_arbol_coincide"));
   const qt = palabrasClave(q);   /* v32b: por palabras, como el buscador */
   if (frentesDe(selCol).some(f => FN[f] >= 0 && compararPalabras(qt, palabrasClave(P.names[FN[f]] || "")) !== null)) return nota(tx("panel.calle_sin_arboles", {colonia:colTxt(selCol)}));
-  const otros = buscarCalles(q, centroCol(selCol), x => x.i !== selCol).slice(0, 5);
+  let otros = buscarCalles(q, centroCol(selCol), x => x.i !== selCol).slice(0, 5); const casi = !otros.length;
+  if (casi) otros = buscarCalles(q, centroCol(selCol), x => x.i !== selCol, true).slice(0, 5);
   if (!otros.length) return nota(tx("panel.ninguna_calle_o_arbol_coincide"));
-  return el("div", {class:"en-otra"}, nota(tx("panel.no_esta_en", {colonia:colTxt(selCol)})),
+  return el("div", {class:"en-otra"}, nota(casi ? tx("buscador.quiza", {texto:filtroCalle.trim()}) : tx("panel.no_esta_en", {colonia:colTxt(selCol)})),
     el("ul", {class:"lista"}, otros.map(x => el("li", {}, el("button", {type:"button", onclick:() => { irACalle(x); enfocarTitulo(); }}, el("span", {class:"n", texto:P.names[x.calle]}),
       el("span", {class:"c", texto:tx("panel.en_colonia_alcaldia", {colonia:colTxt(x.i), alcaldia:munNom(COLONIAS[x.i].m)})}))))));
 }
