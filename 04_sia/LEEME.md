@@ -23,7 +23,7 @@ Nada de esto está instalado. Falta que el SIA confirme el nombre del esquema `g
 
 ## Caché (desde v31d)
 
-Cada archivo se pide con la huella de su contenido (`app.js?v=437db69c54`), que pone `armar.py`. Por eso el servidor puede guardarlo un año: si el archivo cambia, cambia su huella y con ella la dirección. Al publicar una versión nueva, quien ya visitó el sitio descarga otra vez solo los archivos que cambiaron (casi siempre `app.js`, `app.css` y `textos.js`, unos 300 KB) y no los 20 MB de datos. `index.html` no se guarda (`no-cache`): el navegador pregunta cada vez y recibe 304 si no cambió. Las letras (`vendor/fonts/*.woff2`) las pide `fuentes.css` sin huella: 30 días.
+Cada archivo se pide con la huella de su contenido (`app.js?v=437db69c54`), que pone `armar.py`. Por eso el servidor puede guardarlo un año: si el archivo cambia, cambia su huella y con ella la dirección. Al publicar una versión nueva, quien ya visitó el sitio descarga otra vez solo los archivos que cambiaron (casi siempre `app.js`, `app.css` y `textos.js`, unos 300 KB) y no los 53 MB de datos. `index.html` no se guarda (`no-cache`): el navegador pregunta cada vez y recibe 304 si no cambió. Las letras (`vendor/fonts/*.woff2`) las pide `fuentes.css` sin huella: 30 días.
 
 ## Armar y revisar la versión de producción
 
