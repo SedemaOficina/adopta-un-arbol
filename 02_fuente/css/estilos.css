@@ -344,6 +344,9 @@ body.con-ficha .acciones-col .btn:hover{background:var(--menta-2);border-color:v
 .card .pat a{color:var(--ficha-oro)}
 .card .verlo{margin-top:14px}
 .card .sv-marco{position:relative;background:var(--ficha-hondo)}
+.sv-falla{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;padding:16px;text-align:center}
+.sv-falla p{margin:0;font-size:15px}
+.card .sv-falla .btn-txt{color:inherit;text-decoration:underline}   /* sobre el fondo oscuro de la ficha */
 /* v30h: en la computadora la foto de la calle se pide con un toque (antes se cargaba sola) */
 .card .sv-pedir-marco{display:grid;aspect-ratio:auto;height:64px}
 .sv-pedir{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;border:1.5px solid currentColor;border-radius:inherit;background:transparent;color:inherit;font:600 15px Cabin,sans-serif;cursor:pointer}

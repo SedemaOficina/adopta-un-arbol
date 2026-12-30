@@ -9,9 +9,23 @@
    Escucha en el documento porque puede llegar antes que el panel. Va en su propio archivo porque index.html no puede llevar código (política
    de seguridad). armar.py lo copia a 10_sitio/pronto.js; no entra en app.js. */
 (() => {
+  /* v32u (auditoría del 20 oct, B5-02 y B5-03): si app.js no llega o llega cortado, la página se quedaba en «Preparando el mapa…» para siempre.
+     Cuando el navegador termina de cargar (o a los 45 s) y app.js no corrió, sale el mensaje de error que index.html trae en data-error; y el
+     panel deja de esperar. cierre.txt usa la misma función cuando el arranque falla. Si app.js llega después, sigue como siempre. */
+  window.fallaCarga = texto => {
+    const m = document.getElementById("load-msg"), b = document.getElementById("usar-ubic"), l = document.getElementById("omni-list"), o = document.getElementById("omni");
+    if (m) m.textContent = texto || m.dataset.error || "";
+    window.CARGA_FALLO = true;
+    if (b && b.dataset.h && b.getAttribute("aria-busy")){ b.innerHTML = b.dataset.h; b.removeAttribute("aria-disabled"); b.removeAttribute("aria-busy"); }
+    if (l) l.hidden = true;
+    if (o) o.setAttribute("aria-expanded", "false");
+  };
+  const revisar = () => { if (!window.CONFIG) window.fallaCarga(); };   /* CONFIG es lo primero que pone app.js */
+  if (document.readyState === "complete") revisar(); else addEventListener("load", revisar);
+  setTimeout(revisar, 45000);
   document.addEventListener("click", e => {
     const b = e.target && e.target.closest ? e.target.closest("#usar-ubic") : null;
-    if (!b || !navigator.geolocation || window.APP_LISTA || window.UBICACION_TEMPRANA) return;   /* ya responde la página, o ya se pidió */
+    if (!b || !navigator.geolocation || window.APP_LISTA || window.UBICACION_TEMPRANA || (window.CARGA_FALLO && !window.CONFIG)) return;   /* ya responde la página, o ya se pidió */
     const t = {pos:null, error:null};
     t.promesa = new Promise(listo => navigator.geolocation.getCurrentPosition(p => { t.pos = p; listo(); }, er => { t.error = er; listo(); },
       {timeout:12000, maximumAge:120000, enableHighAccuracy:false}));
@@ -23,7 +37,7 @@
   });
   document.addEventListener("input", e => {
     const o = e.target, l = document.getElementById("omni-list");
-    if (window.APP_LISTA || !o || o.id !== "omni" || !l) return;
+    if (window.APP_LISTA || window.CARGA_FALLO || !o || o.id !== "omni" || !l) return;
     const hay = !!o.value.trim(), li = document.createElement("li");
     li.className = "empty"; li.setAttribute("role", "option"); li.setAttribute("aria-disabled", "true"); li.textContent = o.dataset.cargando || "";
     l.replaceChildren(...(hay ? [li] : [])); l.hidden = !hay; o.setAttribute("aria-expanded", String(hay));

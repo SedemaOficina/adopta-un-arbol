@@ -67,8 +67,10 @@ with sync_playwright() as p:
     ok('No se pudieron descargar' in texto or 'internet' in texto.lower(), 'sin internet, avisa que no pudo descargar los árboles: ' + texto[:160].replace('\n', ' '))
     pg.screenshot(path=str(CAP / 'sin_internet.png'))
     ok(pg.get_by_role('button', name='Volver a intentar').count() == 1, 'el panel ofrece «Volver a intentar»')
-    ctx.set_offline(False); pg.get_by_role('button', name='Volver a intentar').first.click(); pg.wait_for_timeout(5000)
-    ok('Elige un árbol que espera quien lo cuide' in pg.inner_text('#answer'), 'con la conexión de vuelta, «Volver a intentar» carga los árboles'); ok(not errs, 'sin errores de página: ' + '; '.join(errs[:2])); ctx.close()
+    ctx.set_offline(False)   # v32u (C4-03): el panel se recupera solo; el botón queda para cuando el navegador no avisa que volvió la red
+    try: pg.wait_for_function("document.getElementById('answer').innerText.includes('Elige un árbol que espera quien lo cuide')", timeout=30000)
+    except Exception: pass
+    ok('Elige un árbol que espera quien lo cuide' in pg.inner_text('#answer'), 'con la conexión de vuelta, los árboles cargan sin tocar nada'); ok(not errs, 'sin errores de página: ' + '; '.join(errs[:2])); ctx.close()
 
     print('5. Persona que regresa')
     ctx = ch.new_context(viewport={'width': 1440, 'height': 900}); ctx.add_init_script(

@@ -53,18 +53,19 @@ function abrirCuidar(a, paso){
     const icoFoto = el("span", {class:"foto-ico", "aria-hidden":"true"});
     icoFoto.innerHTML = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M13.5 5h-4L8 7.5H5a2 2 0 0 0-2 2V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5"/><circle cx="11" cy="13.2" r="3"/><path d="M19 3v5M16.5 5.5h5"/></svg>';
     const mini = el("img", {class:"foto-mini", alt:""}), fotoT = el("span", {class:"foto-t"}), nota = el("small", {id:"foto-nota", class:"foto-nota"});
-    const quitar = el("button", {type:"button", class:"btn-txt foto-quitar", texto:tx("cuidar.quitar_foto"), onclick:() => { borrador.foto = null; foto.value = ""; etiquetaFoto(); foto.focus(); }});
+    const quitar = el("button", {type:"button", class:"btn-txt foto-quitar", texto:tx("cuidar.quitar_foto"), onclick:() => { fotoTurno++; borrador.foto = null; foto.value = ""; etiquetaFoto(); foto.focus(); }});
     const etiquetaFoto = (error) => { const hay = !!borrador.foto;
       fotoT.textContent = hay ? tx("cuidar.cambiar_fotografia") : tx("cuidar.agregar_fotografia");
       icoFoto.hidden = hay; mini.hidden = !hay; if (hay) mini.src = borrador.foto.src; else mini.removeAttribute("src");
       nota.textContent = error || tx("cuidar.foto_nota"); nota.classList.toggle("error", !!error); quitar.hidden = !hay; if (error) anunciar(error); };
     etiquetaFoto();
-    let fotoCargando = null;
+    let fotoCargando = null, fotoTurno = 0;   /* v32u (auditoría del 20 oct, E3-06): con dos fotos elegidas seguidas queda la última, aunque la primera tarde más en abrirse */
     foto.addEventListener("change", () => { const f = foto.files[0]; if (!f) return;
+      const turno = ++fotoTurno, vieja = () => turno !== fotoTurno;
       fotoCargando = new Promise(listo => { const r = new FileReader();
-        r.onload = () => { const im = new Image(); im.onload = () => { borrador.foto = im; etiquetaFoto(); anunciar(tx("cuidar.foto_lista")); listo(); };
-          im.onerror = () => { borrador.foto = null; foto.value = ""; etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; im.src = r.result; };
-        r.onerror = () => { etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; r.readAsDataURL(f); }); });
+        r.onload = () => { const im = new Image(); im.onload = () => { if (vieja()) return listo(); borrador.foto = im; etiquetaFoto(); anunciar(tx("cuidar.foto_lista")); listo(); };
+          im.onerror = () => { if (vieja()) return listo(); borrador.foto = null; foto.value = ""; etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; im.src = r.result; };
+        r.onerror = () => { if (vieja()) return listo(); etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; r.readAsDataURL(f); }); });
     /* v31 (Liber, con el Estándar de formularios del SIA): las obligatorias llevan asterisco y «obligatorio» para lectores de pantalla (FRM-10);
        al confirmar con alguna sin contestar no se envía (FRM-32), cada una muestra su mensaje con aria-invalid y aria-describedby (FRM-27, 29)
        y el foco va al resumen de arriba (FRM-28). El mensaje se quita al contestarla (FRM-26). v32d (C2-02): números del estándar vigente
@@ -161,14 +162,16 @@ function abrirCuidar(a, paso){
       await Promise.allSettled([fuentes, imgLogo.decode(), cargarScript(LIB.qr, "qrcode")]); dib();
       const sinQR = typeof qrcode !== "function"; if (sinQR) est.textContent = tx("cuidar.sin_qr");
       /* v31b (Liber): la descarga incluye la guía de cuidado: en PDF, en la segunda hoja; en imagen, como un segundo archivo */
-      const png = c => new Promise(r => c.toBlob(r, "image/png"));
+      /* v32u (auditoría del 20 oct, B5-10): si el navegador no puede convertir el lienzo en archivo, lo dice (antes se quedaba en «Preparando…») */
+      const png = c => new Promise((r, mal) => { setTimeout(() => mal(new Error("El lienzo tardó demasiado")), 60000); c.toBlob(x => x ? r(x) : mal(new Error("Lienzo sin archivo")), "image/png"); });
       let ok;
       if (formato === "pdf") ok = await guardarPDF(lz, a, est);
       else { ok = await guardarArchivo(await png(lz), "reconocimiento-" + a.idc + ".png");
         await new Promise(r => setTimeout(r, 700));   /* dos descargas seguidas: algunos navegadores no aceptan la segunda al mismo tiempo */
         ok = ok && await guardarArchivo(await png(lzG), "guia-de-cuidado-" + a.idc + ".png"); }
       if (ok) est.textContent = sinQR ? tx("cuidar.listo_sin_qr") : formato === "pdf" ? tx("cuidar.listo_tu_reconocimiento_quedo_guardado") : tx("cuidar.listo_imagenes");
-    } finally { bajando.delete(formato); if (bt){ bt.removeAttribute("aria-disabled"); bt.removeAttribute("aria-busy"); } } };   /* v32d: y aria-busy (FRM-37) */
+    } catch (e) { console.error(e); est.textContent = tx(formato === "pdf" ? "cuidar.no_se_pudo_preparar_el" : "cuidar.no_se_pudo_la_imagen"); }
+    finally { bajando.delete(formato); if (bt){ bt.removeAttribute("aria-disabled"); bt.removeAttribute("aria-busy"); } } };   /* v32d: y aria-busy (FRM-37) */
   /* v31b (Liber): un solo botón «Descargar» que pregunta el formato (antes «Descargar imagen» y «Descargar PDF») */
   const formatos = el("div", {class:"formatos", id:"formatos", hidden:true},
     el("p", {class:"formatos-t", texto:tx("cuidar.en_que_formato")}),

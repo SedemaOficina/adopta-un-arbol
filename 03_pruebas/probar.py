@@ -24,6 +24,7 @@ PRUEBAS = [   # (nombre, script, qué revisa)
     ('auditoria', 'auditoria.py', 'Errores de la auditoría v30 que no deben volver: «Ciudad», ficha que se cerraba, «atrás» con ventana, avisos, borradores'),
     ('auditoria2', 'auditoria2.py', 'Errores de la auditoría del 20 oct (v32): ligas de árbol, dos pestañas, almacenamiento lleno, «atrás» desde una liga, foco, foto y ubicación'),
     ('auditoria3', 'auditoria3.py', 'Lo que se corrigió en v32r: textos retirados, guía sin «Avisa si ves», barra a 320 px, avisos de error, ubicación sin respuesta, 44 px, armado sin conteo'),
+    ('auditoria4', 'auditoria4.py', 'Fallas de carga y datos dañados (v32u): archivos que no llegan, árboles guardados que ya no existen, red que vuelve, fotos'),
     ('pdfs', 'pdfs.py', 'PDF del reconocimiento, común y patrimonial'),
     ('seguridad', 'seguridad.py', 'Código escondido, terceros, cookies, política estricta (CSP)'),
     ('compatibilidad', 'compatibilidad.py', 'Safari de iPhone, sin WebGL, sin almacenamiento, sin internet'),

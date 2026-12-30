@@ -19,7 +19,18 @@ function embedStreetView(a){
   const src = C.GOOGLE_MAPS_EMBED_KEY
     ? "https://www.google.com/maps/embed/v1/streetview?key=" + C.GOOGLE_MAPS_EMBED_KEY + "&location=" + ll + "&heading=" + a.rumbo + "&pitch=8&fov=60"
     : C.STREET_VIEW_SIN_CLAVE ? "https://maps.google.com/maps?layer=c&cbll=" + ll + "&cbp=12," + a.rumbo + ",0,0,-8&output=svembed" : null;
-  return src ? el("div", {class:"sv-marco"}, el("iframe", {title:tx("ficha.street_view_titulo", {calle:calleVerTexto(a)}), loading:"lazy", referrerpolicy:"no-referrer-when-downgrade", src})) : null;
+  if (!src) return null;
+  /* v32u (auditoría del 20 oct, E3-08): sin conexión, o si Google no contesta en 15 s, el recuadro lo dice y se puede volver a pedir (antes
+     quedaba vacío). «Volver a intentar» rehace la ficha: al ya no haber marco con foto, pintarTarjeta pone uno nuevo. */
+  const marco = el("div", {class:"sv-marco"});
+  const falla = () => marco.replaceChildren(el("div", {class:"sv-falla", role:"status"}, el("p", {texto:tx("ficha.sv_no_llego")}),
+    el("button", {type:"button", class:"btn-txt", texto:tx("panel.volver_a_intentar"), onclick:() => { if (selArb) pintarTarjeta(selArb); const f = card.querySelector(".sv-marco iframe,.sv-marco button"); if (f) f.focus(); }})));
+  if (navigator.onLine === false){ falla(); return marco; }
+  const f = el("iframe", {title:tx("ficha.street_view_titulo", {calle:calleVerTexto(a)}), loading:"lazy", referrerpolicy:"no-referrer-when-downgrade"});
+  let t = 0; f.addEventListener("load", () => clearTimeout(t)); f.src = src; marco.append(f);
+  /* el reloj empieza cuando la foto está a la vista: con loading=lazy no se pide antes */
+  if ("IntersectionObserver" in window){ const ob = new IntersectionObserver(x => { if (!x.some(i => i.isIntersecting)) return; ob.disconnect(); t = setTimeout(() => { if (f.isConnected) falla(); }, 15000); }); ob.observe(marco); }
+  return marco;
 }
 const nomCol = c => COLONIAS[c] ? COLONIAS[c].n : tx("guia.fuera_del_catalogo_de_colonias");
 /* v30 (Liber: «hay veces que solo pone el nombre de la colonia; quisiera que apareciera Col. Romero de Terreros»): en los textos el nombre

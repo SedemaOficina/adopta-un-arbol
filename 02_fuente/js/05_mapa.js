@@ -769,7 +769,10 @@ function conFondo(L){
   if (!FONDO.base && !FONDO.pidiendo && (FONDO.intentos || 0) < 3){ FONDO.pidiendo = true; FONDO.intentos = (FONDO.intentos || 0) + 1;
     fondoLeer("fondo_base").then(pol => { FONDO.base = {verde:pol(), agua:pol(), protegida:pol()}; pintarCapas(); }).catch(() => { FONDO.pidiendo = false; }); }
   if (!FONDO.nomPedido){ FONDO.nomPedido = true;
-    fetch(conHuella("datos/fondo_nombres.json")).then(r => r.json()).then(j => { FONDO.nom = j; CHARS_ = null; if (FONDO.base) pintarCapas(); }).catch(() => {}); }
+    fetch(conHuella("datos/fondo_nombres.json")).then(r => r.json()).then(j => {
+      /* v32u (auditoría del 20 oct, B5-01): si el archivo llega con otra forma, el mapa sigue sin esos nombres (antes se congelaba) */
+      if (!Array.isArray(j) || !j.every(r => Array.isArray(r) && typeof r[0] === "string" && r.slice(1, 4).length === 3 && r.slice(1, 4).every(Number.isFinite))) throw new Error("fondo_nombres.json con otra forma");
+      FONDO.nom = j; CHARS_ = null; if (FONDO.base) pintarCapas(); }).catch(() => {}); }
   if (!FONDO.base) return L;
   const out = L.slice(), abajo = [];
   if (z >= 14){   /* v28k: desde 14 y se funde con las colonias hasta 14.5 (antes aparecía de golpe en 14.5) */
@@ -911,7 +914,13 @@ const dk = !HAY_MAPA ? {setProps(){}, device:null} : new DeckGL({container:mapEl
     : object && layer && layer.id.startsWith("patrimoniales") ? {text:tx("mapa.globo_patrimonial", {nombre:object.nombre, comun:object.comun}), style:TIP}
     : object && layer && layer.id.startsWith("arboles") ? {text:(object.pat ? tx("mapa.arbol_patrimonial") : tx("mapa.arbol")) + (calleVer(object) ? tx("mapa.en_calle", {calle:calleVer(object)}) : "") + "\n" + (guardianes(object) ? guardianes(object) + (guardianes(object) === 1 ? tx("mapa.persona_lo_cuida") : tx("mapa.personas_lo_cuidan")) : tx("general.espera_quien_lo_cuide")), style:TIP} : null,
   layers:[]});
-addEventListener("online", () => { if (FALLO_ALC.size){ FALLO_ALC.clear(); pintarMapa(); } });   /* v30: al volver la conexión se reintentan las alcaldías que fallaron */
+/* v32u (auditoría del 20 oct, C4-03): y el panel también se recupera: antes el mapa cargaba los árboles y el panel seguía con «No pudimos
+   mostrar los árboles…». Si el foco estaba en «Volver a intentar», pasa al título. */
+addEventListener("online", () => { if (!FALLO_ALC.size) return;
+  const deSel = () => selCol !== null ? COLONIAS[selCol].m : selAlc, cve = deSel(), falta = cve !== null && FALLO_ALC.has(cve);
+  const repintar = () => { if (deSel() !== cve) return; const dentro = answer.contains(document.activeElement); repintarPanel(); if (dentro && !answer.contains(document.activeElement)) enfocarTitulo(); };
+  FALLO_ALC.clear(); pintarMapa();
+  if (falta){ const pr = cargarAlcaldia(cve); repintar(); pr.then(() => { repintar(); pintarMapa(); }, repintar); } });   /* v30: al volver la conexión se reintentan las alcaldías que fallaron */
 /* Dedos «fantasma» (pruebas de Liber en iPhone: v28k, «se traba y luego con un solo dedo puedo hacer zoom»; v29, «se queda congelado:
    puedo picar botones pero no pellizcar ni arrastrar el mapa»). El mapa lleva una lista de los dedos puestos y quita cada uno cuando el
    navegador avisa que se levantó; si ese aviso se pierde, el dedo se queda en la lista: con uno de más, un dedo pellizca; con dos de más,

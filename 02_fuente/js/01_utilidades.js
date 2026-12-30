@@ -7,7 +7,8 @@ const conHuella = ruta => ruta + "?v=" + (C.HUELLAS[ruta] || C.HUELLAS[ruta.repl
 const LOGO = conHuella(window.LOGO_INST), EMBLEMA = conHuella(window.EMBLEMA_PAT);
 for (const i of document.querySelectorAll(".logo-src")) i.src = LOGO;
 /* Textos: todos viven en textos.js (window.TEXTOS). tx("clave") devuelve el texto; tx("clave", {n:3}) cambia {n} por 3. */
-const T = window.TEXTOS || {};
+if (!window.TEXTOS) throw new Error("No llegó textos.js");   /* v32u (B5-03): antes la página salía con los nombres internos de los textos */
+const T = window.TEXTOS;
 const tx = (k, d) => { const s = T[k]; if (s == null){ console.error("Falta el texto «" + k + "» en textos.js"); return k; }
   return d ? s.replace(/\{(\w+)\}/g, (m, n) => n in d ? String(d[n]) : m) : s; };
 const fmt = new Intl.NumberFormat("es-MX"), fmt0 = new Intl.NumberFormat("es-MX", {maximumFractionDigits:0}), fmt1 = new Intl.NumberFormat("es-MX", {minimumFractionDigits:1, maximumFractionDigits:1});

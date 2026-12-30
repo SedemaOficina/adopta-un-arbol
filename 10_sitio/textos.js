@@ -264,6 +264,7 @@ window.TEXTOS = {
   "ficha.como_cuidarlo": "Cómo cuidarlo",
   "ficha.street_view_titulo": "Foto de la calle del árbol en {calle}",
   "ficha.ver_la_foto_de_la_calle": "Ver la foto de la calle",
+  "ficha.sv_no_llego": "No pudimos mostrar la foto de la calle. Revisa tu conexión a internet.",
   "ficha.sv_aviso": "La foto es de Google Street View. Al pedirla, Google recibe tu conexión y el lugar de la foto; en esta visita, la de los demás árboles saldrá sola.",
   "ficha.arbol_de": "Árbol de {colonia}",
   // v32i (auditoría del 20 oct, C5-01; aprobado por Liber el 27 nov): árbol que no cae en ninguna colonia del catálogo
@@ -349,6 +350,7 @@ window.TEXTOS = {
   "cuidar.al_cuidarlo_me_propongo_2": "Al cuidarlo, me propongo:",
   "cuidar.visita_tu_arbol": "Visita tu árbol",
   "cuidar.reconocimiento_simbolico_no_otorga_derechos": "Reconocimiento simbólico: no otorga derechos sobre el árbol ni autoriza intervenirlo.",
+  "cuidar.no_se_pudo_la_imagen": "No pudimos preparar la imagen. Vuelve a intentarlo o descarga el PDF.",
   "cuidar.no_se_pudo_preparar_el": "No pudimos preparar el PDF. Revisa tu conexión o descarga la imagen.",
   "cuidar.reconocimiento_simbolico_no_otorga_derechos_2": "Reconocimiento simbólico: no otorga derechos sobre el árbol ni autoriza intervenirlo. Guía por validar con el área técnica.",
   "cuidar.secretaria_del_medio_ambiente_de": "Secretaría del Medio Ambiente de la Ciudad de México",
@@ -389,6 +391,8 @@ window.TEXTOS = {
   // v32i (Liber, 27 nov): sin frecuencia hasta que el área técnica valide el ABC (pendiente 14)
   "mis.recuerda_darle_agua_despacio_y": "recuerda darle agua: despacio y al pie, cuando la tierra esté seca.",
   "mis.buscando_tu_arbol": "Buscando tu árbol…",
+  "mis.arbol_que_cuidabas": "Un árbol que cuidabas",
+  "mis.ya_no_esta": "Ya no encontramos este árbol: el inventario se actualizó.",
   "mis.arbol_sin_calle_registrada": "Árbol en una calle sin nombre registrado",
   "mis.ver_en_el_mapa": "Ver en el mapa",
   "mis.mi_reconocimiento": "Mi reconocimiento",

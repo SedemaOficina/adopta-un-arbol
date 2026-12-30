@@ -1,5 +1,16 @@
 /* ===== Lote 2: «Mis árboles». Se guarda solo el lugar del árbol, en este navegador; nada de la persona. ===== */
 function guardarMeta(a){ const m = leerLocal(CLAVE.lugares, {}); m[a.idc] = {calle:calleVer(a), col:a.col, mun:a.mun, pat:a.pat ? a.pat.nombre : null}; guardarLocal(CLAVE.lugares, m); }
+/* v32u (auditoría del 20 oct, B5-09): un lugar guardado que se dañó no llega a la pantalla como «[object Object]» */
+const lugarLimpio = x => { if (!x || typeof x !== "object" || Array.isArray(x)) return null; const t = v => typeof v === "string" && v.trim() ? v : null;
+  const r = {calle:t(x.calle), col:Number.isInteger(x.col) ? x.col : -1, mun:t(x.mun) && P.munNames[x.mun] ? x.mun : null, pat:t(x.pat)};
+  return r.calle || r.pat || r.mun || r.col >= 0 ? r : null; };   /* sin nada útil: se vuelve a tomar del inventario */
+/* v32u (B5-05; decisión 5 de Liber, 29 dic: solo un mensaje, sin botón para quitarlo): ¿el árbol guardado sigue en el inventario? Con la base de
+   diciembre cambiaron todas las claves. Se revisa con el archivo chico de su UGA. El árbol si está, null si ya no, undefined si no se pudo saber. */
+async function arbolGuardado(idc){
+  const p = PAT.find(x => x.id === idc || x.inv === idc); if (p) return {idc, calle:p.calle, col:p.col, mun:p.mun, pat:p};
+  const uga = idc.replace(/-[0-9]+$/, ""); if (!INV.ugas.includes(uga)) return null;
+  try { return (await cargarUga(uga)).find(x => x.idc === idc) || null; } catch { return undefined; }
+}
 function actualizarMis(){ const n = PROPIOS.size, b = $("mis-btn"); if (!b) return; b.hidden = !n; $("mis-n").textContent = String(n); b.setAttribute("aria-label", tx("mis.boton", {n})); }
 function guardaPagina(){
   return el("div", {class:"guarda"},
@@ -12,16 +23,16 @@ const avisoSecas = () => el("div", {class:"aviso-secas", role:"note"}, linea("go
    Escape ya no la cerraba) */
 function abrirMis(rehacer){
   const m = $("m-mis"), mc = $("mc-mis"), meta = leerLocal(CLAVE.lugares, {}), ids = [...PROPIOS], adentro = mc.contains(document.activeElement);
-  const fila = (idc, a) => {
-    const x = a ? {calle:calleVer(a), col:a.col, mun:a.mun, pat:a.pat ? a.pat.nombre : null} : meta[idc];
-    const titulo = !x ? tx("mis.buscando_tu_arbol") : x.pat ? "«" + x.pat + "»" : (x.calle || tx("mis.arbol_sin_calle_registrada"));
+  const fila = (idc, a, yaNo) => {
+    const x = a ? {calle:calleVer(a), col:a.col, mun:a.mun, pat:a.pat ? a.pat.nombre : null} : lugarLimpio(meta[idc]);
+    const titulo = !x ? tx(yaNo ? "mis.arbol_que_cuidabas" : "mis.buscando_tu_arbol") : x.pat ? "«" + x.pat + "»" : (x.calle || tx("mis.arbol_sin_calle_registrada"));
     const lugar = x ? [x.col >= 0 && COLONIAS[colQueda(x.col)] ? colTxt(colQueda(x.col)) : null, x.mun ? munNom(x.mun) : null].filter(Boolean).join(", ") : "";
     const ir = async paso => { const t0 = TURNO, t = a || await buscarIdc(idc); await cerrarModal(m); if (t0 !== TURNO) return; if (!t) return t === null ? aviso(tx("general.arbol_no_encontrado"), "error", null, true) : null; if (paso) abrirCuidar(t); else elegirArbol(t, {volar:true}); };
     return el("li", {}, el("b", {texto:titulo}), lugar ? el("span", {texto:lugar}) : null,
-      el("div", {class:"mis-acc"}, el("button", {type:"button", class:"btn-txt", texto:tx("mis.ver_en_el_mapa"), onclick:() => ir(0)}), el("button", {type:"button", class:"btn-txt", texto:tx("mis.mi_reconocimiento"), onclick:() => ir(1)})));
+      yaNo ? el("p", {class:"nota", texto:tx("mis.ya_no_esta")}) : el("div", {class:"mis-acc"}, el("button", {type:"button", class:"btn-txt", texto:tx("mis.ver_en_el_mapa"), onclick:() => ir(0)}), el("button", {type:"button", class:"btn-txt", texto:tx("mis.mi_reconocimiento"), onclick:() => ir(1)})));
   };
   const lis = ids.map(idc => { const li = fila(idc, null);
-    if (!meta[idc]) buscarIdc(idc).then(a => { if (a){ guardarMeta(a); li.replaceWith(fila(idc, a)); } }, () => {});
+    arbolGuardado(idc).then(a => { if (a === null) li.replaceWith(fila(idc, null, true)); else if (a && !lugarLimpio(meta[idc])){ guardarMeta(a); li.replaceWith(fila(idc, a)); } });
     return li; });
   mc.replaceChildren(el("button", {class:"close", type:"button", "data-cerrar":"", "aria-label":tx("general.cerrar")}, linea("x")),
     el("h2", {id:"t-mis", texto:tx("general.mis_arboles")}),
