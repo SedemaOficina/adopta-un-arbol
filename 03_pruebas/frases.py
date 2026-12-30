@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         uno, cero = pg.evaluate("[1, 0].map(k => window.__T.COLONIAS.findIndex((c, i) => c && window.__T.nCol(i) === k))")
         if uno >= 0: t = colonia(pg, uno); ok(t == 'En tu colonia hay 1 árbol en el inventario.', f'un solo árbol: «{t}»')
         else: ok(False, 'no hay ninguna colonia con un solo árbol para probar')
-        t = colonia(pg, cero); ok(t is None and 'aún no tiene árboles' in pg.inner_text('#answer'), 'sin árboles: sin frase, y el recuadro de siempre'); pg.context.close()
+        t = colonia(pg, cero); ok(t is None and 'no tiene árboles en el inventario' in pg.inner_text('#answer'), 'sin árboles: sin frase, y el recuadro de siempre'); pg.context.close()
         lento, s2 = servidor(demoras={'/datos/arboles_015.txt': 6}); pg = pagina(b, lento); pg.goto(lento + '#colonia-1627'); pg.wait_for_selector('.cab-frase', timeout=90000)
         t = pg.evaluate(FRASE); carga = 'Cargando' in pg.inner_text('#answer')
         ok(carga and t == f'En tu colonia hay {n(pg, 1627)} árboles. Uno puede ser el tuyo.', f'cargando: «{t}»')

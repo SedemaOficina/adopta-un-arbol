@@ -337,8 +337,8 @@ with sync_playwright() as p:
     for vista in ('escritorio', 'cel'):
         ctx, pg = pagina(vista); abrir(pg, '#colonia-1219')
         hay = logra(lambda: pg.wait_for_selector('#answer .btn-cerca', timeout=30000))
-        ok(hay and not re.search('¿En qué calle vives?', pg.inner_text('#answer')) and pg.locator('#answer .vecinas button').count() >= 1,
-           f'{vista}: Col. Del Bosque (Tlalpan) dice que los estamos registrando, ofrece el árbol libre más cercano y {pg.locator("#answer .vecinas button").count()} colonias cercanas, sin «¿En qué calle vives?»')
+        ok(hay and 'Esta colonia no tiene árboles en el inventario.' in pg.inner_text('#answer') and 'registrando' not in pg.inner_text('#answer') and '¿En qué calle vives?' not in pg.inner_text('#answer') and pg.locator('#answer .vecinas button').count() >= 1,
+           f'{vista}: Col. Del Bosque (Tlalpan) dice que no tiene árboles en el inventario, ofrece el árbol libre más cercano y {pg.locator("#answer .vecinas button").count()} colonias cercanas, sin «¿En qué calle vives?»')
         if hay:
             pg.click('#answer .btn-cerca')
             ok(logra(lambda: pg.wait_for_function("!document.getElementById('card').hidden && /Espera quien lo cuide/.test(document.getElementById('card').textContent)", timeout=20000)),

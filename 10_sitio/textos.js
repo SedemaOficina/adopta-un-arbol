@@ -146,7 +146,7 @@ window.TEXTOS = {
   "panel.elige_tu_colonia": "Elige tu colonia",
   "panel.tu_lo_cuidas": "Tú lo cuidas",
   "panel.lo_cuida_1_persona": "Lo cuida 1 persona",
-  "panel.esta_colonia_no_tiene_arboles": "Esta colonia aún no tiene árboles en el inventario: los estamos registrando.",
+  "panel.esta_colonia_no_tiene_arboles": "Esta colonia no tiene árboles en el inventario.",
   "panel.ver_arbol_mas_cercano": "Ver el árbol más cercano que espera quien lo cuide (a {d})",
   "panel.colonias_cercanas_con_arboles": "Colonias cercanas con árboles",
   "panel.verlo": "Verlo",
