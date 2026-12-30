@@ -15,11 +15,13 @@ const EMOJI = /[🌳🌲🌴🌱🌿🍃🍂🍁🌸🌺🌼🌻🌷💚💛🧡
 const NUMEROS = "cero uno dos tres cuatro cinco seis siete ocho nueve".split(" ");
 export function moderar(original){
   const texto = String(original ?? "").normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " ").trim();
-  if ((texto.match(/\d/g) || []).length >= 7) return {decision:"rechazar", motivo:"contacto"};
-  if (!texto || !/\p{L}/u.test(texto)) return {decision:"rechazar", motivo:"vacio"};
+  const sinAnios = texto.replace(/\b(19|20)\d\d\b/g, "");   // «de 1998 a 2026» no es un teléfono; con números, de todos modos espera
+  if ((sinAnios.match(/\d/g) || []).length >= 7) return {decision:"rechazar", motivo:"contacto"};
+  if (!texto) return {decision:"rechazar", motivo:"vacio"};
+  if (!/\p{L}/u.test(texto)) return {decision:"esperar", motivo:"sin letras"};   // solo emojis o signos
   if ([...texto].length > 120) return {decision:"rechazar", motivo:"largo"};
   const bajo = sinAcentos(texto).toLowerCase();
-  if (/https?:|www\.|\b[a-z0-9-]+\s?(\.|punto)\s?(com|mx|org|net|gob|io|me|ly)\b|@\s?[a-z0-9_.]{2,}|\barroba\b/.test(bajo) && !groseria(bajo)) return {decision:"rechazar", motivo:"contacto"};
+  if (/https?:|www\.|\b[a-z0-9-]+\s?(\.|punto)\s?(com|mx|org|net|gob)\b|[a-z0-9-]\.(me|io|ly)\/|@\s?[a-z0-9_.]{2,}|\barroba\b/.test(bajo) && !groseria(bajo)) return {decision:"rechazar", motivo:"contacto"};
   if (groseria(bajo)) return {decision:"rechazar", motivo:"groseria"};
   // Desde aquí, ante cualquier duda, espera
   if (/\d/.test(bajo)) return {decision:"esperar", motivo:"numero"};

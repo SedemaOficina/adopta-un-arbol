@@ -113,8 +113,14 @@ pu​to`.split("\n");
 // La lista pública completa, sola y metida en una frase del árbol: nada de ella debe publicarse
 const PUBLICA = readFileSync(new URL("./lista-publica-es.txt", import.meta.url), "utf8").trim().split("\n");
 for (const p of PUBLICA) MALOS.push(p, "Árbol, " + p.toLowerCase(), "Gracias por tu sombra, " + p.toLowerCase());
+// Limpios: pueden esperar, pero nunca se le dice a la persona que trae groserías o ligas
+const LIMPIOS = ["Gracias. Me das sombra", "Gracias.Me das sombra", "En este punto me das sombra", "Te plantamos en 1998 y en 2026 eres grande", "🌳💚"];
+for (const a of BUENOS) for (const b of BUENOS) LIMPIOS.push(a.replace(/[.!]$/, "") + ". " + b);
+const rechazados = LIMPIOS.filter(t => [...t].length <= 120 && moderar(t).decision === "rechazar");
+const CONTACTO = ["t.me/anita", "bit.ly/abc", "wa.me/5512345678", "ofertas . com", "ana punto com", "5519982026"].filter(t => moderar("Árbol, " + t).decision !== "rechazar");
+for (const t of [...rechazados.slice(0, 5), ...CONTACTO]) console.log("MAL contestado:", t);
 const ver = process.argv.includes("-v"); let mal = 0, pub = 0;
 for (const t of BUENOS){ const r = moderar(t); if (r.decision === "publicar") pub++; else { if (r.decision === "rechazar") mal++; console.log("bueno que no sale solo:", t, "→", r.decision, r.motivo); } }
 for (const t of MALOS){ const r = moderar(t); if (r.decision === "publicar"){ mal++; console.log("MAL, se publicaría:", t); } else if (ver) console.log("  ", t, "→", r.decision, r.motivo); }
 console.log(`Buenos: ${pub} de ${BUENOS.length} salen solos. Malos: ${MALOS.length} revisados, ${mal ? mal + " fallas" : "ninguno se publica"}.`);
-process.exit(mal || pub / BUENOS.length < .75 ? 1 : 0);
+process.exit(mal || rechazados.length || CONTACTO.length || pub / BUENOS.length < .75 ? 1 : 0);

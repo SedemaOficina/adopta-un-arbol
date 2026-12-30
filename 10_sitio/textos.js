@@ -327,12 +327,12 @@ window.TEXTOS = {
   "cuidar.ya_cuidas": "Ya cuidas este árbol. Para volver a armar tu reconocimiento, escribe otra vez tu nombre: por privacidad no lo guardamos.",
   "cuidar.dejar_mensaje": "Dejar este mensaje en el árbol, para que lo lean otras personas",
   "cuidar.dejar_nota": "Se publica sin tu nombre y solo si pasa una revisión automática.",
-  // v37: lo que contesta la revisión automática del mensaje (cuidar.mensaje_no_llego está por aprobar)
+  // v37: lo que contesta la revisión automática del mensaje (aprobados por Liber, 30 dic 2026)
   "cuidar.mensaje_recibido": "Gracias. Si tu mensaje pasa la revisión, saldrá en la ficha de tu árbol.",
   "cuidar.mensaje_groseria": "Este mensaje no se puede publicar. Prueba con otras palabras.",
   "cuidar.mensaje_contacto": "Quita teléfonos, correos y ligas para poder publicarlo.",
   "cuidar.mensaje_no_llego": "No pudimos recibir tu mensaje. Revisa tu conexión a internet e intenta de nuevo.",
-  // v37: la pregunta de una palabra y la nube, solo con PREGUNTA_PALABRA (00_config.js; nube.no_llego está por aprobar)
+  // v37: la pregunta de una palabra y la nube, solo con PREGUNTA_PALABRA (00_config.js)
   "cuidar.una_palabra": "¿Qué te da este árbol, en una palabra?",
   "cuidar.una_palabra_nota": "Es opcional. La guardamos sin tu nombre, solo con la alcaldía de tu árbol y el mes.",
   "cuidar.una_palabra_enviar": "Enviar",
