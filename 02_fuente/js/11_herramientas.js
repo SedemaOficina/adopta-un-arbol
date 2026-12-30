@@ -29,7 +29,7 @@ function colocarAviso(a){
   const ms = $("mapsum"), par = a.offsetParent; if (!par) return;
   /* v30: en el celular, con la información a la vista, el aviso va arriba de ella (antes, sobre la tarjeta del lugar, que no se ve) */
   if (esTel() && PANTALLA === "info"){ Object.assign(a.style, {top:"10px", left:"10px", transform:"none", width:"calc(100% - 20px)", maxWidth:"none"}); return; }
-  const r = ms && !ms.hidden ? ms.getBoundingClientRect() : null, pr = par.getBoundingClientRect();
+  const bm = $("con-mensaje"), r0 = ms && !ms.hidden ? ms.getBoundingClientRect() : null, r = r0 && bm && !bm.hidden ? {left:r0.left, width:r0.width, height:r0.height, bottom:bm.getBoundingClientRect().bottom} : r0, pr = par.getBoundingClientRect();
   if (r && r.height){ a.style.top = Math.round(r.bottom - pr.top + 8) + "px"; a.style.left = Math.round(r.left - pr.left) + "px"; a.style.transform = "none";
     a.style.width = Math.max(280, Math.round(r.width)) + "px"; a.style.maxWidth = "calc(100% - " + (Math.round(r.left - pr.left) + 12) + "px)"; }   // mismo ancho que la tarjeta del lugar
   /* En celular la escala está bajo la tarjeta del lugar, donde sale el aviso: mientras se ve, baja debajo de él; si así taparía la
@@ -76,6 +76,7 @@ let PANTALLA = "info", ARBOL_DESDE_INFO = false;
 const panelEl = document.querySelector(".panel"), mapaEl = document.querySelector(".mapwrap");
 function pantalla(p, op = {}){
   if (!HAY_MAPA) p = "info";
+  if (p === "info") soltarLlevame();   /* v36 */
   const antes = PANTALLA, tel = esTel(), b = document.body; PANTALLA = p;
   b.classList.toggle("ver-mapa", p === "mapa"); b.classList.toggle("ver-info", p === "info");
   panelEl.inert = tel && p === "mapa"; mapaEl.inert = tel && p === "info" && HAY_MAPA;   /* sin mapa, la ficha (que vive con el mapa) se abre sobre la información */   /* lo que queda fuera de la vista no recibe el foco */

@@ -14,9 +14,16 @@ const patA = p => ({idc:p.inv || p.id, pat:p});   // el patrimonial se cuenta co
 /* Personas guardianas simuladas: solo en modo prueba. v31d (Lote 7): lo que está entre las marcas solo-prueba no llega a la versión de
    producción (armar.py --produccion lo quita y revisa que no quede ningún nombre suyo); ahí simuladas() siempre da 0. */
 let simuladas = () => 0;
+let mensajesDe = () => [];   /* v36: lo que le han escrito a un árbol, [{t, mes}], el más nuevo primero; lo llenará el servicio del SIA */
 /* solo-prueba: casos fijos y ~20 % de árboles con guardianes (siempre los mismos, por su número) */
 const SIM_CASOS = {"MIH-029-01545":5, "MIH-029-01535":0, "MIH-029-01536":2, "MIH-047-01509":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
 const SIM_MIOS = ["MIH-029-01536"];
+const simHash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+/* v36: mensajes simulados, sin nombres ni nada que diga dónde vive o por dónde y a qué hora pasa alguien. Van aquí y no en textos.js porque
+   textos.js llega completo a producción. */
+const SIM_MENSAJES = ["Gracias por tu sombra.", "Qué bueno que estás aquí.", "Cada hoja nueva es una buena noticia.", "Que no te falte agua en las secas.", "Ojalá llegues muy alto.",
+  "Gracias por darles casa a los pájaros.", "Tu verde alegra cualquier día.", "Crece sin prisa.", "Aguanta el calor: ya vendrán las lluvias.", "Que tengas muchas primaveras.",
+  "Prometo no dejar que te claven nada.", "Gracias por refrescar el aire.", "Me gusta cómo suenan tus hojas con el viento."];
 /* v32d (auditoría del 20 oct, C1-05; decisión 6 de Liber, 26 nov): la dirección de la prueba con personas (…/?sesion) conserva las personas
    guardianas simuladas, pero no mete el árbol de ejemplo «que tú ya cuidas» en «Mis árboles» ni muestra «Para probar» */
 const SESION = new URLSearchParams(location.search).has("sesion");
@@ -24,9 +31,12 @@ if (C.SIMULAR_GUARDIANES){
   if (!SESION) for (const i of SIM_MIOS) PROPIOS.add(i);
   simuladas = idc => {
     if (idc in SIM_CASOS) return SIM_CASOS[idc];
-    let h = 2166136261; for (let i = 0; i < idc.length; i++){ h ^= idc.charCodeAt(i); h = Math.imul(h, 16777619); }
-    const r = (h >>> 0) / 4294967296; if (r >= .2) return 0;
+    const r = simHash(idc) / 4294967296; if (r >= .2) return 0;
     const q = r / .2; return q < .5 ? 1 : q < .75 ? 2 : q < .88 ? 3 : q < .95 ? 5 : 8; };
+  /* Solo tienen mensaje árboles que alguien ya cuida, uno de cada cinco de ellos, y nunca más mensajes que personas */
+  if (C.MENSAJES_AL_ARBOL) mensajesDe = a => { const g = a.pat ? 0 : simuladas(a.idc); if (!g) return [];
+    const h = simHash(a.idc + "/mensaje"), fijo = a.idc === "MIH-029-01545"; if (!fijo && h / 4294967296 >= .2) return [];
+    return Array.from({length:fijo ? 2 : Math.min(g, 1 + (h >>> 3) % 3)}, (_, i) => ({t:SIM_MENSAJES[((h >>> 7) + i * 5) % SIM_MENSAJES.length], mes:11 - i - (h >>> 5) % 2})); };
 }
 /* /solo-prueba */
 const guardianes = a => (SERVIDOR ? (REG.get(a.idc) || 0) : (PROPIOS.has(a.idc) ? 1 : 0)) + simuladas(a.idc);

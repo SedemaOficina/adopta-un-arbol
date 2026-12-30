@@ -114,6 +114,14 @@ window.TEXTOS = {
   "panel.colonia_nadie": "En tu colonia hay {n} árboles. Sé la primera persona en cuidar uno.",
   "panel.colonia_total": "En tu colonia hay {n} árboles. Uno puede ser el tuyo.",
   "panel.colonia_total_1": "En tu colonia hay 1 árbol en el inventario.",
+  // v36 (Liber, 30 dic): «Llévame a un árbol», un árbol al azar que espera quien lo cuide
+  "panel.llevame": "Llévame a un árbol",
+  "panel.llevame_nota": "Conoce uno que espera quien lo cuide, en cualquier parte de la ciudad.",
+  "panel.entre_todos": "Entre {n} árboles, este espera a alguien",
+  "panel.entre_todos_lugar": "Está en {calle}, en {colonia}.",
+  // {calle} de la frase anterior, con su artículo: «la calle Nochebuena», «el Eje 5 Sur»
+  "panel.entre_todos_la": "la {calle}",
+  "panel.entre_todos_el": "el {calle}",
   "panel.arbol": "árbol",
   "panel.arboles": "árboles",
   "panel.menos_verdes": "Menos verdes",
@@ -222,6 +230,10 @@ window.TEXTOS = {
   "buscador.n_resultados": "{n} resultados",
 
   // ===== Mapa: simbología, etiquetas y globos =====
+  "mapa.ver_otro": "Ver otro árbol",
+  "mapa.uno_cerca": "Uno cerca de mí",
+  // v36: «Lo que le han escrito» (mapa.con_mensaje, ficha.le_han_escrito, cuidar.dejar_* y cuidar.mensaje_guardado) solo sale con MENSAJES_AL_ARBOL (00_config.js)
+  "mapa.con_mensaje": "Árboles con mensaje",
   "mapa.no_llego_titulo": "No pudimos cargar el mapa",
   "mapa.no_llego": "Puedes buscar tu calle y cuidar un árbol desde aquí; para ver el mapa, vuelve a cargar la página.",
   "mapa.sin_mapa_titulo": "Tu navegador no puede mostrar el mapa",
@@ -273,6 +285,7 @@ window.TEXTOS = {
   // v32i (auditoría del 20 oct, C5-01; aprobado por Liber el 27 nov): árbol que no cae en ninguna colonia del catálogo
   "ficha.arbol_en": "Árbol en {alcaldia}",
   "ficha.numero": "Árbol {arbol}",
+  "ficha.le_han_escrito": "Lo que le han escrito",
   "ficha.persona_guardiana": "persona guardiana",
   "ficha.personas_guardianas": "personas guardianas",
 
@@ -310,6 +323,10 @@ window.TEXTOS = {
   "cuidar.personaliza_opcional": "Agrega una foto, un nombre para tu árbol o un mensaje (opcional)",
   // Quien ya cuida el árbol y vuelve otro día: la primera oración es el título de la ventana; lo demás, la explicación debajo
   "cuidar.ya_cuidas": "Ya cuidas este árbol. Para volver a armar tu reconocimiento, escribe otra vez tu nombre: por privacidad no lo guardamos.",
+  "cuidar.dejar_mensaje": "Dejar este mensaje en el árbol, para que lo lean otras personas",
+  "cuidar.dejar_nota": "Se publica sin tu nombre y después de revisarlo.",
+  // Con los mensajes encendidos, sustituye a la primera oración del texto que sigue
+  "cuidar.mensaje_guardado": "No guardamos tu nombre ni tu foto. Tu mensaje solo se guarda si marcas la casilla.",
   "cuidar.no_guardamos_tu_nombre_tu": "No guardamos tu nombre, tu foto ni lo que escribas. Del árbol solo se suma que una persona más lo cuida. El reconocimiento es simbólico y no otorga derechos sobre el árbol ni autoriza intervenirlo.",
   "cuidar.tu_reconocimiento": "Tu reconocimiento",
   "cuidar.listo_tu_reconocimiento_quedo_guardado": "Listo. Si no lo ves en tus descargas, toca otra vez el botón.",

@@ -990,3 +990,50 @@ body.sin-mapa .toolbar,body.sin-mapa .legend,body.sin-mapa .escala,body.sin-mapa
 .retrato-ac{display:grid;gap:12px}
 .retrato-ac p{margin:0}
 @media(max-width:860px){.retrato{grid-template-columns:minmax(0,1fr);gap:14px}.retrato .lienzo{width:auto;max-width:100%;max-height:56vh;margin:0 auto}}
+/* v36: «Llévame a un árbol» (solo en el inicio) y su escena: la ciudad en gris, sobre el mapa y sus controles; en el celular, debajo del botón que regresa a la información */
+.query.plegada #llevame,.query.plegada .llevame-n{display:none}
+.llevame-escena{position:absolute;inset:0;z-index:11;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;background:var(--map-ground);text-align:center;cursor:pointer;transition:opacity .35s ease 1s}
+.llevame-escena:focus{outline:none}
+.le-texto{padding:28px 16px 12px;transition:opacity .3s ease}
+.le-t{margin:0;font:700 28px/1.2 Cabin,sans-serif;color:var(--hoja);text-wrap:balance}
+.le-lugar{margin:8px 0 0;min-height:1.4em;font-size:18px;line-height:1.4;color:var(--ink);text-wrap:balance}
+.le-campo{position:relative;margin:0 14px 14px}
+.le-ciudad{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.3s cubic-bezier(.6,0,.8,.4)}
+.le-ciudad[hidden],.le-punto[hidden]{display:none}
+.le-punto{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--arbol);box-shadow:0 0 0 3px #FFFFFF;transition:transform 1.3s cubic-bezier(.6,0,.8,.4)}
+.le-punto i{position:absolute;inset:-14px;border:2px solid var(--dorado);border-radius:50%;animation:le-aro 1.8s ease-out infinite}
+.le-punto i + i{animation-delay:.9s}
+@keyframes le-aro{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.llevame-escena.entra{opacity:0;pointer-events:none}
+.llevame-escena.entra .le-texto{opacity:0}
+body.llevando .card,body.llevando .mapbar,body.llevando .toolbar,body.llevando .legend,body.llevando .attrib,body.llevando .norte,body.llevando .escala{visibility:hidden}
+.llevame-ac{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.llevame-ac .btn{padding:8px 10px;min-height:44px;line-height:1.2}
+@media (max-width:860px){
+  .le-t{font-size:24px}
+  .le-lugar{font-size:15px}
+  .le-campo{margin-bottom:calc(68px + env(safe-area-inset-bottom, 0px))}
+  body.llevando .btn-info{z-index:12}
+}
+@media (max-width:860px) and (max-height:500px){.le-texto{padding-top:12px}}
+/* v36: «Lo que le han escrito»: mensajes en la ficha, casilla al cuidar y botón del mapa */
+.escrito{margin:14px 0}
+.escrito h3{margin:0 0 8px;font:600 18px/1.25 Cabin,sans-serif;color:#FFFFFF}
+.escrito h3 small{font:400 13px Roboto,sans-serif;color:var(--line-strong)}
+.escrito ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.escrito li{padding:10px 14px;border-radius:18px 18px 18px 4px;background:var(--panel);color:var(--ink)}
+.escrito li p{margin:0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.escrito li small{font-size:12px;color:var(--ink-2)}
+#mc-cuidar .dejar{margin-top:6px}
+#mc-cuidar .dejar[hidden]{display:none}
+#mc-cuidar .dejar label{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 0 2px;font-size:15px;cursor:pointer}
+#mc-cuidar .dejar input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--hoja)}
+#mc-cuidar.es-pat .dejar input{accent-color:var(--pat)}
+#mc-cuidar .dejar small{display:block;margin:0 0 0 30px}
+.msj-btn{position:absolute;left:0;top:calc(100% + 8px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--panel);color:var(--hoja);font:600 15px Cabin,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:var(--shadow-sm)}
+.msj-btn[hidden]{display:none}
+body.solo-msj .legend{visibility:hidden}
+.msj-btn .ico{width:20px;height:20px}
+.msj-btn:hover{background:var(--menta)}
+.msj-btn[aria-pressed="true"]{background:var(--hoja);color:#FFFFFF}
+@media (max-width:860px){body.con-msj .legend:not(.plegada){max-height:calc(100% - 196px - env(safe-area-inset-bottom, 0px))}}

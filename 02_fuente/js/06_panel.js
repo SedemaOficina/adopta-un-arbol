@@ -125,7 +125,7 @@ let UBICANDO = false;
    terminara de cargar la página; se sigue con ella en lugar de pedirla otra vez (el botón ya está marcado como ocupado). */
 function cercaDeMi(boton, temprana){
   if (!navigator.geolocation) return aviso(tx("general.este_navegador_no_puede_ubicarte"), "error", null, true);
-  if (UBICANDO) return; UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
+  if (UBICANDO) return; soltarLlevame(); UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
   /* Sin «largo» (ya se tiene la ubicación) solo cambia el botón y se quita el aviso: el resultado llega en un instante (decisión de Liber, 11 oct). */
   const paso = (corto, largo) => { if (boton) boton.replaceChildren(el("span", {class:"girando", "aria-hidden":"true"}), corto); if (largo) aviso(largo, "espera"); else $("aviso").hidden = true; };
   /* v32d (C2-02, FRM-37): ocupado con aria-disabled y no disabled (un botón desactivado suelta el foco); UBICANDO ya evita la segunda búsqueda */
@@ -184,8 +184,10 @@ function vistaAlcaldia(){
     cols.length > vis.length ? el("button", {type:"button", class:"btn secondary", texto:tx("panel.ver_las_colonias", {n:fmt.format(cols.length)}), onclick:() => { verCols = true; vistaAlcaldia(); enfocarN(".lista-col button", 15); }}) : "",
     bloqueComparar(P.alcInd[selAlc], false));
 }
-function eligeUno(arb){
+/* v36: con «azar» («Llévame a un árbol», 14_llevame.js), cualquiera de los libres que no haya salido en la visita; solo lo devuelve, sin abrirlo */
+function eligeUno(arb, azar){
   const libres = arb.filter(a => guardianes(a) === 0 && sePuedeCuidar(a)); if (!libres.length) return;
+  if (azar){ const nuevos = libres.filter(a => !VISTOS.has(a.idc)), de = nuevos.length ? nuevos : libres; return de[Math.floor(Math.random() * de.length)]; }
   const [x, y] = [vista.longitude, vista.latitude];
   const cerca = libres.slice().sort((p, q) => Math.hypot(p.lng - x, p.lat - y) - Math.hypot(q.lng - x, q.lat - y)).slice(0, 25);
   elegirArbol(cerca[Math.floor(Math.random() * cerca.length)], {volar:true});

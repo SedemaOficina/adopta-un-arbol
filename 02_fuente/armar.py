@@ -17,11 +17,11 @@ Uso:  python armar.py                  -> modo prueba (personas guardianas simul
       python armar.py --destino <dir>  -> arma en otra carpeta (para pruebas); copia también vendor/ y datos/arboles_*.txt"""
 import hashlib, html as html_mod, json, re, shutil, subprocess, sys
 from pathlib import Path
-from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
+from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, CIUDAD, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
 
-VERSION, FECHA_VERSION = '35', '30 de diciembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
+VERSION, FECHA_VERSION = '36', '30 de diciembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
 
-exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
+exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, CIUDAD, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
 modo = 'produccion' if '--produccion' in sys.argv else 'prueba'
 destino = Path(sys.argv[sys.argv.index('--destino') + 1]) if '--destino' in sys.argv else SITIO
 # v30 (auditoría): el modo producción nunca se arma en 10_sitio/: si se subiera por error, GitHub Pages publicaría un sitio sin aviso de
@@ -93,7 +93,7 @@ limpios = (sin_prueba(html, '<!-- solo-prueba', '<!-- /solo-prueba -->', 'index.
            sin_prueba(css, '/* solo-prueba', '/* /solo-prueba */', 'css/'), sin_prueba(codigo, '/* solo-prueba', '/* /solo-prueba */', 'js/'))
 if modo == 'produccion':
     html, css, codigo = limpios
-    rastros = sorted(set(re.findall(r'SIM_CASOS|SIM_MIOS|casosPrueba|etqParaPruebas|__ETQ|__PERF|__BUSCAR|"probar|\.probar|banner-prueba', html + css + codigo)))
+    rastros = sorted(set(re.findall(r'SIM_CASOS|SIM_MIOS|SIM_MENSAJES|simHash|casosPrueba|etqParaPruebas|__ETQ|__PERF|__BUSCAR|"probar|\.probar|banner-prueba', html + css + codigo)))
     if rastros: sys.exit('Quedó código de prueba fuera de las marcas solo-prueba: ' + ', '.join(rastros))
 
 (destino / 'datos').mkdir(parents=True, exist_ok=True); (destino / 'img').mkdir(exist_ok=True)
@@ -105,6 +105,7 @@ shutil.copyfile(META_B64, destino / 'datos' / 'colonias.txt'); shutil.copyfile(C
 shutil.copyfile(NOMBRES_B64, destino / 'datos' / 'nombres_calles.txt'); shutil.copyfile(CALLES_ARB_B64, destino / 'datos' / 'calles_arboles.txt')
 shutil.copyfile(LOGO, destino / 'img' / 'logo_inst.png'); shutil.copyfile(EMBLEMA, destino / 'img' / 'emblema_patrimoniales.png')
 for n in ('icono.svg', 'icono-32.png', 'icono-180.png'): shutil.copyfile(ICONOS / n, destino / 'img' / n)
+shutil.copyfile(CIUDAD, destino / 'img' / 'ciudad.webp')   # v36: «Llévame a un árbol»
 if TARJETA.exists(): shutil.copyfile(TARJETA, destino / 'img' / 'tarjeta.jpg')
 else: print('Aviso: falta img/tarjeta.jpg (la imagen al compartir la liga): python hacer_imagenes.py tarjeta')
 if destino != SITIO:   # copia completa para probar en otra carpeta

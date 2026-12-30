@@ -9,6 +9,8 @@ if (ruta) aplicarHash(location.hash, {inicio:true});   // #colonia-N (también e
 /* v32g (D4-02): desde aquí el botón lo atiende la página; si la persona lo tocó antes, pronto.js ya pidió la ubicación y se sigue con ella */
 window.APP_LISTA = true;
 const ubicTemprana = window.UBICACION_TEMPRANA ? Promise.resolve(cercaDeMi($("usar-ubic"), window.UBICACION_TEMPRANA)) : null;
+/* v36: lo mismo con «Llévame a un árbol» */
+if (window.LLEVAME_TEMPRANO && !window.UBICACION_TEMPRANA){ const b = $("llevame"); b.innerHTML = b.dataset.h; b.removeAttribute("aria-disabled"); b.removeAttribute("aria-busy"); llevame(b); }
 /* y lo que se escribió en el buscador mientras tanto (pronto.js mostraba «Cargando…») ya da resultados */
 if (omni.value.trim() && document.activeElement === omni) buscar(); else { lista.hidden = true; omni.setAttribute("aria-expanded", "false"); }
 /* v32c: las calles se piden ya (o, con la liga de una colonia o alcaldía, cuando llegan sus árboles; con la de un árbol, aplicarHash).

@@ -44,6 +44,12 @@ function abrirCuidar(a, paso){
     const carta = el("textarea", {id:"f-carta", maxlength:"120", rows:"2", placeholder:tx("cuidar.ej_gracias_por_la_sombra"), "aria-describedby":"a-carta"}); carta.value = borrador.carta;
     const cuenta = el("small", {id:"a-carta", texto:tx("cuidar.caracteres", {n:carta.value.length})}); carta.addEventListener("input", () => { cuenta.textContent = tx("cuidar.caracteres", {n:carta.value.length}); crecer(); });
     const crecer = () => { if (!carta.offsetParent) return; carta.style.height = "auto"; carta.style.height = carta.scrollHeight + "px"; };   /* v31: crece con lo que se escribe, sin barra; v32d: solo si se ve (plegado mide 0) */
+    /* v36 (Liber, 30 dic): dejar el mensaje en el árbol. Solo sale con algo escrito y empieza sin marcar; si se borra el mensaje, se desmarca.
+       Hoy no se envía ni se guarda: solo queda en el borrador de la página. */
+    const dejar = C.MENSAJES_AL_ARBOL ? el("input", {type:"checkbox", id:"f-dejar", "aria-describedby":"dejar-nota", checked:borrador.dejar ? true : null}) : null;
+    const cajaDejar = dejar && el("div", {class:"dejar"}, el("label", {}, dejar, el("span", {texto:tx("cuidar.dejar_mensaje")})), el("small", {id:"dejar-nota", texto:tx("cuidar.dejar_nota")}));
+    if (dejar){ const ver = () => { const hay = !!limpiar(carta.value); cajaDejar.hidden = !hay; if (!hay) dejar.checked = false; borrador.dejar = dejar.checked; };
+      carta.addEventListener("input", ver); dejar.addEventListener("change", ver); ver(); }
     const foto = el("input", {type:"file", id:"f-foto", accept:"image/*", class:"foto-input", "aria-describedby":"foto-nota"});
     const acepto = el("input", {type:"checkbox", id:"f-acepto", "aria-required":"true"});
     const trato = el("div", {class:"trato", id:"f-trato", role:"radiogroup", "aria-labelledby":"etq-trato", "aria-required":"true"},   /* v30: el nombre lo da su etiqueta visible (antes se decía dos veces) */
@@ -128,7 +134,7 @@ function abrirCuidar(a, paso){
       el("div", {class:"campo campo-foto"}, el("span", {class:"etq-campo", texto:tx("cuidar.fotografia")}),
         foto, el("label", {for:"f-foto", class:"foto-caja"}, icoFoto, mini, fotoT), nota, quitar),
       el("div", {class:"campo"}, el("label", {for:"f-arbol", texto:tx("cuidar.ponle_nombre_a_tu_arbol")}), arbol),
-      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, cuenta));
+      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, cuenta, cajaDejar));
     opcionales.addEventListener("toggle", () => { if (opcionales.open) crecer(); });
     const enviar = el("button", {type:"submit", class:"btn grande", texto:yaCuida ? tx("ficha.ver_mi_reconocimiento") : tx("cuidar.confirmar_lo_voy_a_cuidar")});
     mc.replaceChildren(...cab(yaCuida ? tx("cuidar.tu_reconocimiento") : tx("cuidar.paso_1_de_2_tu")),
@@ -144,7 +150,8 @@ function abrirCuidar(a, paso){
           el("ol", {class:"comp-lista"}, COMPROMISOS.map(c => el("li", {}, el("i", {"aria-hidden":"true", texto:c.l}), el("span", {}, el("strong", {texto:c.t}), " ", c.d))))),
         casilla,
         opcionales,
-        el("p", {class:"nota nota-simbolico"}, tx("cuidar.no_guardamos_tu_nombre_tu") + " ",
+        /* v36: con los mensajes encendidos, la primera oración dice qué pasa con el mensaje */
+        el("p", {class:"nota nota-simbolico"}, (C.MENSAJES_AL_ARBOL ? tx("cuidar.no_guardamos_tu_nombre_tu").replace(/^[^.]*\./, tx("cuidar.mensaje_guardado")) : tx("cuidar.no_guardamos_tu_nombre_tu")) + " ",
           el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))),
         el("div", {class:"enviar"}, enviar, est)));
     abrirModal(m); requestAnimationFrame(crecer); return;

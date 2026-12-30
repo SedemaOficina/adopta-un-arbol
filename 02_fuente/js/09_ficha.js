@@ -62,6 +62,7 @@ function pintarTarjeta(a){
     el("div", {class:"lado"},
       el("div", {class:"caras", "aria-hidden":"true"}, g ? [...Array.from({length:vis}, (_, i) => el("i", {class:mio && i === 0 ? "yo" : ""})), g > vis ? el("em", {texto:"+" + (g - vis)}) : null] : Array.from({length:3}, () => el("i", {class:"vacia"}))),
       el("p", {texto:mio ? (otros ? tx("ficha.tu_eres_parte_gracias") : tx("ficha.tu_lo_cuidas_gracias")) : g ? tx("ficha.puedes_sumarte") : tx("ficha.nadie_lo_cuida_todavia_puedes")}))));
+  const escrito = bloqueMensajes(a); if (escrito) partes.push(escrito);   /* v36 */
   if (sePuedeCuidar(a)) partes.push(mio
     ? el("button", {type:"button", class:"btn btn-mio", onclick:() => abrirCuidar(a)}, linea("check"), tx("ficha.ver_mi_reconocimiento"))
     : el("button", {type:"button", class:"btn" + (g ? " btn-sumar" : " btn-primero"), texto:(g ? tx("ficha.sumate_yo_tambien_lo_cuido") : tx("ficha.se_la_primera_persona_en")), onclick:() => abrirCuidar(a)}));
@@ -70,6 +71,10 @@ function pintarTarjeta(a){
      en la ficha amplia, detrás de «Ver la foto de la calle y más»); abre la ficha amplia con las formas de compartir desplegadas. */
   if (esTel() && !fichaAmplia) partes.push(el("button", {type:"button", class:"btn-txt invitar-rapido", onclick:() => { fichaExtra = "inv"; fichaAmplia = true; pintarTarjeta(a);
     const b = card.querySelector('.ficha-link[data-k="inv"]'); if (b) b.focus(); }}, linea("compartir"), tx("ficha.invitar_a_alguien")));
+  /* v36: la ficha del árbol al que llevó «Llévame a un árbol» */
+  if (LLEVADO === a.idc) partes.push(el("div", {class:"llevame-ac"},
+    el("button", {type:"button", class:"btn secondary", onclick:e => llevame(e.currentTarget)}, tx("mapa.ver_otro")),
+    el("button", {type:"button", class:"btn secondary", onclick:e => cercaDeMi(e.currentTarget)}, tx("mapa.uno_cerca"))));
   /* v32k (crítica del 8 dic, punto 2): la foto de la calle y su aviso de Google van después del estado y del botón guinda (antes, justo
      bajo el título: lo primero que se leía era el permiso de Google y no cuidar el árbol). */
   const iVerlo = partes.length;
@@ -98,6 +103,8 @@ card.addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden){
 /* ===== v28i: turnos, historial y anuncios =====
    TURNO sube con cada elección (alcaldía, colonia, árbol). Lo que llega tarde (ubicación, ligas, «Mis árboles», «Para probar», un
    patrimonial tocado) revisa que nadie haya elegido otra cosa mientras; si sí, no pisa lo que la persona eligió. */
+let LLEVANDO = null;   /* v36: el árbol al azar que viene en camino (14_llevame.js) */
+const nuevoTurno = () => { TURNO++; quitarError(); soltarLlevame(); };
 let TURNO = 0, RESTAURANDO = false, ATRAS_PROPIO = false, HISTORIA_PAUSA = false;
 const hashDe = () => selArb ? "#arbol-" + selArb.idc : selCol !== null ? "#colonia-" + selCol : selAlc !== null ? "#alcaldia-" + selAlc : "";
 /* Historial: cada lugar elegido deja una entrada, así «atrás» cierra la ficha, luego la colonia y luego la alcaldía (antes sacaba del
@@ -153,7 +160,7 @@ function enfocarTitulo(){ const h = answer.querySelector(".cab h2"); if (h){ h.s
 /* ================= acciones principales ================= */
 function inicio(){ elegirAlcaldia(null); }
 function elegirAlcaldia(cve, op = {}){
-  TURNO++; quitarError();
+  nuevoTurno();
   selAlc = cve || null; selCol = null; selArb = null; card.hidden = true; verCols = false;
   filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; ARRIBA = null;   // lo de la colonia anterior ya no aplica
   if (selAlc) cargarAlcaldia(selAlc).then(() => { if (selAlc === cve){ mapsum(); pintarMapa(); repintarPanel(); } }, e => { aviso(e.message, "error"); if (selAlc === cve) mapsum(); });
@@ -165,7 +172,7 @@ function elegirAlcaldia(cve, op = {}){
   if (op.foco) enfocarTitulo();
 }
 function elegirColonia(i, op = {}){
-  TURNO++; quitarError();
+  nuevoTurno();
   // Otra colonia, o la misma elegida otra vez desde el buscador («limpiar»): se borra lo de antes (calle, cuadra, filtro, árbol de arriba).
   if (selCol !== i || op.limpiar){ tab = "arboles"; filtroCalle = ""; filtroG = "todos"; verTodos = false; calleAbierta = null; cuadraAbierta = null; ARRIBA = null; verCalles = false; nCalle = 40; calleAuto = false; }
   selCol = i; selArb = null; card.hidden = true; selAlc = COLONIAS[i].m;
@@ -191,7 +198,7 @@ function elegirArbol(a, op = {}){
     // Fuera del catálogo de colonias (4.5 % de los árboles): el panel muestra su alcaldía (antes se quedaba en la colonia anterior).
     else if (a.col < 0 && (selCol !== null || selAlc !== a.mun)) elegirAlcaldia(a.mun, {volar:false});
   } finally { HISTORIA_PAUSA = false; }
-  TURNO++; quitarError();
+  nuevoTurno();
   if (!op.desdeLista) ARRIBA = a;   // llegó por ubicación, mapa, liga o «Mis árboles»: va primero en su lista (después de cambiar de colonia, que lo borra)
   if (selArb !== a) fichaExtra = null; selArb = a;
   if (CERCA && CERCA.idc !== a.idc) CERCA = null;   /* v30: «el más cercano» solo para el árbol que se encontró con la ubicación */

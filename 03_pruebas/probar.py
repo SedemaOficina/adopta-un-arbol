@@ -75,3 +75,5 @@ malas = [n for n, b, _, _ in tabla if not b]
 print(f"\n{len(tabla) - len(malas)} de {len(tabla)} pruebas bien en {dur(time.time() - inicio)}." +
       (f" Revisar: {', '.join(malas)} (detalle en 03_pruebas/resultados/<prueba>.txt)." if malas else ''))
 sys.exit(1 if malas else 0)
+
+    ('llevame', 'llevame.py', '«Llévame a un árbol» y «Lo que le han escrito»: sin internet, lento, menos movimiento, teclado y producción sin mensajes (v36)'),

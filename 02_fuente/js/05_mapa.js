@@ -178,9 +178,12 @@ function trazarArbolito(c, x, y, k, col){
 /* El atlas se dibuja la primera vez que el mapa se acerca a escala de árboles, no al abrir: preparar el primer lienzo de dibujo
    cuesta, y así el panel aparece antes (Lote 5). */
 const ATLAS = {img:null, map:null, tex:null};
-function crearAtlas(){ const S = 4, W = 26 * S, H = 30 * S, cv = document.createElement("canvas"); cv.width = W * 2; cv.height = H;
+function crearAtlas(){ const S = 4, W = 26 * S, H = 30 * S, cv = document.createElement("canvas"); cv.width = W * 3; cv.height = H;
   const c = cv.getContext("2d"); trazarArbolito(c, S, S, S, ARBOLITO.arb); trazarArbolito(c, W + S, S, S, ARBOLITO.pat);
-  ATLAS.img = cv; ATLAS.map = {arb:{x:0, y:0, width:W, height:H, mask:false}, pat:{x:W, y:0, width:W, height:H, mask:false}}; }
+  /* v36: círculo verde con un globo de texto, para «Árboles con mensaje» */
+  c.save(); c.translate(2 * W + W / 2, H / 2); c.scale(S, S); c.beginPath(); c.arc(0, 0, 11.5, 0, 7); c.fillStyle = css("--hoja"); c.fill(); c.lineWidth = 2; c.strokeStyle = "#FFFFFF"; c.stroke();
+  c.lineWidth = 1.7; c.lineJoin = "round"; c.beginPath(); c.moveTo(-5.5, -5); c.lineTo(5.5, -5); c.lineTo(5.5, 3); c.lineTo(-2, 3); c.lineTo(-5.5, 6); c.closePath(); c.stroke(); c.restore();
+  ATLAS.img = cv; ATLAS.map = {msj:{x:2 * W, y:0, width:W, height:H, mask:false}, arb:{x:0, y:0, width:W, height:H, mask:false}, pat:{x:W, y:0, width:W, height:H, mask:false}}; }
 function arbolitoSVG(pat, n){
   const col = pat ? ARBOLITO.pat : ARBOLITO.arb, s = el("span", {class:"mk-ico" + (pat ? " pat" : ""), "aria-hidden":"true"});
   s.innerHTML = '<svg viewBox="0 0 24 28" overflow="visible"><g fill="' + col.copa + '" stroke="' + col.borde + '" stroke-width="1.6"><circle cx="12" cy="9.5" r="8"/><circle cx="6.5" cy="13" r="5"/><circle cx="17.5" cy="13" r="5"/></g><circle cx="12" cy="12" r="6.5" fill="' + col.copa + '"/><rect x="10.6" y="16" width="2.8" height="10" rx="1.2" fill="' + col.tronco + '"/></svg>';
@@ -466,6 +469,9 @@ function etqParaPruebas(L, ms){
 /* v30 (auditoría): los patrimoniales viven también en el arreglo de su alcaldía (para la lista y la búsqueda), pero en el mapa se dibujan
    solo en su capa propia: antes salían dos veces (punto, arbolito e insignia guinda encimados). */
 const SIN_PAT = new WeakMap();
+/* v36: «Árboles con mensaje» encendido (15_mensajes.js) y, de cada alcaldía, solo los que tienen (se calcula una vez, al pedirlo) */
+let CON_MENSAJE = false; const CON_MSJ = new WeakMap();
+const conMensaje = arr => { let r = CON_MSJ.get(arr); if (!r){ r = arr.filter(a => mensajesDe(a).length); CON_MSJ.set(arr, r); } return r; };
 const sinPatrimoniales = arr => { let r = SIN_PAT.get(arr); if (!r){ r = arr.filter(a => !a.pat); SIN_PAT.set(arr, r); } return r; };
 /* v30 (auditoría): una alcaldía se ve si alguna de sus colonias está a la vista (las cajas de las alcaldías se enciman mucho: se bajaban
    en promedio 2.8 alcaldías por vista en el celular cuando se veían 2.1; cada una pesa 1 a 2 MB). */
@@ -617,10 +623,11 @@ function capasArmar(){
   let datosArb = [];
   // [id, datos, visible]. Las capas de las alcaldías ya cargadas se quedan vivas aunque no se vean (visible:false):
   // así, al acercarse o alejarse, deck no recalcula cientos de miles de árboles y el zoom no se traba.
-  const capasArb = [];
+  const capasArb = [], soloMsj = CON_MENSAJE && z >= Z_ARB;
   for (const A of ALC){ const bb = ALC_BB.get(A.cve), alaVista = !(bb[0] > vb[2] || bb[2] < vb[0] || bb[1] > vb[3] || bb[3] < vb[1]) && alcVisible(A.cve, vb);
     const arr = ARB_ALC.get(A.cve) && sinPatrimoniales(ARB_ALC.get(A.cve));
-    if (arr) capasArb.push(["arboles-" + A.cve, arr, z >= Z_ARB && alaVista]);
+    if (arr){ capasArb.push(["arboles-" + A.cve, arr, z >= Z_ARB && alaVista && !soloMsj]);
+      if (soloMsj && alaVista) capasArb.push(["arboles-msj-" + A.cve, conMensaje(arr), true]); }
     /* v30: si falla por el mapa (red inestable al arrastrar), se avisa; se reintenta al volver la conexión («online», más abajo) */
     else if (z >= Z_ARB && alaVista && !FALLO_ALC.has(A.cve)) cargarAlcaldia(A.cve).then(() => pintarMapa(), e => aviso(e.message, "error")); }
   if (z < Z_ARB && selCol !== null && z >= 12.5){ datosArb = arbolesDe(selCol);
@@ -650,17 +657,18 @@ function capasArmar(){
   if (tc.length) L.push(...trazoConFunda("calle-sel", tc.map(d => d.path), K.dorado, 4));
   /* v32o (crítica del 8 dic, punto 6): los árboles que cuida la persona llevan un aro guinda grueso sobre blanco, desde que se ven las
      colonias (antes su árbol era un arbolito con «1» como miles). Va debajo de los arbolitos y de su número guinda. Solo de las alcaldías ya cargadas: en el navegador no se guarda su lugar. */
-  if (z >= Z_COL && PROPIOS.size){ const mios = misArbolesEnMapa();
+  if (z >= Z_COL && PROPIOS.size && !soloMsj){ const mios = misArbolesEnMapa();
     if (mios.length){ const r = conIcono ? icoPx * .72 : z >= Z_ARB ? 10 : 7, aro = {data:mios, getPosition:a => [a.lng, a.lat], getRadius:r, radiusUnits:"pixels", filled:false, stroked:true, lineWidthUnits:"pixels", updateTriggers:{getRadius:r}};
       L.push(new ScatterplotLayer({...aro, id:"mios-blanco", getLineColor:K.blanco, getLineWidth:7}), new ScatterplotLayer({...aro, id:"mios", getLineColor:K.guinda, getLineWidth:3.5})); } }
-  L.push(new ScatterplotLayer({id:"patrimoniales", data:PAT, visible:z >= Z_ARB && !conIcono, pickable:true, getPosition:p => [p.lng, p.lat], getFillColor:p => est(patA(p)).f, getLineColor:p => est(patA(p)).s, getLineWidth:p => est(patA(p)).w, lineWidthUnits:"pixels", stroked:true, getRadius:6, radiusUnits:"meters", radiusMinPixels:5, radiusMaxPixels:12,
+  L.push(new ScatterplotLayer({id:"patrimoniales", data:PAT, visible:z >= Z_ARB && !conIcono && !soloMsj, pickable:true, getPosition:p => [p.lng, p.lat], getFillColor:p => est(patA(p)).f, getLineColor:p => est(patA(p)).s, getLineWidth:p => est(patA(p)).w, lineWidthUnits:"pixels", stroked:true, getRadius:6, radiusUnits:"meters", radiusMinPixels:5, radiusMaxPixels:12,
     updateTriggers:{getFillColor:verG, getLineColor:verG, getLineWidth:verG}}));
   if (ATLAS.tex){
+    const datosMsj = id => id.startsWith("arboles-msj-");
     const ico = {iconAtlas:ATLAS.tex, iconMapping:ATLAS.map, sizeUnits:"pixels", pickable:true, getPosition:a => [a.lng, a.lat], billboard:true, alphaCutoff:.05};
-    for (const [id, datos, ve] of capasArb) L.push(new IconLayer({...ico, id:id + "-ico", data:datos, visible:ve && conIcono, getIcon:() => "arb", getSize:icoPx}));
-    L.push(new IconLayer({...ico, id:"patrimoniales-ico", data:PAT, visible:conIcono, getPosition:p => [p.lng, p.lat], getIcon:() => "pat", getSize:icoPx * 1.35}));
+    for (const [id, datos, ve] of capasArb) L.push(new IconLayer({...ico, id:id + "-ico", data:datos, visible:ve && conIcono, getIcon:() => datosMsj(id) ? "msj" : "arb", getSize:datosMsj(id) ? 30 : icoPx}));
+    L.push(new IconLayer({...ico, id:"patrimoniales-ico", data:PAT, visible:conIcono && !soloMsj, getPosition:p => [p.lng, p.lat], getIcon:() => "pat", getSize:icoPx * 1.35}));
   }
-  if (conIcono){
+  if (conIcono && !soloMsj){
     // Insignias guindas: solo de los árboles que ya tienen guardián, con margen de media pantalla y buscando por celdas.
     const mx = (vb[2] - vb[0]) / 2, my = (vb[3] - vb[1]) / 2, vb2 = [vb[0] - mx, vb[1] - my, vb[2] + mx, vb[3] + my];
     const vis = d => d.lng > vb2[0] && d.lng < vb2[2] && d.lat > vb2[1] && d.lat < vb2[3], ins = [];
@@ -882,7 +890,7 @@ const despiertas = L => L.filter(l => { if (!l) return false; if (l.props.visibl
 let ULT_L = null, RAF_OPAC = 0;
 const ajustarOpacidad = () => { if (RAF_OPAC || !ULT_L) return; RAF_OPAC = requestAnimationFrame(() => { RAF_OPAC = 0; dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); }); };
 function pintarCapas(){ if (!HAY_MAPA){ leyenda(); rotuloInfo(); return; }   /* v30: sin mapa no se arman capas (ni descargas por la vista) */
-  Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); }
+  Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); if (C.MENSAJES_AL_ARBOL) botonMensajes(vista.zoom || 10); }
 const CTRL = {doubleClickZoom:true, touchRotate:false, dragRotate:false, maxZoom:20.5, scrollZoom:{speed:1 / 300, smooth:true}, inertia:250};   // ~0.2 de zoom por muesca: entre Nueva York (1/450, se sentía lento aquí) y la anterior (1/250, brusca)
 /* Sin WebGL el mapa no se puede dibujar: en su lugar va un aviso y todo se hace desde el panel (decisión de Liber, Lote 5). */
 const HAY_MAPA = !!window.deck && (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2");   /* v30: deck.gl 9.4 solo usa WebGL 2; con WebGL 1 el mapa quedaba en blanco y sin aviso */
@@ -917,6 +925,7 @@ const dk = !HAY_MAPA ? {setProps(){}, device:null} : new DeckGL({container:mapEl
   onClick:info => {
     if (info.object && info.layer && info.layer.id.startsWith("arboles")){
       // Se abre directo el árbol tocado (la lista «Aquí hay N árboles juntos» se quitó en v25f: con el zoom a 20.5 se distinguen).
+      if (CON_MENSAJE){ elegirArbol(info.object, {volar:(vista.zoom || 10) < Z_TOQUE}); return; }   /* v36: hay pocos y no se enciman: al primer toque se lee */
       if ((vista.zoom || 10) < Z_TOQUE){ acercarParaElegir(info.coordinate || [info.object.lng, info.object.lat]); return; }
       elegirArbol(info.object, {volar:false});
       return; }

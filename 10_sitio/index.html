@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es-MX" data-modo="prueba" data-version="35">
+<html lang="es-MX" data-modo="prueba" data-version="36">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="pronto.js?v=16f0beb36c" async></script>
+<script src="pronto.js?v=86376aae4b" async></script>
 <title>Guardianes de árboles</title>
 <meta name="description" content="Consulta qué tan verde es tu colonia y cuida un árbol de tu calle: vuélvete su guardián o guardiana. Secretaría del Medio Ambiente de la Ciudad de México.">
 <!-- solo-prueba: el sitio de pruebas no aparece en los buscadores -->
@@ -32,7 +32,7 @@
 <meta name="color-scheme" content="light only">
 <!-- Colonias: se piden desde el principio, en paralelo con las librerías -->
 <link rel="preload" href="datos/colonias.txt?v=8f1ef17546" as="fetch" crossorigin>
-<link rel="stylesheet" href="app.css?v=0c0b3b9e3d">
+<link rel="stylesheet" href="app.css?v=41bf952be1">
 </head>
 <body>
 
@@ -61,6 +61,8 @@
           <button class="clear" id="omni-clear" type="button" aria-label="Borrar búsqueda" hidden><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
           <ul class="combo-list" id="omni-list" role="listbox" aria-label="Resultados de la búsqueda" hidden></ul>
         </div>
+        <button class="btn secondary" id="llevame" type="button"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13.5 14-14 .5 9-5 14-14 14z"/><path d="M5 19l7.5-7.5"/></svg>Llévame a un árbol</button>
+        <p class="nota entrada-n llevame-n">Conoce uno que espera quien lo cuide, en cualquier parte de la ciudad.</p>
         <nav class="crumb" id="crumb" aria-label="Ruta de la consulta" hidden></nav>
       </div>
       <div class="answer" id="answer"><p class="tesis">Los árboles de tu calle ya tienen número. Falta que tengan a alguien.</p><p class="lead">Mira cómo está tu colonia frente al resto de la ciudad y conviértete en guardián o guardiana de un árbol cerca de ti.</p></div>
@@ -110,7 +112,7 @@
 </div>
 
 <script src="vendor/deck.gl-9.4.0-medida.min.js?v=0c9ef12fd5"></script>
-<script src="textos.js?v=77652785c2"></script>
-<script src="app.js?v=e7975d83cc"></script>
+<script src="textos.js?v=cb289e59d5"></script>
+<script src="app.js?v=d8d07c8ea1"></script>
 </body>
 </html>

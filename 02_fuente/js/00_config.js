@@ -5,10 +5,12 @@
    de datos/, img/ y vendor/, para pedirlo con ?v=<huella>: ver conHuella en 01_utilidades.js). */
 window.LOGO_INST = "img/logo_inst.png";   // logo institucional (tablero I): Gobierno CDMX · SEDEMA · SIA
 window.EMBLEMA_PAT = "img/emblema_patrimoniales.png";   // emblema de Árboles Patrimoniales de la Ciudad de México
+/* MENSAJES_AL_ARBOL (v36): «Lo que le han escrito». En producción va apagado hasta que existan el servicio del SIA, quien revise los mensajes, el
+   aviso de privacidad y el cambio de privacidad.reconocimiento (pendientes.md). Apagado, no sale nada de esto. */
 window.CONFIG = (() => {
   const POR_MODO = {
-    prueba:     {URL_SITIO: "https://sedemaoficina.github.io/adopta-un-arbol/", SIMULAR_GUARDIANES: true},   // GitHub Pages (Lote 6)
-    produccion: {URL_SITIO: "https://sedema.sia.cdmx.gob.mx/adopta-un-arbol/",  SIMULAR_GUARDIANES: false}   // SIA (Lote 7)
+    prueba:     {URL_SITIO: "https://sedemaoficina.github.io/adopta-un-arbol/", SIMULAR_GUARDIANES: true, MENSAJES_AL_ARBOL: true},   // GitHub Pages (Lote 6)
+    produccion: {URL_SITIO: "https://sedema.sia.cdmx.gob.mx/adopta-un-arbol/",  SIMULAR_GUARDIANES: false, MENSAJES_AL_ARBOL: false}   // SIA (Lote 7)
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
