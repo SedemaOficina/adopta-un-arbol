@@ -10,12 +10,13 @@ if (ruta) aplicarHash(location.hash, {inicio:true});   // #colonia-N (también e
 window.APP_LISTA = true;
 const ubicTemprana = window.UBICACION_TEMPRANA ? Promise.resolve(cercaDeMi($("usar-ubic"), window.UBICACION_TEMPRANA)) : null;
 /* v36: lo mismo con «Llévame a un árbol» */
-if (window.LLEVAME_TEMPRANO && !window.UBICACION_TEMPRANA){ const b = $("llevame"); b.innerHTML = b.dataset.h; b.removeAttribute("aria-disabled"); b.removeAttribute("aria-busy"); llevame(b); }
+let llevTemprano = null;
+if (window.LLEVAME_TEMPRANO && !window.UBICACION_TEMPRANA){ const b = $("llevame"); b.innerHTML = b.dataset.h; b.removeAttribute("aria-disabled"); b.removeAttribute("aria-busy"); llevTemprano = llevame(b); }
 /* y lo que se escribió en el buscador mientras tanto (pronto.js mostraba «Cargando…») ya da resultados */
 if (omni.value.trim() && document.activeElement === omni) buscar(); else { lista.hidden = true; omni.setAttribute("aria-expanded", "false"); }
 /* v32c: las calles se piden ya (o, con la liga de una colonia o alcaldía, cuando llegan sus árboles; con la de un árbol, aplicarHash).
    v32g: si la persona ya pidió su ubicación, cuando lleguen los árboles de su alcaldía (con 4G lenta, las calles le quitaban la red). */
-if (ruta !== "arbol") (ubicTemprana || (selAlc ? cargarAlcaldia(selAlc).catch(() => {}) : Promise.resolve())).then(soltarCalles, soltarCalles);
+if (ruta !== "arbol") (ubicTemprana || llevTemprano || (selAlc ? cargarAlcaldia(selAlc).catch(() => {}) : Promise.resolve())).then(soltarCalles, soltarCalles);
 /* Calles: llegan después del panel. Se arman sus capas y se rehacen los índices que se calcularon sin ellas
    (cuadras, etiquetas, resaltado de la calle elegida y buscador de calles). */
 callesTexto.then(async ([t, nombres]) => {
