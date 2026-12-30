@@ -286,14 +286,8 @@ fieldset.campo label{display:flex;align-items:center;gap:8px;font:400 15px Robot
 .card .abc li b{color:#fff}
 .card .abc li i{background:var(--ficha-enlace);color:var(--ficha-vineta)}
 /* ===== ajustes 9-oct tarde: panel más ligero, termómetro y pictograma, árboles por calle, ficha verde bosque, cuidar en dos pasos ===== */
-.heroe{display:grid;gap:10px}
-.heroe-n{margin:0;display:flex;align-items:baseline;gap:10px}
-.heroe-n b{font:300 34px/1 Roboto,sans-serif;letter-spacing:-.02em}
-.heroe-n span{font-size:15px;color:var(--ink-2)}
-.barra-g{height:12px;border-radius:999px;background:var(--pat-niebla);overflow:hidden}
-.barra-g i{display:block;height:100%;min-width:6px;border-radius:999px;background:var(--guinda)}
-.heroe-t{margin:0;font-size:15px;color:var(--ink-2)}
-.heroe-t b{font:700 15px Cabin,sans-serif;color:var(--guinda)}
+.heroe-n{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.heroe-n b{font:300 34px/1 Roboto,sans-serif;letter-spacing:-.02em;color:var(--ink);margin-right:4px}
 .condicion{display:grid;gap:12px}
 .condicion .sec-tit,.answer > .sec-tit{font-size:18px;margin:0}
 .condicion .que-mide{margin:0}
@@ -306,15 +300,15 @@ fieldset.campo label{display:flex;align-items:center;gap:8px;font:400 15px Robot
 .calle-btn .k{font-size:13px;color:var(--ink-2);white-space:nowrap}
 .calle-btn .k::after{content:"›";display:inline-block;width:1em;margin-left:8px;text-align:center;transition:transform .15s}
 .calle-btn[aria-expanded="true"] .k::after{transform:rotate(90deg)}
-.barrita{grid-column:1/-1;height:4px;border-radius:999px;background:var(--menta-2)}
-.barrita i{display:block;height:100%;border-radius:999px;background:var(--arbol)}
 .calles-lista .lista{margin:0 0 10px 12px}   /* nivel 2: cuadras, o árboles de una calle sin cuadras */
 /* panel G3 + G4 */
 .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
 .cab .scope-head{min-width:0}
+.scope-head .cab-frase{color:var(--ink);line-height:1.45}
 .cab-n{text-align:right;flex:none}
 .cab-n b{display:block;font:300 34px/1 Roboto,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 .cab-n span{font-size:12px;color:var(--ink-2)}
+.calle-g{grid-column:1/-1;font-size:12px;color:var(--ink-2)}
 .acciones-col{display:grid;gap:8px}
 /* v30d: un solo botón principal por vista: con la ficha abierta (en la computadora se ven juntas), el del panel pasa a secundario */
 body.con-ficha .acciones-col .btn{background:var(--menta);border-color:var(--menta);color:var(--hoja)}
@@ -331,10 +325,6 @@ body.con-ficha .acciones-col .btn:hover{background:var(--menta-2);border-color:v
 .comp-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--c)}
 .comp-barra s{position:absolute;top:-5px;width:2px;height:22px;background:var(--ink);text-decoration:none}
 .comp-fila p{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
-.calle-g{grid-column:1/-1;display:flex;align-items:center;gap:10px}
-.calle-g .barrita{flex:1}
-.calle-g small{font-size:12px;color:var(--ink-2);white-space:nowrap}
-.barrita.g i{background:var(--guinda)}
 /* ficha del árbol: verde bosque */
 .card .close:hover{background:var(--hoja);color:#fff}
 .card .tipo{color:var(--line-strong);font:500 13px Roboto,sans-serif;letter-spacing:0}

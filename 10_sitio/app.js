@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"34b", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"35", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -281,7 +281,6 @@ if (C.SIMULAR_GUARDIANES){
 /* /solo-prueba */
 const guardianes = a => (SERVIDOR ? (REG.get(a.idc) || 0) : (PROPIOS.has(a.idc) ? 1 : 0)) + simuladas(a.idc);
 const conGuardianCol = c => C.SIMULAR_GUARDIANES ? arbolesDe(c).filter(a => guardianes(a) > 0).length : SERVIDOR ? (REG_COL.get(c) || new Set()).size : 0;
-const conGuardianAlc = m => C.SIMULAR_GUARDIANES ? (ARB_ALC.get(m) || []).filter(a => guardianes(a) > 0).length : SERVIDOR ? (REG_ALC.get(m) || new Set()).size : 0;
 /* v32 (auditoría del 20 oct, C4-01): con el sitio abierto en dos pestañas, cuidar en una borraba lo cuidado en la otra (cada una escribía
    su lista completa, la que leyó al abrir). Ahora se vuelve a leer lo guardado y se suma antes de escribir, y cada pestaña se entera de lo que
    cuida la otra (evento storage): contador, mapa, ficha y «Mis árboles» al día sin recargar. */
@@ -1447,7 +1446,7 @@ function vistaInicio(){
       el("button", {type:"button", class:"btn secondary", texto:tx("panel.volver_a_intentar"), onclick:() => { LIGA_FALLIDA = null; vistaInicio(); aplicarHash("#arbol-" + liga); }}))] : []),
     ya("tesis") || el("p", {class:"tesis", texto:tx("panel.los_arboles_de_tu_calle")}),
     ya("lead") || el("p", {class:"lead", texto:tx("panel.mira_como_esta_tu_colonia")}),
-    bloqueHeroe(TOTAL, gCiudad()),
+    bloqueHeroe(),
     el("ol", {class:"pasos"},
       el("li", {}, el("b", {texto:tx("panel.busca_tu_calle")}), tx("panel.o_usa_tu_ubicacion")),
       el("li", {}, el("b", {texto:tx("panel.encuentra_un_arbol")}), tx("panel.de_tu_calle_confirmalo_en")),
@@ -1462,21 +1461,18 @@ function vistaInicio(){
     el("p", {class:"fuente", texto:tx("panel.fuentes", {arboles:fmt.format(TOTAL), registros:fmt.format(INV.registros)})}),   /* v32i (C5-02): los dos totales, explicados */
     el("p", {class:"fuente-priv"}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))));   /* v30j */
 }
-function bloqueHeroe(n, nG, accion){
-  return el("div", {class:"heroe"},
-    el("p", {class:"heroe-n"}, el("b", {texto:fmt.format(n)}), el("span", {texto:n === 1 ? tx("panel.arbol") : tx("panel.arboles")})),
-    n ? el("div", {class:"barra-g", role:"img", "aria-label":tx("panel.barra_guardianes", {g:fmt.format(nG), n:fmt.format(n)})}, el("i", {style:"width:" + Math.min(100, nG / n * 100) + "%"})) : null,
-    n ? el("p", {class:"heroe-t"}, el("b", {texto:fmt.format(nG)}), (nG === 1 ? tx("panel.ya_tiene_quien_lo_cuide") : tx("panel.ya_tienen_quien_los_cuide")) + " · " + fmt.format(n - nG) + (n - nG === 1 ? tx("panel.espera_a_alguien") : tx("panel.esperan_a_alguien"))) : null,
-    accion || null);
+/* v35 (Liber, 30 dic): solo el total de la ciudad, sin barra ni cuántos se cuidan: con 1.6 millones de árboles, un buen avance parecería nada */
+function bloqueHeroe(){
+  const n = fmt.format(TOTAL), t = tx("panel.inicio_total", {arboles:n}), i = t.indexOf(n);
+  return el("p", {class:"heroe-n"}, t.slice(0, i), el("b", {texto:n}), t.slice(i + n.length));
 }
 /* ===== Panel G3: cada dato es una barra con la raya de la ciudad ===== */
-const gCiudad = () => C.SIMULAR_GUARDIANES ? Math.round(TOTAL * .2) : SERVIDOR ? [...REG.keys()].length : 0;
-function cabecera(titulo, sub, n){
+function cabecera(titulo, sub, n, frase){
   return el("div", {class:"cab"},
-    el("div", {class:"scope-head"}, el("h2", {texto:titulo}), el("p", {texto:sub})),
+    el("div", {class:"scope-head"}, el("h2", {texto:titulo}), el("p", {texto:sub}), frase ? el("p", {class:"cab-frase", texto:frase}) : null),
     n ? el("div", {class:"cab-n"}, el("b", {texto:fmt.format(n)}), el("span", {texto:n === 1 ? tx("panel.arbol") : tx("panel.arboles")})) : null);   /* v30h: sin «0 árboles» */
 }
-function bloqueComparar(x, n, nG, esCol){
+function bloqueComparar(x, esCol){
   const p = PROM, filas = [];
   const fila = (titulo, valor, color, pct, pctCiudad, frase, tinta) => el("div", {class:"comp-fila", style:"--c:" + color + ";--ct:" + (tinta || color)},
     el("div", {class:"t"}, el("b", {texto:titulo}), el("strong", {texto:valor})),
@@ -1493,8 +1489,6 @@ function bloqueComparar(x, n, nG, esCol){
   }
   if (x.a != null) filas.push(fila(tx("panel.banqueta_con_arboles"), fmt0.format(x.a) + " %", "var(--arbol)", x.a, p.a,
     tx("panel.banqueta", {a:fmt0.format(x.a), ciudad:fmt0.format(p.a)}), "var(--hoja)"));
-  if (n && nG != null) filas.push(fila(tx("panel.arboles_ya_cuidados"), fmt0.format(nG / n * 100) + " %", "var(--guinda)", nG / n * 100, TOTAL ? gCiudad() / TOTAL * 100 : 0,
-    tx("panel.guardianes_frase", {g:fmt.format(nG), n:fmt.format(n)}) + (C.SIMULAR_GUARDIANES ? tx("panel.simulado") : "")));
   return el("div", {class:"condicion"},
     el("h3", {class:"sec-tit", texto:esCol ? tx("panel.tu_colonia_frente_a_la") : tx("panel.la_alcaldia_frente_a_la")}),
     el("div", {class:"comp"}, el("p", {class:"comp-ley"}, el("span", {}, el("i", {class:"comp-ley-barra"}), esCol ? tx("panel.tu_colonia") : tx("panel.la_alcaldia")), el("span", {}, el("i", {class:"comp-ley-raya"}), tx("panel.promedio_de_la_ciudad"))), filas),
@@ -1577,7 +1571,7 @@ function vistaAlcaldia(){
     el("ul", {class:"lista lista-col", "aria-label":tx("panel.colonias_de", {alcaldia:munNom(selAlc)})},
       vis.map(i => el("li", {}, el("button", {type:"button", onclick:() => elegirColonia(i, {volar:true, foco:true})}, el("span", {class:"n", texto:COLONIAS[i].n}), el("span", {class:"c", texto:nArb(nCol(i))}))))),
     cols.length > vis.length ? el("button", {type:"button", class:"btn secondary", texto:tx("panel.ver_las_colonias", {n:fmt.format(cols.length)}), onclick:() => { verCols = true; vistaAlcaldia(); enfocarN(".lista-col button", 15); }}) : "",
-    bloqueComparar(P.alcInd[selAlc], nAlc(selAlc), SERVIDOR || ARB_ALC.has(selAlc) ? conGuardianAlc(selAlc) : null, false));   /* v32i (C4-05): sin «0 ya cuidados» mientras cargan */
+    bloqueComparar(P.alcInd[selAlc], false));
 }
 function eligeUno(arb){
   const libres = arb.filter(a => guardianes(a) === 0 && sePuedeCuidar(a)); if (!libres.length) return;
@@ -1617,11 +1611,19 @@ function sinArboles(i){
       el("ul", {class:"lista"}, vecinas.map(j => el("li", {}, el("button", {type:"button", onclick:() => elegirColonia(j, {volar:true, foco:true})},
         el("span", {class:"n", texto:COLONIAS[j].n}), el("span", {class:"c", texto:nArb(nCol(j)) + (COLONIAS[j].m !== c.m ? " · " + munNom(COLONIAS[j].m) : "")})))))) : null].filter(Boolean);
 }
+/* v35 (Liber, 30 dic): una sola frase bajo el nombre de la colonia. Solo dice cuántos se cuidan, o que nadie, si hay conteo: el del SIA o, en la
+   versión de prueba, la simulación con los árboles ya cargados. Sin conteo o mientras cargan, solo el total (F4-01, C4-05). */
+function fraseColonia(i){
+  const n = nCol(i); if (!n) return null;
+  if (n === 1) return tx("panel.colonia_total_1");
+  const g = C.SIMULAR_GUARDIANES ? (ARB_ALC.has(COLONIAS[i].m) ? conGuardianCol(i) : null) : SERVIDOR ? conGuardianCol(i) : null, d = {n:fmt.format(n)};
+  if (g === null) return tx("panel.colonia_total", d);
+  if (!g) return tx("panel.colonia_nadie", d);
+  return (g === 1 ? tx("panel.colonia_cuida_1", d) : tx("panel.colonia_cuidan", {...d, g:fmt.format(g)})) + (C.SIMULAR_GUARDIANES ? tx("panel.simulado") : "");
+}
 let SOLO_LISTA = false;   /* v30d: la caja de calle pide rehacer solo la lista */
 function vistaColonia(){
   const c = COLONIAS[selCol], arb = arbolesDe(selCol);
-  /* v32i (auditoría del 20 oct, C4-05): mientras cargan los árboles de la alcaldía no se sabe cuántos ya se cuidan (antes decía «0 de 12,802») */
-  const nCon = SERVIDOR ? conGuardianCol(selCol) : ARB_ALC.has(c.m) ? arb.filter(a => guardianes(a) > 0).length : null;
   let cuerpo;
   if (!ARB_ALC.has(c.m)) cuerpo = FALLO_ALC.has(c.m)
     ? [el("p", {class:"nota", texto:tx("carga.error_arboles", {alcaldia:munNom(c.m)})}),
@@ -1661,9 +1663,9 @@ function vistaColonia(){
               calleAbierta = abierta ? null : k; cuadraAbierta = null; nCalle = 40; vistaColonia(); enfocar("calle:" + k);
               if (!abierta){ const cc = centroDe(as.map(a => [a.lng, a.lat])); volar(cc.b, padMapa(), Z_CALLE, cc.c); } }},   /* v32j: sobre la calle (crítica del 8 dic, punto 1) */
             el("span", {class:"n", texto:k}), el("span", {class:"k", texto:fmt.format(as.length) + (as.length === 1 ? tx("panel.arbol_2") : tx("panel.arboles_2"))}),
+            /* v35: solo cuando alguno se cuida; sin rayita de avance ni «Ninguno cuidado aún» */
             (() => { const g = as.filter(a => guardianes(a) > 0).length;
-              return el("span", {class:"calle-g"}, el("span", {class:"barrita g", "aria-hidden":"true"}, el("i", {style:"width:" + (g ? Math.max(3, g / as.length * 100) : 0) + "%"})),
-                el("small", {texto:g ? fmt.format(g) + (g === 1 ? tx("panel.ya_cuidado") : tx("panel.ya_cuidados")) : tx("panel.ninguno_cuidado_aun")})); })()),
+              return g ? el("small", {class:"calle-g", texto:fmt.format(g) + (g === 1 ? tx("panel.ya_cuidado") : tx("panel.ya_cuidados"))}) : null; })()),
           abierta ? listaCuadras(k, as) : null);
       }), !verCalles && !q && total > 8 ? el("li", {}, el("button", {type:"button", class:"btn secondary", style:"width:100%;margin-top:10px", texto:tx("panel.ver_las_calles", {n:fmt.format(total)}), onclick:() => { verCalles = true; vistaColonia(); enfocarN(".calle-btn", 8); }})) : null)
         : sinCoincidencias(q);
@@ -1675,13 +1677,13 @@ function vistaColonia(){
     for (const n of [...viejo.parentNode.childNodes]) if (n !== viejo) n.remove();
     viejo.parentNode.append(...cuerpo.slice(1));
   } else answer.replaceChildren(
-    cabecera(conCol(c.n), tx("panel.colonia_sub", {alcaldia:munNom(c.m), cp:c.cp}), nCol(selCol)),
+    cabecera(conCol(c.n), tx("panel.colonia_sub", {alcaldia:munNom(c.m), cp:c.cp}), 0, fraseColonia(selCol)),
     hayLibres || arb.length >= RETRATO_MIN ? el("div", {class:"acciones-col"},
       hayLibres ? el("button", {type:"button", class:"btn", texto:tx("panel.elige_un_arbol_que_espera"), onclick:() => eligeUno(arb)}) : null,
       arb.length >= RETRATO_MIN ? el("button", {type:"button", class:"btn secondary", onclick:() => abrirRetrato(selCol)}, linea("compartir"), tx("panel.retrato_boton")) : null) : "",
     arb.length || !ARB_ALC.has(c.m) ? el("h3", {class:"sec-tit", texto:tx("panel.en_que_calle_vives")}) : "",   /* v32b: sin árboles, sin la pregunta (no hay caja para contestarla) */
     el("div", {class:"tabpanel", id:"tp"}, cuerpo),
-    bloqueComparar(c, nCol(selCol), nCon, true));
+    bloqueComparar(c, true));
   const kc = selCol + "|" + calleAbierta + "|" + cuadraAbierta; if (kc !== ultimaCalleMapa){ ultimaCalleMapa = kc; pintarMapa(); }
 }
 /* ===== Lote 2: la calle por cuadras, con los cruces de los ejes de vialidad de INEGI =====

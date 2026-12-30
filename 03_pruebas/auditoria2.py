@@ -58,7 +58,7 @@ v32i (decisiones de Liber del 27 nov y detalles del bloque 6):
     caracteres invisibles no cuenta y uno sin espacios no se sale del reconocimiento.
 36. (B6-01, B6-02) Con una ubicación imprecisa (5 km) no se dice «a unos 10 m»: se muestra la colonia y se avisa; si la ubicación tarda,
     el aviso no culpa al permiso.
-37. (C4-05, B4-05) Mientras cargan los árboles, la colonia no dice «0 ya cuidados»; con «reducir movimiento», «+» cambia el zoom sin animación.
+37. (C4-05, B4-05) Mientras cargan los árboles, la colonia no dice que nadie los cuida (v35: en la frase bajo el nombre); con «reducir movimiento», «+» cambia el zoom sin animación.
 Uso: python auditoria2.py"""
 import base64, gzip, json, random, re, sys, time, unicodedata
 from pathlib import Path
@@ -696,9 +696,9 @@ with sync_playwright() as p:
     ctx, pg = pagina(); pg.goto(base2 + '#colonia-1693')
     cargando = logra(lambda: pg.wait_for_function("/Cargando/.test(document.getElementById('answer').textContent) && /Polanco/.test(document.getElementById('answer').textContent)", timeout=60000))
     t = pg.inner_text('#answer')
-    llegan = logra(lambda: pg.wait_for_function("/Árboles ya cuidados/.test(document.getElementById('answer').textContent)", timeout=60000))
-    ok(cargando and 'ya tienen quien los cuide' not in t and 'Árboles ya cuidados' not in t and llegan,
-       f'mientras cargan los árboles de Miguel Hidalgo, Polanco no dice «0 de … ya tienen quien los cuide» ({cargando}); al llegar, sí dice cuántos ({llegan})')
+    llegan = logra(lambda: pg.wait_for_function("/ya tienen quien los cuide/.test(document.querySelector('.cab-frase').textContent)", timeout=60000))
+    ok(cargando and 'Uno puede ser el tuyo.' in t and 'ya tienen quien los cuide' not in t and 'primera persona' not in t and llegan,
+       f'mientras cargan los árboles de Miguel Hidalgo, Polanco dice solo el total, no cuántos ni que nadie los cuida ({cargando}); al llegar, sí dice cuántos ({llegan})')
     ctx.close(); srv2.shutdown()
     ctx, pg = pagina(reduced_motion='reduce'); abrir(pg); pg.wait_for_timeout(800)
     # Cada vez que cambia la escala se anota su ancho y su rótulo: sin animación, solo se ve el estado final (con un zoom entero el ancho puede repetirse)
