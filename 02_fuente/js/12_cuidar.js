@@ -61,6 +61,9 @@ function abrirCuidar(a, paso){
     etiquetaFoto();
     let fotoCargando = null, fotoTurno = 0;   /* v32u (auditoría del 20 oct, E3-06): con dos fotos elegidas seguidas queda la última, aunque la primera tarde más en abrirse */
     foto.addEventListener("change", () => { const f = foto.files[0]; if (!f) return;
+      /* v33c (auditoría del 20 oct, E3-07): una foto enorme dejaba el teléfono sin memoria; y mientras se abre, se dice */
+      if (f.size > 20 * 1024 * 1024){ foto.value = ""; etiquetaFoto(tx("cuidar.foto_pesada")); return; }
+      nota.textContent = tx("cuidar.foto_abriendo"); nota.classList.remove("error"); anunciar(tx("cuidar.foto_abriendo"));
       const turno = ++fotoTurno, vieja = () => turno !== fotoTurno;
       fotoCargando = new Promise(listo => { const r = new FileReader();
         r.onload = () => { const im = new Image(); im.onload = () => { if (vieja()) return listo(); borrador.foto = im; etiquetaFoto(); anunciar(tx("cuidar.foto_lista")); listo(); };

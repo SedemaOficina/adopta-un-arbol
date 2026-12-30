@@ -2,7 +2,26 @@
 let selAlc = null, selCol = null, selArb = null, tab = "arboles", filtroCalle = "", filtroG = "todos", verTodos = false, calleAbierta = null, cuadraAbierta = null, verCalles = false, nCalle = 40, verCols = false, fichaExtra = null;
 
 /* ================= mapa ================= */
-const {DeckGL, PathLayer, PolygonLayer, ScatterplotLayer, TextLayer, IconLayer, WebMercatorViewport, FlyToInterpolator, PathStyleExtension} = deck;
+const {DeckGL, PathLayer, PolygonLayer, ScatterplotLayer, TextLayer, IconLayer, WebMercatorViewport, FlyToInterpolator, PathStyleExtension} = window.deck || (() => {
+  /* v33c (auditoría del 20 oct, B5-11): si deck.gl no llega o llega cortado, la página sigue sin mapa, como sin WebGL (antes no abría). Nada se
+     dibuja; solo hacen falta las cuentas de la vista (Mercator, como deck.gl: la ciudad mide 512 px con zoom 0). */
+  class Nada {}
+  class Vista {
+    constructor(o){ Object.assign(this, {longitude:0, latitude:0, zoom:0}, o); this.k = 512 * Math.pow(2, this.zoom); }
+    mundo([x, y]){ return [(x + 180) / 360 * this.k, (.5 - Math.log(Math.tan(Math.PI / 4 + y * Math.PI / 360)) / (2 * Math.PI)) * this.k]; }
+    lugar([x, y]){ return [x / this.k * 360 - 180, Math.atan(Math.exp((.5 - y / this.k) * 2 * Math.PI)) * 360 / Math.PI - 90]; }
+    esquina(){ const c = this.mundo([this.longitude, this.latitude]); return [c[0] - this.width / 2, c[1] - this.height / 2]; }
+    project(p){ const m = this.mundo(p), e = this.esquina(); return [m[0] - e[0], m[1] - e[1]]; }
+    unproject(p){ const e = this.esquina(); return this.lugar([p[0] + e[0], p[1] + e[1]]); }
+    getBounds(){ const a = this.unproject([0, this.height]), b = this.unproject([this.width, 0]); return [a, b]; }
+    panByPosition(l, p){ const m = this.mundo(l); const [longitude, latitude] = this.lugar([m[0] - p[0] + this.width / 2, m[1] - p[1] + this.height / 2]); return new Vista({...this, longitude, latitude}); }
+    fitBounds([a, b], {padding:q = 0} = {}){ const m = typeof q === "object" ? q : {top:q, bottom:q, left:q, right:q}, u = new Vista({...this, zoom:0}), p = u.mundo(a), r = u.mundo(b);
+      const zoom = Math.log2(Math.min((this.width - m.left - m.right) / Math.max(Math.abs(r[0] - p[0]), 1e-9), (this.height - m.top - m.bottom) / Math.max(Math.abs(r[1] - p[1]), 1e-9))), k = Math.pow(2, zoom);
+      const [longitude, latitude] = u.lugar([(p[0] + r[0]) / 2 + (m.right - m.left) / 2 / k, (p[1] + r[1]) / 2 + (m.bottom - m.top) / 2 / k]);
+      return new Vista({...this, longitude, latitude, zoom}); }
+  }
+  return {DeckGL:Nada, PathLayer:Nada, PolygonLayer:Nada, ScatterplotLayer:Nada, TextLayer:Nada, IconLayer:Nada, WebMercatorViewport:Vista, FlyToInterpolator:Nada, PathStyleExtension:Nada};
+})();
 const PUNTEADO = new PathStyleExtension({dash:true});   /* v31g: límite punteado de las áreas protegidas */
 /* Etiquetas que no se enciman: se colocan de mayor a menor prioridad y se omite la que choca con una ya puesta.
    Se calcula en píxeles al zoom actual (no depende de hacia dónde se mueva el mapa). Sustituye al filtro de colisión de deck.gl, que no se comportó igual en todos los navegadores. */
@@ -866,10 +885,10 @@ function pintarCapas(){ if (!HAY_MAPA){ leyenda(); rotuloInfo(); return; }   /* 
   Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); }
 const CTRL = {doubleClickZoom:true, touchRotate:false, dragRotate:false, maxZoom:20.5, scrollZoom:{speed:1 / 300, smooth:true}, inertia:250};   // ~0.2 de zoom por muesca: entre Nueva York (1/450, se sentía lento aquí) y la anterior (1/250, brusca)
 /* Sin WebGL el mapa no se puede dibujar: en su lugar va un aviso y todo se hace desde el panel (decisión de Liber, Lote 5). */
-const HAY_MAPA = (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2");   /* v30: deck.gl 9.4 solo usa WebGL 2; con WebGL 1 el mapa quedaba en blanco y sin aviso */
+const HAY_MAPA = !!window.deck && (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2");   /* v30: deck.gl 9.4 solo usa WebGL 2; con WebGL 1 el mapa quedaba en blanco y sin aviso */
   if (g){ const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } return !!g; } catch { return false; } })();
 function sinMapa(){ if (document.body.classList.contains("sin-mapa")) return; document.body.classList.add("sin-mapa");
-  mapEl.parentElement.append(el("div", {class:"sin-mapa-aviso", role:"status"}, el("b", {texto:tx("mapa.sin_mapa_titulo")}), el("p", {texto:tx("mapa.sin_mapa")})));
+  mapEl.parentElement.append(el("div", {class:"sin-mapa-aviso", role:"status"}, el("b", {texto:tx(window.deck ? "mapa.sin_mapa_titulo" : "mapa.no_llego_titulo")}), el("p", {texto:tx(window.deck ? "mapa.sin_mapa" : "mapa.no_llego")})));
   try { pantalla("info"); } catch {} }   /* al abrir aún no existe: 11_herramientas la pone después */
 if (!HAY_MAPA) sinMapa();
 const dk = !HAY_MAPA ? {setProps(){}, device:null} : new DeckGL({container:mapEl, initialViewState:vista, controller:{...CTRL, minZoom:9},   // sin WebGL no se crea el mapa (evita su error)

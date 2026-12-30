@@ -12,7 +12,11 @@
   /* v32u (auditoría del 20 oct, B5-02 y B5-03): si app.js no llega o llega cortado, la página se quedaba en «Preparando el mapa…» para siempre.
      Cuando el navegador termina de cargar (o a los 45 s) y app.js no corrió, sale el mensaje de error que index.html trae en data-error; y el
      panel deja de esperar. cierre.txt usa la misma función cuando el arranque falla. Si app.js llega después, sigue como siempre. */
-  window.fallaCarga = texto => {
+  /* v33c (B5-12): sin la barra ni «Cargando el mapa» y con «Volver a intentar», que vuelve a cargar la página (sinBoton: no serviría de nada) */
+  window.fallaCarga = (texto, sinBoton) => {
+    const caja = document.getElementById("loader"), otra = document.getElementById("load-otra");
+    if (caja) caja.classList.add("fallo");
+    if (otra){ otra.hidden = !!sinBoton; otra.onclick = () => location.reload(); }
     const m = document.getElementById("load-msg"), b = document.getElementById("usar-ubic"), l = document.getElementById("omni-list"), o = document.getElementById("omni");
     if (m) m.textContent = texto || m.dataset.error || "";
     window.CARGA_FALLO = true;
