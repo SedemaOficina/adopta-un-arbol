@@ -16,6 +16,6 @@ window.CONFIG = (() => {
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
-    CORTE_INVENTARIO: "diciembre de 2026"
+    CORTE_INVENTARIO: "1 de diciembre de 2026"
   };
 })();
