@@ -286,6 +286,8 @@ window.TEXTOS = {
   "ficha.arbol_en": "Árbol en {alcaldia}",
   "ficha.numero": "Árbol {arbol}",
   "ficha.le_han_escrito": "Lo que le han escrito",
+  "ficha.reportar": "Reportar",
+  "ficha.reportado": "Gracias. Ya no se muestra este mensaje.",
   "ficha.persona_guardiana": "persona guardiana",
   "ficha.personas_guardianas": "personas guardianas",
 
@@ -324,7 +326,28 @@ window.TEXTOS = {
   // Quien ya cuida el árbol y vuelve otro día: la primera oración es el título de la ventana; lo demás, la explicación debajo
   "cuidar.ya_cuidas": "Ya cuidas este árbol. Para volver a armar tu reconocimiento, escribe otra vez tu nombre: por privacidad no lo guardamos.",
   "cuidar.dejar_mensaje": "Dejar este mensaje en el árbol, para que lo lean otras personas",
-  "cuidar.dejar_nota": "Se publica sin tu nombre y después de revisarlo.",
+  "cuidar.dejar_nota": "Se publica sin tu nombre y solo si pasa una revisión automática.",
+  // v37: lo que contesta la revisión automática del mensaje (cuidar.mensaje_no_llego está por aprobar)
+  "cuidar.mensaje_recibido": "Gracias. Si tu mensaje pasa la revisión, saldrá en la ficha de tu árbol.",
+  "cuidar.mensaje_groseria": "Este mensaje no se puede publicar. Prueba con otras palabras.",
+  "cuidar.mensaje_contacto": "Quita teléfonos, correos y ligas para poder publicarlo.",
+  "cuidar.mensaje_no_llego": "No pudimos recibir tu mensaje. Revisa tu conexión a internet e intenta de nuevo.",
+  // v37: la pregunta de una palabra y la nube, solo con PREGUNTA_PALABRA (00_config.js; nube.no_llego está por aprobar)
+  "cuidar.una_palabra": "¿Qué te da este árbol, en una palabra?",
+  "cuidar.una_palabra_nota": "Es opcional. La guardamos sin tu nombre, solo con la alcaldía de tu árbol y el mes.",
+  "cuidar.una_palabra_enviar": "Enviar",
+  "cuidar.una_palabra_error": "Escribe una sola palabra, sin números ni datos personales.",
+  "cuidar.una_palabra_gracias": "Gracias por tu palabra.",
+  "cuidar.una_palabra_revision": "Pasa por una revisión automática antes de mostrarse.",
+  "cuidar.una_palabra_no_llego": "No pudimos guardar tu palabra. Revisa tu conexión a internet e intenta de nuevo.",
+  "cuidar.una_palabra_prueba": "Versión de prueba: tu palabra no se guarda.",
+  "nube.titulo": "Lo que nos dan los árboles",
+  "nube.nota": "Palabras de las personas guardianas. Entre más se repite, más grande se ve.",
+  "nube.ver": "Ver lo que nos dan los árboles",
+  "nube.elegir": "Ver palabras de",
+  "nube.en_lista": "Verlas en lista",
+  "nube.sin_palabras": "Todavía estamos juntando palabras. ¿Cuál es la tuya?",
+  "nube.no_llego": "No pudimos mostrar las palabras. Revisa tu conexión a internet e intenta de nuevo.",
   // Con los mensajes encendidos, sustituye a la primera oración del texto que sigue
   "cuidar.mensaje_guardado": "No guardamos tu nombre ni tu foto. Tu mensaje solo se guarda si marcas la casilla.",
   "cuidar.no_guardamos_tu_nombre_tu": "No guardamos tu nombre, tu foto ni lo que escribas. Del árbol solo se suma que una persona más lo cuida. El reconocimiento es simbólico y no otorga derechos sobre el árbol ni autoriza intervenirlo.",
@@ -524,6 +547,9 @@ window.TEXTOS = {
   "privacidad.reconocimiento": "Tu nombre, tu foto y tu mensaje se usan solo en tu navegador para armar la imagen y el PDF; no se envían a ningún lado. Del árbol que cuidas solo se cuenta una persona más, sin ningún dato tuyo.",
   "privacidad.navegador_t": "Lo que se guarda en tu navegador",
   "privacidad.navegador": "Solo los árboles que cuidas y su lugar, para mostrarlos en «Mis árboles». Se borran si borras los datos del navegador.",
+  // v37: solo en producción y con PREGUNTA_PALABRA, cuando lo valide Transparencia
+  "privacidad.palabra_t": "Tu palabra",
+  "privacidad.palabra": "Si respondes qué te da tu árbol, la Secretaría guarda esa palabra sin tu nombre, solo con la alcaldía del árbol y el mes, y la revisa antes de mostrarla. No escribas nombres ni datos personales.",
   "privacidad.ubicacion_t": "Tu ubicación",
   "privacidad.ubicacion": "Si usas «Usar mi ubicación», se usa solo en tu navegador para encontrar el árbol más cercano. No se guarda ni se envía.",
   "privacidad.google_t": "La foto de la calle (Google Street View)",

@@ -28,6 +28,7 @@ PRUEBAS = [   # (nombre, script, qué revisa)
     ('buscador', 'buscador.py', 'El buscador perdona una letra equivocada (v33) y lo bien escrito no cambia'),
     ('retrato', 'retrato.py', 'Retrato de la colonia y dato del inicio (v34)'),
     ('frases', 'frases.py', 'Sin barra de árboles adoptados: total del inicio y frase de la colonia en todos sus casos, en prueba y en producción (v35)'),
+    ('palabra', 'palabra.py', 'La pregunta de una palabra, la nube, el revisor de mensajes y «Reportar»; producción sin nada de eso (v37)'),
     ('pdfs', 'pdfs.py', 'PDF del reconocimiento, común y patrimonial'),
     ('seguridad', 'seguridad.py', 'Código escondido, terceros, cookies, política estricta (CSP)'),
     ('compatibilidad', 'compatibilidad.py', 'Safari de iPhone, sin WebGL, sin almacenamiento, sin internet'),

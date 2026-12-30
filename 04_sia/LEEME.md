@@ -13,6 +13,14 @@ Propuesta para montar el sitio en `https://sedema.sia.cdmx.gob.mx/adopta-un-arbo
 | `express-adopta-un-arbol.js` | La misma configuración para Express, como Árboles Patrimoniales |
 | `paquetes/` | Paquetes `.zip` de cada versión con su huella SHA-256 (no se suben a GitHub) |
 
+## `servicio/`: la pregunta de una palabra y los mensajes al árbol (borrador, v37)
+
+Nada de esto está instalado. Falta que el SIA confirme el nombre del esquema `guardianes` y entregue la versión vigente de `sia-backend` para escribir el módulo.
+
+- `guardianes-instalar-por-stdin.sql`: esquema, cuenta `guardianes_api` sin contraseña y las funciones que llamará el módulo. `bash probar.sh` lo revisa en una base desechable (necesita PostgreSQL).
+- `moderar.mjs` y `palabras.json`: revisor automático de mensajes; se corre en el servidor. `node probar-moderador.mjs` lo revisa. `listas.py` y los mensajes de control son su material de trabajo.
+- `CREDITOS.md`, `cuss-LICENSE.txt` y `lista-publica-es.txt`: créditos de las listas (CC BY 4.0). Van siempre junto a `palabras.json`; cualquier cambio a las listas se anota ahí.
+
 ## Caché (desde v31d)
 
 Cada archivo se pide con la huella de su contenido (`app.js?v=437db69c54`), que pone `armar.py`. Por eso el servidor puede guardarlo un año: si el archivo cambia, cambia su huella y con ella la dirección. Al publicar una versión nueva, quien ya visitó el sitio descarga otra vez solo los archivos que cambiaron (casi siempre `app.js`, `app.css` y `textos.js`, unos 300 KB) y no los 20 MB de datos. `index.html` no se guarda (`no-cache`): el navegador pregunta cada vez y recibe 304 si no cambió. Las letras (`vendor/fonts/*.woff2`) las pide `fuentes.css` sin huella: 30 días.

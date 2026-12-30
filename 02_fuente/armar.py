@@ -17,9 +17,9 @@ Uso:  python armar.py                  -> modo prueba (personas guardianas simul
       python armar.py --destino <dir>  -> arma en otra carpeta (para pruebas); copia también vendor/ y datos/arboles_*.txt"""
 import hashlib, html as html_mod, json, re, shutil, subprocess, sys
 from pathlib import Path
-from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, CIUDAD, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
+from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, CIUDAD, SERVICIO, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
 
-VERSION, FECHA_VERSION = '36b', '30 de diciembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
+VERSION, FECHA_VERSION = '37', '30 de diciembre de 2026'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
 
 exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, CIUDAD, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
 modo = 'produccion' if '--produccion' in sys.argv else 'prueba'
@@ -93,7 +93,7 @@ limpios = (sin_prueba(html, '<!-- solo-prueba', '<!-- /solo-prueba -->', 'index.
            sin_prueba(css, '/* solo-prueba', '/* /solo-prueba */', 'css/'), sin_prueba(codigo, '/* solo-prueba', '/* /solo-prueba */', 'js/'))
 if modo == 'produccion':
     html, css, codigo = limpios
-    rastros = sorted(set(re.findall(r'SIM_CASOS|SIM_MIOS|SIM_MENSAJES|simHash|casosPrueba|etqParaPruebas|__ETQ|__PERF|__BUSCAR|"probar|\.probar|banner-prueba', html + css + codigo)))
+    rastros = sorted(set(re.findall(r'SIM_CASOS|SIM_MIOS|SIM_MENSAJES|SIM_PALABRAS|LISTAS_MOD|moderadorCon|simHash|casosPrueba|etqParaPruebas|__ETQ|__PERF|__BUSCAR|"probar|\.probar|banner-prueba', html + css + codigo)))
     if rastros: sys.exit('Quedó código de prueba fuera de las marcas solo-prueba: ' + ', '.join(rastros))
 
 (destino / 'datos').mkdir(parents=True, exist_ok=True); (destino / 'img').mkdir(exist_ok=True)
@@ -106,6 +106,11 @@ shutil.copyfile(NOMBRES_B64, destino / 'datos' / 'nombres_calles.txt'); shutil.c
 shutil.copyfile(LOGO, destino / 'img' / 'logo_inst.png'); shutil.copyfile(EMBLEMA, destino / 'img' / 'emblema_patrimoniales.png')
 for n in ('icono.svg', 'icono-32.png', 'icono-180.png'): shutil.copyfile(ICONOS / n, destino / 'img' / n)
 shutil.copyfile(CIUDAD, destino / 'img' / 'ciudad.webp')   # v36: «Llévame a un árbol»
+# v37: las listas del revisor de mensajes, con sus créditos (CC BY 4.0), solo en modo prueba; en producción las lee el servidor
+if modo == 'prueba':
+    (destino / 'datos' / 'palabras').mkdir(exist_ok=True)
+    for n in ('palabras.json', 'CREDITOS.md', 'cuss-LICENSE.txt', 'lista-publica-es.txt'): shutil.copyfile(SERVICIO / n, destino / 'datos' / 'palabras' / n)
+elif (destino / 'datos' / 'palabras').exists(): sys.exit(f'{destino} ya trae datos/palabras/, que solo va en modo prueba: arma producción en una carpeta nueva.')
 if TARJETA.exists(): shutil.copyfile(TARJETA, destino / 'img' / 'tarjeta.jpg')
 else: print('Aviso: falta img/tarjeta.jpg (la imagen al compartir la liga): python hacer_imagenes.py tarjeta')
 if destino != SITIO:   # copia completa para probar en otra carpeta
@@ -121,6 +126,7 @@ def huella(rel):
     return HUELLA[rel]
 pedidos = [*(destino / 'datos').glob('*'), *(destino / 'img').glob('*'), *(destino / 'vendor').glob('*.js')]   # lo que pide el código
 HUELLAS = {r: huella(r) for r in sorted(f.relative_to(destino).as_posix() for f in pedidos if f.is_file())}
+if modo == 'prueba': HUELLAS['datos/palabras/palabras.json'] = huella('datos/palabras/palabras.json')   # v37
 # v32c: los 667 archivos por UGA (datos/uga/) llevan una sola huella, la de todos juntos (conHuella usa la de su carpeta): una por archivo
 # serían 20 KB más en app.js. Cambian todos a la vez, cuando cambia el inventario.
 if (destino / 'datos' / 'uga').is_dir():

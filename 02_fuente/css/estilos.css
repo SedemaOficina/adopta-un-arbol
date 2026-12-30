@@ -1037,3 +1037,39 @@ body.solo-msj .legend{visibility:hidden}
 .msj-btn:hover{background:var(--menta)}
 .msj-btn[aria-pressed="true"]{background:var(--hoja);color:#FFFFFF}
 @media (max-width:860px){body.con-msj .legend:not(.plegada){max-height:calc(100% - 196px - env(safe-area-inset-bottom, 0px))}}
+/* v37: la pregunta de una palabra, la nube, «Reportar» y lo que contesta la revisión del mensaje */
+.escrito-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-8px}
+.escrito .btn-txt{min-height:44px;font-size:13px;color:var(--ink-2)}
+.escrito .reportado{outline-offset:4px}
+.palabra{padding:16px;border-radius:18px;background:var(--menta)}
+#mc-cuidar.es-pat .palabra{background:var(--pat-niebla)}
+.palabra-t{display:block;margin:0 0 10px;font:600 18px/1.3 Cabin,sans-serif;color:var(--hoja)}
+#mc-cuidar.es-pat .palabra-t{color:var(--pat-hondo)}
+.palabra-campo{display:flex;gap:8px}
+.palabra-campo input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1.5px solid var(--ink-3);border-radius:12px;background:var(--panel);font-size:16px}
+.palabra-campo input:focus{outline:3px solid transparent;box-shadow:0 0 0 2px #FFFFFF,0 0 0 5px var(--hoja)}
+.palabra-campo input[aria-invalid="true"]:not(:focus){box-shadow:0 0 0 2px var(--error)}
+.palabra-campo .btn{flex:none;min-height:48px;background:var(--panel);border-color:var(--panel)}
+.palabra-campo .btn[aria-disabled="true"]{cursor:not-allowed;background:transparent;border-color:transparent;color:var(--ink-3)}
+.palabra-campo .btn[aria-busy="true"]{cursor:progress}
+.modal-card .palabra-nota{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.palabra .btn-txt,.nube-inicio .btn-txt,.msj-res .btn-txt{min-height:44px}
+.palabra .campo-error{margin-top:8px}
+.nube{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 14px;margin:14px 0}
+.nube span{font:700 20px/1.2 Cabin,sans-serif;color:var(--hoja)}
+.nube .n1{color:var(--guinda)}.nube .n2{color:var(--tinta-suave)}.nube .n3{color:var(--pat-hondo)}
+.nube.chica{gap:0 12px;margin:10px 0 4px}
+.nube-inicio{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:18px}
+.nube-inicio[hidden]{display:none}
+.nube-inicio h3{margin:0;font:600 18px/1.3 Cabin,sans-serif;color:var(--hoja)}
+.nube-inicio h3 small{font:400 13px Roboto,sans-serif;color:var(--ink-2)}
+#mc-nube select{min-height:48px;padding:0 12px;border:1.5px solid var(--ink-3);border-radius:12px;background:var(--panel);color:var(--ink);font-size:16px;max-width:380px}
+.nube-estado{margin:16px 0}
+.nube-estado:empty{display:none}
+.nube-lista summary{min-height:44px;display:inline-flex;align-items:center;color:var(--hoja);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nube-lista ol{columns:2;margin:6px 0 0;padding-left:28px;line-height:1.9}
+.nube-lista small{font-size:13px;color:var(--ink-2)}
+p.msj-res{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--menta);font-size:15px;line-height:1.45}
+div.msj-res p{margin:0}
+div.msj-res .btn-txt{color:inherit}
+#mc-cuidar .campo textarea[aria-invalid="true"]{box-shadow:0 0 0 2px var(--error)}

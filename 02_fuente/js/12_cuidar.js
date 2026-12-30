@@ -48,7 +48,7 @@ function abrirCuidar(a, paso){
        Hoy no se envía ni se guarda: solo queda en el borrador de la página. */
     const dejar = C.MENSAJES_AL_ARBOL ? el("input", {type:"checkbox", id:"f-dejar", "aria-describedby":"dejar-nota", checked:borrador.dejar ? true : null}) : null;
     const cajaDejar = dejar && el("div", {class:"dejar"}, el("label", {}, dejar, el("span", {texto:tx("cuidar.dejar_mensaje")})), el("small", {id:"dejar-nota", texto:tx("cuidar.dejar_nota")}));
-    if (dejar){ const ver = () => { const hay = !!limpiar(carta.value); cajaDejar.hidden = !hay; if (!hay) dejar.checked = false; borrador.dejar = dejar.checked; };
+    if (dejar){ const ver = () => { const hay = !!limpiar(carta.value); cajaDejar.hidden = !hay; if (!hay) dejar.checked = false; borrador.dejar = dejar.checked; if (dejar.checked) prepararRevision(); };
       carta.addEventListener("input", ver); dejar.addEventListener("change", ver); ver(); }
     const foto = el("input", {type:"file", id:"f-foto", accept:"image/*", class:"foto-input", "aria-describedby":"foto-nota"});
     const acepto = el("input", {type:"checkbox", id:"f-acepto", "aria-required":"true"});
@@ -81,7 +81,7 @@ function abrirCuidar(a, paso){
        (v31 a v31c citaban los del paquete A, que hoy son otras reglas); el asterisco es guinda (FRM-10). */
     const oblig = () => [el("span", {class:"oblig", "aria-hidden":"true", texto:" *"}), el("span", {class:"solo-lector", texto:tx("cuidar.obligatorio")})];
     const errDe = id => el("p", {class:"campo-error", id, hidden:true});
-    const errNombre = errDe("e-nombre"), errTrato = errDe("e-trato"), errAcepto = errDe("e-acepto");
+    const errNombre = errDe("e-nombre"), errTrato = errDe("e-trato"), errAcepto = errDe("e-acepto"), errCarta = errDe("e-carta");
     const marcar = (ctrl, err, t) => { const d = (ctrl.getAttribute("aria-describedby") || "").split(" ").filter(x => x && x !== err.id);
       if (t){ err.replaceChildren(linea("alerta"), t); err.hidden = false; ctrl.setAttribute("aria-invalid", "true"); d.push(err.id); }
       else { err.hidden = true; err.replaceChildren(); ctrl.removeAttribute("aria-invalid"); }
@@ -97,6 +97,9 @@ function abrirCuidar(a, paso){
         el("ul", {class:"resumen-errores-lista"}, mal.map(p => el("li", {}, el("a", {class:"resumen-errores-enlace", href:"#" + p.ctrl.id, texto:p.err.textContent,
           onclick:e => { e.preventDefault(); const f = p.foco(); f.focus({preventScroll:true}); f.scrollIntoView({block:"center"}); }})))));   /* v32 (B4-01): al centro */
       resumen.hidden = false; return mal.length; };
+    /* v37: el mensaje que no pasó la revisión se conserva y dice por qué, hasta que se corrige */
+    if (mensajeRechazado() && borrador.msj.t === borrador.carta) marcar(carta, errCarta, tx(TX_MENSAJE[borrador.msj.res]));
+    carta.addEventListener("input", () => { if (!errCarta.hidden) marcar(carta, errCarta); });
     const alCambiar = () => { if (!resumen.hidden) pintarResumen(); };
     nombre.addEventListener("input", () => { if (limpiar(nombre.value)){ marcar(nombre, errNombre); alCambiar(); } });
     trato.addEventListener("change", () => { marcar(trato, errTrato); alCambiar(); });
@@ -120,6 +123,9 @@ function abrirCuidar(a, paso){
       /* v32d (C2-02, FRM-37): mientras guarda, el botón dice que está ocupado (aria-disabled y aria-busy) y conserva el foco */
       est.textContent = tx("cuidar.guardando"); enviando = true; enviar.setAttribute("aria-disabled", "true"); enviar.setAttribute("aria-busy", "true");
       if (fotoCargando) await Promise.race([fotoCargando, new Promise(r => setTimeout(r, 8000))]);
+      /* v37: el resultado se dice en el paso 2 y nunca frena el reconocimiento; un mensaje ya revisado no se manda dos veces */
+      if (!(revisarMensaje && dejar && dejar.checked)) borrador.msj = null;
+      else if (!borrador.msj || borrador.msj.t !== borrador.carta || borrador.msj.res === "sin_red"){ const t = borrador.carta, bo = borrador; bo.msj = {t, res:await revisarMensaje(t, a).catch(() => "sin_red")}; }
       const r = yaCuida ? "ya" : await registrarGuardian(a); enviando = false;
       abrirCuidar(a, r === "nuevo" ? 2.1 : 2);
     };
@@ -134,7 +140,7 @@ function abrirCuidar(a, paso){
       el("div", {class:"campo campo-foto"}, el("span", {class:"etq-campo", texto:tx("cuidar.fotografia")}),
         foto, el("label", {for:"f-foto", class:"foto-caja"}, icoFoto, mini, fotoT), nota, quitar),
       el("div", {class:"campo"}, el("label", {for:"f-arbol", texto:tx("cuidar.ponle_nombre_a_tu_arbol")}), arbol),
-      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, cuenta, cajaDejar));
+      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, errCarta, cuenta, cajaDejar));
     opcionales.addEventListener("toggle", () => { if (opcionales.open) crecer(); });
     const enviar = el("button", {type:"submit", class:"btn grande", texto:yaCuida ? tx("ficha.ver_mi_reconocimiento") : tx("cuidar.confirmar_lo_voy_a_cuidar")});
     mc.replaceChildren(...cab(yaCuida ? tx("cuidar.tu_reconocimiento") : tx("cuidar.paso_1_de_2_tu")),
@@ -196,11 +202,12 @@ function abrirCuidar(a, paso){
     el("h2", {id:"t-cuidar", texto:tx("cuidar.listo", {nombre:borrador.nombre, trato:verbo})}),
     el("p", {class:"sub", texto:n <= 1 ? tx("cuidar.eres_la_primera_persona_que") : tx("cuidar.ahora_lo_cuidan", {n})}),
     ...(NO_GUARDA ? [el("p", {class:"aviso-guardar", role:"alert"}, linea("alerta"), tx("mis.no_se_guarda"))] : []),   /* v32 (E3-01) */
+    ...avisoMensaje(a),   /* v37 */
     /* v32d (auditoría del 20 oct, C1-03; decisión 8 de Liber, 26 nov): «Descargar» al principio. En el teléfono quedaba debajo de las dos
        vistas previas, fuera de la primera vista (y = 858 con 844 de alto). Orden: título › «Descargar» › reconocimiento › compartir › guía en
        miniatura con el ABC. */
     el("div", {class:"recono"},
-      el("div", {class:"descargar"}, btDesc, formatos), est,
+      el("div", {class:"descargar"}, btDesc, formatos), est, bloquePalabra(a),   /* v37 */
       el("figure", {class:"previa"}, lz, el("figcaption", {texto:tx("cuidar.tu_reconocimiento")})),
       el("div", {class:"cuentalo"}, el("div", {}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), el("p", {class:"nota", texto:tx("cuidar.publicalo_en_tus_redes_e")})), compartir(a, est, true)),
       avisoSecas(),

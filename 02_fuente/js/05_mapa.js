@@ -470,8 +470,8 @@ function etqParaPruebas(L, ms){
    solo en su capa propia: antes salían dos veces (punto, arbolito e insignia guinda encimados). */
 const SIN_PAT = new WeakMap();
 /* v36: «Árboles con mensaje» encendido (15_mensajes.js) y, de cada alcaldía, solo los que tienen (se calcula una vez, al pedirlo) */
-let CON_MENSAJE = false; const CON_MSJ = new WeakMap();
-const conMensaje = arr => { let r = CON_MSJ.get(arr); if (!r){ r = arr.filter(a => mensajesDe(a).length); CON_MSJ.set(arr, r); } return r; };
+let CON_MENSAJE = false; let CON_MSJ = new WeakMap();
+const conMensaje = arr => { let r = CON_MSJ.get(arr); if (!r){ r = arr.filter(a => mensajesVisibles(a).length); CON_MSJ.set(arr, r); } return r; };
 const sinPatrimoniales = arr => { let r = SIN_PAT.get(arr); if (!r){ r = arr.filter(a => !a.pat); SIN_PAT.set(arr, r); } return r; };
 /* v30 (auditoría): una alcaldía se ve si alguna de sus colonias está a la vista (las cajas de las alcaldías se enciman mucho: se bajaban
    en promedio 2.8 alcaldías por vista en el celular cuando se veían 2.1; cada una pesa 1 a 2 MB). */

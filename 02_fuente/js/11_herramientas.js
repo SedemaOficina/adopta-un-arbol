@@ -130,7 +130,7 @@ for (const m of document.querySelectorAll(".modal")){
   m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-cerrar]")) cerrarModal(m); });
   m.addEventListener("keydown", e => {
     if (e.key === "Escape") cerrarModal(m);
-    if (e.key === "Tab"){ const f = [...m.querySelectorAll("button,a[href],input,textarea,summary")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return;
+    if (e.key === "Tab"){ const f = [...m.querySelectorAll("button,a[href],input,select,textarea,summary")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); } }
   });
 }
@@ -168,6 +168,7 @@ $("abrir-info").onclick = () => abrirModal($("m-info"));
     el("h2", {id:"t-priv", texto:tx("privacidad.titulo")}),
     el("p", {texto:tx("privacidad.intro")}),
     ...sec("privacidad.reconocimiento_t", "privacidad.reconocimiento"), ...sec("privacidad.navegador_t", "privacidad.navegador"),
+    ...(C.PREGUNTA_PALABRA && C.MODO === "produccion" ? sec("privacidad.palabra_t", "privacidad.palabra") : []),   /* v37: cuando lo valide Transparencia */
     ...sec("privacidad.ubicacion_t", "privacidad.ubicacion"), ...sec("privacidad.google_t", "privacidad.google"),
     el("p", {}, el("a", {href:"https://policies.google.com/privacy?hl=es-419", target:"_blank", rel:"noopener", texto:tx("privacidad.google_liga")})),
     ...sec("privacidad.redes_t", "privacidad.redes"), ...sec("privacidad.servidor_t", "privacidad.servidor"),

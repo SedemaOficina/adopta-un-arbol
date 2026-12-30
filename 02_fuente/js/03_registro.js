@@ -4,7 +4,7 @@
 let REG = new Map(), REG_COL = new Map(), REG_ALC = new Map(), verG = 0, SERVIDOR = null;
 /* Lo que se guarda en este navegador: solo claves de árboles y su lugar; nada de la persona. Las claves llevan versión
    (gda:v1:…): si un día cambia el formato, se agrega v2 y se pasa lo guardado de v1, sin que nadie pierda sus árboles. */
-const CLAVE = {arboles:"gda:v1:arboles", lugares:"gda:v1:lugares"};
+const CLAVE = {arboles:"gda:v1:arboles", lugares:"gda:v1:lugares", palabras:"gda:v1:palabras"};   /* v37: palabras, claves de los árboles con palabra enviada; nunca la palabra */
 // Migración (v27): las claves de antes («guardianias» y «guardianias_meta») se copian a las nuevas una sola vez.
 // Las anteriores se quedan donde están por si hubiera que regresar a una versión previa; se pueden quitar al montar en el SIA.
 for (const [nueva, vieja] of [[CLAVE.arboles, "guardianias"], [CLAVE.lugares, "guardianias_meta"]])
@@ -15,6 +15,9 @@ const patA = p => ({idc:p.inv || p.id, pat:p});   // el patrimonial se cuenta co
    producción (armar.py --produccion lo quita y revisa que no quede ningún nombre suyo); ahí simuladas() siempre da 0. */
 let simuladas = () => 0;
 let mensajesDe = () => [];   /* v36: lo que le han escrito a un árbol, [{t, mes}], el más nuevo primero; lo llenará el servicio del SIA */
+/* v37: revisión automática del mensaje que alguien pide dejar. revisarMensaje(texto, árbol) da "recibido", "groseria" o "contacto"; falla si no hay red.
+   null: no hay quien revise y no se ofrece nada. En producción será el POST del servicio; en prueba, 17_moderador.js. */
+let revisarMensaje = null, prepararRevision = () => {};
 /* solo-prueba: casos fijos y ~20 % de árboles con guardianes (siempre los mismos, por su número) */
 const SIM_CASOS = {"MIH-029-01545":5, "MIH-029-01535":0, "MIH-029-01536":2, "MIH-047-01509":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
 const SIM_MIOS = ["MIH-029-01536"];

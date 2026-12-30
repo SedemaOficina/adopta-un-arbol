@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory() as tmp:
     textos = (sitio / 'textos.js').read_text(encoding='utf-8'); css = (sitio / 'app.css').read_text(encoding='utf-8')
     ok('data-modo="produccion"' in html, 'index.html dice modo producción')
     ok(not re.search(r'banner-prueba|noindex|solo-prueba', html), 'sin aviso «Versión de prueba», sin noindex y sin partes de prueba')
-    rastros = sorted(set(re.findall(r'SIM_CASOS|SIM_MIOS|SIM_MENSAJES|casosPrueba|etqParaPruebas|__ETQ|__PERF|"probar|\.probar|banner-prueba|solo-prueba \*/', js + css)))
+    rastros = sorted(set(re.findall(r'SIM_CASOS|SIM_MIOS|SIM_MENSAJES|SIM_PALABRAS|LISTAS_MOD|moderadorCon|casosPrueba|etqParaPruebas|__ETQ|__PERF|"probar|\.probar|banner-prueba|solo-prueba \*/', js + css)))
     ok(not rastros, 'sin código de prueba en app.js ni app.css (simulación, «Para probar», ganchos de las pruebas): ' + (', '.join(rastros) or 'nada'))
     # v31d: cada liga de index.html (salvo las letras .woff2) y cada archivo que pide el código llevan ?v=<huella de su contenido>
     h = lambda rel: hashlib.sha256((sitio / rel).read_bytes()).hexdigest()[:10]

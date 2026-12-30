@@ -7,14 +7,16 @@ window.LOGO_INST = "img/logo_inst.png";   // logo institucional (tablero I): Gob
 window.EMBLEMA_PAT = "img/emblema_patrimoniales.png";   // emblema de Árboles Patrimoniales de la Ciudad de México
 /* MENSAJES_AL_ARBOL (v36): «Lo que le han escrito». En producción va apagado hasta que existan el servicio del SIA, quien revise los mensajes, el
    aviso de privacidad y el cambio de privacidad.reconocimiento (pendientes.md). Apagado, no sale nada de esto. */
+/* PREGUNTA_PALABRA (v37): «¿Qué te da este árbol, en una palabra?» y la nube. Apagada en producción hasta que existan el servicio del SIA
+   (04_sia/servicio/) y el visto bueno de Transparencia (pendientes.md). Apagada, no salen la pregunta, la nube ni su parte del aviso de privacidad. */
 window.CONFIG = (() => {
   const POR_MODO = {
-    prueba:     {URL_SITIO: "https://sedemaoficina.github.io/adopta-un-arbol/", SIMULAR_GUARDIANES: true, MENSAJES_AL_ARBOL: true},   // GitHub Pages (Lote 6)
-    produccion: {URL_SITIO: "https://sedema.sia.cdmx.gob.mx/adopta-un-arbol/",  SIMULAR_GUARDIANES: false, MENSAJES_AL_ARBOL: false}   // SIA (Lote 7)
+    prueba:     {URL_SITIO: "https://sedemaoficina.github.io/adopta-un-arbol/", SIMULAR_GUARDIANES: true, MENSAJES_AL_ARBOL: true, PREGUNTA_PALABRA: true},   // GitHub Pages (Lote 6)
+    produccion: {URL_SITIO: "https://sedema.sia.cdmx.gob.mx/adopta-un-arbol/",  SIMULAR_GUARDIANES: false, MENSAJES_AL_ARBOL: false, PREGUNTA_PALABRA: false}   // SIA (Lote 7)
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"36b", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/ciudad.webp":"129b8de4a7","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"37", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/ciudad.webp":"129b8de4a7","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/palabras/palabras.json":"c95ddcd353","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -256,7 +258,7 @@ const vAlc = m => (P.alcInd[m] || {}).v, vCol = i => COLONIAS[i] ? COLONIAS[i].v
 let REG = new Map(), REG_COL = new Map(), REG_ALC = new Map(), verG = 0, SERVIDOR = null;
 /* Lo que se guarda en este navegador: solo claves de árboles y su lugar; nada de la persona. Las claves llevan versión
    (gda:v1:…): si un día cambia el formato, se agrega v2 y se pasa lo guardado de v1, sin que nadie pierda sus árboles. */
-const CLAVE = {arboles:"gda:v1:arboles", lugares:"gda:v1:lugares"};
+const CLAVE = {arboles:"gda:v1:arboles", lugares:"gda:v1:lugares", palabras:"gda:v1:palabras"};   /* v37: palabras, claves de los árboles con palabra enviada; nunca la palabra */
 // Migración (v27): las claves de antes («guardianias» y «guardianias_meta») se copian a las nuevas una sola vez.
 // Las anteriores se quedan donde están por si hubiera que regresar a una versión previa; se pueden quitar al montar en el SIA.
 for (const [nueva, vieja] of [[CLAVE.arboles, "guardianias"], [CLAVE.lugares, "guardianias_meta"]])
@@ -267,6 +269,9 @@ const patA = p => ({idc:p.inv || p.id, pat:p});   // el patrimonial se cuenta co
    producción (armar.py --produccion lo quita y revisa que no quede ningún nombre suyo); ahí simuladas() siempre da 0. */
 let simuladas = () => 0;
 let mensajesDe = () => [];   /* v36: lo que le han escrito a un árbol, [{t, mes}], el más nuevo primero; lo llenará el servicio del SIA */
+/* v37: revisión automática del mensaje que alguien pide dejar. revisarMensaje(texto, árbol) da "recibido", "groseria" o "contacto"; falla si no hay red.
+   null: no hay quien revise y no se ofrece nada. En producción será el POST del servicio; en prueba, 17_moderador.js. */
+let revisarMensaje = null, prepararRevision = () => {};
 /* solo-prueba: casos fijos y ~20 % de árboles con guardianes (siempre los mismos, por su número) */
 const SIM_CASOS = {"MIH-029-01545":5, "MIH-029-01535":0, "MIH-029-01536":2, "MIH-047-01509":4, "25-MIH-TAX-19405GIMNO-0001":4, "25-CUH-TAX-19405GIMNO-0002":0};
 const SIM_MIOS = ["MIH-029-01536"];
@@ -900,8 +905,8 @@ function etqParaPruebas(L, ms){
    solo en su capa propia: antes salían dos veces (punto, arbolito e insignia guinda encimados). */
 const SIN_PAT = new WeakMap();
 /* v36: «Árboles con mensaje» encendido (15_mensajes.js) y, de cada alcaldía, solo los que tienen (se calcula una vez, al pedirlo) */
-let CON_MENSAJE = false; const CON_MSJ = new WeakMap();
-const conMensaje = arr => { let r = CON_MSJ.get(arr); if (!r){ r = arr.filter(a => mensajesDe(a).length); CON_MSJ.set(arr, r); } return r; };
+let CON_MENSAJE = false; let CON_MSJ = new WeakMap();
+const conMensaje = arr => { let r = CON_MSJ.get(arr); if (!r){ r = arr.filter(a => mensajesVisibles(a).length); CON_MSJ.set(arr, r); } return r; };
 const sinPatrimoniales = arr => { let r = SIN_PAT.get(arr); if (!r){ r = arr.filter(a => !a.pat); SIN_PAT.set(arr, r); } return r; };
 /* v30 (auditoría): una alcaldía se ve si alguna de sus colonias está a la vista (las cajas de las alcaldías se enciman mucho: se bajaban
    en promedio 2.8 alcaldías por vista en el celular cuando se veían 2.1; cada una pesa 1 a 2 MB). */
@@ -1476,6 +1481,7 @@ function vistaInicio(){
     /* v34 (Liber, 30 dic): un dato curioso que lleva al buscador */
     el("div", {class:"dato"}, el("p", {class:"dato-t", texto:tx("panel.dato_titulo")}), el("p", {class:"dato-x", texto:tx("panel.dato_calle")}),
       el("button", {type:"button", class:"btn secondary", texto:tx("panel.dato_calle_boton"), onclick:() => { const o = $("omni"); o.scrollIntoView({block:"center"}); o.focus({preventScroll:true}); }})),
+    ...(C.PREGUNTA_PALABRA ? [tarjetaNube()] : []),   /* v37 */
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
     ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
@@ -2487,7 +2493,7 @@ for (const m of document.querySelectorAll(".modal")){
   m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-cerrar]")) cerrarModal(m); });
   m.addEventListener("keydown", e => {
     if (e.key === "Escape") cerrarModal(m);
-    if (e.key === "Tab"){ const f = [...m.querySelectorAll("button,a[href],input,textarea,summary")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return;
+    if (e.key === "Tab"){ const f = [...m.querySelectorAll("button,a[href],input,select,textarea,summary")].filter(x => !x.disabled && x.offsetParent); if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); } }
   });
 }
@@ -2525,6 +2531,7 @@ $("abrir-info").onclick = () => abrirModal($("m-info"));
     el("h2", {id:"t-priv", texto:tx("privacidad.titulo")}),
     el("p", {texto:tx("privacidad.intro")}),
     ...sec("privacidad.reconocimiento_t", "privacidad.reconocimiento"), ...sec("privacidad.navegador_t", "privacidad.navegador"),
+    ...(C.PREGUNTA_PALABRA && C.MODO === "produccion" ? sec("privacidad.palabra_t", "privacidad.palabra") : []),   /* v37: cuando lo valide Transparencia */
     ...sec("privacidad.ubicacion_t", "privacidad.ubicacion"), ...sec("privacidad.google_t", "privacidad.google"),
     el("p", {}, el("a", {href:"https://policies.google.com/privacy?hl=es-419", target:"_blank", rel:"noopener", texto:tx("privacidad.google_liga")})),
     ...sec("privacidad.redes_t", "privacidad.redes"), ...sec("privacidad.servidor_t", "privacidad.servidor"),
@@ -2581,7 +2588,7 @@ function abrirCuidar(a, paso){
        Hoy no se envía ni se guarda: solo queda en el borrador de la página. */
     const dejar = C.MENSAJES_AL_ARBOL ? el("input", {type:"checkbox", id:"f-dejar", "aria-describedby":"dejar-nota", checked:borrador.dejar ? true : null}) : null;
     const cajaDejar = dejar && el("div", {class:"dejar"}, el("label", {}, dejar, el("span", {texto:tx("cuidar.dejar_mensaje")})), el("small", {id:"dejar-nota", texto:tx("cuidar.dejar_nota")}));
-    if (dejar){ const ver = () => { const hay = !!limpiar(carta.value); cajaDejar.hidden = !hay; if (!hay) dejar.checked = false; borrador.dejar = dejar.checked; };
+    if (dejar){ const ver = () => { const hay = !!limpiar(carta.value); cajaDejar.hidden = !hay; if (!hay) dejar.checked = false; borrador.dejar = dejar.checked; if (dejar.checked) prepararRevision(); };
       carta.addEventListener("input", ver); dejar.addEventListener("change", ver); ver(); }
     const foto = el("input", {type:"file", id:"f-foto", accept:"image/*", class:"foto-input", "aria-describedby":"foto-nota"});
     const acepto = el("input", {type:"checkbox", id:"f-acepto", "aria-required":"true"});
@@ -2614,7 +2621,7 @@ function abrirCuidar(a, paso){
        (v31 a v31c citaban los del paquete A, que hoy son otras reglas); el asterisco es guinda (FRM-10). */
     const oblig = () => [el("span", {class:"oblig", "aria-hidden":"true", texto:" *"}), el("span", {class:"solo-lector", texto:tx("cuidar.obligatorio")})];
     const errDe = id => el("p", {class:"campo-error", id, hidden:true});
-    const errNombre = errDe("e-nombre"), errTrato = errDe("e-trato"), errAcepto = errDe("e-acepto");
+    const errNombre = errDe("e-nombre"), errTrato = errDe("e-trato"), errAcepto = errDe("e-acepto"), errCarta = errDe("e-carta");
     const marcar = (ctrl, err, t) => { const d = (ctrl.getAttribute("aria-describedby") || "").split(" ").filter(x => x && x !== err.id);
       if (t){ err.replaceChildren(linea("alerta"), t); err.hidden = false; ctrl.setAttribute("aria-invalid", "true"); d.push(err.id); }
       else { err.hidden = true; err.replaceChildren(); ctrl.removeAttribute("aria-invalid"); }
@@ -2630,6 +2637,9 @@ function abrirCuidar(a, paso){
         el("ul", {class:"resumen-errores-lista"}, mal.map(p => el("li", {}, el("a", {class:"resumen-errores-enlace", href:"#" + p.ctrl.id, texto:p.err.textContent,
           onclick:e => { e.preventDefault(); const f = p.foco(); f.focus({preventScroll:true}); f.scrollIntoView({block:"center"}); }})))));   /* v32 (B4-01): al centro */
       resumen.hidden = false; return mal.length; };
+    /* v37: el mensaje que no pasó la revisión se conserva y dice por qué, hasta que se corrige */
+    if (mensajeRechazado() && borrador.msj.t === borrador.carta) marcar(carta, errCarta, tx(TX_MENSAJE[borrador.msj.res]));
+    carta.addEventListener("input", () => { if (!errCarta.hidden) marcar(carta, errCarta); });
     const alCambiar = () => { if (!resumen.hidden) pintarResumen(); };
     nombre.addEventListener("input", () => { if (limpiar(nombre.value)){ marcar(nombre, errNombre); alCambiar(); } });
     trato.addEventListener("change", () => { marcar(trato, errTrato); alCambiar(); });
@@ -2653,6 +2663,9 @@ function abrirCuidar(a, paso){
       /* v32d (C2-02, FRM-37): mientras guarda, el botón dice que está ocupado (aria-disabled y aria-busy) y conserva el foco */
       est.textContent = tx("cuidar.guardando"); enviando = true; enviar.setAttribute("aria-disabled", "true"); enviar.setAttribute("aria-busy", "true");
       if (fotoCargando) await Promise.race([fotoCargando, new Promise(r => setTimeout(r, 8000))]);
+      /* v37: el resultado se dice en el paso 2 y nunca frena el reconocimiento; un mensaje ya revisado no se manda dos veces */
+      if (!(revisarMensaje && dejar && dejar.checked)) borrador.msj = null;
+      else if (!borrador.msj || borrador.msj.t !== borrador.carta || borrador.msj.res === "sin_red"){ const t = borrador.carta, bo = borrador; bo.msj = {t, res:await revisarMensaje(t, a).catch(() => "sin_red")}; }
       const r = yaCuida ? "ya" : await registrarGuardian(a); enviando = false;
       abrirCuidar(a, r === "nuevo" ? 2.1 : 2);
     };
@@ -2667,7 +2680,7 @@ function abrirCuidar(a, paso){
       el("div", {class:"campo campo-foto"}, el("span", {class:"etq-campo", texto:tx("cuidar.fotografia")}),
         foto, el("label", {for:"f-foto", class:"foto-caja"}, icoFoto, mini, fotoT), nota, quitar),
       el("div", {class:"campo"}, el("label", {for:"f-arbol", texto:tx("cuidar.ponle_nombre_a_tu_arbol")}), arbol),
-      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, cuenta, cajaDejar));
+      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, errCarta, cuenta, cajaDejar));
     opcionales.addEventListener("toggle", () => { if (opcionales.open) crecer(); });
     const enviar = el("button", {type:"submit", class:"btn grande", texto:yaCuida ? tx("ficha.ver_mi_reconocimiento") : tx("cuidar.confirmar_lo_voy_a_cuidar")});
     mc.replaceChildren(...cab(yaCuida ? tx("cuidar.tu_reconocimiento") : tx("cuidar.paso_1_de_2_tu")),
@@ -2729,11 +2742,12 @@ function abrirCuidar(a, paso){
     el("h2", {id:"t-cuidar", texto:tx("cuidar.listo", {nombre:borrador.nombre, trato:verbo})}),
     el("p", {class:"sub", texto:n <= 1 ? tx("cuidar.eres_la_primera_persona_que") : tx("cuidar.ahora_lo_cuidan", {n})}),
     ...(NO_GUARDA ? [el("p", {class:"aviso-guardar", role:"alert"}, linea("alerta"), tx("mis.no_se_guarda"))] : []),   /* v32 (E3-01) */
+    ...avisoMensaje(a),   /* v37 */
     /* v32d (auditoría del 20 oct, C1-03; decisión 8 de Liber, 26 nov): «Descargar» al principio. En el teléfono quedaba debajo de las dos
        vistas previas, fuera de la primera vista (y = 858 con 844 de alto). Orden: título › «Descargar» › reconocimiento › compartir › guía en
        miniatura con el ABC. */
     el("div", {class:"recono"},
-      el("div", {class:"descargar"}, btDesc, formatos), est,
+      el("div", {class:"descargar"}, btDesc, formatos), est, bloquePalabra(a),   /* v37 */
       el("figure", {class:"previa"}, lz, el("figcaption", {texto:tx("cuidar.tu_reconocimiento")})),
       el("div", {class:"cuentalo"}, el("div", {}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), el("p", {class:"nota", texto:tx("cuidar.publicalo_en_tus_redes_e")})), compartir(a, est, true)),
       avisoSecas(),
@@ -3042,16 +3056,32 @@ $("llevame").onclick = () => llevame($("llevame"));
 /* ================= «Lo que le han escrito» (v36) ================= */
 /* Mensajes que otras personas le dejaron a un árbol: solo con C.MENSAJES_AL_ARBOL (00_config.js; encendido en prueba, apagado en producción).
    Hoy no se envía ni se guarda ninguno: los que se ven son simulados (03_registro.js, solo-prueba). Para encenderlo en producción faltan el
-   servicio del SIA, quien revise los mensajes, el aviso de privacidad y cambiar privacidad.reconocimiento (pendientes.md). */
+   servicio del SIA (POST y GET de mensajes, y el reporte; 04_sia/servicio/), el aviso de privacidad y cambiar privacidad.reconocimiento (pendientes.md). */
+/* v37: «Reportar». Con un reporte el mensaje deja de verse; hoy solo en esta visita y sin enviar nada. En producción: POST …/mensajes/:id/reporte. */
+const REPORTADOS = new Set(), claveMsj = (a, m) => a.idc + "|" + m.mes + "|" + m.t;
+const mensajesVisibles = a => mensajesDe(a).filter(m => !REPORTADOS.has(claveMsj(a, m)));
+function reportar(a, m, li){
+  REPORTADOS.add(claveMsj(a, m)); CON_MSJ = new WeakMap(); verG++; pintarMapa();   /* si era el único, el árbol sale de «Árboles con mensaje» */
+  const p = el("p", {class:"reportado", tabindex:"-1", texto:tx("ficha.reportado")}); li.replaceChildren(p); p.focus({preventScroll:true}); }
+/* v37: lo que contestó la revisión del mensaje, al principio del paso 2 */
+const TX_MENSAJE = {recibido:"cuidar.mensaje_recibido", groseria:"cuidar.mensaje_groseria", contacto:"cuidar.mensaje_contacto", sin_red:"cuidar.mensaje_no_llego"};
+const mensajeRechazado = () => !!borrador.msj && borrador.msj.res !== "recibido";
+function avisoMensaje(a){
+  if (!borrador.msj) return [];
+  const t = tx(TX_MENSAJE[borrador.msj.res]), dicho = el("span"); requestAnimationFrame(() => { dicho.textContent = t; });   /* llega después, para que el lector lo diga */
+  if (!mensajeRechazado()) return [el("p", {class:"msj-res", role:"status"}, dicho)];
+  return [el("div", {class:"aviso-guardar msj-res"}, linea("alerta"), el("div", {}, el("p", {role:"alert"}, dicho),
+    el("button", {type:"button", class:"btn-txt", texto:tx("cuidar.cambiar_mis_datos"), onclick:() => { abrirCuidar(a, 1); const c = $("f-carta"); requestAnimationFrame(() => { c.focus({preventScroll:true}); c.scrollIntoView({block:"center"}); }); }})))]; }
 function bloqueMensajes(a){
   if (!C.MENSAJES_AL_ARBOL) return null;
   /* En la ficha compacta del teléfono, solo al leerlos desde «Árboles con mensaje», y uno: el botón guinda debe seguir a la vista. */
-  const corta = esTel() && !fichaAmplia, ms = mensajesDe(a).slice(0, corta ? (CON_MENSAJE ? 1 : 0) : 3);
+  const corta = esTel() && !fichaAmplia, ms = mensajesVisibles(a).slice(0, corta ? (CON_MENSAJE ? 1 : 0) : 3);
   if (!ms.length) return null;
   const meses = tx("general.meses").split(",");
   return el("section", {class:"escrito", "aria-labelledby":"t-escrito"},
     el("h3", {id:"t-escrito"}, tx("ficha.le_han_escrito"), C.SIMULAR_GUARDIANES ? el("small", {texto:tx("panel.simulado")}) : null),
-    el("ul", {}, ms.map(m => el("li", {}, el("p", {texto:m.t}), el("small", {texto:meses[m.mes].charAt(0).toUpperCase() + meses[m.mes].slice(1)})))));
+    el("ul", {}, ms.map(m => { const li = el("li", {}, el("p", {texto:m.t}), el("div", {class:"escrito-pie"}, el("small", {texto:meses[m.mes].charAt(0).toUpperCase() + meses[m.mes].slice(1)}),
+      el("button", {type:"button", class:"btn-txt", texto:tx("ficha.reportar"), "aria-label":tx("ficha.reportar") + ": " + m.t, onclick:() => reportar(a, m, li)}))); return li; })));
 }
 /* «Árboles con mensaje»: bajo la tarjeta del lugar, desde que el mapa muestra los árboles. Encendido, el mapa solo deja esos (05_mapa.js). */
 function botonMensajes(z){
@@ -3062,6 +3092,139 @@ function botonMensajes(z){
   const ver = z >= Z_ARB; if (b.hidden === ver){ if (!ver && document.activeElement === b) $("zout").focus({preventScroll:true}); b.hidden = !ver; document.body.classList.toggle("con-msj", ver); }
   document.body.classList.toggle("solo-msj", ver && CON_MENSAJE);   /* sin simbología: ninguno de sus tres tipos de árbol se ve */
 }
+/* ================= la pregunta de una palabra y la nube (v37; Liber, 30 dic 2026) ================= */
+/* «¿Qué te da este árbol, en una palabra?», en el paso 2, opcional. Solo con C.PREGUNTA_PALABRA (00_config.js; apagada en producción).
+   Se envían la palabra y la alcaldía del árbol, nada más; en el navegador queda solo que ese árbol ya tiene palabra enviada. La nube es de la
+   ciudad o de una alcaldía, nunca de un árbol, colonia o calle. Servicio (por construir) y sus reglas: 04_sia/servicio/. */
+const pedirApi = (ruta, op) => { let t; return Promise.race([fetch("api/" + ruta, op), new Promise((_, mal) => { t = setTimeout(() => mal(new Error("Tardó demasiado")), 15000); })]).finally(() => clearTimeout(t)); };
+let enviarPalabra = async (palabra, alcaldia) => { const r = await pedirApi("palabras", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({palabra, alcaldia})});
+  if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), {noEsPalabra:r.status === 400}); };
+let pedirNube = async alc => { const r = await pedirApi("palabras" + (alc ? "?alcaldia=" + alc : "")); if (!r.ok) throw new Error("HTTP " + r.status); return (await r.json()).palabras; };
+/* solo-prueba: palabras simuladas, de la lista que se aprueba sola; no se envía nada. Milpa Alta va vacía para ver ese caso. */
+const SIM_PALABRAS = "sombra vida frescura calma aire pájaros alegría compañía paz casa color abrigo barrio belleza orgullo silencio memoria infancia descanso esperanza raíces lluvia hogar magia salud".split(" ");
+if (C.SIMULAR_GUARDIANES){
+  enviarPalabra = async () => { await new Promise(r => setTimeout(r, 300)); if (!navigator.onLine) throw new Error("Sin internet"); };
+  pedirNube = async alc => alc === "009" ? [] : SIM_PALABRAS.map((palabra, i) => ({palabra, veces:Math.max(3, Math.round((alc ? 14 : 128) / (1 + i * .22) * (alc ? .5 + simHash(alc + palabra) / 4294967296 : 1)))}))
+    .sort((x, y) => y.veces - x.veces).slice(0, alc ? 14 : 60);
+}
+/* /solo-prueba */
+/* La misma regla del servidor (limpiar_palabra): sin espacios ni signos en los extremos, NFC, minúsculas y de 2 a 20 letras.
+   Da la palabra; "" si aún no hay nada que avisar (vacío o una letra); null si no es una sola palabra. */
+function unaPalabra(t){
+  const p = t.normalize("NFC").replace(/^[\s.,;:!¡?¿"«»]+|[\s.,;:!¡?¿"«»]+$/g, "").toLowerCase();
+  return /^[a-zñáéíóúü]{2,20}$/.test(p) ? p : /^[a-zñáéíóúü]?$/.test(p) ? "" : null; }
+const CON_PALABRA = new Set(leerLocal(CLAVE.palabras, []).filter(x => typeof x === "string"));
+function bloquePalabra(a){
+  if (!C.PREGUNTA_PALABRA) return null;
+  const caja = el("section", {class:"palabra", "aria-labelledby":"t-palabra"});
+  const gracias = foco => { const t = el("p", {class:"palabra-t", id:"t-palabra", tabindex:"-1", texto:tx("cuidar.una_palabra_gracias")});
+    caja.replaceChildren(t, el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_revision")}),
+      ...(C.SIMULAR_GUARDIANES ? [el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_prueba")})] : []),
+      el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()}));
+    if (foco) t.focus({preventScroll:true}); };
+  if (CON_PALABRA.has(a.idc)){ gracias(); return caja; }
+  const b = borrador, campo = el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", enterkeyhint:"send", "aria-describedby":"palabra-nota e-palabra", value:b.palabra || ""});
+  const err = el("p", {class:"campo-error", id:"e-palabra", hidden:true}), enviar = el("button", {type:"submit", class:"btn secondary", texto:tx("cuidar.una_palabra_enviar")});
+  let ocupado = false;
+  const error = t => { if (t){ if (err.hidden || err.dataset.t !== t) err.replaceChildren(linea("alerta"), t); err.dataset.t = t; err.hidden = false; campo.setAttribute("aria-invalid", "true"); } else { err.hidden = true; err.replaceChildren(); campo.removeAttribute("aria-invalid"); } };
+  const activo = si => si ? enviar.removeAttribute("aria-disabled") : enviar.setAttribute("aria-disabled", "true");
+  const revisar = () => { const p = unaPalabra(campo.value); b.palabra = campo.value; error(p === null ? tx("cuidar.una_palabra_error") : null); activo(!!p && !ocupado); return p; };
+  campo.addEventListener("input", revisar);
+  const mandar = async e => { e.preventDefault(); const p = revisar(); if (!p || ocupado) return;
+    ocupado = true; activo(false); enviar.setAttribute("aria-busy", "true"); campo.readOnly = true;
+    try { await enviarPalabra(p, a.mun);
+      for (const x of leerLocal(CLAVE.palabras, [])) if (typeof x === "string") CON_PALABRA.add(x);   /* lo que haya guardado otra pestaña */
+      CON_PALABRA.add(a.idc); guardarLocal(CLAVE.palabras, [...CON_PALABRA]); b.palabra = ""; gracias(caja.contains(document.activeElement)); }
+    catch (x) { console.warn(x); ocupado = false; campo.readOnly = false; enviar.removeAttribute("aria-busy"); activo(true); error(tx(x.noEsPalabra ? "cuidar.una_palabra_error" : "cuidar.una_palabra_no_llego")); } };
+  caja.append(el("form", {novalidate:true, onsubmit:mandar}, el("label", {class:"palabra-t", id:"t-palabra", for:"f-palabra", texto:tx("cuidar.una_palabra")}),
+    el("div", {class:"palabra-campo"}, campo, enviar), el("div", {"aria-live":"polite"}, err),
+    el("p", {class:"palabra-nota", id:"palabra-nota", texto:tx(C.SIMULAR_GUARDIANES ? "cuidar.una_palabra_prueba" : "cuidar.una_palabra_nota")})));
+  revisar(); return caja;
+}
+/* La nube: la más repetida al centro. Es un dibujo (aria-hidden); la misma información va en lista. */
+function dibujarNube(ps, chica){
+  const max = Math.sqrt(ps[0].veces), min = Math.sqrt(ps[ps.length - 1].veces), a = chica ? 15 : 17, z = chica ? 36 : 52, orden = [];
+  ps.forEach((p, i) => { const px = a + (z - a) * (max > min ? (Math.sqrt(p.veces) - min) / (max - min) : .4);
+    const s = el("span", {class:"n" + i % 4, texto:p.palabra, style:`font-size:min(${px.toFixed(1)}px,calc((100vw - 80px)/${(p.palabra.length * .62).toFixed(1)}))`}); if (i % 2) orden.unshift(s); else orden.push(s); });
+  return el("div", {class:"nube" + (chica ? " chica" : ""), "aria-hidden":"true"}, orden);
+}
+const simulada = () => C.SIMULAR_GUARDIANES ? tx("panel.simulado") : "";
+/* En el inicio, después del dato: las diez más repetidas. Sin palabras o sin red, no sale. */
+function tarjetaNube(){
+  const caja = el("section", {class:"nube-inicio", "aria-labelledby":"t-nube-inicio", hidden:true});
+  pedirNube("").then(ps => { if (!ps.length) return;
+    caja.append(el("h3", {id:"t-nube-inicio"}, tx("nube.titulo"), C.SIMULAR_GUARDIANES ? el("small", {texto:simulada()}) : null), dibujarNube(ps.slice(0, 10), true),
+      el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()})); caja.hidden = false; }).catch(() => {});
+  return caja;
+}
+function abrirNube(){
+  const caja = el("div", {class:"nube-caja"}), estado = el("p", {class:"nube-estado", role:"status"});
+  const elige = el("select", {id:"f-nube"}, el("option", {value:"", texto:tx("general.ciudad_de_mexico")}), ALC.map(x => ({v:x.cve, t:munNom(x.cve)})).sort((x, y) => x.t.localeCompare(y.t, "es")).map(x => el("option", {value:x.v, texto:x.t})));
+  let turno = 0;
+  const pintar = async () => { const t = ++turno; let ps = null; try { ps = await pedirNube(elige.value); } catch (e) { console.warn(e); } if (t !== turno) return;
+    estado.textContent = ps && ps.length ? "" : tx(ps ? "nube.sin_palabras" : "nube.no_llego");
+    const abierta = caja.querySelector("details[open]");
+    caja.replaceChildren(...(ps && ps.length ? [dibujarNube(ps), el("details", {class:"nube-lista", open:!!abierta}, el("summary", {texto:tx("nube.en_lista")}), el("ol", {}, ps.map(p => el("li", {}, p.palabra + " ", el("small", {texto:fmt.format(p.veces)})))))] : [])); };
+  elige.addEventListener("change", pintar);
+  $("mc-nube").replaceChildren(el("button", {class:"close", type:"button", "data-cerrar":"", "aria-label":tx("general.cerrar")}, linea("x")),
+    el("h2", {id:"t-nube", texto:tx("nube.titulo")}), el("p", {class:"sub", texto:tx("nube.nota") + simulada()}),
+    el("div", {class:"campo"}, el("label", {for:"f-nube", texto:tx("nube.elegir")}), elige), estado, caja);
+  abrirModal($("m-nube")); pintar();
+}
+/* solo-prueba: revisor automático de «Lo que le han escrito» (v37), para ensayarlo en el navegador; en producción lo corre el servidor.
+   Es 04_sia/servicio/moderar.mjs con las mismas reglas; solo cambia cómo busca nombres, porque los iPhone anteriores a iOS 16.4 no aceptan
+   expresiones que miran atrás. 03_pruebas/palabra.py comprueba que los dos contesten igual: si cambia uno, se cambia el otro. */
+let LISTAS_MOD = null;
+const cargarListas = () => LISTAS_MOD || (LISTAS_MOD = Promise.race([fetch(conHuella("datos/palabras/palabras.json")).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+  new Promise((_, mal) => setTimeout(() => mal(new Error("Tardó demasiado")), 15000))]).then(moderadorCon).catch(e => { LISTAS_MOD = null; throw e; }));
+function moderadorCon(L){
+  const BLOQ = new Set(L.bloqueadas), ESPERA = new Set(L.espera), CONOCIDAS = new Set(L.conocidas), TEMA = new Set(L.tema), LARGAS = L.bloqueadas.filter(w => w.length >= 5);
+  const sinAcentos = t => t.normalize("NFD").replace(/([nN])\u0303/g, "$1\u0001").replace(/\p{M}/gu, "").replace(/n\u0001/g, "ñ").replace(/N\u0001/g, "Ñ");
+  const DISFRAZ = {"0":"o","1":"i","3":"e","4":"a","5":"s","7":"t","@":"a","$":"s","!":"i","|":"i"};
+  const sinRepetir = w => w.replace(/(.)\1+/gu, "$1");
+  const EMOJI = /[🌳🌲🌴🌱🌿🍃🍂🍁🌸🌺🌼🌻🌷💚💛🧡💜💙🤎❤♥🥰😊🙂☀🌞🌧💧🐦🦋🐝🐿✨🙏🤗🎉]\uFE0F?/gu;
+  const NUMEROS = "cero uno dos tres cuatro cinco seis siete ocho nueve".split(" ");
+  function moderar(original){
+    const texto = String(original ?? "").normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " ").trim();
+    if ((texto.match(/\d/g) || []).length >= 7) return {decision:"rechazar", motivo:"contacto"};
+    if (!texto || !/\p{L}/u.test(texto)) return {decision:"rechazar", motivo:"vacio"};
+    if ([...texto].length > 120) return {decision:"rechazar", motivo:"largo"};
+    const bajo = sinAcentos(texto).toLowerCase();
+    if (/https?:|www\.|\b[a-z0-9-]+\s?(\.|punto)\s?(com|mx|org|net|gob|io|me|ly)\b|@\s?[a-z0-9_.]{2,}|\barroba\b/.test(bajo) && !groseria(bajo)) return {decision:"rechazar", motivo:"contacto"};
+    if (groseria(bajo)) return {decision:"rechazar", motivo:"groseria"};
+    // Desde aquí, ante cualquier duda, espera
+    if (/\d/.test(bajo)) return {decision:"esperar", motivo:"numero"};
+    const palabras = bajo.match(/[a-zñ]+/g);
+    if (palabras.filter(w => NUMEROS.includes(w)).length >= 4) return {decision:"esperar", motivo:"numero"};
+    if (/[^a-zñ\s.,;:¡!¿?«»"'()…-]/u.test(bajo.replace(EMOJI, ""))) return {decision:"esperar", motivo:"signos"};
+    const sinAc = sinAcentos(texto);
+    if (sinAc !== sinAc.toUpperCase())   // una mayúscula a media frase suele ser un nombre
+      for (const m of sinAc.matchAll(/[A-ZÑ][a-zñ]+/gu)) if (((antes) => /[\p{L},;:]\s*["«(]?$/u.test(antes) && !/\p{L}$/u.test(antes))(sinAc.slice(0, m.index)) && !["Mexico","Ciudad","Dios","Tierra","Navidad"].includes(m[0])) return {decision:"esperar", motivo:"nombre"};
+    for (const w of palabras){
+      if (ESPERA.has(w)) return {decision:"esperar", motivo:"tema"};
+      if (!CONOCIDAS.has(w) && !CONOCIDAS.has(sinRepetir(w))) return {decision:"esperar", motivo:"desconocida"};
+      if (w.length === 1 && !"aeouy".includes(w)) return {decision:"esperar", motivo:"desconocida"};
+    }
+    const corrido = " " + palabras.join(" ") + " ";
+    if (L.frases.some(f => corrido.includes(" " + f + " "))) return {decision:"esperar", motivo:"frase"};
+    if (!palabras.some(w => TEMA.has(w) || TEMA.has(sinRepetir(w)))) return {decision:"esperar", motivo:"no habla del árbol"};
+    return {decision:"publicar", motivo:""};
+  }
+  function groseria(bajo){
+    const claro = bajo.replace(/[013457@$!|]/g, (c, i) => c === "!" && !/[a-zñ]/.test(bajo[i + 1] || "") ? " " : DISFRAZ[c]);
+    for (const t of [bajo, claro]) for (const w of t.match(/[a-zñ]+/g) || []) if (BLOQ.has(w) || BLOQ.has(sinRepetir(w))) return true;
+    const sueltas = claro.replace(/[^a-zñ\s]/g, "").match(/(?:\b[a-zñ]\s+){3,}[a-zñ]\b/g) || [];                 // p u t o
+    if (sueltas.some(s => { const j = s.replace(/\s/g, ""); return [...BLOQ].some(b => b.length >= 4 && j.includes(b)); })) return true;
+    return (claro.match(/[^\s]+/g) || []).some(p => /[a-zñ][^a-zñ]+[a-zñ]/.test(p) && (j => BLOQ.has(j) || LARGAS.some(b => j.includes(b)))(p.replace(/[^a-zñ]/g, "")));   // pen.de.jo
+  }
+  return moderar;
+}
+if (C.SIMULAR_GUARDIANES && C.MENSAJES_AL_ARBOL){
+  prepararRevision = () => { cargarListas().catch(() => {}); };
+  /* «esperar» y «publicar» se contestan igual; lo que no lleva letras (solo emojis) no tiene texto propio y usa el de «no se puede publicar» */
+  revisarMensaje = async t => { const r = (await cargarListas())(t); return r.decision !== "rechazar" ? "recibido" : r.motivo === "contacto" ? "contacto" : "groseria"; };
+}
+/* /solo-prueba */
 /* ================= arranque ================= */
 $("usar-ubic").onclick = () => cercaDeMi($("usar-ubic"));
 $("mis-btn").onclick = abrirMis; actualizarMis();
