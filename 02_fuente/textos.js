@@ -23,6 +23,7 @@ window.TEXTOS = {
   "general.como_funciona": "Cómo funciona",
   "general.el_abc_de_tu_arbol": "El ABC de tu árbol",
   "general.gobierno_de_la_ciudad_de": "Gobierno de la Ciudad de México. Secretaría del Medio Ambiente. Sistema de Información Ambiental.",
+  "general.lugar_no_encontrado": "No encontramos esa colonia o alcaldía: la liga puede estar incompleta. Busca tu calle o tu colonia.",
   "general.arbol_no_encontrado": "No encontramos ese árbol: la liga puede estar incompleta. Busca su calle o su colonia.",
   "general.este_navegador_no_puede_ubicarte": "Este navegador no puede ubicarte. Escribe tu calle o tu colonia.",
   "general.no_pudimos_usar_tu_ubicacion": "No pudimos usar tu ubicación. Revisa el permiso de ubicación del navegador, o escribe tu calle.",
@@ -77,7 +78,7 @@ window.TEXTOS = {
   // v30: errores al abrir, sin tecnicismos
   "carga.error_colonias": "No pudimos descargar los datos del mapa. Revisa tu conexión a internet y vuelve a cargar la página.",
   "carga.navegador_viejo": "Este teléfono o navegador no puede abrir la página. Actualízalo o ábrela en otro equipo.",
-  "carga.error_general": "No pudimos abrir la página. Vuelve a cargarla en un momento.",
+  "carga.error_general": "No pudimos abrir la página. Revisa tu conexión a internet e intenta de nuevo.",
   "carga.error_arboles": "No pudimos mostrar los árboles de {alcaldia}. Revisa tu conexión a internet e intenta de nuevo.",
 
   // ===== Panel: inicio, alcaldía, colonia y calles =====
@@ -222,6 +223,8 @@ window.TEXTOS = {
   "buscador.n_resultados": "{n} resultados",
 
   // ===== Mapa: simbología, etiquetas y globos =====
+  "mapa.no_llego_titulo": "No pudimos cargar el mapa",
+  "mapa.no_llego": "Puedes buscar tu calle y cuidar un árbol desde aquí; para ver el mapa, vuelve a cargar la página.",
   "mapa.sin_mapa_titulo": "Tu navegador no puede mostrar el mapa",
   "mapa.sin_mapa": "Usa la lista: busca tu calle o colonia, elige un árbol y cuídalo desde la lista.",
   "mapa.ocultar_simbologia": "Ocultar simbología",
@@ -316,6 +319,8 @@ window.TEXTOS = {
   "cuidar.listo_sin_qr": "Listo, pero sin el código para volver a tu árbol: no se pudo cargar. Con internet, descárgalo otra vez para tenerlo completo.",
   "cuidar.quitar_foto": "Quitar fotografía",
   "cuidar.foto_lista": "Fotografía agregada",
+  "cuidar.foto_pesada": "Esa foto pesa más de 20 MB. Prueba con otra más ligera.",
+  "cuidar.foto_abriendo": "Abriendo tu foto…",
   "cuidar.foto_no_se_pudo": "No pudimos abrir esa foto. Prueba con otra (JPG o PNG).",
   "cuidar.trato_guardiana": "Guardiana",
   "cuidar.trato_guardian": "Guardián",

@@ -12,7 +12,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"33b", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"33c", FECHA_VERSION:"30 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"8f1ef17546","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -79,7 +79,8 @@ const guardarLocal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const hex = (h, a = 255) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16), a];
 /* ================= datos ================= */
-const setLoad = (msg, p) => { $("load-msg").textContent = msg; $("load-bar").style.width = (p * 100) + "%"; };
+const setLoad = (msg, p) => { $("loader").classList.remove("fallo"); $("load-otra").hidden = true;   /* v33c: si app.js llegó tarde, después del aviso de falla */
+  $("load-msg").textContent = msg; $("load-bar").style.width = (p * 100) + "%"; };
 const deBase64 = t => { const s = atob(t.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
 /* v30g: el trabajo largo (calles y árboles) va por pedazos de ~8 ms y entre uno y otro la pantalla responde (antes se congelaba de 0.5 a 1 s
    en un celular de gama media). ceder() da el turno sin el freno de los temporizadores en pestañas ocultas. */
@@ -95,7 +96,7 @@ async function gunzip(b){ const ds = new DecompressionStream("gzip"), w = ds.wri
    aparecen sin esperarlas; al llegar, se agregan sus capas, etiquetas, cuadras y el buscador de calles (ver «calles» en el arranque). */
 /* v30: los errores que puede ver la persona van en español (textos.js) y marcados con paraPersona; los demás se cambian por uno general (cierre.txt) */
 const errorPersona = t => Object.assign(new Error(t), {paraPersona:true});
-if (!("DecompressionStream" in window)) throw errorPersona(tx("carga.navegador_viejo"));   /* Safari anterior a 16.4 */
+if (!("DecompressionStream" in window)) throw Object.assign(errorPersona(tx("carga.navegador_viejo")), {sinReintento:true});   /* Safari anterior a 16.4 */
 const coloniasTexto = fetch(conHuella("datos/colonias.txt")).then(r => { if (!r.ok) throw errorPersona(tx("carga.error_colonias")); return r.text(); }, () => { throw errorPersona(tx("carga.error_colonias")); });
 /* v32c (auditoría del 20 oct, D4-01): las calles se piden después: al terminar el arranque o, si se abrió una liga (árbol, colonia o
    alcaldía), cuando ya llegaron los árboles de su alcaldía (soltarCalles; a más tardar a los 25 s). Antes se pedían al empezar y, con 4G
@@ -420,7 +421,26 @@ const INDS = [
 let selAlc = null, selCol = null, selArb = null, tab = "arboles", filtroCalle = "", filtroG = "todos", verTodos = false, calleAbierta = null, cuadraAbierta = null, verCalles = false, nCalle = 40, verCols = false, fichaExtra = null;
 
 /* ================= mapa ================= */
-const {DeckGL, PathLayer, PolygonLayer, ScatterplotLayer, TextLayer, IconLayer, WebMercatorViewport, FlyToInterpolator, PathStyleExtension} = deck;
+const {DeckGL, PathLayer, PolygonLayer, ScatterplotLayer, TextLayer, IconLayer, WebMercatorViewport, FlyToInterpolator, PathStyleExtension} = window.deck || (() => {
+  /* v33c (auditoría del 20 oct, B5-11): si deck.gl no llega o llega cortado, la página sigue sin mapa, como sin WebGL (antes no abría). Nada se
+     dibuja; solo hacen falta las cuentas de la vista (Mercator, como deck.gl: la ciudad mide 512 px con zoom 0). */
+  class Nada {}
+  class Vista {
+    constructor(o){ Object.assign(this, {longitude:0, latitude:0, zoom:0}, o); this.k = 512 * Math.pow(2, this.zoom); }
+    mundo([x, y]){ return [(x + 180) / 360 * this.k, (.5 - Math.log(Math.tan(Math.PI / 4 + y * Math.PI / 360)) / (2 * Math.PI)) * this.k]; }
+    lugar([x, y]){ return [x / this.k * 360 - 180, Math.atan(Math.exp((.5 - y / this.k) * 2 * Math.PI)) * 360 / Math.PI - 90]; }
+    esquina(){ const c = this.mundo([this.longitude, this.latitude]); return [c[0] - this.width / 2, c[1] - this.height / 2]; }
+    project(p){ const m = this.mundo(p), e = this.esquina(); return [m[0] - e[0], m[1] - e[1]]; }
+    unproject(p){ const e = this.esquina(); return this.lugar([p[0] + e[0], p[1] + e[1]]); }
+    getBounds(){ const a = this.unproject([0, this.height]), b = this.unproject([this.width, 0]); return [a, b]; }
+    panByPosition(l, p){ const m = this.mundo(l); const [longitude, latitude] = this.lugar([m[0] - p[0] + this.width / 2, m[1] - p[1] + this.height / 2]); return new Vista({...this, longitude, latitude}); }
+    fitBounds([a, b], {padding:q = 0} = {}){ const m = typeof q === "object" ? q : {top:q, bottom:q, left:q, right:q}, u = new Vista({...this, zoom:0}), p = u.mundo(a), r = u.mundo(b);
+      const zoom = Math.log2(Math.min((this.width - m.left - m.right) / Math.max(Math.abs(r[0] - p[0]), 1e-9), (this.height - m.top - m.bottom) / Math.max(Math.abs(r[1] - p[1]), 1e-9))), k = Math.pow(2, zoom);
+      const [longitude, latitude] = u.lugar([(p[0] + r[0]) / 2 + (m.right - m.left) / 2 / k, (p[1] + r[1]) / 2 + (m.bottom - m.top) / 2 / k]);
+      return new Vista({...this, longitude, latitude, zoom}); }
+  }
+  return {DeckGL:Nada, PathLayer:Nada, PolygonLayer:Nada, ScatterplotLayer:Nada, TextLayer:Nada, IconLayer:Nada, WebMercatorViewport:Vista, FlyToInterpolator:Nada, PathStyleExtension:Nada};
+})();
 const PUNTEADO = new PathStyleExtension({dash:true});   /* v31g: límite punteado de las áreas protegidas */
 /* Etiquetas que no se enciman: se colocan de mayor a menor prioridad y se omite la que choca con una ya puesta.
    Se calcula en píxeles al zoom actual (no depende de hacia dónde se mueva el mapa). Sustituye al filtro de colisión de deck.gl, que no se comportó igual en todos los navegadores. */
@@ -1284,10 +1304,10 @@ function pintarCapas(){ if (!HAY_MAPA){ leyenda(); rotuloInfo(); return; }   /* 
   Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); }
 const CTRL = {doubleClickZoom:true, touchRotate:false, dragRotate:false, maxZoom:20.5, scrollZoom:{speed:1 / 300, smooth:true}, inertia:250};   // ~0.2 de zoom por muesca: entre Nueva York (1/450, se sentía lento aquí) y la anterior (1/250, brusca)
 /* Sin WebGL el mapa no se puede dibujar: en su lugar va un aviso y todo se hace desde el panel (decisión de Liber, Lote 5). */
-const HAY_MAPA = (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2");   /* v30: deck.gl 9.4 solo usa WebGL 2; con WebGL 1 el mapa quedaba en blanco y sin aviso */
+const HAY_MAPA = !!window.deck && (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2");   /* v30: deck.gl 9.4 solo usa WebGL 2; con WebGL 1 el mapa quedaba en blanco y sin aviso */
   if (g){ const x = g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } return !!g; } catch { return false; } })();
 function sinMapa(){ if (document.body.classList.contains("sin-mapa")) return; document.body.classList.add("sin-mapa");
-  mapEl.parentElement.append(el("div", {class:"sin-mapa-aviso", role:"status"}, el("b", {texto:tx("mapa.sin_mapa_titulo")}), el("p", {texto:tx("mapa.sin_mapa")})));
+  mapEl.parentElement.append(el("div", {class:"sin-mapa-aviso", role:"status"}, el("b", {texto:tx(window.deck ? "mapa.sin_mapa_titulo" : "mapa.no_llego_titulo")}), el("p", {texto:tx(window.deck ? "mapa.sin_mapa" : "mapa.no_llego")})));
   try { pantalla("info"); } catch {} }   /* al abrir aún no existe: 11_herramientas la pone después */
 if (!HAY_MAPA) sinMapa();
 const dk = !HAY_MAPA ? {setProps(){}, device:null} : new DeckGL({container:mapEl, initialViewState:vista, controller:{...CTRL, minZoom:9},   // sin WebGL no se crea el mapa (evita su error)
@@ -2018,7 +2038,7 @@ function aplicarHash(h, op = {}){
   const [ruta, ...resto] = h.replace(/^#/, "").split("-"), param = resto.join("-"), t0 = TURNO;
   RESTAURANDO = true;
   try {
-    if (ruta === "colonia" && COLONIAS[colQueda(+param)]){ const i = colQueda(+param); elegirColonia(i, {volar:op.volar !== false && i !== selCol}); }
+    if (ruta === "colonia" && /^\d+$/.test(param) && COLONIAS[colQueda(+param)]){ const i = colQueda(+param); elegirColonia(i, {volar:op.volar !== false && i !== selCol}); }
     else if (ruta === "alcaldia" && ALC.some(a => a.cve === param)) elegirAlcaldia(param, {volar:op.volar !== false && (param !== selAlc || selCol !== null)});   /* v30: también de colonia a su alcaldía */
     else if (ruta === "arbol"){
       /* v32c (auditoría del 20 oct, D4-01): mientras llega, la página dice que el árbol viene (antes se veía el inicio, sin aviso, unos 20 s
@@ -2030,6 +2050,8 @@ function aplicarHash(h, op = {}){
         try { if (a){ quitarEspera(); elegirArbol(a, {volar:true}); } else if (a === null) aviso(tx("general.arbol_no_encontrado", {arbol:param}), "error");
           else { quitarEspera(); LIGA_FALLIDA = {idc:param, turno:TURNO}; if (selAlc === null) vistaInicio(); } } finally { RESTAURANDO = false; } });   /* v32 (B5-04): sin internet, «Volver a intentar» en el panel */
     }
+    /* v33c (B5-08): una liga cortada lo dice (antes abría el inicio sin decir nada, y «#colonia-» abría la primera colonia de la lista) */
+    else if (ruta === "colonia" || ruta === "alcaldia") aviso(tx("general.lugar_no_encontrado"), "error");
     else if (!ruta && (selAlc !== null || selArb)) inicio();
   } finally { RESTAURANDO = false; }
   // una liga con el número viejo de una colonia unida queda con el de la que quedó
@@ -2529,6 +2551,9 @@ function abrirCuidar(a, paso){
     etiquetaFoto();
     let fotoCargando = null, fotoTurno = 0;   /* v32u (auditoría del 20 oct, E3-06): con dos fotos elegidas seguidas queda la última, aunque la primera tarde más en abrirse */
     foto.addEventListener("change", () => { const f = foto.files[0]; if (!f) return;
+      /* v33c (auditoría del 20 oct, E3-07): una foto enorme dejaba el teléfono sin memoria; y mientras se abre, se dice */
+      if (f.size > 20 * 1024 * 1024){ foto.value = ""; etiquetaFoto(tx("cuidar.foto_pesada")); return; }
+      nota.textContent = tx("cuidar.foto_abriendo"); nota.classList.remove("error"); anunciar(tx("cuidar.foto_abriendo"));
       const turno = ++fotoTurno, vieja = () => turno !== fotoTurno;
       fotoCargando = new Promise(listo => { const r = new FileReader();
         r.onload = () => { const im = new Image(); im.onload = () => { if (vieja()) return listo(); borrador.foto = im; etiquetaFoto(); anunciar(tx("cuidar.foto_lista")); listo(); };
@@ -2856,5 +2881,5 @@ callesTexto.then(async ([t, nombres]) => {
 })().catch(e => { const m = document.getElementById("load-msg"), T = window.TEXTOS || {};   /* v30: sin el error técnico (va a la consola) */
   /* v32u (B5-03): si textos.js no llegó, el mensaje es el que trae index.html (data-error) */
   const t = (e && e.paraPersona ? e.message : T["carga.error_general"]) || (m && m.dataset.error);
-  if (window.fallaCarga) window.fallaCarga(t); else if (m) m.textContent = t; console.error(e); });
+  if (window.fallaCarga) window.fallaCarga(t, e && e.sinReintento); else if (m) m.textContent = t; console.error(e); });
 

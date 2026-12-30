@@ -8,6 +8,10 @@
 6. (C4-03) Al volver la red, el panel de la colonia se recupera solo, y el foco no se pierde.
 7. (E3-06) Con dos fotos elegidas seguidas queda la última, aunque la primera tarde más.
 8. (E3-08) Sin conexión, la foto de la calle lo dice y «Volver a intentar» la carga al volver la red.
+9. (B5-08) Una liga de colonia o alcaldía cortada lo dice y no abre otro lugar.
+10. (B5-11) Si deck.gl no llega o llega cortado, la página sigue sin mapa: se busca, se elige y se cuida un árbol.
+11. (B5-12) La pantalla de error trae «Volver a intentar», que carga la página; sin la barra ni «Cargando el mapa».
+12. (E3-07) Una foto de más de 20 MB no se abre y lo dice; mientras se abre una foto, dice «Abriendo tu foto…».
 Uso: python auditoria4.py [2,4] [--sitio <carpeta>]   (los números de las partes; sin nada, todas)"""
 import io, sys
 from pathlib import Path
@@ -112,6 +116,52 @@ with sync_playwright() as p:
         dice = 'No pudimos mostrar la foto de la calle' in pg.inner_text('#card'); ctx.set_offline(False); pg.wait_for_timeout(300)
         otra = logra(lambda: pg.locator('#card .sv-marco').get_by_role('button', name='Volver a intentar').click(timeout=3000)); pg.wait_for_timeout(500)
         ok(dice and otra and pg.locator('#card .sv-marco iframe').count() == 1, f'lo dice ({dice}) y «Volver a intentar» carga la foto ({otra})')
+        ctx.close()
+
+    if quiere(9):
+        print('9. (B5-08) Ligas de colonia o alcaldía cortadas', flush=True)
+        for h in ('#colonia-', '#colonia-99999', '#colonia-12x', '#alcaldia-', '#alcaldia-01'):
+            ctx, pg = pagina(); abrir(pg, h); pg.wait_for_timeout(400); av = pg.inner_text('#aviso') if pg.is_visible('#aviso') else ''
+            ok('la liga puede estar incompleta' in av and not pg.evaluate("location.hash"), f'{h}: «{av[:62]}…» y se queda en el inicio')
+            ctx.close()
+        ctx, pg = pagina(); abrir(pg, '#colonia-1693'); pg.wait_for_selector('#filtro', timeout=60000)
+        ok('Polanco' in pg.inner_text('#answer') and not pg.is_visible('#aviso'), 'una liga completa abre su colonia, sin aviso'); ctx.close()
+
+    if quiere(10):
+        print('10. (B5-11) El mapa no llega', flush=True)
+        for nombre, ancho, alto, hacer in (('no llega', 390, 844, lambda r: r.abort()), ('llega cortado', 1440, 900, lambda r: r.fulfill(status=200, content_type='text/javascript', body='var deck = (() => {'))):
+            ctx, pg = pagina(ancho, alto); pg.route('**/vendor/deck.gl*', hacer)
+            pg.goto(base); abre = logra(lambda: pg.wait_for_function(LISTO, timeout=30000)); ve = ' '.join(pg.locator('.sin-mapa-aviso').all_text_contents())
+            ok(abre and 'No pudimos cargar el mapa' in ve, f'{nombre}, {ancho} px: la página abre y dice «{ve[:60]}»')
+            if abre:
+                pg.fill('#omni', 'Horacio Polanco'); logra(lambda: pg.wait_for_function("/Polanco/.test(document.getElementById('omni-list').innerText)", timeout=60000)); pg.keyboard.press('Enter')
+                lista = logra(lambda: pg.wait_for_selector('.lista button[data-idc]', timeout=60000))
+                if not lista: pg.locator('.lista button, .calles-lista .lista button, .cuadras button').first.click(timeout=5000); lista = logra(lambda: pg.wait_for_selector('button[data-idc]', timeout=10000))
+                pg.locator('button[data-idc]').first.click(); ficha = logra(lambda: pg.wait_for_selector('#card:not([hidden])', timeout=10000))
+                ok(lista and ficha and pg.locator('#card .btn').count() > 0, f'{nombre}: se busca la calle, se elige un árbol y se abre su ficha')
+            errs[:] = [e for e in errs if 'Unexpected end of input' not in e]   # el del archivo cortado a propósito
+            ctx.close()
+
+    if quiere(11):
+        print('11. (B5-12) «Volver a intentar» en la pantalla de error', flush=True)
+        for nombre, u in (('app.js', '**/app.js*'), ('textos.js', '**/textos.js*'), ('colonias.txt', '**/datos/colonias.txt*')):
+            ctx, pg = pagina(vigilar=False); corte = {'si': True}; pg.route(u, lambda r: r.abort() if corte['si'] else r.continue_()); pg.goto(base)
+            hay = logra(lambda: pg.wait_for_selector('#load-otra:visible', timeout=15000)); solo = not pg.is_visible('.carga-t') and not pg.is_visible('.loader .bar')
+            corte['si'] = False; carga = hay and logra(lambda: (pg.click('#load-otra'), pg.wait_for_function(LISTO, timeout=60000)))
+            ok(hay and solo and carga, f'sin {nombre}: botón ({hay}), sin barra ni «Cargando» ({solo}) y al tocarlo la página carga ({carga})')
+            ctx.close()
+        ctx, pg = pagina(init='delete window.DecompressionStream;', vigilar=False); pg.goto(base); pg.wait_for_function("document.getElementById('load-msg').textContent.includes('Actualízalo')", timeout=20000)
+        ok(pg.locator('#load-otra:visible').count() == 0, 'en un teléfono sin actualizar no hay botón (no serviría)'); ctx.close()
+
+    if quiere(12):
+        print('12. (E3-07) Fotos muy pesadas', flush=True)
+        ctx, pg = pagina(init="const l = FileReader.prototype.readAsDataURL; FileReader.prototype.readAsDataURL = function(f){ setTimeout(() => l.call(this, f), 1200); };")
+        abrir(pg, '?sesion#arbol-MIH-029-01535'); pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.locator('details.opcionales > summary').click()
+        s = io.BytesIO(); Image.new('RGB', (40, 40), 'blue').save(s, 'PNG'); chica = s.getvalue(); pone = lambda buf: pg.set_input_files('#f-foto', {'name': 'f.png', 'mimeType': 'image/png', 'buffer': buf})
+        pone(chica); pg.wait_for_timeout(200); ok(pg.inner_text('#foto-nota') == 'Abriendo tu foto…', f'mientras se abre: «{pg.inner_text("#foto-nota")}»')
+        pg.wait_for_timeout(1800); ok('JPG o PNG' in pg.inner_text('#foto-nota') and pg.is_visible('.foto-mini'), 'al abrirse, vuelve la nota y sale la miniatura')
+        pone(chica + b'0' * (21 * 1024 * 1024)); pg.wait_for_timeout(500)
+        ok('más de 20 MB' in pg.inner_text('#foto-nota') and pg.is_visible('.foto-mini'), f'21 MB: «{pg.inner_text("#foto-nota")}» y se queda la foto anterior')
         ctx.close()
     b.close()
 srv.shutdown()

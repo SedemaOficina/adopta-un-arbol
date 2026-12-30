@@ -1,5 +1,6 @@
 /* ================= datos ================= */
-const setLoad = (msg, p) => { $("load-msg").textContent = msg; $("load-bar").style.width = (p * 100) + "%"; };
+const setLoad = (msg, p) => { $("loader").classList.remove("fallo"); $("load-otra").hidden = true;   /* v33c: si app.js llegó tarde, después del aviso de falla */
+  $("load-msg").textContent = msg; $("load-bar").style.width = (p * 100) + "%"; };
 const deBase64 = t => { const s = atob(t.trim()), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
 /* v30g: el trabajo largo (calles y árboles) va por pedazos de ~8 ms y entre uno y otro la pantalla responde (antes se congelaba de 0.5 a 1 s
    en un celular de gama media). ceder() da el turno sin el freno de los temporizadores en pestañas ocultas. */
@@ -15,7 +16,7 @@ async function gunzip(b){ const ds = new DecompressionStream("gzip"), w = ds.wri
    aparecen sin esperarlas; al llegar, se agregan sus capas, etiquetas, cuadras y el buscador de calles (ver «calles» en el arranque). */
 /* v30: los errores que puede ver la persona van en español (textos.js) y marcados con paraPersona; los demás se cambian por uno general (cierre.txt) */
 const errorPersona = t => Object.assign(new Error(t), {paraPersona:true});
-if (!("DecompressionStream" in window)) throw errorPersona(tx("carga.navegador_viejo"));   /* Safari anterior a 16.4 */
+if (!("DecompressionStream" in window)) throw Object.assign(errorPersona(tx("carga.navegador_viejo")), {sinReintento:true});   /* Safari anterior a 16.4 */
 const coloniasTexto = fetch(conHuella("datos/colonias.txt")).then(r => { if (!r.ok) throw errorPersona(tx("carga.error_colonias")); return r.text(); }, () => { throw errorPersona(tx("carga.error_colonias")); });
 /* v32c (auditoría del 20 oct, D4-01): las calles se piden después: al terminar el arranque o, si se abrió una liga (árbol, colonia o
    alcaldía), cuando ya llegaron los árboles de su alcaldía (soltarCalles; a más tardar a los 25 s). Antes se pedían al empezar y, con 4G

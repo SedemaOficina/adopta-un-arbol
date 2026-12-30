@@ -1,4 +1,4 @@
 })().catch(e => { const m = document.getElementById("load-msg"), T = window.TEXTOS || {};   /* v30: sin el error técnico (va a la consola) */
   /* v32u (B5-03): si textos.js no llegó, el mensaje es el que trae index.html (data-error) */
   const t = (e && e.paraPersona ? e.message : T["carga.error_general"]) || (m && m.dataset.error);
-  if (window.fallaCarga) window.fallaCarga(t); else if (m) m.textContent = t; console.error(e); });
+  if (window.fallaCarga) window.fallaCarga(t, e && e.sinReintento); else if (m) m.textContent = t; console.error(e); });

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es-MX" data-modo="prueba" data-version="33b">
+<html lang="es-MX" data-modo="prueba" data-version="33c">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script src="pronto.js?v=ccafb66aa2" async></script>
+<script src="pronto.js?v=16f0beb36c" async></script>
 <title>Guardianes de árboles</title>
 <meta name="description" content="Consulta qué tan verde es tu colonia y cuida un árbol de tu calle: vuélvete su guardián o guardiana. Secretaría del Medio Ambiente de la Ciudad de México.">
 <!-- solo-prueba: el sitio de pruebas no aparece en los buscadores -->
@@ -32,7 +32,7 @@
 <meta name="color-scheme" content="light only">
 <!-- Colonias: se piden desde el principio, en paralelo con las librerías -->
 <link rel="preload" href="datos/colonias.txt?v=8f1ef17546" as="fetch" crossorigin>
-<link rel="stylesheet" href="app.css?v=d7ccdf4848">
+<link rel="stylesheet" href="app.css?v=fc139df6f6">
 </head>
 <body>
 
@@ -72,7 +72,7 @@
   <div class="solo-lector" id="anuncio" role="status" aria-live="polite"></div>
   <div class="mapwrap">
     <div id="map" role="img" aria-label="Mapa de colonias y árboles. La lista ofrece la misma información."></div>
-    <div class="loader" id="loader"><div><span class="logo-inst recorte carga"><img class="logo-src" src="img/logo_inst.png?v=2dc867653c" alt=""></span><div class="cabin carga-t">Cargando el mapa</div><div id="load-msg" role="status" class="carga-msg" data-error="No pudimos abrir la página. Vuelve a cargarla en un momento.">Preparando el mapa…</div><div class="bar"><i id="load-bar"></i></div></div></div>
+    <div class="loader" id="loader"><div><span class="logo-inst recorte carga"><img class="logo-src" src="img/logo_inst.png?v=2dc867653c" alt=""></span><div class="cabin carga-t">Cargando el mapa</div><div id="load-msg" role="status" class="carga-msg" data-error="No pudimos abrir la página. Revisa tu conexión a internet e intenta de nuevo.">Preparando el mapa…</div><div class="bar"><i id="load-bar"></i></div><button type="button" class="btn carga-otra" id="load-otra" hidden>Volver a intentar</button></div></div>
     <div class="mapbar"><div class="mapsum" id="mapsum"></div>
       <!-- solo-prueba: casos para probar, como control del mapa (armar.py --produccion lo quita) -->
       <div class="probar" id="probar"><button class="probar-btn" id="probar-btn" type="button" aria-expanded="false" aria-controls="probar-menu" aria-label="Para probar"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10.5 3v6.2L5.3 18a2 2 0 0 0 1.7 3h10a2 2 0 0 0 1.7-3l-5.2-8.8V3"/><path d="M7.6 14.5h8.8"/></svg><span class="txt">Para probar</span></button><div class="probar-menu" id="probar-menu" hidden></div></div>
@@ -107,7 +107,7 @@
 </div>
 
 <script src="vendor/deck.gl-9.4.0-medida.min.js?v=0c9ef12fd5"></script>
-<script src="textos.js?v=dedd15cbe9"></script>
-<script src="app.js?v=7e8b7daeec"></script>
+<script src="textos.js?v=e3013978b3"></script>
+<script src="app.js?v=1956ad6059"></script>
 </body>
 </html>
