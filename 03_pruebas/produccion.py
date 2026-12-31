@@ -101,9 +101,8 @@ with tempfile.TemporaryDirectory() as tmp:
             except Exception: ubic = False
             ok(ubic, '«Usar mi ubicación» funciona con la política de permisos (Permissions-Policy)')
             if vista == 'cel':
-                g = pg.get_by_role('button', name='Ver la foto de la calle y más').first   # v31d: se espera (a veces llegaba un instante después)
+                g = pg.get_by_role('button', name='Ver más de la ficha').first   # v31d: se espera (a veces llegaba un instante después)
                 g.wait_for(timeout=20000); g.click(); pg.wait_for_timeout(600)
-            pg.locator('#card .sv-pedir').click(); pg.wait_for_timeout(600)   # v30j: la foto se pide una vez por visita (computadora y celular)
             t = time.time()
             while time.time() - t < 30 and not any('google.com/maps' in f.url for f in pg.frames[1:]): pg.wait_for_timeout(500)   # v30j: con time.sleep Playwright no se enteraba del marco nuevo
             ok(any('google.com/maps' in f.url for f in pg.frames[1:]), 'la foto de la calle (Street View de Google) carga con la política de seguridad')

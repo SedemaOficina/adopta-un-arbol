@@ -160,21 +160,15 @@ with sync_playwright() as p:
            f'{vista}: sin trato elegido ({sin}), {ast} asteriscos; vacío: foco, mensajes, aria-invalid, sin enviar {f}; al contestar queda {quedan}; mensaje sin barra ({carta}); orden sin pie fijo ({nota})')
         ctx.close()
 
-    print('12. Foto de la calle una vez por visita y aviso de privacidad', flush=True)
+    print('12. Foto de la calle sola (v38) y aviso de privacidad', flush=True)
     ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1000)
-    antes = pg.evaluate("[!!document.querySelector('#card .sv-pedir'), !!document.querySelector('#card iframe'), (document.querySelector('#card .sv-aviso') || {}).innerText || '']")
-    pg.locator('#card .sv-aviso .btn-txt').click(); pg.wait_for_selector('#m-priv:not([hidden])', timeout=10000)
-    priv = pg.inner_text('#m-priv'); pg.keyboard.press('Escape'); pg.wait_for_timeout(400)
-    pg.locator('#card .sv-pedir').click(); pg.wait_for_timeout(800)
-    pedida = pg.evaluate("!!document.querySelector('#card iframe')")
-    pg.evaluate("location.hash = '#arbol-MIH-029-01545'"); pg.wait_for_timeout(2500)
-    otra = pg.evaluate("[!!document.querySelector('#card iframe'), !!document.querySelector('#card .sv-pedir'), (document.querySelector('#card h2') || {}).innerText]")
-    ok(antes[0] and not antes[1] and 'Google' in antes[2] and pedida and otra[0] and not otra[1],
-       f'la primera ficha pide la foto con el aviso de Google; pedida, otra ficha la trae sola ({antes[:2]} → {pedida} → {otra})')
-    ok('Aviso de privacidad' in priv and 'Google' in priv and pg.is_hidden('#m-priv'), 'el aviso de privacidad se abre desde la foto, menciona a Google y Escape lo cierra')
+    foto = "[(document.querySelector('#card .sv-marco iframe') || {}).src || '', (document.querySelector('#card .sv-aviso') || {}).innerText || '']"
+    antes = pg.evaluate(foto); pg.evaluate("location.hash = '#arbol-MIH-029-01545'"); pg.wait_for_timeout(2500); otra = pg.evaluate(foto)
+    ok('google' in antes[0] and 'Google' in antes[1] and 'google' in otra[0] and otra[0] != antes[0], f'v38: la foto sale sola en cada ficha y dice que es de Google ({antes[1]!r})')
     ctx.close()
     ctx, pg = pagina('cel'); abrir(pg)
     pg.locator('#answer .fuente-priv .btn-txt').click(); pg.wait_for_selector('#m-priv:not([hidden])', timeout=10000)
+    priv = pg.inner_text('#m-priv'); ok('se carga sola al abrir la ficha' in priv and 'puede estar cerca de ti' in priv and 'cuando la pides' not in priv, 'el aviso de privacidad dice que la foto de Google se carga sola, también la del árbol cercano')
     ok(pg.is_visible('#t-priv'), 'en el celular, el aviso de privacidad se abre desde el final del panel de inicio')
     ctx.close()
 

@@ -92,9 +92,8 @@ with sync_playwright() as p:
             ctx, pg = pagina(ancho, alto, movil=ancho < 1000); abrir(pg); alto_de = lambda s: pg.evaluate("s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().height * 10) / 10)", s)
             m = {'inicio': alto_de('.fuente-priv .btn-txt')}
             pg.evaluate("location.hash = '#arbol-MIH-029-01535'"); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(1500)
-            g = pg.get_by_role('button', name='Ver la foto de la calle y más')
+            g = pg.get_by_role('button', name='Ver más de la ficha')
             if g.count() and g.first.is_visible(): g.first.click(); pg.wait_for_timeout(700)
-            m['foto'] = alto_de('.sv-aviso .btn-txt')
             pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(400)
             m['formulario'] = alto_de('.nota-simbolico .btn-txt'); pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(500)
             m['resumen'] = alto_de('.resumen-errores-enlace')

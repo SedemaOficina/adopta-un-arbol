@@ -1982,24 +1982,16 @@ new MutationObserver(() => { const b = document.body, abre = !card.hidden && !b.
   card.addEventListener("pointerup", e => soltar(e, false)); card.addEventListener("pointercancel", e => soltar(e, true));
 }
 let fichaAmplia = false, CERCA = null;
-/* v30j (Liber): la foto de la calle se pide una vez por visita; antes de pedirla se avisa que Google recibe la consulta. Después, la de los
-   demás árboles sale sola. Solo vive en la memoria de la página: al recargar se vuelve a pedir. */
-let SV_ACEPTADA = false;
-const pedirStreetView = a => embedStreetView(a) && el("div", {class:"sv-pedir-caja"},
-  el("div", {class:"sv-marco sv-pedir-marco"}, el("button", {type:"button", class:"sv-pedir", "aria-describedby":"sv-aviso", onclick:() => {
-    SV_ACEPTADA = true; if (CERCA && CERCA.idc === a.idc) CERCA.sv = true; pintarTarjeta(a); const f = card.querySelector(".sv-marco iframe"); if (f) f.focus(); }}, linea("pin"), tx("ficha.ver_la_foto_de_la_calle"))),
-  el("p", {class:"nota sv-aviso", id:"sv-aviso"}, tx("ficha.sv_aviso") + " ", el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))));   /* CERCA: {idc, t} del árbol más cercano a la persona (06_panel, cercaDeMi) */
+/* v38 (Liber, 31 dic; probado con una persona, que no vio que podía pedirla): la foto de la calle sale sola y arriba en todas las fichas, también
+   en la compacta del celular y en la de «Usar mi ubicación», sin excepción. Reemplaza el toque de v30h y v30j y a B7-01 (v32). El aviso de
+   privacidad lo dice (privacidad.google y privacidad.ubicacion). CERCA: {idc, t} del árbol más cercano a la persona (06_panel, cercaDeMi). */
+const fotoCalle = a => { const f = embedStreetView(a); return f && el("div", {class:"verlo"}, f, el("p", {class:"nota sv-aviso", texto:tx("ficha.sv_aviso")})); };
 function pintarTarjeta(a){
   const g = guardianes(a), est = el("p", {class:"estado", "aria-live":"polite"}), cn = colOAlc(a), mio = PROPIOS.has(a.idc);
   /* v32i (auditoría del 20 oct, C5-01): sin colonia del catálogo, «Árbol en Iztapalapa» (antes «Árbol de Fuera del catálogo de colonias») */
   const titulo = calleVer(a) || (COLONIAS[a.col] ? tx("ficha.arbol_de", {colonia:cn}) : tx("ficha.arbol_en", {alcaldia:cn}));
   const estado = (a.pat ? tx("general.arbol_patrimonial") : "") + (g ? tx("ficha.ya_tiene_quien_lo_cuide") : tx("general.espera_quien_lo_cuide"));
-  /* v30: en el celular la foto de la calle se pide al abrir la ficha amplia (en la compacta no se ve). v30h (decisión de Liber): en la computadora,
-     al tocar «Ver la foto de la calle»; antes se cargaba sola y Google recibía cada ficha abierta. */
-  /* v32 (auditoría del 20 oct, B7-01): la ficha que abre «Usar mi ubicación» siempre pide la foto con un toque, aunque ya se haya pedido
-     otra en la visita: el árbol más cercano está a metros de la persona y Google recibía ese punto sin que nadie lo pidiera. */
-  const cercaSinPedir = CERCA && CERCA.idc === a.idc && !CERCA.sv;
-  const sv = esTel() && !fichaAmplia ? null : SV_ACEPTADA && !cercaSinPedir ? embedStreetView(a) : pedirStreetView(a);
+  const sv = fotoCalle(a);
   const extra = (k, t, icono) => el("button", {type:"button", class:"ficha-link", "data-k":k, "aria-expanded":String(fichaExtra === k), onclick:() => { fichaExtra = fichaExtra === k ? null : k; pintarTarjeta(a);
     const b = card.querySelector('.ficha-link[data-k="' + k + '"]'); if (b) b.focus(); }}, icono, t);   /* v30: el foco se queda en el botón al redibujar la ficha */
   const icoInv = linea("compartir"), icoAbc = linea("hoja");
@@ -2016,7 +2008,10 @@ function pintarTarjeta(a){
   if (a.pat) partes.push(el("a", {class:"btn-pat", href:urlPatrimonial(a), target:"_blank", rel:"noopener"}, el("img", {class:"btn-pat-sello", src:EMBLEMA, alt:""}), el("span", {}, el("b", {texto:tx("ficha.ver_su_ficha_de_arbol")}), el("small", {texto:tx("ficha.historia_medidas_y_decreto")})), linea("externa")));
   else if (a.esp) partes.push(el("p", {class:"sub", texto:a.esp + " (" + a.cien + ")"}));
   if (CERCA && CERCA.idc === a.idc) partes.push(el("p", {class:"cerca"}, linea("hoja"), CERCA.t));
-  /* Contador de guardianes y botón guinda, antes de la foto de la calle. Cero también se dice, con círculos vacíos. */
+  /* v38: la foto, justo bajo el nombre (de v32k a v37, después del botón guinda) */
+  const iVerlo = partes.length;
+  partes.push(sv || el("a", {class:"btn secondary verlo-link", style:"margin-top:14px", href:urlStreetView(a), target:"_blank", rel:"noopener", texto:tx("ficha.es_este_verlo_en_street")}));
+  /* Contador de guardianes y botón guinda. Cero también se dice, con círculos vacíos. */
   const otros = mio ? g - 1 : g, vis = Math.min(g, 6);
   partes.push(el("div", {class:"contador " + (mio ? "mio" : g ? "con" : "cero")},
     el("div", {class:"cifra"}, el("b", {texto:String(g)}), el("span", {texto:g === 1 ? tx("ficha.persona_guardiana") : tx("ficha.personas_guardianas")})),
@@ -2032,17 +2027,13 @@ function pintarTarjeta(a){
      en la ficha amplia, detrás de «Ver la foto de la calle y más»); abre la ficha amplia con las formas de compartir desplegadas. */
   if (esTel() && !fichaAmplia) partes.push(el("button", {type:"button", class:"btn-txt invitar-rapido", onclick:() => { fichaExtra = "inv"; fichaAmplia = true; pintarTarjeta(a);
     const b = card.querySelector('.ficha-link[data-k="inv"]'); if (b) b.focus(); }}, linea("compartir"), tx("ficha.invitar_a_alguien")));
-  /* v32k (crítica del 8 dic, punto 2): la foto de la calle y su aviso de Google van después del estado y del botón guinda (antes, justo
-     bajo el título: lo primero que se leía era el permiso de Google y no cuidar el árbol). */
-  const iVerlo = partes.length;
-  partes.push(sv ? el("div", {class:"verlo"}, sv) : el("a", {class:"btn secondary verlo-link", style:"margin-top:14px", href:urlStreetView(a), target:"_blank", rel:"noopener", texto:tx("ficha.es_este_verlo_en_street")}));
   partes.push(el("div", {class:"ficha-links"},
     extra("inv", tx("ficha.invitar_a_alguien_a_cuidarlo"), icoInv), fichaExtra === "inv" ? el("div", {class:"desplegado"}, compartir(a, est), est) : null,
     extra("abc", tx("ficha.como_cuidarlo"), icoAbc), fichaExtra === "abc" ? el("div", {class:"desplegado"}, abcBloque(true)) : null));
   const y = card.scrollTop;
   card.classList.toggle("es-pat", !!a.pat);
   const viejo0 = card.dataset.idc === a.idc && !card.hidden ? card.querySelector(":scope > .verlo") : null;
-  const viejo = viejo0 && viejo0.querySelector("iframe") && sv && sv.querySelector("iframe") ? viejo0 : null;   /* v30h: el recuadro «Ver la foto de la calle» sí se cambia por la foto */
+  const viejo = viejo0 && viejo0.querySelector("iframe") && sv && sv.querySelector("iframe") ? viejo0 : null;
   if (viejo){   // mismo árbol: el Street View no se vuelve a cargar
     while (viejo.previousSibling) viejo.previousSibling.remove();
     while (viejo.nextSibling) viejo.nextSibling.remove();
@@ -2147,6 +2138,16 @@ function abrirCuadraDe(a){
   if (c){ const i = c.arbs.indexOf(a); if (i >= nCalle) nCalle = Math.ceil((i + 1) / 40) * 40; }
 }
 const verArbolEnLista = () => requestAnimationFrame(() => { const b = document.querySelector('.lista button[aria-pressed="true"]'); if (b) b.scrollIntoView({block:"center"}); });
+/* El hueco del mapa que deja la ficha compacta: el árbol va junto a los controles (a la izquierda está la tarjeta del lugar, cuyo ancho cambia
+   mientras cargan los árboles) y, si la franja es baja, pegado a la ficha. */
+function verSobreFicha(a, zoom){
+  const m = mapEl.getBoundingClientRect(), libre = card.getBoundingClientRect().top - m.top, t = document.querySelector(".toolbar").getBoundingClientRect(), izq = t.width ? t.left - m.left : m.width - 10;
+  const x = izq - 38, y = libre < 120 ? Math.max(20, libre - 20) : libre / 2, v = {...vista, width:m.width, height:m.height};
+  const en = zoom === null ? new WebMercatorViewport(v).project([a.lng, a.lat]) : null;
+  if (en && en[1] > 20 && en[1] < libre - 24 && en[0] > 16 && en[0] < izq - 8) return;
+  const z = zoom === null ? vista.zoom : zoom, c = new WebMercatorViewport({...v, longitude:a.lng, latitude:a.lat, zoom:z}).unproject([m.width - x, m.height - y]), r = sinMovimiento();
+  irA({...vista, longitude:c[0], latitude:c[1], zoom:z, transitionDuration:r ? 0 : 800, transitionInterpolator:r ? undefined : new FlyToInterpolator()}); if (r) alSaltar();
+}
 function elegirArbol(a, op = {}){
   HISTORIA_PAUSA = true;   /* v30: una sola entrada en el historial (la del árbol), aunque cambie de colonia */
   try {
@@ -2165,9 +2166,12 @@ function elegirArbol(a, op = {}){
   pintarTarjeta(a); repintarPanel(); pintarMapa(); verArbolEnLista();
   /* v32f (B1-02): con el teléfono acostado la ficha va a la derecha (estilos.css): el árbol se centra a la izquierda de la ficha y de los botones */
   const acostado = esTel() && matchMedia("(max-height:500px)").matches;
-  if (op.volar){ const d = .0012; volar([a.lng - d, a.lat - d, a.lng + d, a.lat + d], acostado ? {top:30, left:20, right:Math.round(Math.min(400, innerWidth * .52)) + 70, bottom:30}
-    : esTel() ? {top:40, left:20, right:20, bottom:Math.round(innerHeight * .45)} : {top:60, left:60, right:400, bottom:60}, Z_TOQUE + .3); }   // siempre lo bastante cerca para tocar los árboles vecinos los arbolitos
+  /* v38: con la foto, la ficha compacta del celular es más alta: el árbol se pone en lo que queda libre del mapa. Si ya estaba cerca, solo se
+     mueve cuando la ficha lo taparía. */
+  const tel = esTel() && !acostado;
+  if (op.volar && !tel){ const d = .0012; volar([a.lng - d, a.lat - d, a.lng + d, a.lat + d], acostado ? {top:30, left:20, right:Math.round(Math.min(400, innerWidth * .52)) + 70, bottom:30} : {top:60, left:60, right:400, bottom:60}, Z_TOQUE + .3); }   // siempre lo bastante cerca para tocar los árboles vecinos los arbolitos
   if (esTel()){ if (PANTALLA === "info") ARBOL_DESDE_INFO = true; else if (!RESTAURANDO) ARBOL_DESDE_INFO = false; verMapa(); }   /* v29: el árbol se ve en el mapa */
+  if (tel && HAY_MAPA) verSobreFicha(a, op.volar ? Z_TOQUE + .3 : null);
   const h = card.querySelector("h2"); h.setAttribute("tabindex", "-1"); h.focus({preventScroll:true});
   marcarHistoria();
 }

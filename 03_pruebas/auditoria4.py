@@ -111,8 +111,8 @@ with sync_playwright() as p:
 
     if quiere(8):
         print('8. (E3-08) La foto de la calle sin conexión', flush=True)
-        ctx, pg = pagina(1440, 900); pg.route('**/*google*/**', lambda r: r.fulfill(status=200, content_type='text/html', body='<p>foto</p>')); abrir(pg, '?sesion#arbol-MIH-029-01535'); pg.wait_for_selector('#card .sv-pedir')
-        ctx.set_offline(True); pg.click('#card .sv-pedir'); pg.wait_for_timeout(500)
+        ctx, pg = pagina(1440, 900); pg.route('**/*google*/**', lambda r: r.fulfill(status=200, content_type='text/html', body='<p>foto</p>')); abrir(pg, '?sesion#arbol-MIH-029-01535'); pg.wait_for_selector('#card .sv-marco iframe')
+        ctx.set_offline(True); pg.evaluate("location.hash = '#arbol-MIH-029-01545'"); pg.wait_for_timeout(1500)
         dice = 'No pudimos mostrar la foto de la calle' in pg.inner_text('#card'); ctx.set_offline(False); pg.wait_for_timeout(300)
         otra = logra(lambda: pg.locator('#card .sv-marco').get_by_role('button', name='Volver a intentar').click(timeout=3000)); pg.wait_for_timeout(500)
         ok(dice and otra and pg.locator('#card .sv-marco iframe').count() == 1, f'lo dice ({dice}) y «Volver a intentar» carga la foto ({otra})')

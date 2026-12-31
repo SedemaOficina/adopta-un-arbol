@@ -337,17 +337,9 @@ body.con-ficha .acciones-col .btn:hover{background:var(--menta-2);border-color:v
 .sv-falla{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;padding:16px;text-align:center}
 .sv-falla p{margin:0;font-size:15px}
 .card .sv-falla .btn-txt{color:inherit;text-decoration:underline}   /* sobre el fondo oscuro de la ficha */
-/* v30h: en la computadora la foto de la calle se pide con un toque (antes se cargaba sola) */
-.card .sv-pedir-marco{display:grid;aspect-ratio:auto;height:64px}
-.sv-pedir{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:100%;border:1.5px solid currentColor;border-radius:inherit;background:transparent;color:inherit;font:600 15px Cabin,sans-serif;cursor:pointer}
-.sv-pedir:hover{background:var(--tinta-velo)}
-.sv-pedir .ico{display:flex;width:20px;height:20px}
-/* v30j: aviso de Google bajo la franja de la foto y aviso de privacidad */
-.sv-aviso{margin:8px 2px 0;font-size:13px;line-height:1.4}
+.sv-aviso{margin:6px 2px 0;font-size:13px;line-height:1.4}
 /* v32r (B1-05): en su propio renglón y de 44 px de alto, con la misma letra (antes, dentro del párrafo, medía 17 a 19 px) */
-.sv-aviso .btn-txt,.fuente-priv .btn-txt,#mc-cuidar .nota-simbolico .btn-txt{display:flex;min-height:44px;font-size:inherit}
-.card .sv-aviso .btn-txt{color:var(--ficha-enlace)}
-.card.es-pat .sv-aviso .btn-txt{color:var(--pat-luz)}
+.fuente-priv .btn-txt,#mc-cuidar .nota-simbolico .btn-txt{display:flex;min-height:44px;font-size:inherit}
 .fuente-priv{margin:8px 0 0;font-size:12px}
 #mc-priv a{color:var(--hoja);text-underline-offset:3px}
 /* v31b: página del árbol adoptado: vista previa con la guía, un solo «Descargar», aviso de secas y sección de guía de cuidado.
@@ -766,11 +758,11 @@ body{margin:0;background:var(--ground);overflow:hidden;display:flex;flex-directi
   .btn-vista:hover{background:var(--ficha-hondo)}
   #ver-mapa{justify-self:end}
   .btn-info{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom, 0px));z-index:6;min-height:48px}
-  /* ficha: compacta (sin la foto) o amplia */
+  /* ficha: compacta o amplia (v38: las dos con la foto) */
   .ficha-grip{display:flex;flex-direction:column;align-items:center;gap:5px;width:calc(100% + 44px);min-height:44px;margin:-12px -22px 4px;padding:8px 56px 6px;border:0;background:none;color:var(--line-strong);font:500 13px Roboto,sans-serif;cursor:pointer}
   .ficha-grip i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.35)}
   .card.es-pat .ficha-grip{color:var(--pat-ficha-texto)}
-  .card:not(.amplia) .verlo,.card:not(.amplia) .verlo-link,.card:not(.amplia) .ficha-links,.card:not(.amplia) .desplegado{display:none}
+  .card:not(.amplia) .ficha-links,.card:not(.amplia) .desplegado{display:none}
   /* v32i (C1-06): «Invitar a alguien» bajo el botón guinda de la ficha compacta; es una liga, no un segundo botón principal */
   .card .invitar-rapido{display:flex;gap:8px;justify-content:center;width:100%;min-height:44px;margin-top:6px;color:inherit}
   .card{position:fixed;left:0;right:0;bottom:0;width:auto;border-radius:12px 12px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));max-height:calc(var(--vvh, 100dvh) - 120px)}
@@ -908,7 +900,8 @@ body.sin-mapa .toolbar,body.sin-mapa .legend,body.sin-mapa .escala,body.sin-mapa
 @media (max-width:860px){
   .card{background:var(--ficha-noche);backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:26px 26px 0 0}
   .card.es-pat{background:var(--pat-tinta)}
-  .card .sv-marco{aspect-ratio:16/9}
+  .card .sv-marco{aspect-ratio:16/9;max-height:26vh}
+  .card .verlo{margin:10px 0}
 }
 /* v29: el árbol más cercano a la persona lo dice la ficha (antes, un aviso flotante sobre el mapa) */
 .card .cerca{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px;color:var(--ficha-acento)}
@@ -964,6 +957,14 @@ body.sin-mapa .toolbar,body.sin-mapa .legend,body.sin-mapa .escala,body.sin-mapa
 #map canvas:focus-visible{outline:3px solid var(--focus) !important;outline-offset:-3px}
 /* v32f (B1-02): teléfono acostado (poca altura): la ficha va a la derecha, de arriba abajo y a media pantalla, y deja ver el árbol a la
    izquierda; antes, la ficha compacta medía 270 de 390 px, tapaba el árbol y del botón guinda se veían 14 px */
+/* v38: en un teléfono de poca altura, la ficha compacta con la foto deja ver el botón guinda y una franja del mapa con el árbol */
+@media (max-width:860px) and (min-height:501px) and (max-height:720px){
+  .card:not(.amplia){max-height:calc(var(--vvh, 100dvh) - 176px)}
+  .card:not(.amplia) .sv-marco{max-height:112px}
+  .card:not(.amplia) .verlo{margin:8px 0}
+  .card:not(.amplia) .contador{margin:8px 0;padding:8px 12px}
+  .card:not(.amplia) .contador.cero .lado > :not(p){display:none}
+}
 @media (max-width:860px) and (max-height:500px){
   .card,.card.amplia{left:auto;top:var(--encabezado-fin, 56px);width:min(400px, 52%);max-height:none;border-radius:12px 0 0 0}
   body.con-ficha .toolbar{right:calc(min(400px, 52%) + 10px)}
@@ -978,6 +979,13 @@ body.sin-mapa .toolbar,body.sin-mapa .legend,body.sin-mapa .escala,body.sin-mapa
 @media (max-width:340px){
   .barra .logo-inst{--h:24px}
 }
+/* v38: con la foto arriba, en un teléfono de poca altura o acostado el botón guinda queda fijo abajo de la ficha compacta, siempre a la vista */
+@media (max-width:860px) and (max-height:720px){
+  .card:not(.amplia) > .btn:not(.verlo-link){position:sticky;bottom:0;z-index:2;box-shadow:0 0 0 8px var(--ficha-noche),0 24px 0 8px var(--ficha-noche)}
+  .card:not(.amplia) > .invitar-rapido{position:relative;z-index:3}
+  .card.es-pat:not(.amplia) > .btn:not(.verlo-link){box-shadow:0 0 0 8px var(--pat-tinta),0 24px 0 8px var(--pat-tinta)}
+}
+@media (max-width:860px) and (max-height:500px){.card:not(.amplia) .sv-marco{max-height:78px}}   /* acostado: el botón no tapa el crédito de Google */
 /* v34: dato del inicio y retrato de la colonia */
 .dato{background:var(--menta);border-radius:18px;padding:16px;display:grid;gap:8px}
 .dato p{margin:0}

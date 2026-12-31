@@ -109,7 +109,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         COMPITE = re.compile(r'frente a(l resto| la ciudad)|(más|menos) (verdes?|calientes?|frescos?|fresca)( que|\b)|entre las (más|menos)|de cada 10 colonias|que el promedio|[Cc]asi igual que', re.I)
         textos = (SITIO / 'textos.js').read_text(encoding='utf-8'); sin_notas = re.sub(r'^\s*//.*$', '', textos, flags=re.M)
         hay = [l.strip()[:90] for l in sin_notas.split('\n') if COMPITE.search(l)]; ok(not hay, 'ningún texto compara lugares: ' + (' / '.join(hay) or 'ninguno'))
-        datos = [r'En \d+ de cada 100 metros de la orilla de sus manzanas se ve vegetación\. Promedio de la ciudad: \d+ %\.', r'En los días más calurosos\. Promedio de la ciudad: \d+\.\d °C\.', r'En \d+ de cada 100 metros de banqueta hay árboles\. Promedio de la ciudad: \d+ %\.']
+        datos = [r'En \d+ de cada 100 metros de la orilla de sus manzanas se ve vegetación\. Promedio de la ciudad: \d+ %\.', r'En los días más calurosos\. Promedio de la ciudad: \d+\.\d\s°C\.', r'En \d+ de cada 100 metros de banqueta hay árboles\. Promedio de la ciudad: \d+ %\.']
         for nom, o in (('computadora', dict(viewport={'width': 1440, 'height': 900})), ('teléfono de 320 px', dict(viewport={'width': 320, 'height': 640}, is_mobile=True, has_touch=True))):
             pg = pagina(b, base, **o); pg.goto(base); pg.wait_for_function(LISTO, timeout=90000)
             for ruta, titulo in (('#alcaldia-015', 'Así está la alcaldía'), ('#colonia-1627', 'Así está tu colonia')):

@@ -74,7 +74,7 @@ def recorrer(ctx, base, vista, al_llegar, errores=None, solo=None):
         pg.wait_for_function(CARGADO, timeout=120000); pg.wait_for_timeout(500); return pg
     def ficha_amplia(pg):
         if vista == 'cel':
-            b = pg.get_by_role('button', name='Ver la foto de la calle y más')
+            b = pg.get_by_role('button', name='Ver más de la ficha')
             if b.count(): b.first.click(); pg.wait_for_timeout(800)
     def desplegar(pg, *nombres):
         for n in nombres:

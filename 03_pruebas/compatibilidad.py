@@ -25,7 +25,7 @@ with sync_playwright() as p:
     wk = p.webkit.launch(); ctx, pg, errs = pagina(wk, p.devices['iPhone 14'])
     pg.goto(base + '#arbol-MIH-029-01535'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1500)
     ok(True, 'abre la página y la liga directa a un árbol')
-    b_ = pg.get_by_role('button', name='Ver la foto de la calle y más')
+    b_ = pg.get_by_role('button', name='Ver más de la ficha')
     if b_.count(): b_.first.click(); pg.wait_for_timeout(600)
     ok(cuidar(pg), 'cuidar un árbol llega al reconocimiento')
     with pg.expect_download(timeout=60000) as d: boton_formato(pg, 'PDF').click()
@@ -45,7 +45,7 @@ with sync_playwright() as p:
         pg.get_by_role('button', name='Elige un árbol que espera quien lo cuide').first.click(); pg.wait_for_timeout(2500)
         ok(pg.is_visible('#card'), 'elegir un árbol desde el panel abre su ficha encima del aviso')
         if nom == 'cel':
-            b_ = pg.get_by_role('button', name='Ver la foto de la calle y más')
+            b_ = pg.get_by_role('button', name='Ver más de la ficha')
             if b_.count(): b_.first.click(); pg.wait_for_timeout(600)
         ok(cuidar(pg), 'cuidar desde la lista llega al reconocimiento')
         pg.keyboard.press('Escape'); pg.wait_for_timeout(500); pg.screenshot(path=str(CAP / f'sin_webgl_{nom}.png')); ok(not errs, 'sin errores de página: ' + '; '.join(errs[:2])); ctx.close()
@@ -53,7 +53,7 @@ with sync_playwright() as p:
     print('3. Almacenamiento bloqueado (incógnito estricto)')
     ctx, pg, errs = pagina(ch, dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True), SIN_ALM)
     pg.goto(base + '#arbol-MIH-029-01535'); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1200)
-    b_ = pg.get_by_role('button', name='Ver la foto de la calle y más')
+    b_ = pg.get_by_role('button', name='Ver más de la ficha')
     if b_.count(): b_.first.click(); pg.wait_for_timeout(600)
     ok(cuidar(pg), 'cuida un árbol aunque el navegador no deje guardar nada'); ok(not errs, 'sin errores de página: ' + '; '.join(errs[:2])); ctx.close()
 

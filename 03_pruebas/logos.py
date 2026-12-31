@@ -28,7 +28,7 @@ with sync_playwright() as p:
         pg.screenshot(path=str(CAP / f'{vista}_3_pie_como_funciona.png')); ok(pg.evaluate(CARGADAS), 'el logo del pie de «Cómo funciona» carga'); pg.close()
         pg = abrir('#arbol-25-CUH-TAX-19405GIMNO-0002')
         if vista == 'cel':
-            g = pg.get_by_role('button', name='Ver la foto de la calle y más')
+            g = pg.get_by_role('button', name='Ver más de la ficha')
             if g.count(): g.first.click(); pg.wait_for_timeout(800)
         pg.screenshot(path=str(CAP / f'{vista}_4_ficha_patrimonial.png'))
         ok(pg.locator('#card .btn-pat-sello').count() == 1 and pg.evaluate(CARGADAS), 'la ficha patrimonial lleva el emblema y carga')

@@ -11,6 +11,7 @@
 Uso: python palabra.py [1,2,…,10]"""
 import json, re, subprocess, sys, tempfile
 from pathlib import Path
+from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 from pantallas import FLAGS, RAIZ, servidor, revisiones
 ok, fin = revisiones()
@@ -19,9 +20,11 @@ AXE = Path(__file__).parent / 'node_modules' / 'axe-core' / 'axe.min.js'; SERV =
 PC = dict(viewport={'width': 1440, 'height': 900}); CEL = dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
 ERR = 'Escribe una sola palabra, sin números ni datos personales.'; ARBOL = '#arbol-MIH-029-01545'
 errs = []
+def propio(u):   # v38: la foto de la calle sale sola; lo que pide el marco de Google no es del sitio (ahí no va nada de la persona)
+    return not (urlparse(u).hostname or '').endswith(('.google.com', '.googleapis.com', '.gstatic.com', '.ggpht.com', '.googleusercontent.com'))
 def pagina(b, base, h='', listo=True, **o):
     ctx = b.new_context(locale='es-MX', **(o or PC)); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); pg.pedidos = []
-    pg.on('request', lambda q: pg.pedidos.append((q.method, q.url, q.post_data))); pg.goto(base + h)
+    pg.on('request', lambda q: pg.pedidos.append((q.method, q.url, q.post_data)) if propio(q.url) or 'sombra' in q.url + (q.post_data or '') else None); pg.goto(base + h)
     pg.wait_for_function("document.getElementById('loader').hidden", timeout=40000)
     if h.startswith('#arbol'): pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(500)
     return pg
@@ -134,7 +137,7 @@ with sync_playwright() as p:
                 def api(r):
                     if r.request.method == 'POST': envios.append((r.request.url, r.request.post_data)); return r.fulfill(status=resp['st'])
                     envios.append((r.request.url, None)); return r.abort() if resp['nube'] is None else r.fulfill(json={'palabras': resp['nube']})
-                pg.route('**/app.js*', app); pg.route('**/api/**', api); pg.goto(base2 + ARBOL); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(600)
+                pg.route('**/app.js*', app); pg.route(lambda u: '/api/' in u and propio(u), api); pg.goto(base2 + ARBOL); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(600)
                 ok('Tu palabra' in pg.evaluate("document.getElementById('mc-priv').textContent"), 'encendida, el aviso de privacidad suma «Tu palabra»'); abrir(pg); confirmar(pg); ok('La guardamos sin tu nombre' in pg.inner_text('.palabra') and 'prueba' not in pg.inner_text('.palabra'), 'con la nota de verdad')
                 for st, dice in ((400, ERR), (429, 'No pudimos guardar tu palabra.'), (500, 'No pudimos guardar tu palabra.')):
                     resp['st'] = st; pg.fill('#f-palabra', ' ¡Compan\u0303i\u0301a! '); pg.locator('.palabra-campo .btn').click(); pg.wait_for_selector('#e-palabra:not([hidden])'); ok(dice in pg.inner_text('#e-palabra') and pg.evaluate("localStorage.getItem('gda:v1:palabras')") is None, f'respuesta {st}: {dice}')

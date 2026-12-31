@@ -7,7 +7,7 @@
 6. (C4-02, C2-03) Quien llega con la liga de un árbol: «atrás» con el formulario abierto lo cierra y sigue en el sitio; lo escrito sigue ahí.
 7. (C2-03) Lo escrito en el formulario se conserva al cerrarlo con Escape o con la X.
 8. (B4-02) Dos ventanas encimadas: «atrás» cierra la de arriba; al cerrar las dos, el foco regresa al botón que las abrió.
-9. (B7-01) Con la foto de la calle ya pedida, «Usar mi ubicación» no pide nada a Google hasta un toque nuevo.
+9. (v38; reemplaza a B7-01) La foto de la calle sale sola y arriba, también en la ficha que abre «Usar mi ubicación», en computadora y celular.
 10. (B4-01) El pie fijo del formulario no tapa el campo con el foco (zoom al 200 % y 1440 × 900 con los errores a la vista).
 11. (B4-03) Al descargar, el foco se queda en el botón y Escape cierra la ventana.
 12. (B5-04) La liga de un árbol sin internet deja «Volver a intentar» en el panel, y al volver la red abre el árbol.
@@ -191,7 +191,7 @@ with sync_playwright() as p:
     ctx.close()
 
     print('5. Almacenamiento lleno', flush=True)
-    ctx, pg = pagina(init="Storage.prototype.setItem = function(){ throw new DOMException('lleno', 'QuotaExceededError'); };")
+    ctx, pg = pagina(init="if (window === top) Storage.prototype.setItem = function(){ throw new DOMException('lleno', 'QuotaExceededError'); };")
     abrir(pg, '#arbol-MIH-029-01535'); cuidar(pg, 'Ana')
     aviso_p2 = pg.locator('#mc-cuidar .aviso-guardar')
     ok(aviso_p2.count() and aviso_p2.is_visible(), 'el paso 2 avisa que este navegador no guarda la lista: ' + (aviso_p2.inner_text()[:60] if aviso_p2.count() else '(sin aviso)'))
@@ -240,27 +240,15 @@ with sync_playwright() as p:
     ctx.close()
 
     print('9. Foto de la calle y «Usar mi ubicación»', flush=True)
-    ctx, pg = pagina(geolocation={'latitude': 19.4316, 'longitude': -99.1925}, permissions=['geolocation'])
-    pedidos = []; pg.on('request', lambda q: pedidos.append(q.url))
-    abrir(pg, '#arbol-MIH-029-01535'); pg.locator('#card .sv-pedir').click(); pg.wait_for_selector('#card .sv-marco iframe', timeout=10000)
-    # v32c: se espera a que la foto del primer árbol termine de pedir lo suyo (con la computadora lenta, un recurso suyo llegaba tarde y se contaba)
-    google = lambda: [u for u in pedidos if 'google' in u]
-    n, quieto = len(google()), 0
-    for _ in range(40):
-        pg.wait_for_timeout(500); m = len(google()); quieto = quieto + 1 if m == n else 0; n = m
-        if quieto >= 4: break
-    antes = len(google()); pg.click('#usar-ubic')
-    pg.wait_for_function("document.querySelector('#card .cerca')", timeout=30000); pg.wait_for_timeout(1500)
-    nuevos = google()[antes:]
-    pide = pg.locator('#card .sv-pedir').is_visible()
-    ok(not nuevos and pide, f'la ficha del árbol más cercano pide la foto con un toque ({len(nuevos)} peticiones a Google{": " + nuevos[0][:90] if nuevos else ""})')
-    if pide:
-        pg.locator('#card .sv-pedir').click()
-        for _ in range(20):   # v32e: hasta 10 s (antes 1.5 s fijos; con la computadora ocupada una vez no alcanzó)
-            pg.wait_for_timeout(500)
-            if len([u for u in pedidos if 'google' in u]) > antes: break
-        ok(len([u for u in pedidos if 'google' in u]) > antes, 'al tocar «Ver la foto de la calle», sí se pide')
-    ctx.close()
+    for nom, o in (('computadora', {}), ('celular', dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True))):
+        ctx, pg = pagina(o or 'escritorio', geolocation={'latitude': 19.4316, 'longitude': -99.1925}, permissions=['geolocation'])
+        lista = "(() => { const c = document.getElementById('card'), f = c.querySelector('.sv-marco iframe'), n = c.querySelector('.contador'); return !!f && f.getBoundingClientRect().height > 80 && f.getBoundingClientRect().top < n.getBoundingClientRect().top; })()"
+        abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_timeout(500); src = pg.evaluate("(document.querySelector('#card .sv-marco iframe') || {}).src")
+        ok(pg.evaluate(lista) and 'Foto de Google Street View.' in pg.inner_text('#card'), f'{nom}: la foto sale sola, antes del contador y del botón guinda')
+        if o: pg.close(); pg = ctx.new_page(); abrir(pg)   # en el celular, desde la portada
+        pg.click('#usar-ubic'); pg.wait_for_function("document.querySelector('#card .cerca')", timeout=30000); pg.wait_for_timeout(1500)
+        ok(pg.evaluate(lista) and pg.evaluate("document.querySelector('#card .sv-marco iframe').src") != src, f'{nom}: con «Usar mi ubicación» también, y es la del otro árbol')
+        ctx.close()
 
     print('10. El pie fijo no tapa el campo con el foco', flush=True)
     for nombre, vista in (('zoom al 200 % (720 × 450)', {'viewport': {'width': 720, 'height': 450}}), ('1440 × 900', VISTAS['escritorio'])):
