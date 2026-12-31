@@ -1,6 +1,6 @@
 # Guardianes de árboles
 
-Plataforma ciudadana de la Secretaría del Medio Ambiente de la Ciudad de México (Sistema de Información Ambiental). Permite consultar el arbolado de cualquier calle de la Ciudad, ver cómo está la colonia frente al resto (verdor y calor) y convertirse en guardián o guardiana de un árbol del inventario de arbolado urbano, con un reconocimiento para guardar y compartir.
+Plataforma ciudadana de la Secretaría del Medio Ambiente de la Ciudad de México (Sistema de Información Ambiental). Permite consultar el arbolado de cualquier calle de la Ciudad, ver cómo está la colonia (verdor de sus calles, calor del suelo y banqueta con árboles) y convertirse en guardián o guardiana de un árbol del inventario de arbolado urbano, con un reconocimiento para guardar y compartir.
 
 **Estado:** versión de prueba. Etapa 1: sitio estático, sin registro ni datos personales.
 

@@ -71,10 +71,6 @@ function pintarTarjeta(a){
      en la ficha amplia, detrás de «Ver la foto de la calle y más»); abre la ficha amplia con las formas de compartir desplegadas. */
   if (esTel() && !fichaAmplia) partes.push(el("button", {type:"button", class:"btn-txt invitar-rapido", onclick:() => { fichaExtra = "inv"; fichaAmplia = true; pintarTarjeta(a);
     const b = card.querySelector('.ficha-link[data-k="inv"]'); if (b) b.focus(); }}, linea("compartir"), tx("ficha.invitar_a_alguien")));
-  /* v36: la ficha del árbol al que llevó «Llévame a un árbol» */
-  if (LLEVADO === a.idc) partes.push(el("div", {class:"llevame-ac"},
-    el("button", {type:"button", class:"btn secondary", onclick:e => llevame(e.currentTarget)}, tx("mapa.ver_otro")),
-    el("button", {type:"button", class:"btn secondary", onclick:e => cercaDeMi(e.currentTarget)}, tx("mapa.uno_cerca"))));
   /* v32k (crítica del 8 dic, punto 2): la foto de la calle y su aviso de Google van después del estado y del botón guinda (antes, justo
      bajo el título: lo primero que se leía era el permiso de Google y no cuidar el árbol). */
   const iVerlo = partes.length;
@@ -103,8 +99,7 @@ card.addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden){
 /* ===== v28i: turnos, historial y anuncios =====
    TURNO sube con cada elección (alcaldía, colonia, árbol). Lo que llega tarde (ubicación, ligas, «Mis árboles», «Para probar», un
    patrimonial tocado) revisa que nadie haya elegido otra cosa mientras; si sí, no pisa lo que la persona eligió. */
-let LLEVANDO = null;   /* v36: el árbol al azar que viene en camino (14_llevame.js) */
-const nuevoTurno = () => { TURNO++; quitarError(); soltarLlevame(); };
+const nuevoTurno = () => { TURNO++; quitarError(); };
 let TURNO = 0, RESTAURANDO = false, ATRAS_PROPIO = false, HISTORIA_PAUSA = false;
 const hashDe = () => selArb ? "#arbol-" + selArb.idc : selCol !== null ? "#colonia-" + selCol : selAlc !== null ? "#alcaldia-" + selAlc : "";
 /* Historial: cada lugar elegido deja una entrada, así «atrás» cierra la ficha, luego la colonia y luego la alcaldía (antes sacaba del

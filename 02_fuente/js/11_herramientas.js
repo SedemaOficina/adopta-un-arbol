@@ -76,7 +76,6 @@ let PANTALLA = "info", ARBOL_DESDE_INFO = false;
 const panelEl = document.querySelector(".panel"), mapaEl = document.querySelector(".mapwrap");
 function pantalla(p, op = {}){
   if (!HAY_MAPA) p = "info";
-  if (p === "info") soltarLlevame();   /* v36 */
   const antes = PANTALLA, tel = esTel(), b = document.body; PANTALLA = p;
   b.classList.toggle("ver-mapa", p === "mapa"); b.classList.toggle("ver-info", p === "info");
   panelEl.inert = tel && p === "mapa"; mapaEl.inert = tel && p === "info" && HAY_MAPA;   /* sin mapa, la ficha (que vive con el mapa) se abre sobre la información */   /* lo que queda fuera de la vista no recibe el foco */

@@ -3,17 +3,15 @@
   tarjeta  img/tarjeta.jpg (1200 × 630): la imagen que aparece al compartir la liga en WhatsApp, Facebook o X. Logo institucional sobre
            blanco, el nombre del sitio, la frase principal del panel (de textos.js) y un recorte real del mapa (Avenida Horacio, Polanco),
            tomado de una copia en modo producción para que no salgan personas guardianas simuladas.
-  ciudad   img/ciudad.webp (900 px de ancho): los 1,639,606 árboles del inventario en gris, para «Llévame a un árbol» (v36). Abarca CITY (05_mapa.js) en
-           la proyección del mapa: 14_llevame.js pone encima el punto del árbol. Se rehace cuando cambia el inventario (necesita inv.pkl).
-Las dibuja Chromium con Playwright (se instala con 03_pruebas/instalar.bat). Uso: python hacer_imagenes.py [iconos] [tarjeta] [ciudad]   (sin nada: las tres)"""
-import html, re, subprocess, sys, tempfile
+Las dibuja Chromium con Playwright (se instala con 03_pruebas/instalar.bat). Uso: python hacer_imagenes.py [iconos] [tarjeta]   (sin nada: las dos)"""
+import html, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from rutas import CIUDAD, FUENTE, ICONOS, INV_PKL, JS_DIR, leer_textos
+from rutas import FUENTE, ICONOS, leer_textos
 sys.path.insert(0, str(FUENTE.parent / '03_pruebas'))
 from pantallas import FLAGS, LISTO, servidor
 
-QUE = [a for a in sys.argv[1:] if a in ('iconos', 'tarjeta', 'ciudad')] or ['iconos', 'tarjeta', 'ciudad']
+QUE = [a for a in sys.argv[1:] if a in ('iconos', 'tarjeta')] or ['iconos', 'tarjeta']
 TARJETA = FUENTE / 'img' / 'tarjeta.jpg'
 
 def iconos(b):
@@ -55,26 +53,9 @@ def tarjeta(b, tmp):
     pg.screenshot(path=str(TARJETA), type='jpeg', quality=86); pg.close(); srv.shutdown()
     print('tarjeta.jpg', TARJETA.stat().st_size // 1024, 'KB')
 
-def ciudad(ancho=900):
-    import numpy as np, pandas as pd
-    from PIL import Image
-    d = pd.read_pickle(INV_PKL); d = d[d.registro == 'Árbol']
-    w, s, e, n = map(float, re.search(r'const CITY = \[([^\]]+)\]', (JS_DIR / '05_mapa.js').read_text(encoding='utf-8')).group(1).split(','))
-    if ((d.lng < w) | (d.lng > e) | (d.lat < s) | (d.lat > n)).any(): sys.exit('Hay árboles fuera de CITY: la imagen no los mostraría.')
-    merc = lambda lat: np.log(np.tan(np.pi / 4 + np.radians(lat) / 2)); k = ancho / np.radians(e - w); alto = round((merc(n) - merc(s)) * k)
-    x = (np.radians(d.lng - w) * k).astype(int).clip(0, ancho - 1); y = ((merc(n) - merc(d.lat)) * k).astype(int).clip(0, alto - 1)
-    cuenta = np.zeros((alto, ancho), int); np.add.at(cuenta, (y.values, x.values), 1)
-    # tres tonos de gris según cuántos árboles caen en cada píxel; sin pérdida pesa menos que con ella
-    tono = np.ceil(np.clip(np.sqrt(cuenta / np.percentile(cuenta[cuenta > 0], 90)), 0, 1) * 3)
-    px = np.zeros((alto, ancho, 4), np.uint8); px[tono > 0, :3] = (85, 96, 90); px[..., 3] = tono * 70
-    Image.fromarray(px).save(CIUDAD, 'WEBP', lossless=True, quality=100, method=6)
-    print(f'ciudad.webp {ancho} x {alto}, {len(d):,} árboles, {CIUDAD.stat().st_size / 1024:.0f} KB')
-
-if 'ciudad' in QUE: ciudad()
-if QUE != ['ciudad']:
-  with sync_playwright() as p:
-      b = p.chromium.launch(args=FLAGS)
-      if 'iconos' in QUE: iconos(b)
-      if 'tarjeta' in QUE:
-          with tempfile.TemporaryDirectory() as tmp: tarjeta(b, Path(tmp))
-      b.close()
+with sync_playwright() as p:
+    b = p.chromium.launch(args=FLAGS)
+    if 'iconos' in QUE: iconos(b)
+    if 'tarjeta' in QUE:
+        with tempfile.TemporaryDirectory() as tmp: tarjeta(b, Path(tmp))
+    b.close()

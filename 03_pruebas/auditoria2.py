@@ -632,8 +632,8 @@ with sync_playwright() as p:
     ctx.close()
     ctx, pg = pagina(); abrir(pg)
     fu = pg.inner_text('#answer p.fuente')
-    ok('(SEDEMA y CIGA-UNAM, © CIGA-UNAM 2026), con corte al 11 de diciembre de 2026: 1,639,606 árboles (de 1,753,870 registros; los demás no son árboles). Colonias:' in fu and 'completando' not in fu,
-       f'inicio: las fuentes explican los dos totales y el corte («{fu[90:230]}…»)')
+    ok('(SEDEMA y CIGA-UNAM, © CIGA-UNAM 2026), con corte al 11 de diciembre de 2026: 1,639,606 árboles vivos. Colonias:' in fu and 'completando' not in fu and 'registros' not in fu and pg.evaluate("!/registros de árbol|\\{registros\\}/.test(JSON.stringify(TEXTOS))"),
+       f'inicio: las fuentes dicen los árboles vivos y el corte, sin otros totales («{fu[90:230]}…»)')
     pg.evaluate("location.hash = '#alcaldia-005'")
     enc = logra(lambda: pg.wait_for_function("/221,624 árboles; 221,605 en sus 238 colonias/.test(document.getElementById('mapsum').textContent)", timeout=30000))
     ok(enc, f'encabezado de Gustavo A. Madero: «{pg.inner_text("#mapsum").strip()}» (antes «124,141 árboles en 238 colonias»)')

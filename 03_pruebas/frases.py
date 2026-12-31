@@ -3,13 +3,14 @@
 2. En producción sin conteo del SIA: nunca dice que nadie los cuida, ni cargando, ni ya cargada, ni con un árbol propio cuidado.
 3. En producción con conteo (se simula el servicio en app.js): varios, uno y ninguno, sin «(Simulado.)».
 4. Inicio, colonia y alcaldía sin barra ni porcentaje, de 320 a 1440 px; nada se sale a lo ancho; una calle se abre con el teclado; lo que oye el lector.
-Uso: python frases.py [1,2,3,4]   (sin números, todas)"""
+5. Sin competencia entre lugares (v38; Liber, 31 dic): ningún texto compara colonias o alcaldías, y cada dato dice su valor y el promedio de la ciudad.
+Uso: python frases.py [1,2,3,4,5]   (sin números, todas)"""
 import re, subprocess, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pantallas import FLAGS, LISTO, RAIZ, SITIO, servidor, revisiones
 ok, fin = revisiones()
-partes = sys.argv[1].split(',') if len(sys.argv) > 1 else list('1234')
+partes = sys.argv[1].split(',') if len(sys.argv) > 1 else list('12345')
 # Gancho solo de la prueba: se agrega a la copia de app.js que recibe el navegador, nunca a 10_sitio/
 MARCA = 'function fraseColonia(i){'
 GANCHO = 'window.__T = {COLONIAS, nCol, conGuardianCol, ARB_ALC};\n' + MARCA
@@ -102,6 +103,21 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
                 ok(re.search(r'\d+ árboles.*ya cuidados?$', nombre), f'{ancho} px: la calle se abre con Enter y conserva el foco; el lector oye «{nombre}»')
                 if ancho == 1440:
                     a = pg.locator('#answer .cab').aria_snapshot(); ok(a.index('heading') < a.index('C.P.') < a.index('En tu colonia hay'), 'el lector oye el nombre, la alcaldía y después la frase')
+            pg.context.close()
+    if '5' in partes:
+        print('5. Sin competencia entre lugares', flush=True)
+        COMPITE = re.compile(r'frente a(l resto| la ciudad)|(más|menos) (verdes?|calientes?|frescos?|fresca)( que|\b)|entre las (más|menos)|de cada 10 colonias|que el promedio|[Cc]asi igual que', re.I)
+        textos = (SITIO / 'textos.js').read_text(encoding='utf-8'); sin_notas = re.sub(r'^\s*//.*$', '', textos, flags=re.M)
+        hay = [l.strip()[:90] for l in sin_notas.split('\n') if COMPITE.search(l)]; ok(not hay, 'ningún texto compara lugares: ' + (' / '.join(hay) or 'ninguno'))
+        datos = [r'En \d+ de cada 100 metros de la orilla de sus manzanas se ve vegetación\. Promedio de la ciudad: \d+ %\.', r'En los días más calurosos\. Promedio de la ciudad: \d+\.\d °C\.', r'En \d+ de cada 100 metros de banqueta hay árboles\. Promedio de la ciudad: \d+ %\.']
+        for nom, o in (('computadora', dict(viewport={'width': 1440, 'height': 900})), ('teléfono de 320 px', dict(viewport={'width': 320, 'height': 640}, is_mobile=True, has_touch=True))):
+            pg = pagina(b, base, **o); pg.goto(base); pg.wait_for_function(LISTO, timeout=90000)
+            for ruta, titulo in (('#alcaldia-015', 'Así está la alcaldía'), ('#colonia-1627', 'Así está tu colonia')):
+                if ruta == '#colonia-1627': colonia(pg, 1627)
+                else: pg.evaluate(f"location.hash = '{ruta}'"); pg.wait_for_selector('.lista-col', timeout=60000)
+                f = pg.evaluate("[...document.querySelectorAll('.comp-fila')].map(x => [x.querySelector('.t strong').textContent, x.querySelector(':scope > p').textContent, x.querySelector('.comp-barra').getAttribute('aria-label'), !!x.querySelector('.comp-barra i') && !!x.querySelector('.comp-barra s'), x.scrollWidth <= x.clientWidth + 1])")
+                bien = len(f) == 3 and all(re.fullmatch(d, x[1]) and x[1] in x[2] and x[3] and x[4] for d, x in zip(datos, f)) and f[0][0].split()[0] == re.search(r'\d+', f[0][1]).group(0)
+                ok(bien and pg.inner_text('.condicion h3') == titulo and not COMPITE.search(pg.inner_text('#answer')), f'{nom}, «{titulo}»: ' + ' | '.join(x[1] for x in f))
             pg.context.close()
     b.close(); srv.shutdown()
 ok(not errs, f'sin errores de página ({errs[:2]})'); fin()

@@ -28,6 +28,7 @@ PRUEBAS = [   # (nombre, script, qué revisa)
     ('buscador', 'buscador.py', 'El buscador perdona una letra equivocada (v33) y lo bien escrito no cambia'),
     ('retrato', 'retrato.py', 'Retrato de la colonia y dato del inicio (v34)'),
     ('frases', 'frases.py', 'Sin barra de árboles adoptados: total del inicio y frase de la colonia en todos sus casos, en prueba y en producción (v35)'),
+    ('mensajes', 'mensajes.py', '«Lo que le han escrito» (v36), el inicio sin «Llévame a un árbol» ni hueco (v38) y producción sin mensajes'),
     ('palabra', 'palabra.py', 'La pregunta de una palabra, la nube, el revisor de mensajes y «Reportar»; producción sin nada de eso (v37)'),
     ('pdfs', 'pdfs.py', 'PDF del reconocimiento, común y patrimonial'),
     ('seguridad', 'seguridad.py', 'Código escondido, terceros, cookies, política estricta (CSP)'),
@@ -76,5 +77,3 @@ malas = [n for n, b, _, _ in tabla if not b]
 print(f"\n{len(tabla) - len(malas)} de {len(tabla)} pruebas bien en {dur(time.time() - inicio)}." +
       (f" Revisar: {', '.join(malas)} (detalle en 03_pruebas/resultados/<prueba>.txt)." if malas else ''))
 sys.exit(1 if malas else 0)
-
-    ('llevame', 'llevame.py', '«Llévame a un árbol» y «Lo que le han escrito»: sin internet, lento, menos movimiento, teclado y producción sin mensajes (v36)'),

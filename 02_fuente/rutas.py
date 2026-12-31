@@ -44,7 +44,6 @@ EMBLEMA = FUENTE / 'img' / 'marca' / 'emblema-media.png'   # emblema de Árboles
 ICONOS = FUENTE / 'img' / 'iconos'   # ícono de la pestaña y de la pantalla de inicio (lo hace hacer_imagenes.py)
 TARJETA = FUENTE / 'img' / 'tarjeta.jpg'   # imagen al compartir la liga, 1200 × 630 (la hace hacer_imagenes.py)
 SERVICIO = FUENTE.parent / '04_sia' / 'servicio'   # v37: borrador del servicio (base, revisor de mensajes y sus listas)
-CIUDAD = FUENTE / 'img' / 'ciudad.webp'   # la ciudad con todos sus árboles en gris, para «Llévame a un árbol» (la hace hacer_imagenes.py)
 INDEX = SITIO / 'index.html'
 CALLES_TXT = DATOS / 'calles.txt'        # ejes de calles que la página descarga después del panel (copia de calles.b64)
 

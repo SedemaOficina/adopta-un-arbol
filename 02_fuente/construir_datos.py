@@ -127,7 +127,7 @@ for k in alcInd: alcInd[k]['t'] = TEM['alc'].get(k)
 # archivos y la página los pide hasta que hacen falta: los de INEGI con las calles (nombres_calles.b64) y los de los árboles con el primer
 # archivo de árboles (calles_arboles.b64). Así la primera carga es más ligera.
 inventario = dict(fechas=INV['fechas'], ugas=INV['ugas'], ugaAlc=INV['ugaAlc'], alc={k: dict(arb=v, km=round(KMA[k], 1)) for k, v in INV['conteoAlc'].items()},
-                  sinColonia=INV['sinColonia'], registros=INV['registros'])
+                  sinColonia=INV['sinColonia'])   # v38 (Liber, 31 dic): lo publicado solo cuenta árboles vivos
 PAT = json.load(open(PATRIMONIALES, encoding='utf-8'))   # de patrimoniales.py (hoja Salida_Publica)
 for p_ in PAT:
     if isinstance(p_, dict) and isinstance(p_.get('col'), int): p_['col'] = une(p_['col'])

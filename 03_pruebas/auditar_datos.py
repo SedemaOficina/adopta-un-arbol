@@ -68,8 +68,7 @@ res = {'por_alcaldia': filas, 'total': {k: sum(f[k] for f in filas) for k in fil
        'claves_repetidas': ids_rep, 'colonias': {'catalogo': len(COLONIAS), 'con_poligono': len(con_poligono), 'sin_arboles': sum(sin_arboles.values()),
        'sin_arboles_por_alcaldia': {nombres[k]: v for k, v in sorted(sin_arboles.items())}},
        'patrimoniales': {'publicados': len(pat), 'empatados': sum(1 for p in pat if p['inv']), 'sin_empate': [p['nombre'] for p in pat if not p['inv']],
-                         'distancia_max_m': max(p['dist'] for p in pat if p['dist'] is not None)},
-       'registros_inventario': INV.get('registros')}
+                         'distancia_max_m': max(p['dist'] for p in pat if p['dist'] is not None)}}
 (R / '03_pruebas' / 'resultados').mkdir(exist_ok=True)
 (R / '03_pruebas' / 'resultados' / 'datos.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
 print(json.dumps({k: v for k, v in res.items() if k != 'por_alcaldia'}, ensure_ascii=False, indent=1))

@@ -70,7 +70,7 @@ function vistaInicio(){
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
     ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
-    el("p", {class:"fuente", texto:tx("panel.fuentes", {arboles:fmt.format(TOTAL), registros:fmt.format(INV.registros)})}),   /* v32i (C5-02): los dos totales, explicados */
+    el("p", {class:"fuente", texto:tx("panel.fuentes", {arboles:fmt.format(TOTAL)})}),   /* v38 (Liber, 31 dic): solo árboles vivos; reemplaza a C5-02 */
     el("p", {class:"fuente-priv"}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))));   /* v30j */
 }
 /* v35 (Liber, 30 dic): solo el total de la ciudad, sin barra ni cuántos se cuidan: con 1.6 millones de árboles, un buen avance parecería nada */
@@ -78,7 +78,8 @@ function bloqueHeroe(){
   const n = fmt.format(TOTAL), t = tx("panel.inicio_total", {arboles:n}), i = t.indexOf(n);
   return el("p", {class:"heroe-n"}, t.slice(0, i), el("b", {texto:n}), t.slice(i + n.length));
 }
-/* ===== Panel G3: cada dato es una barra con la raya de la ciudad ===== */
+/* ===== Panel G3: cada dato es una barra con la raya del promedio de la ciudad =====
+   v38 (Liber, 31 dic): se cuenta cómo está cada lugar, sin lugares ni «más que» o «menos que» otros. */
 function cabecera(titulo, sub, n, frase){
   return el("div", {class:"cab"},
     el("div", {class:"scope-head"}, el("h2", {texto:titulo}), el("p", {texto:sub}), frase ? el("p", {class:"cab-frase", texto:frase}) : null),
@@ -92,12 +93,12 @@ function bloqueComparar(x, esCol){
       el("i", {style:"width:" + Math.max(2, Math.min(100, pct)) + "%"}), el("s", {style:"left:calc(" + Math.max(0, Math.min(100, pctCiudad)) + "% - 1px)"})),
     el("p", {texto:frase}));
   if (x.v != null) filas.push(fila(tx("general.verdor_de_las_calles"), fmt0.format(x.v) + " %", "var(--hoja)", x.v, p.v,
-    esCol ? decimos(V_COLS.filter(w => w < x.v).length / V_COLS.length) + tx("panel.verdor_ciudad", {v:fmt0.format(p.v)}) : tx("panel.verdor_promedio", {comparacion:x.v < p.v ? tx("panel.menos_verdes") : tx("panel.mas_verdes"), v:fmt0.format(p.v)})));
+    tx("panel.verdor_dato", {v:fmt0.format(x.v), ciudad:fmt0.format(p.v)})));
   if (x.t != null){
     const d = Math.round((x.t - p.t) * 10) / 10, pos = v => (v - 35) / 25 * 100;
     const color = d <= -1 ? "var(--calor-fresco)" : d >= 1 ? "var(--calor-caliente)" : "var(--calor-igual)", tinta = d <= -1 ? "var(--calor-ink)" : d >= 1 ? "var(--calor-caliente-ink)" : "var(--calor-igual-ink)";
     filas.push(fila(tx("panel.calor_del_suelo"), fmt1.format(x.t) + "°", color, pos(x.t), pos(p.t),
-      Math.abs(d) < .5 ? tx("panel.calor_igual", {t:fmt1.format(p.t)}) : tx("panel.calor_diferencia", {d:fmt1.format(Math.abs(d)), comparacion:d > 0 ? tx("panel.mas_caliente") : tx("panel.mas_fresco")}), tinta));
+      tx("panel.calor_dato", {t:fmt1.format(p.t)}), tinta));
   }
   if (x.a != null) filas.push(fila(tx("panel.banqueta_con_arboles"), fmt0.format(x.a) + " %", "var(--arbol)", x.a, p.a,
     tx("panel.banqueta", {a:fmt0.format(x.a), ciudad:fmt0.format(p.a)}), "var(--hoja)"));
@@ -126,7 +127,7 @@ let UBICANDO = false;
    terminara de cargar la página; se sigue con ella en lugar de pedirla otra vez (el botón ya está marcado como ocupado). */
 function cercaDeMi(boton, temprana){
   if (!navigator.geolocation) return aviso(tx("general.este_navegador_no_puede_ubicarte"), "error", null, true);
-  if (UBICANDO) return; soltarLlevame(); UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
+  if (UBICANDO) return; UBICANDO = true; const t0 = TURNO, texto0 = $("omni").value;
   /* Sin «largo» (ya se tiene la ubicación) solo cambia el botón y se quita el aviso: el resultado llega en un instante (decisión de Liber, 11 oct). */
   const paso = (corto, largo) => { if (boton) boton.replaceChildren(el("span", {class:"girando", "aria-hidden":"true"}), corto); if (largo) aviso(largo, "espera"); else $("aviso").hidden = true; };
   /* v32d (C2-02, FRM-37): ocupado con aria-disabled y no disabled (un botón desactivado suelta el foco); UBICANDO ya evita la segunda búsqueda */
@@ -173,8 +174,6 @@ function cercaDeMi(boton, temprana){
   if (temprana) return temprana.promesa.then(() => temprana.pos ? llega(temprana.pos) : falla(temprana.error));   /* termina cuando ya llegaron los árboles (99_arranque.js suelta las calles) */
   else navigator.geolocation.getCurrentPosition(llega, falla, {timeout:12000, maximumAge:120000, enableHighAccuracy:false});   /* v30: si ya se eligió otra cosa, se quita el aviso de espera */
 }
-const decimos = r => { const k = Math.round(r * 10); return k >= 10 ? tx("panel.estan_entre_las_mas_verdes") : k <= 0 ? tx("panel.estan_entre_las_menos_verdes") : tx("panel.mas_verdes_que_k", {k}); };
-const V_COLS = COLONIAS.filter(c => c && c.v != null).map(c => c.v);   // para ubicar una colonia entre todas por verdor
 function vistaAlcaldia(){
   const cols = coloniasDe(selAlc), vis = verCols ? cols : cols.slice(0, 15);
   answer.replaceChildren(
@@ -185,10 +184,8 @@ function vistaAlcaldia(){
     cols.length > vis.length ? el("button", {type:"button", class:"btn secondary", texto:tx("panel.ver_las_colonias", {n:fmt.format(cols.length)}), onclick:() => { verCols = true; vistaAlcaldia(); enfocarN(".lista-col button", 15); }}) : "",
     bloqueComparar(P.alcInd[selAlc], false));
 }
-/* v36: con «azar» («Llévame a un árbol», 14_llevame.js), cualquiera de los libres que no haya salido en la visita; solo lo devuelve, sin abrirlo */
-function eligeUno(arb, azar){
+function eligeUno(arb){
   const libres = arb.filter(a => guardianes(a) === 0 && sePuedeCuidar(a)); if (!libres.length) return;
-  if (azar){ const nuevos = libres.filter(a => !VISTOS.has(a.idc)), de = nuevos.length ? nuevos : libres; return de[Math.floor(Math.random() * de.length)]; }
   const [x, y] = [vista.longitude, vista.latitude];
   const cerca = libres.slice().sort((p, q) => Math.hypot(p.lng - x, p.lat - y) - Math.hypot(q.lng - x, q.lat - y)).slice(0, 25);
   elegirArbol(cerca[Math.floor(Math.random() * cerca.length)], {volar:true});

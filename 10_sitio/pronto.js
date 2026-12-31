@@ -20,7 +20,7 @@
     const m = document.getElementById("load-msg"), b = document.getElementById("usar-ubic"), l = document.getElementById("omni-list"), o = document.getElementById("omni");
     if (m) m.textContent = texto || m.dataset.error || "";
     window.CARGA_FALLO = true;
-    for (const x of [b, document.getElementById("llevame")]) if (x && x.dataset.h && x.getAttribute("aria-busy")){ x.innerHTML = x.dataset.h; x.removeAttribute("aria-disabled"); x.removeAttribute("aria-busy"); }
+    if (b && b.dataset.h && b.getAttribute("aria-busy")){ b.innerHTML = b.dataset.h; b.removeAttribute("aria-disabled"); b.removeAttribute("aria-busy"); }
     if (l) l.hidden = true;
     if (o) o.setAttribute("aria-expanded", "false");
   };
@@ -38,14 +38,6 @@
     b.setAttribute("aria-disabled", "true"); b.setAttribute("aria-busy", "true");
     const g = document.createElement("span"); g.className = "girando"; g.setAttribute("aria-hidden", "true");
     b.replaceChildren(g, b.dataset.buscando || "");
-  });
-  /* v36: «Llévame a un árbol» picado antes de tiempo se marca como ocupado y la página sigue con él al terminar de cargar (99_arranque.js) */
-  document.addEventListener("click", e => {
-    const b = e.target && e.target.closest ? e.target.closest("#llevame") : null;
-    if (!b || window.APP_LISTA || window.LLEVAME_TEMPRANO || (window.CARGA_FALLO && !window.CONFIG)) return;
-    window.LLEVAME_TEMPRANO = true; b.dataset.h = b.innerHTML;
-    b.setAttribute("aria-disabled", "true"); b.setAttribute("aria-busy", "true");
-    const g = document.createElement("span"), i = b.querySelector("svg"); g.className = "girando"; g.setAttribute("aria-hidden", "true"); if (i) i.replaceWith(g);
   });
   document.addEventListener("input", e => {
     const o = e.target, l = document.getElementById("omni-list");
