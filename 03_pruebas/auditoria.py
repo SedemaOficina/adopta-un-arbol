@@ -13,9 +13,9 @@
 11. (v30g) «Para probar» es un control del mapa (no está en el panel): abre sus 6 casos, Escape lo cierra y elegir un caso abre su árbol.
 12. (v30j) Foto de la calle: la primera ficha pide la foto con el aviso de Google; al pedirla, la ficha de otro árbol ya la trae sola.
     El aviso de privacidad se abre desde ese aviso y desde el panel de inicio, y menciona a Google.
-13. (v31, v31c) Formulario de adopción (Estándar de formularios del SIA): sin trato por omisión; tres obligatorias con asterisco y sin «(opcional)»; al confirmar
+13. (v31, v31c) Formulario de adopción (Estándar de formularios del SIA): sin trato por omisión; tres obligatorias, dichas solo al lector de pantalla; al confirmar
     vacío no se envía, cada una muestra su mensaje con aria-invalid y el foco va al resumen de errores con sus ligas; el mensaje crece sin barra.
-    v32d: orden nombre › trato › compromisos › casilla › opcionales plegados › aviso › botón, sin pie fijo.
+    v39: nada plegado ni asteriscos; cuatro preguntas dicen «(opcional)»; orden nombre › trato › árbol › palabra › mensaje › foto › compromisos › casilla › aviso › botón, sin pie fijo.
 14. (v31b) Página del árbol adoptado: vista previa con reconocimiento y guía (v32d: la guía en miniatura); un solo «Descargar» que pregunta el formato; sin los textos
     quitados; aviso de secas destacado; la tarjeta de la guía abre la guía completa; videos como miniaturas, «Próximamente» sin liga.
 Uso: python auditoria.py"""
@@ -74,7 +74,7 @@ with sync_playwright() as p:
     print('5. Un borrador por árbol', flush=True)
     ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])')
     pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-    pg.fill('#f-nombre', 'Ana Prueba'); pg.locator('#mc-cuidar .opcionales > summary').click(); pg.fill('#f-arbol', 'Primero'); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    pg.fill('#f-nombre', 'Ana Prueba'); pg.fill('#f-arbol', 'Primero'); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     pg.evaluate("location.hash = '#arbol-MIH-029-01619'"); pg.wait_for_timeout(2500)
     bt = pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo')
     if bt.count():
@@ -106,13 +106,12 @@ with sync_playwright() as p:
     print('10. Fotografía del reconocimiento', flush=True)
     ctx, pg = pagina('cel'); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])')
     pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-    pg.locator('#mc-cuidar .opcionales > summary').click(); pg.wait_for_timeout(200)   # v32d: la foto va con los opcionales, plegados
     q0 = pg.locator('.foto-quitar').is_visible(); t0 = pg.inner_text('.foto-caja')
     pg.set_input_files('#f-foto', str(RAIZ / '02_fuente' / 'img' / 'tarjeta.jpg')); pg.wait_for_timeout(1200)
     con = pg.evaluate("[document.querySelector('.foto-caja').innerText, !document.querySelector('.foto-mini').hidden, !document.querySelector('.foto-quitar').hidden]")
     pg.locator('.foto-quitar').click(); pg.wait_for_timeout(400)
     sin = pg.evaluate("[document.querySelector('.foto-caja').innerText, document.querySelector('.foto-quitar').hidden, document.querySelector('.foto-mini').hidden]")
-    ok(not q0 and t0.strip() == 'Agregar fotografía' and con == ['Cambiar fotografía', True, True] and sin == ['Agregar fotografía', True, True],
+    ok(not q0 and t0.strip() == 'Agregar fotografía (opcional)' and con == ['Cambiar fotografía', True, True] and sin == ['Agregar fotografía (opcional)', True, True],
        f'fotografía: sin foto «{t0.strip()}» y sin «Quitar» ({not q0}); con foto {con}; al quitarla {sin}')
     ctx.close()
 
@@ -139,25 +138,24 @@ with sync_playwright() as p:
     for vista in ('escritorio', 'cel'):
         ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(800)
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(500)
-        sin = pg.evaluate("!document.querySelector('.trato input:checked')"); ast = pg.locator('#mc-cuidar .oblig').count()
+        sin = pg.evaluate("!document.querySelector('.trato input:checked')"); ast = pg.evaluate("[document.querySelectorAll('#mc-cuidar form .solo-lector').length, document.querySelector('#mc-cuidar form').textContent.includes('*'), document.querySelectorAll('#mc-cuidar details').length]")
         pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(400)
-        # v31c: el foco va al resumen de errores (FRM-33), con una liga por pregunta; sin «(opcional)» (FRM-30)
+        # v31c: el foco va al resumen de errores (FRM-33), con una liga por pregunta
         f = pg.evaluate("[document.activeElement.classList.contains('resumen-errores'), document.querySelectorAll('#mc-cuidar .campo-error:not([hidden])').length, document.querySelectorAll('#mc-cuidar [aria-invalid=true]').length, !document.querySelector('#mc-cuidar .lienzo')]")
-        # v32d: «(opcional)» solo en el título de los opcionales plegados (texto aprobado por Liber); ninguna etiqueta de campo lo dice (FRM-10)
-        ligas = pg.locator('#mc-cuidar .resumen-errores-enlace').count(); opc = pg.evaluate("[...document.querySelectorAll('#mc-cuidar label, #mc-cuidar .etq-campo')].some(e => e.textContent.includes('(opcional)'))")
+        # v39 (Liber): las cuatro que se pueden dejar vacías lo dicen; las obligatorias no
+        ligas = pg.locator('#mc-cuidar .resumen-errores-enlace').count(); opc = pg.evaluate("[...document.querySelectorAll('#mc-cuidar label')].filter(e => e.textContent.includes('(opcional)')).map(e => e.htmlFor).join()") == 'f-arbol,f-palabra,f-carta,f-foto'
         pg.locator('#mc-cuidar .resumen-errores-enlace').nth(1).click(); pg.wait_for_timeout(200); va = pg.evaluate("document.activeElement.name")
         pg.fill('#f-nombre', 'Ana'); pg.locator('.trato label').first.click(); pg.wait_for_timeout(200); quedan = pg.locator('#mc-cuidar .campo-error:not([hidden])').count()
         resumen_queda = pg.locator('#mc-cuidar .resumen-errores-enlace').count()
-        f = f + [ligas == 3, not opc, va == 'trato', resumen_queda == 1]
-        pg.locator('#mc-cuidar .opcionales > summary').click(); pg.wait_for_timeout(200)
-        h0 = pg.evaluate("document.getElementById('f-carta').offsetHeight"); pg.fill('#f-carta', 'Gracias por la sombra de las tres de la tarde y por el fresco de la banqueta de mi calle, todos los días del año.')
-        carta = pg.evaluate("(t => t.offsetHeight >= " + str(h0) + " && t.scrollHeight <= t.clientHeight + 1)(document.getElementById('f-carta'))")
-        # v32d (C1-04): nombre › trato › compromisos › casilla › opcionales › aviso «simbólico» › botón, sin pie fijo que tape nada
+        f = f + [ligas == 3, opc, va == 'trato', resumen_queda == 1]
+        cuenta = pg.locator('#a-carta').is_hidden(); h0 = pg.evaluate("document.getElementById('f-carta').offsetHeight"); pg.fill('#f-carta', 'Gracias por la sombra de las tres de la tarde y por el fresco de la banqueta de mi calle, todos los días del año.')
+        carta = pg.evaluate("(t => t.offsetHeight >= " + str(h0) + " && t.scrollHeight <= t.clientHeight + 1)(document.getElementById('f-carta'))") and cuenta and 'de 120 caracteres' in pg.inner_text('#a-carta')
+        # v39: nombre › trato › árbol › palabra › mensaje › foto › compromisos › casilla › aviso «simbólico» › botón, sin pie fijo que tape nada
         nota = pg.evaluate("""(() => { const q = s => document.querySelector('#mc-cuidar ' + s), y = e => e.getBoundingClientRect().top;
-            const es = [q('#f-nombre'), q('#f-trato'), q('.compromiso'), q('.acepto'), q('.opcionales'), q('.nota-simbolico'), q('.enviar .btn')];
+            const es = [q('#f-nombre'), q('#f-trato'), q('#f-arbol'), q('#f-palabra'), q('#f-carta'), q('.foto-caja'), q('.compromiso'), q('.acepto'), q('.nota-simbolico'), q('.enviar .btn')];
             return es.every(Boolean) && es.every((e, i) => !i || y(es[i - 1]) < y(e)) && !q('.fijo-abajo'); })()""")
-        ok(sin and ast == 3 and f == [True, 3, 3, True, True, True, True, True] and quedan == 1 and carta and nota,
-           f'{vista}: sin trato elegido ({sin}), {ast} asteriscos; vacío: foco, mensajes, aria-invalid, sin enviar {f}; al contestar queda {quedan}; mensaje sin barra ({carta}); orden sin pie fijo ({nota})')
+        ok(sin and ast == [3, False, 0] and f == [True, 3, 3, True, True, True, True, True] and quedan == 1 and carta and nota,
+           f'{vista}: sin trato elegido ({sin}), «obligatorio» para el lector, asteriscos y plegados {ast}; vacío: foco, mensajes, aria-invalid, sin enviar {f}; al contestar queda {quedan}; mensaje sin barra y su cuenta solo con texto ({carta}); orden sin pie fijo ({nota})')
         ctx.close()
 
     print('12. Foto de la calle sola (v38) y aviso de privacidad', flush=True)

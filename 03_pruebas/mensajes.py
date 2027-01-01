@@ -71,10 +71,10 @@ with sync_playwright() as p:
             ok(pg.locator('.escrito').is_visible(), 'y al elegir uno se lee'); pg.keyboard.press('Enter'); pg.wait_for_timeout(500)
             ok(bm.get_attribute('aria-pressed') == 'false' and not any('-msj-' in c[0] for c in pg.evaluate('window.__T.capas()')), 'otra vez, y vuelven todos')
             pg.evaluate("location.hash = '#arbol-MIH-029-01535'"); pg.wait_for_function("window.__T.arb().idc === 'MIH-029-01535'"); pg.wait_for_timeout(500); ok(pg.locator('.escrito').count() == 0, 'un árbol sin mensajes no lleva la sección')
-            pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#f-nombre'); pg.evaluate("document.querySelector('.opcionales').open = true")
+            pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#f-nombre')
             d = pg.locator('#f-dejar'); ta = pg.locator('#mc-cuidar textarea'); ok(d.is_hidden(), 'sin mensaje escrito no sale la casilla')
             ta.fill('SECRETO de prueba'); ok(d.is_visible() and not d.is_checked(), 'al escribir sale, sin marcar'); d.check(); ta.fill('   '); ok(d.is_hidden(), 'si se borra el mensaje, se quita')
-            ta.fill('SECRETO de prueba'); ok(not d.is_checked(), 'y vuelve sin marcar'); d.check(); ok(ancho(pg) and 'Tu mensaje solo se guarda si marcas la casilla.' in pg.inner_text('.nota-simbolico'), 'la nota lo explica')
+            ta.fill('SECRETO de prueba'); ok(not d.is_checked(), 'y vuelve sin marcar'); d.check(); ok(ancho(pg) and 'tu mensaje, solo si lo dejas en el árbol.' in pg.inner_text('.nota-simbolico'), 'la nota lo explica')
             v = axe(pg); ok(not v, 'axe sin hallazgos en el formulario: ' + (', '.join(v) or 'ninguno')); n = len(pg.pedidos)
             pg.fill('#f-nombre', 'Prueba'); pg.locator('.trato label').first.click(); pg.locator('.campo-acepto input').check(); pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_function("document.getElementById('mc-cuidar').innerText.includes('Paso 2 de 2')", timeout=20000)
             guardado = pg.evaluate("JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + document.cookie"); fuera = [u for u in pg.pedidos[n:] if 'SECRETO' in u or not u.startswith((base.rsplit('/', 1)[0], 'data:', 'blob:'))]
@@ -90,7 +90,7 @@ with sync_playwright() as p:
             for nom, o in (('computadora', PC), ('teléfono', CEL)):
                 pg = pagina(b, base2, '#arbol-MIH-029-01545', **o); pg.wait_for_function("window.__T.arb()", timeout=60000); pg.wait_for_timeout(800)
                 ok(pg.evaluate("CONFIG.MENSAJES_AL_ARBOL === false") and pg.locator('#con-mensaje, .escrito').count() == 0, f'{nom}: sin botón ni sección de mensajes')
-                pg.locator('#card > .btn').first.click(); pg.wait_for_selector('#f-nombre'); pg.evaluate("document.querySelector('.opcionales').open = true"); pg.locator('#mc-cuidar textarea').fill('Hola')
+                pg.locator('#card > .btn').first.click(); pg.wait_for_selector('#f-nombre'); pg.locator('#mc-cuidar textarea').fill('Hola')
                 ok(pg.locator('#f-dejar').count() == 0 and 'No guardamos tu nombre, tu foto ni lo que escribas.' in pg.inner_text('.nota-simbolico'), f'{nom}: sin casilla y con el aviso de siempre'); pg.context.close()
             srv2.shutdown()
     b.close()

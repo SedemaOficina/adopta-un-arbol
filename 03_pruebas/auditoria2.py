@@ -33,8 +33,8 @@ Bloque 4 (v32d, decisiones 6 a 8 de Liber del 26 nov):
 23. (C1-05) Con …/?sesion: «Mis árboles» vacío y sin «Para probar», con las personas guardianas simuladas; sin ?sesion, todo sigue igual.
 24. (C1-02) «Ver mi reconocimiento» en otra visita dice «Ya cuidas este árbol» y por qué hay que escribir el nombre, sin casilla ni compromisos.
 25. (C1-03, C2-02) En 360, 390, 430 y 1440 px «Descargar» queda completo en la primera vista del paso 2; los formatos dicen su peso.
-26. (C1-04, C2-02, A6-06) Formulario: compromisos y casilla antes de los opcionales plegados, sin pie fijo; «Cuidar este árbol»; asterisco
-    guinda; liga al aviso de privacidad; formatos de la foto; el resumen dice la pregunta; la opción elegida con círculo, borde y fondo;
+26. (C1-04, C2-02, A6-06) Formulario (orden de la v39): nada plegado, compromisos y casilla justo antes del aviso y el botón, sin pie fijo; «Cuidar este árbol»;
+    compromisos sin explicación; liga al aviso de privacidad; el resumen dice la pregunta; la opción elegida con círculo, borde y fondo;
     ningún botón con disabled.
 Bloque 5 (v32e, decisión 9 de Liber del 26 nov):
 27. (A6-01) El relleno del verdor se ve igual a su token (opaco) y los nombres llegan a 4.5:1 sobre lo que de verdad se ve (en v32d, el
@@ -216,16 +216,16 @@ with sync_playwright() as p:
 
     print('7. Lo escrito no se pierde al cerrar el formulario', flush=True)
     ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01535')
-    VAL = "[document.getElementById('f-nombre').value, document.getElementById('f-arbol').value, document.getElementById('f-carta').value, (document.querySelector('#f-trato input:checked') || {}).value || null]"
+    VAL = "[document.getElementById('f-nombre').value, document.getElementById('f-arbol').value, document.getElementById('f-carta').value, document.getElementById('f-palabra').value, (document.querySelector('#f-trato input:checked') || {}).value || null]"
     for cerrar in ('Escape', 'X'):
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-        pg.fill('#f-nombre', 'Ana ' + cerrar); pg.evaluate("document.querySelector('#mc-cuidar .opcionales').open = true"); pg.fill('#f-arbol', 'La Sombrita'); pg.fill('#f-carta', 'Gracias por la sombra'); pg.locator('#f-trato label').nth(1).click()
+        pg.fill('#f-nombre', 'Ana ' + cerrar); pg.fill('#f-arbol', 'La Sombrita'); pg.fill('#f-palabra', 'sombra'); pg.fill('#f-carta', 'Gracias por la sombra'); pg.locator('#f-trato label').nth(1).click()
         antes = pg.evaluate(VAL)
         if cerrar == 'Escape': pg.keyboard.press('Escape')
         else: pg.click('#mc-cuidar .close')
         pg.wait_for_selector('#m-cuidar', state='hidden')
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-        ok(pg.evaluate(VAL) == antes, f'cerrado con {cerrar}: nombre, nombre del árbol, mensaje y trato siguen ahí')
+        ok(pg.evaluate(VAL) == antes, f'cerrado con {cerrar}: nombre, nombre del árbol, palabra, mensaje y trato siguen ahí')
         pg.keyboard.press('Escape'); pg.wait_for_selector('#m-cuidar', state='hidden')
     ctx.close()
 
@@ -439,7 +439,7 @@ with sync_playwright() as p:
            f'{nombre}: «Descargar» completo en la primera vista y antes del reconocimiento (termina en {r[2]} de {r[3]}); formatos con peso {pesos}')
         ctx.close()
 
-    print('26. (C1-04, C2-02, A6-06) Formulario: orden, botón, asterisco, aviso, foto, mensajes y opción elegida', flush=True)
+    print('26. (C1-04, C2-02, A6-06) Formulario: orden, botón, aviso, foto, mensajes y opción elegida', flush=True)
     def contraste(a, b):
         def lum(c):
             v = [int(x) / 255 for x in re.findall(r'\d+', c)[:3]]; v = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in v]
@@ -449,17 +449,19 @@ with sync_playwright() as p:
         ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_timeout(600)
         pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         f = pg.evaluate("""(() => { const q = s => document.querySelector('#mc-cuidar ' + s), y = e => e.getBoundingClientRect().top;
-          const es = [q('#f-nombre'), q('#f-trato'), q('.compromiso'), q('.acepto'), q('.opcionales'), q('.enviar .btn')];
+          const es = [q('#f-nombre'), q('#f-trato'), q('#f-arbol'), q('#f-palabra'), q('#f-carta'), q('.foto-caja'), q('.compromiso'), q('.acepto'), q('.nota-simbolico'), q('.enviar .btn')];
           const fijo = [...document.querySelectorAll('#mc-cuidar *')].some(e => getComputedStyle(e).position === 'sticky' && !e.classList.contains('close'));
           return {orden: es.every(Boolean) && es.every((e, i) => !i || y(es[i - 1]) < y(e)),
-            plegados: !q('.opcionales').open && !!q('.opcionales #f-foto') && !!q('.opcionales #f-arbol') && !!q('.opcionales #f-carta'),
-            fijo, boton: q('.enviar .btn').textContent.trim(), asterisco: getComputedStyle(q('.oblig')).color, aviso: !!q('.nota-simbolico button'),
-            foto: q('#foto-nota').textContent, resumenTxt: q('.opcionales > summary').textContent,
+            plegados: document.querySelectorAll('#mc-cuidar details').length, compromisos: [...document.querySelectorAll('.comp-lista li')].map(x => x.textContent).join('|'),
+            renglones: new Set([...document.querySelectorAll('.trato label')].map(x => Math.round(y(x)))).size,
+            fijo, boton: q('.enviar .btn').textContent.trim(), aviso: !!q('.nota-simbolico button'),
+            foto: q('.campo-foto').innerText.trim(),
             circulo: [...document.querySelectorAll('#f-trato input')].every(i => i.offsetWidth >= 16 && getComputedStyle(i).opacity === '1')}; })()""")
-        ok(f['orden'] and f['plegados'] and not f['fijo'],
-           f'{vista}: nombre › trato › compromisos › casilla › opcionales plegados (foto, nombre, mensaje) › botón, sin pie fijo ({f["orden"]}, {f["plegados"]}, fijo {f["fijo"]})')
-        ok(f['boton'] == 'Cuidar este árbol' and f['asterisco'] == 'rgb(157, 33, 72)' and f['aviso'] and f['foto'].startswith('JPG o PNG') and f['resumenTxt'].startswith('Agrega una foto'),
-           f'{vista}: botón «{f["boton"]}», asterisco guinda ({f["asterisco"]}), liga al aviso de privacidad ({f["aviso"]}), formatos de la foto («{f["foto"][:18]}…»), opcionales «{f["resumenTxt"][:30]}…»')
+        ok(f['orden'] and not f['plegados'] and not f['fijo'],
+           f'{vista}: nombre › trato › árbol › palabra › mensaje › foto › compromisos › casilla › aviso › botón ({f["orden"]}), plegados {f["plegados"]}, pie fijo {f["fijo"]}')
+        ok(f['boton'] == 'Cuidar este árbol' and f['aviso'] and f['foto'] == 'Agregar fotografía (opcional)' and f['renglones'] == (1 if vista == 'escritorio' else 2)
+           and f['compromisos'] == 'ALe doy agua en secas.|BCuido que su cajete respire.|CLe dejo su hojarasca.|DNo lo podo ni lo lastimo.|ELo miro en cada temporada.',
+           f'{vista}: botón «{f["boton"]}», liga al aviso de privacidad ({f["aviso"]}), la foto es solo «{f["foto"]}», trato en {f["renglones"]} renglones, compromisos solo con su título')
         pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
         res = pg.inner_text('#mc-cuidar .resumen-errores')
         pg.locator('#mc-cuidar .nota-simbolico button').click(); priv = logra(lambda: pg.wait_for_selector('#m-priv:not([hidden])', timeout=5000))

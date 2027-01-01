@@ -16,7 +16,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"38", FECHA_VERSION:"31 de diciembre de 2026", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"6847e9f5f2","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/palabras/palabras.json":"c95ddcd353","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"39", FECHA_VERSION:"1 de enero de 2027", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"6847e9f5f2","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/palabras/palabras.json":"c95ddcd353","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -2534,13 +2534,14 @@ $("abrir-info").onclick = () => abrirModal($("m-info"));
 function abrirPrivacidad(){ abrirModal($("m-priv")); }
 
 /* ================= cuidar y reconocimiento ================= */
-/* Cinco compromisos, uno por letra del ABC: lo que la persona promete es lo mismo que aprende. */
+/* Cinco compromisos, uno por letra del ABC: lo que la persona promete es lo mismo que aprende. v39: solo su título; la explicación
+   está en la guía de cuidado. */
 const COMPROMISOS = [
-  {l:"A", t:tx("cuidar.le_doy_agua_en_secas"), d:tx("cuidar.despacio_y_al_pie_una")},
-  {l:"B", t:tx("cuidar.cuido_que_su_cajete_respire"), d:tx("cuidar.sin_basura_sin_cemento_sin")},
-  {l:"C", t:tx("cuidar.le_dejo_su_hojarasca"), d:tx("cuidar.lo_que_cae_lo_abriga")},
-  {l:"D", t:tx("cuidar.no_lo_podo_ni_lo"), d:tx("cuidar.nada_clavado_ni_amarrado_la")},
-  {l:"E", t:tx("cuidar.lo_miro_y_aviso_si"), d:tx("cuidar.paso_a_verlo_noto_sus")}];
+  {l:"A", t:tx("cuidar.le_doy_agua_en_secas")},
+  {l:"B", t:tx("cuidar.cuido_que_su_cajete_respire")},
+  {l:"C", t:tx("cuidar.le_dejo_su_hojarasca")},
+  {l:"D", t:tx("cuidar.no_lo_podo_ni_lo")},
+  {l:"E", t:tx("cuidar.lo_miro_y_aviso_si")}];
 /* Borrador del reconocimiento: vive solo en esta página. v30 (auditoría): uno por árbol; antes era uno solo y, al cuidar un segundo árbol,
    su reconocimiento salía con la foto, el nombre del árbol y el mensaje del primero. El nombre y el trato de la persona sí pasan al siguiente. */
 const BORRADORES = new Map();
@@ -2577,8 +2578,12 @@ function abrirCuidar(a, paso){
     const nombre =el("input", {type:"text", id:"f-nombre", maxlength:"60", autocomplete:"name", "aria-required":"true", placeholder:tx("cuidar.ej_fulana_de_tal"), value:borrador.nombre});
     const arbol = el("input", {type:"text", id:"f-arbol", maxlength:"40", placeholder:tx("cuidar.ej_la_sombrita"), value:borrador.nombreArbol});
     const carta = el("textarea", {id:"f-carta", maxlength:"120", rows:"2", placeholder:tx("cuidar.ej_gracias_por_la_sombra"), "aria-describedby":"a-carta"}); carta.value = borrador.carta;
-    const cuenta = el("small", {id:"a-carta", texto:tx("cuidar.caracteres", {n:carta.value.length})}); carta.addEventListener("input", () => { cuenta.textContent = tx("cuidar.caracteres", {n:carta.value.length}); crecer(); });
-    const crecer = () => { if (!carta.offsetParent) return; carta.style.height = "auto"; carta.style.height = carta.scrollHeight + "px"; };   /* v31: crece con lo que se escribe, sin barra; v32d: solo si se ve (plegado mide 0) */
+    /* v39 (Liber, 1 ene 2027): la cuenta de caracteres sale solo cuando hay texto */
+    const cuenta = el("small", {id:"a-carta"}), contar = () => { const n = carta.value.length; cuenta.textContent = n ? tx("cuidar.caracteres", {n}) : ""; cuenta.hidden = !n; }; contar();
+    const crecer = () => { carta.style.height = "auto"; carta.style.height = carta.scrollHeight + "px"; };   /* v31: crece con lo que se escribe, sin barra */
+    carta.addEventListener("input", () => { contar(); crecer(); });
+    /* v39: la pregunta de una palabra pasó del paso 2 a este (16_palabra.js). No sale si está apagada o si este árbol ya tiene palabra enviada. */
+    const palabra = pidePalabra(a) ? el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", placeholder:tx("cuidar.ej_palabra"), value:borrador.palabra || ""}) : null;
     /* v36 (Liber, 30 dic): dejar el mensaje en el árbol. Solo sale con algo escrito y empieza sin marcar; si se borra el mensaje, se desmarca.
        Hoy no se envía ni se guarda: solo queda en el borrador de la página. */
     const dejar = C.MENSAJES_AL_ARBOL ? el("input", {type:"checkbox", id:"f-dejar", "aria-describedby":"dejar-nota", checked:borrador.dejar ? true : null}) : null;
@@ -2591,14 +2596,15 @@ function abrirCuidar(a, paso){
       TRATOS.map((t, i) => el("label", {}, el("input", {type:"radio", name:"trato", id:"f-trato-" + i, value:t, checked:t === borrador.trato}), tratoTx(t))));
     /* v30: la foto se puede quitar; si no se puede leer (HEIC en algunos navegadores) se dice; «Confirmar» espera a que termine de cargar.
        v30e: caja punteada «Agregar fotografía» con ícono de cámara; con foto, su miniatura y «Cambiar fotografía» (antes, el nombre del archivo) */
+    const opcional = () => el("span", {class:"opcional", texto:" " + tx("cuidar.opcional")});   /* v39: lo que se puede dejar vacío lo dice */
     const icoFoto = el("span", {class:"foto-ico", "aria-hidden":"true"});
     icoFoto.innerHTML = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M13.5 5h-4L8 7.5H5a2 2 0 0 0-2 2V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5"/><circle cx="11" cy="13.2" r="3"/><path d="M19 3v5M16.5 5.5h5"/></svg>';
     const mini = el("img", {class:"foto-mini", alt:""}), fotoT = el("span", {class:"foto-t"}), nota = el("small", {id:"foto-nota", class:"foto-nota"});
     const quitar = el("button", {type:"button", class:"btn-txt foto-quitar", texto:tx("cuidar.quitar_foto"), onclick:() => { fotoTurno++; borrador.foto = null; foto.value = ""; etiquetaFoto(); foto.focus(); }});
     const etiquetaFoto = (error) => { const hay = !!borrador.foto;
-      fotoT.textContent = hay ? tx("cuidar.cambiar_fotografia") : tx("cuidar.agregar_fotografia");
+      fotoT.replaceChildren(...(hay ? [tx("cuidar.cambiar_fotografia")] : [tx("cuidar.agregar_fotografia"), opcional()]));
       icoFoto.hidden = hay; mini.hidden = !hay; if (hay) mini.src = borrador.foto.src; else mini.removeAttribute("src");
-      nota.textContent = error || tx("cuidar.foto_nota"); nota.classList.toggle("error", !!error); quitar.hidden = !hay; if (error) anunciar(error); };
+      nota.textContent = error || ""; nota.classList.toggle("error", !!error); quitar.hidden = !hay; if (error) anunciar(error); };
     etiquetaFoto();
     let fotoCargando = null, fotoTurno = 0;   /* v32u (auditoría del 20 oct, E3-06): con dos fotos elegidas seguidas queda la última, aunque la primera tarde más en abrirse */
     foto.addEventListener("change", () => { const f = foto.files[0]; if (!f) return;
@@ -2610,13 +2616,13 @@ function abrirCuidar(a, paso){
         r.onload = () => { const im = new Image(); im.onload = () => { if (vieja()) return listo(); borrador.foto = im; etiquetaFoto(); anunciar(tx("cuidar.foto_lista")); listo(); };
           im.onerror = () => { if (vieja()) return listo(); borrador.foto = null; foto.value = ""; etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; im.src = r.result; };
         r.onerror = () => { if (vieja()) return listo(); etiquetaFoto(tx("cuidar.foto_no_se_pudo")); listo(); }; r.readAsDataURL(f); }); });
-    /* v31 (Liber, con el Estándar de formularios del SIA): las obligatorias llevan asterisco y «obligatorio» para lectores de pantalla (FRM-10);
-       al confirmar con alguna sin contestar no se envía (FRM-32), cada una muestra su mensaje con aria-invalid y aria-describedby (FRM-27, 29)
-       y el foco va al resumen de arriba (FRM-28). El mensaje se quita al contestarla (FRM-26). v32d (C2-02): números del estándar vigente
-       (v31 a v31c citaban los del paquete A, que hoy son otras reglas); el asterisco es guinda (FRM-10). */
-    const oblig = () => [el("span", {class:"oblig", "aria-hidden":"true", texto:" *"}), el("span", {class:"solo-lector", texto:tx("cuidar.obligatorio")})];
+    /* v31 (Liber, con el Estándar de formularios del SIA): al confirmar con alguna obligatoria sin contestar no se envía (FRM-32), cada una muestra
+       su mensaje con aria-invalid y aria-describedby (FRM-27, 29) y el foco va al resumen de arriba (FRM-28). El mensaje se quita al contestarla
+       (FRM-26). v39 (Liber, 1 ene 2027): sin asteriscos ni su nota; las opcionales dicen «(opcional)» y «(obligatorio)» queda solo para lectores
+       de pantalla. */
+    const oblig = () => el("span", {class:"solo-lector", texto:tx("cuidar.obligatorio")});
     const errDe = id => el("p", {class:"campo-error", id, hidden:true});
-    const errNombre = errDe("e-nombre"), errTrato = errDe("e-trato"), errAcepto = errDe("e-acepto"), errCarta = errDe("e-carta");
+    const errNombre = errDe("e-nombre"), errTrato = errDe("e-trato"), errAcepto = errDe("e-acepto"), errCarta = errDe("e-carta"), errPalabra = errDe("e-palabra");
     const marcar = (ctrl, err, t) => { const d = (ctrl.getAttribute("aria-describedby") || "").split(" ").filter(x => x && x !== err.id);
       if (t){ err.replaceChildren(linea("alerta"), t); err.hidden = false; ctrl.setAttribute("aria-invalid", "true"); d.push(err.id); }
       else { err.hidden = true; err.replaceChildren(); ctrl.removeAttribute("aria-invalid"); }
@@ -2625,6 +2631,7 @@ function abrirCuidar(a, paso){
        enlaza a cada una; se actualiza al contestarlas y se quita cuando ya no falta ninguna. */
     const resumen = el("div", {class:"resumen-errores", role:"alert", tabindex:"-1", hidden:true});
     const PREG = [{ctrl:nombre, err:errNombre, foco:() => nombre}, {ctrl:trato, err:errTrato, foco:() => trato.querySelector("input")},
+      ...(palabra ? [{ctrl:palabra, err:errPalabra, foco:() => palabra}] : []),
       ...(yaCuida ? [] : [{ctrl:acepto, err:errAcepto, foco:() => acepto}])];
     const pintarResumen = () => { const mal = PREG.filter(p => p.ctrl.getAttribute("aria-invalid") === "true");
       if (!mal.length){ resumen.hidden = true; resumen.replaceChildren(); return 0; }
@@ -2638,6 +2645,9 @@ function abrirCuidar(a, paso){
     const alCambiar = () => { if (!resumen.hidden) pintarResumen(); };
     nombre.addEventListener("input", () => { if (limpiar(nombre.value)){ marcar(nombre, errNombre); alCambiar(); } });
     trato.addEventListener("change", () => { marcar(trato, errTrato); alCambiar(); });
+    /* v39: avisa mientras se escribe solo si ya no puede ser una palabra; el aviso no se repite con cada letra */
+    if (palabra) palabra.addEventListener("input", () => { borrador.palabra = palabra.value; const mal = unaPalabra(palabra.value) === null;
+      if (mal !== !errPalabra.hidden){ marcar(palabra, errPalabra, mal ? tx("cuidar.una_palabra_error") : null); alCambiar(); } });
     /* v32 (auditoría del 20 oct, C2-03): lo escrito pasa al borrador al escribirlo (solo en la memoria de la página): al cerrar la ventana sin
        querer (Escape, la X, un toque fuera o «atrás») y volver a abrirla, sigue ahí (antes se perdía todo menos la foto) */
     nombre.addEventListener("input", () => { borrador.nombre = limpiar(nombre.value); });
@@ -2650,8 +2660,10 @@ function abrirCuidar(a, paso){
       if (enviando) return;   /* v30: un doble toque no confirma dos veces (en la etapa 2 contaría doble) */
       const tr = trato.querySelector("input:checked");
       borrador.nombre = limpiar(nombre.value); borrador.nombreArbol = limpiar(arbol.value); borrador.carta = limpiar(carta.value); borrador.trato = tr ? tr.value : null;
+      const pal = palabra ? unaPalabra(palabra.value) : "";   /* al confirmar, una letra o un signo sueltos también se avisan: no se pierden en silencio */
       const revisar = [[!borrador.nombre, nombre, errNombre, tx("cuidar.escribe_tu_nombre_como_quieres"), nombre],
         [!tr, trato, errTrato, tx("cuidar.elige_una_opcion"), trato.querySelector("input")],
+        ...(palabra ? [[pal === null || (!pal && !!limpiar(palabra.value)), palabra, errPalabra, tx("cuidar.una_palabra_error"), palabra]] : []),
         ...(yaCuida ? [] : [[!acepto.checked, acepto, errAcepto, tx("cuidar.marca_me_comprometo_a_cuidarlo"), acepto]])];
       for (const [mal, ctrl, err, t] of revisar) marcar(ctrl, err, mal ? t : null);
       if (pintarResumen()){ est.textContent = ""; resumen.focus(); return; }   /* FRM-28: el foco va al resumen */
@@ -2662,21 +2674,17 @@ function abrirCuidar(a, paso){
       if (!(revisarMensaje && dejar && dejar.checked)) borrador.msj = null;
       else if (!borrador.msj || borrador.msj.t !== borrador.carta || borrador.msj.res === "sin_red"){ const t = borrador.carta, bo = borrador; bo.msj = {t, res:await revisarMensaje(t, a).catch(() => "sin_red")}; }
       const r = yaCuida ? "ya" : await registrarGuardian(a); enviando = false;
+      if (palabra){ borrador.envio = null; if (pal) mandarPalabra(a, pal); }   /* v39: no se espera; el paso 2 dice si llegó */
       abrirCuidar(a, r === "nuevo" ? 2.1 : 2);
     };
-    /* v32d (auditoría del 20 oct, C1-04 y C2-02; decisión 7 de Liber, 26 nov): orden nombre › trato › compromisos › casilla › opcionales plegados
-       (foto, nombre del árbol, mensaje) › botón. Antes los compromisos iban después de los opcionales y la casilla y «Confirmar» quedaban fijos
-       abajo, así que se aceptaba el compromiso sin verlo. Ya no hay pie fijo: la casilla va justo debajo de lo que acepta. El botón dice lo que
-       hace («Cuidar este árbol», FRM-36) y el aviso de privacidad se abre desde la nota de arriba del botón (FRM-56). */
+    /* v39 (Liber, 1 ene 2027; cambia la decisión 7 del 26 nov): nada va plegado. Orden: nombre › trato › nombre del árbol › palabra › mensaje ›
+       fotografía › compromisos › casilla › aviso corto de privacidad › botón. Sin pie fijo: la casilla va justo debajo de lo que acepta. El
+       botón dice lo que hace (FRM-36) y el aviso de privacidad se abre desde la nota de arriba del botón (FRM-56). */
     const casilla = yaCuida ? null : el("div", {class:"campo campo-acepto"},
       el("label", {class:"acepto"}, acepto, el("span", {}, tx("cuidar.me_comprometo_a_cuidarlo"), oblig())), errAcepto);
-    const opcionales = el("details", {class:"opcionales", open:borrador.nombreArbol || borrador.carta || borrador.foto ? true : null},
-      el("summary", {texto:tx("cuidar.personaliza_opcional")}),
-      el("div", {class:"campo campo-foto"}, el("span", {class:"etq-campo", texto:tx("cuidar.fotografia")}),
-        foto, el("label", {for:"f-foto", class:"foto-caja"}, icoFoto, mini, fotoT), nota, quitar),
-      el("div", {class:"campo"}, el("label", {for:"f-arbol", texto:tx("cuidar.ponle_nombre_a_tu_arbol")}), arbol),
-      el("div", {class:"campo"}, el("label", {for:"f-carta", texto:tx("cuidar.escribele_un_mensaje")}), carta, errCarta, cuenta, cajaDejar));
-    opcionales.addEventListener("toggle", () => { if (opcionales.open) crecer(); });
+    const campo = (id, t, ...resto) => el("div", {class:"campo"}, el("label", {for:id}, tx(t), opcional()), resto);
+    const privCorta = C.PREGUNTA_PALABRA && C.MENSAJES_AL_ARBOL ? "cuidar.privacidad_corta_palabra" : C.PREGUNTA_PALABRA ? "cuidar.privacidad_corta_solo_palabra"
+      : C.MENSAJES_AL_ARBOL ? "cuidar.privacidad_corta_solo_mensaje" : "cuidar.privacidad_corta";
     const enviar = el("button", {type:"submit", class:"btn grande", texto:yaCuida ? tx("ficha.ver_mi_reconocimiento") : tx("cuidar.confirmar_lo_voy_a_cuidar")});
     mc.replaceChildren(...cab(yaCuida ? tx("cuidar.tu_reconocimiento") : tx("cuidar.paso_1_de_2_tu")),
       el("h2", {id:"t-cuidar", texto:yaCuida ? yaTit.replace(/\.$/, "") : a.pat ? tx("cuidar.vas_a_cuidar_patrimonial", {nombre:a.pat.nombre}) : tx("cuidar.vas_a_cuidar_este_arbol")}),
@@ -2684,15 +2692,16 @@ function abrirCuidar(a, paso){
       ...(otraVisita && yaResto.length ? [el("p", {class:"ya-cuidas", texto:yaResto.join(" ")})] : []),   /* replaceChildren no salta null */
       el("form", {novalidate:true, onsubmit:e => { e.preventDefault(); confirmar(); }},
         resumen,
-        el("p", {class:"nota nota-oblig", texto:tx("cuidar.preguntas_obligatorias")}),
         el("div", {class:"campo"}, el("label", {for:"f-nombre"}, tx("cuidar.tu_nombre_como_quieres_que"), oblig()), nombre, errNombre),
         el("div", {class:"campo"}, el("span", {class:"etq-campo", id:"etq-trato"}, tx("cuidar.como_te_nombramos"), oblig()), trato, errTrato),
+        campo("f-arbol", "cuidar.ponle_nombre_a_tu_arbol", arbol),
+        palabra && campo("f-palabra", "cuidar.una_palabra", palabra, el("div", {"aria-live":"polite"}, errPalabra)),
+        campo("f-carta", "cuidar.escribele_un_mensaje", carta, errCarta, cuenta, cajaDejar),
+        el("div", {class:"campo campo-foto"}, foto, el("label", {for:"f-foto", class:"foto-caja"}, icoFoto, mini, fotoT), nota, quitar),
         yaCuida ? null : el("div", {class:"compromiso"}, el("b", {texto:tx("cuidar.al_cuidarlo_me_propongo")}),
-          el("ol", {class:"comp-lista"}, COMPROMISOS.map(c => el("li", {}, el("i", {"aria-hidden":"true", texto:c.l}), el("span", {}, el("strong", {texto:c.t}), " ", c.d))))),
+          el("ol", {class:"comp-lista"}, COMPROMISOS.map(c => el("li", {}, el("i", {"aria-hidden":"true", texto:c.l}), el("strong", {texto:c.t}))))),
         casilla,
-        opcionales,
-        /* v36: con los mensajes encendidos, la primera oración dice qué pasa con el mensaje */
-        el("p", {class:"nota nota-simbolico"}, (C.MENSAJES_AL_ARBOL ? tx("cuidar.no_guardamos_tu_nombre_tu").replace(/^[^.]*\./, tx("cuidar.mensaje_guardado")) : tx("cuidar.no_guardamos_tu_nombre_tu")) + " ",
+        el("p", {class:"nota nota-simbolico"}, tx(privCorta) + " ",
           el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))),
         el("div", {class:"enviar"}, enviar, est)));
     abrirModal(m); requestAnimationFrame(crecer); return;
@@ -2742,7 +2751,7 @@ function abrirCuidar(a, paso){
        vistas previas, fuera de la primera vista (y = 858 con 844 de alto). Orden: título › «Descargar» › reconocimiento › compartir › guía en
        miniatura con el ABC. */
     el("div", {class:"recono"},
-      el("div", {class:"descargar"}, btDesc, formatos), est, bloquePalabra(a),   /* v37 */
+      el("div", {class:"descargar"}, btDesc, formatos), est, bloquePalabra(a),   /* v37; v39: solo el resultado del envío */
       el("figure", {class:"previa"}, lz, el("figcaption", {texto:tx("cuidar.tu_reconocimiento")})),
       el("div", {class:"cuentalo"}, el("div", {}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), el("p", {class:"nota", texto:tx("cuidar.publicalo_en_tus_redes_e")})), compartir(a, est, true)),
       avisoSecas(),
@@ -2996,7 +3005,7 @@ function botonMensajes(z){
   document.body.classList.toggle("solo-msj", ver && CON_MENSAJE);   /* sin simbología: ninguno de sus tres tipos de árbol se ve */
 }
 /* ================= la pregunta de una palabra y la nube (v37; Liber, 30 dic 2026) ================= */
-/* «¿Qué te da este árbol, en una palabra?», en el paso 2, opcional. Solo con C.PREGUNTA_PALABRA (00_config.js; apagada en producción).
+/* «¿Qué te da este árbol, en una palabra?», opcional; desde la v39, en el paso 1 (12_cuidar.js). Solo con C.PREGUNTA_PALABRA (00_config.js; apagada en producción).
    Se envían la palabra y la alcaldía del árbol, nada más; en el navegador queda solo que ese árbol ya tiene palabra enviada. La nube es de la
    ciudad o de una alcaldía, nunca de un árbol, colonia o calle. Servicio (por construir) y sus reglas: 04_sia/servicio/. */
 const pedirApi = (ruta, op) => { let t; return Promise.race([fetch("api/" + ruta, op), new Promise((_, mal) => { t = setTimeout(() => mal(new Error("Tardó demasiado")), 15000); })]).finally(() => clearTimeout(t)); };
@@ -3017,32 +3026,48 @@ function unaPalabra(t){
   const p = t.normalize("NFC").replace(/^[\s.,;:!¡?¿"«»]+|[\s.,;:!¡?¿"«»]+$/g, "").toLowerCase();
   return /^[a-zñáéíóúü]{2,20}$/.test(p) ? p : /^[a-zñáéíóúü]?$/.test(p) ? "" : null; }
 const CON_PALABRA = new Set(leerLocal(CLAVE.palabras, []).filter(x => typeof x === "string"));
+const pidePalabra = a => { const e = borradorDe(a).envio; return C.PREGUNTA_PALABRA && !CON_PALABRA.has(a.idc) && !(e && e.res === "enviando"); };
+/* v39: se envía al confirmar el paso 1, sin esperar la respuesta: una falla nunca frena el reconocimiento. El resultado queda en el borrador del
+   árbol (envio.res: enviando, llego, no_llego o no_es_palabra) y la palabra se conserva hasta que llega. */
+function mandarPalabra(a, palabra){ const b = borradorDe(a), v = b.envio = {res:"enviando"};
+  v.fin = enviarPalabra(palabra, a.mun).then(() => {
+    for (const x of leerLocal(CLAVE.palabras, [])) if (typeof x === "string") CON_PALABRA.add(x);   /* lo que haya guardado otra pestaña */
+    CON_PALABRA.add(a.idc); guardarLocal(CLAVE.palabras, [...CON_PALABRA]); b.palabra = ""; v.res = "llego"; },
+    x => { console.warn(x); v.res = x.noEsPalabra ? "no_es_palabra" : "no_llego"; });
+  return v.fin; }
+/* Paso 2: nada si no se escribió; gracias si llegó; si falló, la palabra sigue ahí para reintentar. */
 function bloquePalabra(a){
-  if (!C.PREGUNTA_PALABRA) return null;
+  const b = borradorDe(a);
+  if (!C.PREGUNTA_PALABRA || !(CON_PALABRA.has(a.idc) || b.envio)) return null;
   const caja = el("section", {class:"palabra", "aria-labelledby":"t-palabra"});
   const gracias = foco => { const t = el("p", {class:"palabra-t", id:"t-palabra", tabindex:"-1", texto:tx("cuidar.una_palabra_gracias")});
     caja.replaceChildren(t, el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_revision")}),
       ...(C.SIMULAR_GUARDIANES ? [el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_prueba")})] : []),
       el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()}));
     if (foco) t.focus({preventScroll:true}); };
-  if (CON_PALABRA.has(a.idc)){ gracias(); return caja; }
-  const b = borrador, campo = el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", enterkeyhint:"send", "aria-describedby":"palabra-nota e-palabra", value:b.palabra || ""});
-  const err = el("p", {class:"campo-error", id:"e-palabra", hidden:true}), enviar = el("button", {type:"submit", class:"btn secondary", texto:tx("cuidar.una_palabra_enviar")});
-  let ocupado = false;
-  const error = t => { if (t){ if (err.hidden || err.dataset.t !== t) err.replaceChildren(linea("alerta"), t); err.dataset.t = t; err.hidden = false; campo.setAttribute("aria-invalid", "true"); } else { err.hidden = true; err.replaceChildren(); campo.removeAttribute("aria-invalid"); } };
-  const activo = si => si ? enviar.removeAttribute("aria-disabled") : enviar.setAttribute("aria-disabled", "true");
-  const revisar = () => { const p = unaPalabra(campo.value); b.palabra = campo.value; error(p === null ? tx("cuidar.una_palabra_error") : null); activo(!!p && !ocupado); return p; };
-  campo.addEventListener("input", revisar);
-  const mandar = async e => { e.preventDefault(); const p = revisar(); if (!p || ocupado) return;
-    ocupado = true; activo(false); enviar.setAttribute("aria-busy", "true"); campo.readOnly = true;
-    try { await enviarPalabra(p, a.mun);
-      for (const x of leerLocal(CLAVE.palabras, [])) if (typeof x === "string") CON_PALABRA.add(x);   /* lo que haya guardado otra pestaña */
-      CON_PALABRA.add(a.idc); guardarLocal(CLAVE.palabras, [...CON_PALABRA]); b.palabra = ""; gracias(caja.contains(document.activeElement)); }
-    catch (x) { console.warn(x); ocupado = false; campo.readOnly = false; enviar.removeAttribute("aria-busy"); activo(true); error(tx(x.noEsPalabra ? "cuidar.una_palabra_error" : "cuidar.una_palabra_no_llego")); } };
-  caja.append(el("form", {novalidate:true, onsubmit:mandar}, el("label", {class:"palabra-t", id:"t-palabra", for:"f-palabra", texto:tx("cuidar.una_palabra")}),
-    el("div", {class:"palabra-campo"}, campo, enviar), el("div", {"aria-live":"polite"}, err),
-    el("p", {class:"palabra-nota", id:"palabra-nota", texto:tx(C.SIMULAR_GUARDIANES ? "cuidar.una_palabra_prueba" : "cuidar.una_palabra_nota")})));
-  revisar(); return caja;
+  const reintento = () => {
+    const campo = el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", enterkeyhint:"send", "aria-describedby":"palabra-nota e-palabra", value:b.palabra || ""});
+    const err = el("p", {class:"campo-error", id:"e-palabra", hidden:true}), enviar = el("button", {type:"submit", class:"btn secondary", texto:tx("cuidar.una_palabra_enviar")});
+    let ocupado = false;
+    const error = t => { if (t){ if (err.hidden || err.dataset.t !== t) err.replaceChildren(linea("alerta"), t); err.dataset.t = t; err.hidden = false; campo.setAttribute("aria-invalid", "true"); } else { err.hidden = true; err.replaceChildren(); campo.removeAttribute("aria-invalid"); } };
+    const activo = si => si ? enviar.removeAttribute("aria-disabled") : enviar.setAttribute("aria-disabled", "true");
+    const revisar = () => { const p = unaPalabra(campo.value); b.palabra = campo.value; error(p === null ? tx("cuidar.una_palabra_error") : null); activo(!!p && !ocupado); return p; };
+    const fallo = () => error(tx(b.envio.res === "no_es_palabra" ? "cuidar.una_palabra_error" : "cuidar.una_palabra_no_llego"));
+    campo.addEventListener("input", revisar);
+    const mandar = async e => { e.preventDefault(); const p = revisar(); if (!p || ocupado) return;
+      ocupado = true; activo(false); enviar.setAttribute("aria-busy", "true"); campo.readOnly = true;
+      await mandarPalabra(a, p);
+      if (CON_PALABRA.has(a.idc)) return gracias(caja.contains(document.activeElement));
+      ocupado = false; campo.readOnly = false; enviar.removeAttribute("aria-busy"); activo(true); fallo(); };
+    caja.replaceChildren(el("form", {novalidate:true, onsubmit:mandar}, el("label", {class:"palabra-t", id:"t-palabra", for:"f-palabra", texto:tx("cuidar.una_palabra")}),
+      el("div", {class:"palabra-campo"}, campo, enviar), el("div", {"aria-live":"polite"}, err),
+      el("p", {class:"palabra-nota", id:"palabra-nota", texto:tx(C.SIMULAR_GUARDIANES ? "cuidar.una_palabra_prueba" : "cuidar.una_palabra_nota")})));
+    revisar(); fallo(); };
+  if (CON_PALABRA.has(a.idc)) gracias();
+  else if (b.envio.res !== "enviando") reintento();
+  else { caja.append(el("p", {class:"palabra-t", id:"t-palabra", texto:tx("cuidar.guardando")}));
+    b.envio.fin.then(() => { if (!caja.isConnected) return; if (CON_PALABRA.has(a.idc)){ gracias(); anunciar(tx("cuidar.una_palabra_gracias")); } else { reintento(); anunciar($("e-palabra").textContent); } }); }
+  return caja;
 }
 /* La nube: la más repetida al centro. Es un dibujo (aria-hidden); la misma información va en lista. */
 function dibujarNube(ps, chica){

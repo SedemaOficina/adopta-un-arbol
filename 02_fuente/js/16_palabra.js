@@ -1,5 +1,5 @@
 /* ================= la pregunta de una palabra y la nube (v37; Liber, 30 dic 2026) ================= */
-/* «¿Qué te da este árbol, en una palabra?», en el paso 2, opcional. Solo con C.PREGUNTA_PALABRA (00_config.js; apagada en producción).
+/* «¿Qué te da este árbol, en una palabra?», opcional; desde la v39, en el paso 1 (12_cuidar.js). Solo con C.PREGUNTA_PALABRA (00_config.js; apagada en producción).
    Se envían la palabra y la alcaldía del árbol, nada más; en el navegador queda solo que ese árbol ya tiene palabra enviada. La nube es de la
    ciudad o de una alcaldía, nunca de un árbol, colonia o calle. Servicio (por construir) y sus reglas: 04_sia/servicio/. */
 const pedirApi = (ruta, op) => { let t; return Promise.race([fetch("api/" + ruta, op), new Promise((_, mal) => { t = setTimeout(() => mal(new Error("Tardó demasiado")), 15000); })]).finally(() => clearTimeout(t)); };
@@ -20,32 +20,48 @@ function unaPalabra(t){
   const p = t.normalize("NFC").replace(/^[\s.,;:!¡?¿"«»]+|[\s.,;:!¡?¿"«»]+$/g, "").toLowerCase();
   return /^[a-zñáéíóúü]{2,20}$/.test(p) ? p : /^[a-zñáéíóúü]?$/.test(p) ? "" : null; }
 const CON_PALABRA = new Set(leerLocal(CLAVE.palabras, []).filter(x => typeof x === "string"));
+const pidePalabra = a => { const e = borradorDe(a).envio; return C.PREGUNTA_PALABRA && !CON_PALABRA.has(a.idc) && !(e && e.res === "enviando"); };
+/* v39: se envía al confirmar el paso 1, sin esperar la respuesta: una falla nunca frena el reconocimiento. El resultado queda en el borrador del
+   árbol (envio.res: enviando, llego, no_llego o no_es_palabra) y la palabra se conserva hasta que llega. */
+function mandarPalabra(a, palabra){ const b = borradorDe(a), v = b.envio = {res:"enviando"};
+  v.fin = enviarPalabra(palabra, a.mun).then(() => {
+    for (const x of leerLocal(CLAVE.palabras, [])) if (typeof x === "string") CON_PALABRA.add(x);   /* lo que haya guardado otra pestaña */
+    CON_PALABRA.add(a.idc); guardarLocal(CLAVE.palabras, [...CON_PALABRA]); b.palabra = ""; v.res = "llego"; },
+    x => { console.warn(x); v.res = x.noEsPalabra ? "no_es_palabra" : "no_llego"; });
+  return v.fin; }
+/* Paso 2: nada si no se escribió; gracias si llegó; si falló, la palabra sigue ahí para reintentar. */
 function bloquePalabra(a){
-  if (!C.PREGUNTA_PALABRA) return null;
+  const b = borradorDe(a);
+  if (!C.PREGUNTA_PALABRA || !(CON_PALABRA.has(a.idc) || b.envio)) return null;
   const caja = el("section", {class:"palabra", "aria-labelledby":"t-palabra"});
   const gracias = foco => { const t = el("p", {class:"palabra-t", id:"t-palabra", tabindex:"-1", texto:tx("cuidar.una_palabra_gracias")});
     caja.replaceChildren(t, el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_revision")}),
       ...(C.SIMULAR_GUARDIANES ? [el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_prueba")})] : []),
       el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()}));
     if (foco) t.focus({preventScroll:true}); };
-  if (CON_PALABRA.has(a.idc)){ gracias(); return caja; }
-  const b = borrador, campo = el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", enterkeyhint:"send", "aria-describedby":"palabra-nota e-palabra", value:b.palabra || ""});
-  const err = el("p", {class:"campo-error", id:"e-palabra", hidden:true}), enviar = el("button", {type:"submit", class:"btn secondary", texto:tx("cuidar.una_palabra_enviar")});
-  let ocupado = false;
-  const error = t => { if (t){ if (err.hidden || err.dataset.t !== t) err.replaceChildren(linea("alerta"), t); err.dataset.t = t; err.hidden = false; campo.setAttribute("aria-invalid", "true"); } else { err.hidden = true; err.replaceChildren(); campo.removeAttribute("aria-invalid"); } };
-  const activo = si => si ? enviar.removeAttribute("aria-disabled") : enviar.setAttribute("aria-disabled", "true");
-  const revisar = () => { const p = unaPalabra(campo.value); b.palabra = campo.value; error(p === null ? tx("cuidar.una_palabra_error") : null); activo(!!p && !ocupado); return p; };
-  campo.addEventListener("input", revisar);
-  const mandar = async e => { e.preventDefault(); const p = revisar(); if (!p || ocupado) return;
-    ocupado = true; activo(false); enviar.setAttribute("aria-busy", "true"); campo.readOnly = true;
-    try { await enviarPalabra(p, a.mun);
-      for (const x of leerLocal(CLAVE.palabras, [])) if (typeof x === "string") CON_PALABRA.add(x);   /* lo que haya guardado otra pestaña */
-      CON_PALABRA.add(a.idc); guardarLocal(CLAVE.palabras, [...CON_PALABRA]); b.palabra = ""; gracias(caja.contains(document.activeElement)); }
-    catch (x) { console.warn(x); ocupado = false; campo.readOnly = false; enviar.removeAttribute("aria-busy"); activo(true); error(tx(x.noEsPalabra ? "cuidar.una_palabra_error" : "cuidar.una_palabra_no_llego")); } };
-  caja.append(el("form", {novalidate:true, onsubmit:mandar}, el("label", {class:"palabra-t", id:"t-palabra", for:"f-palabra", texto:tx("cuidar.una_palabra")}),
-    el("div", {class:"palabra-campo"}, campo, enviar), el("div", {"aria-live":"polite"}, err),
-    el("p", {class:"palabra-nota", id:"palabra-nota", texto:tx(C.SIMULAR_GUARDIANES ? "cuidar.una_palabra_prueba" : "cuidar.una_palabra_nota")})));
-  revisar(); return caja;
+  const reintento = () => {
+    const campo = el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", enterkeyhint:"send", "aria-describedby":"palabra-nota e-palabra", value:b.palabra || ""});
+    const err = el("p", {class:"campo-error", id:"e-palabra", hidden:true}), enviar = el("button", {type:"submit", class:"btn secondary", texto:tx("cuidar.una_palabra_enviar")});
+    let ocupado = false;
+    const error = t => { if (t){ if (err.hidden || err.dataset.t !== t) err.replaceChildren(linea("alerta"), t); err.dataset.t = t; err.hidden = false; campo.setAttribute("aria-invalid", "true"); } else { err.hidden = true; err.replaceChildren(); campo.removeAttribute("aria-invalid"); } };
+    const activo = si => si ? enviar.removeAttribute("aria-disabled") : enviar.setAttribute("aria-disabled", "true");
+    const revisar = () => { const p = unaPalabra(campo.value); b.palabra = campo.value; error(p === null ? tx("cuidar.una_palabra_error") : null); activo(!!p && !ocupado); return p; };
+    const fallo = () => error(tx(b.envio.res === "no_es_palabra" ? "cuidar.una_palabra_error" : "cuidar.una_palabra_no_llego"));
+    campo.addEventListener("input", revisar);
+    const mandar = async e => { e.preventDefault(); const p = revisar(); if (!p || ocupado) return;
+      ocupado = true; activo(false); enviar.setAttribute("aria-busy", "true"); campo.readOnly = true;
+      await mandarPalabra(a, p);
+      if (CON_PALABRA.has(a.idc)) return gracias(caja.contains(document.activeElement));
+      ocupado = false; campo.readOnly = false; enviar.removeAttribute("aria-busy"); activo(true); fallo(); };
+    caja.replaceChildren(el("form", {novalidate:true, onsubmit:mandar}, el("label", {class:"palabra-t", id:"t-palabra", for:"f-palabra", texto:tx("cuidar.una_palabra")}),
+      el("div", {class:"palabra-campo"}, campo, enviar), el("div", {"aria-live":"polite"}, err),
+      el("p", {class:"palabra-nota", id:"palabra-nota", texto:tx(C.SIMULAR_GUARDIANES ? "cuidar.una_palabra_prueba" : "cuidar.una_palabra_nota")})));
+    revisar(); fallo(); };
+  if (CON_PALABRA.has(a.idc)) gracias();
+  else if (b.envio.res !== "enviando") reintento();
+  else { caja.append(el("p", {class:"palabra-t", id:"t-palabra", texto:tx("cuidar.guardando")}));
+    b.envio.fin.then(() => { if (!caja.isConnected) return; if (CON_PALABRA.has(a.idc)){ gracias(); anunciar(tx("cuidar.una_palabra_gracias")); } else { reintento(); anunciar($("e-palabra").textContent); } }); }
+  return caja;
 }
 /* La nube: la más repetida al centro. Es un dibujo (aria-hidden); la misma información va en lista. */
 function dibujarNube(ps, chica){

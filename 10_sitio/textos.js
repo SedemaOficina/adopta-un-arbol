@@ -214,7 +214,7 @@ window.TEXTOS = {
   "buscador.n_resultados": "{n} resultados",
 
   // ===== Mapa: simbología, etiquetas y globos =====
-  // v36: «Lo que le han escrito» (mapa.con_mensaje, ficha.le_han_escrito, cuidar.dejar_* y cuidar.mensaje_guardado) solo sale con MENSAJES_AL_ARBOL (00_config.js)
+  // v36: «Lo que le han escrito» (mapa.con_mensaje, ficha.le_han_escrito, cuidar.dejar_*) solo sale con MENSAJES_AL_ARBOL (00_config.js)
   "mapa.con_mensaje": "Árboles con mensaje",
   "mapa.no_llego_titulo": "No pudimos cargar el mapa",
   "mapa.no_llego": "Puedes buscar tu calle y cuidar un árbol desde aquí; para ver el mapa, vuelve a cargar la página.",
@@ -275,19 +275,15 @@ window.TEXTOS = {
 
   // ===== Cuidar: compromiso y reconocimiento (imagen y PDF) =====
   "cuidar.le_doy_agua_en_secas": "Le doy agua en secas.",
-  // v32i (Liber, 27 nov): sin «una vez por semana» ni «de noviembre a mayo» hasta que el área técnica valide el ABC (pendiente 14)
-  "cuidar.despacio_y_al_pie_una": "Despacio y al pie, cuando la tierra está seca.",
   "cuidar.cuido_que_su_cajete_respire": "Cuido que su cajete respire.",
-  "cuidar.sin_basura_sin_cemento_sin": "Sin basura, sin cemento, sin tierra de más.",
   "cuidar.le_dejo_su_hojarasca": "Le dejo su hojarasca.",
-  "cuidar.lo_que_cae_lo_abriga": "Lo que cae lo abriga y lo alimenta.",
   "cuidar.no_lo_podo_ni_lo": "No lo podo ni lo lastimo.",
-  "cuidar.nada_clavado_ni_amarrado_la": "Nada clavado ni amarrado. Si creo que necesita poda, la pido a la alcaldía.",
   "cuidar.lo_miro_y_aviso_si": "Lo miro en cada temporada.",
-  "cuidar.paso_a_verlo_noto_sus": "Paso a verlo y noto sus cambios. Observo, no intervengo.",
   "cuidar.ej_fulana_de_tal": "Ej. Fulana de Tal",
   "cuidar.ej_la_sombrita": "Ej. La Sombrita",
   "cuidar.ej_gracias_por_la_sombra": "Ej. Gracias por la sombra de las tres de la tarde.",
+  "cuidar.ej_palabra": "Ej. Sombra",
+  "cuidar.opcional": "(opcional)",
   "cuidar.como_te_nombramos": "¿Cómo te nombramos?",
   "cuidar.escribe_tu_nombre_como_quieres": "Escribe tu nombre, como quieres que aparezca en tu reconocimiento.",
   "cuidar.marca_me_comprometo_a_cuidarlo": "Marca «Me comprometo a cuidarlo» para continuar.",
@@ -295,16 +291,13 @@ window.TEXTOS = {
   "cuidar.paso_1_de_2_tu": "Paso 1 de 2 · Tu compromiso",
   "cuidar.vas_a_cuidar_este_arbol": "Vas a cuidar este árbol",
   "cuidar.tu_nombre_como_quieres_que": "Tu nombre, como quieres que aparezca",
-  "cuidar.ponle_nombre_a_tu_arbol": "Ponle nombre a tu árbol ",
-  "cuidar.escribele_un_mensaje": "Escríbele un mensaje ",
-  "cuidar.fotografia": "Fotografía ",
+  "cuidar.ponle_nombre_a_tu_arbol": "Ponle nombre a tu árbol",
+  "cuidar.escribele_un_mensaje": "Escríbele un mensaje",
   "cuidar.agregar_fotografia": "Agregar fotografía",
   "cuidar.cambiar_fotografia": "Cambiar fotografía",
-  "cuidar.foto_nota": "JPG o PNG. Sale en tu reconocimiento y no se envía a ningún lado.",
   "cuidar.al_cuidarlo_me_propongo": "Al cuidarlo, me propongo",
   "cuidar.me_comprometo_a_cuidarlo": "Me comprometo a cuidarlo",
   "cuidar.confirmar_lo_voy_a_cuidar": "Cuidar este árbol",
-  "cuidar.personaliza_opcional": "Agrega una foto, un nombre para tu árbol o un mensaje (opcional)",
   // Quien ya cuida el árbol y vuelve otro día: la primera oración es el título de la ventana; lo demás, la explicación debajo
   "cuidar.ya_cuidas": "Ya cuidas este árbol. Para volver a armar tu reconocimiento, escribe otra vez tu nombre: por privacidad no lo guardamos.",
   "cuidar.dejar_mensaje": "Dejar este mensaje en el árbol, para que lo lean otras personas",
@@ -330,9 +323,11 @@ window.TEXTOS = {
   "nube.en_lista": "Verlas en lista",
   "nube.sin_palabras": "Todavía estamos juntando palabras. ¿Cuál es la tuya?",
   "nube.no_llego": "No pudimos mostrar las palabras. Revisa tu conexión a internet e intenta de nuevo.",
-  // Con los mensajes encendidos, sustituye a la primera oración del texto que sigue
-  "cuidar.mensaje_guardado": "No guardamos tu nombre ni tu foto. Tu mensaje solo se guarda si marcas la casilla.",
-  "cuidar.no_guardamos_tu_nombre_tu": "No guardamos tu nombre, tu foto ni lo que escribas. Del árbol solo se suma que una persona más lo cuida. El reconocimiento es simbólico y no otorga derechos sobre el árbol ni autoriza intervenirlo.",
+  // v39: aviso corto de privacidad del formulario. Cuál sale depende de PREGUNTA_PALABRA y MENSAJES_AL_ARBOL (00_config.js): ninguno, los dos o solo uno
+  "cuidar.privacidad_corta": "No guardamos tu nombre, tu foto ni lo que escribas. El reconocimiento es simbólico: no otorga derechos sobre el árbol ni autoriza intervenirlo.",
+  "cuidar.privacidad_corta_palabra": "No guardamos tu nombre ni tu foto. Tu palabra se guarda sin tu nombre, con la alcaldía y el mes; tu mensaje, solo si lo dejas en el árbol. El reconocimiento es simbólico: no otorga derechos sobre el árbol ni autoriza intervenirlo.",
+  "cuidar.privacidad_corta_solo_palabra": "No guardamos tu nombre ni tu foto. Tu palabra se guarda sin tu nombre, con la alcaldía y el mes. El reconocimiento es simbólico: no otorga derechos sobre el árbol ni autoriza intervenirlo.",
+  "cuidar.privacidad_corta_solo_mensaje": "No guardamos tu nombre ni tu foto. Tu mensaje se guarda solo si lo dejas en el árbol. El reconocimiento es simbólico: no otorga derechos sobre el árbol ni autoriza intervenirlo.",
   "cuidar.tu_reconocimiento": "Tu reconocimiento",
   "cuidar.listo_tu_reconocimiento_quedo_guardado": "Listo. Si no lo ves en tus descargas, toca otra vez el botón.",
   "cuidar.preparando": "Preparando tu reconocimiento…",
@@ -383,7 +378,6 @@ window.TEXTOS = {
   "cuidar.secretaria_del_medio_ambiente_de": "Secretaría del Medio Ambiente de la Ciudad de México",
   "cuidar.caracteres": "{n} de 120 caracteres",
   "cuidar.obligatorio": " (obligatorio)",
-  "cuidar.preguntas_obligatorias": "Las preguntas con * son obligatorias.",
   "cuidar.elige_una_opcion": "Elige cómo quieres que te nombremos: Guardiana, Guardián o Persona guardiana.",
   "cuidar.resumen_uno": "Falta revisar 1 pregunta para continuar.",
   "cuidar.resumen_varios": "Faltan por revisar {n} preguntas para continuar.",
