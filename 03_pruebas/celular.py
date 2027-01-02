@@ -91,9 +91,13 @@ with sync_playwright() as p:
         pg.click('#ver-info'); pg.wait_for_timeout(500)
         ok(vista() == 'info' and foco() == 'ver-mapa', f'{nv}: el botón del mapa regresa a la información y lleva el foco a «Ver el mapa»')
         def arbol_de_lista(i=0):
-            pg.locator('.calle-btn').first.scroll_into_view_if_needed()
-            if not pg.locator('.lista button[data-idc]').count(): pg.locator('.calle-btn').first.click(); pg.wait_for_timeout(800)
-            if not pg.locator('.lista button[data-idc]').count(): pg.locator('.cuadra-t').first.click(); pg.wait_for_timeout(800)
+            # v40: las calles salen al escribir; tocar la cuadra lleva al mapa y la lista se abre aparte
+            if pg.locator('#filtro').count(): pg.fill('#filtro', 'a'); pg.locator('.calle-btn').first.click(); pg.wait_for_timeout(1000)
+            if vista() == 'mapa': pg.click('#ver-info'); pg.wait_for_timeout(400)
+            if not pg.locator('.ver-lista').count():
+                pg.locator('.cuadra-t').first.click(); pg.wait_for_timeout(1500); r = pg.inner_text('#ver-info').strip()
+                ok(vista() == 'mapa' and r == 'Ver las cuadras', f'{nv}: tocar una cuadra lleva al mapa y el botón dice «{r}»'); pg.click('#ver-info'); pg.wait_for_timeout(400)
+            if pg.locator('.ver-lista').get_attribute('aria-expanded') == 'false': pg.locator('.ver-lista').click(); pg.wait_for_timeout(300)
             bt = pg.locator('.lista button[data-idc]').nth(i); bt.scroll_into_view_if_needed(); bt.click()
             pg.wait_for_selector('#card:not([hidden])', timeout=60000)
         arbol_de_lista()

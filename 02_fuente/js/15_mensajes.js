@@ -28,12 +28,18 @@ function bloqueMensajes(a){
     el("ul", {}, ms.map(m => { const li = el("li", {}, el("p", {texto:m.t}), el("div", {class:"escrito-pie"}, el("small", {texto:meses[m.mes].charAt(0).toUpperCase() + meses[m.mes].slice(1)}),
       el("button", {type:"button", class:"btn-txt", texto:tx("ficha.reportar"), "aria-label":tx("ficha.reportar") + ": " + m.t, onclick:() => reportar(a, m, li)}))); return li; })));
 }
-/* «Árboles con mensaje»: bajo la tarjeta del lugar, desde que el mapa muestra los árboles. Encendido, el mapa solo deja esos (05_mapa.js). */
-function botonMensajes(z){
+/* «Árboles con mensaje» (v40: un renglón del panel de la colonia; antes, un botón fijo sobre el mapa). Encendido, el mapa solo deja esos (05_mapa.js) y lo
+   dice bajo la tarjeta del lugar, con el botón para apagarlo. */
+function ponerMensajes(si){
+  CON_MENSAJE = si; pintarMapa(); repintarPanel(); if (selArb && !card.hidden) pintarTarjeta(selArb); }
+function mensajesDesdePanel(){
+  ponerMensajes(!CON_MENSAJE); if (!CON_MENSAJE) return;
+  if ((vista.zoom || 10) < Z_ARB) volar(bbox(COL_GEO.get(selCol)), padMapa(), Z_ARB + .3);   /* de lejos no se ven árboles */
+  if (esTel()) verMapa({foco:true}); }
+function botonMensajes(){
   let b = $("con-mensaje");
-  if (!b){ b = el("button", {type:"button", id:"con-mensaje", class:"msj-btn", "aria-pressed":"false", hidden:true, onclick:() => {
-      CON_MENSAJE = !CON_MENSAJE; b.setAttribute("aria-pressed", String(CON_MENSAJE)); pintarMapa(); if (selArb && !card.hidden) pintarTarjeta(selArb); }}, linea("mensaje"), tx("mapa.con_mensaje"));
+  if (!b){ b = el("button", {type:"button", id:"con-mensaje", class:"msj-btn", "aria-pressed":"true", hidden:true, onclick:() => { ponerMensajes(false); $("zout").focus({preventScroll:true}); }}, linea("mensaje"), tx("mapa.con_mensaje"), linea("x"));
     $("mapsum").parentElement.append(b); }
-  const ver = z >= Z_ARB; if (b.hidden === ver){ if (!ver && document.activeElement === b) $("zout").focus({preventScroll:true}); b.hidden = !ver; document.body.classList.toggle("con-msj", ver); }
-  document.body.classList.toggle("solo-msj", ver && CON_MENSAJE);   /* sin simbología: ninguno de sus tres tipos de árbol se ve */
+  b.hidden = !CON_MENSAJE; document.body.classList.toggle("con-msj", CON_MENSAJE);
+  document.body.classList.toggle("solo-msj", CON_MENSAJE && (vista.zoom || 10) >= Z_ARB);   /* sin simbología: ninguno de sus tres tipos de árbol se ve */
 }

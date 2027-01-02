@@ -30,7 +30,8 @@ with sync_playwright() as p:
     ok(not EN_CUADRA.search(pg.inner_text('#answer')), 'sin calles, la lista va sin cuadras')
     pg.screenshot(path=str(CAP / 'A1_arbol_sin_calles.png'))
     pg.wait_for_function(CALLES, timeout=60000); pg.wait_for_timeout(1500)
-    ok(EN_CUADRA.search(pg.inner_text('#answer')), 'al llegar las calles se abre la cuadra del árbol, con la distancia de cada árbol a la esquina')
+    ok(pg.locator('.cuadra-t[aria-current]').count() == 1 and pg.locator('.lista').count() == 0, 'al llegar las calles queda marcada la cuadra del árbol, con la lista cerrada (v40)'); pg.locator('.ver-lista').click()
+    ok(EN_CUADRA.search(pg.inner_text('#answer')), 'y su lista dice la distancia de cada árbol a la esquina')
     # v29: la simbología ya no dice «Calle elegida» (Liber: solo lo necesario); la calle se resalta y se nombra en el mapa
     ok(pg.evaluate("(window.__ETQ.nombres || []).some(n => n.capa === 'lbl-calle-sel' && /Horacio/.test(n.t))"), 'y el mapa nombra la calle elegida')
     pg.screenshot(path=str(CAP / 'A2_arbol_con_calles.png')); ctx.close()

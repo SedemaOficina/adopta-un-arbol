@@ -149,13 +149,13 @@ function escoger(n){
   if (x.tipo === "mas"){ verMasBusq = true; buscar(); omni.focus(); return; }
   lista.hidden = true; omni.setAttribute("aria-expanded", "false"); omni.removeAttribute("aria-activedescendant"); alcResalta = null;
   if (x.tipo === "alc"){ elegirAlcaldia(x.m, {foco:true}); return; }
-  if (x.tipo !== "calle"){ elegirColonia(x.i, {volar:true, limpiar:true}); return; }
+  if (x.tipo !== "calle"){ elegirColonia(x.i, {volar:true, limpiar:true, foco:true}); return; }
   irACalle(x);
 }
-/* Abre una calle de una colonia (del buscador o de «No está en … La encontramos en:»): la colonia limpia, la calle filtrada y abierta, el mapa en la calle. */
+/* Abre una calle de una colonia (del buscador o de «No está en … La encontramos en:»): la colonia limpia, la calle en el panel y el mapa en la calle. */
 function irACalle(x){
   elegirColonia(x.i, {volar:false, limpiar:true});
-  filtroCalle = P.names[x.calle]; calleAuto = true; vistaColonia();
+  filtroCalle = P.names[x.calle]; calleAuto = true; vistaColonia(); if (!esTel() || PANTALLA === "info") enfocarTitulo();
   const pts = [];
   for (const f of frentesDe(x.i)) if (FN[f] === x.calle) for (let v = FS[f]; v < FS[f + 1]; v++) pts.push([FPOS[2*v], FPOS[2*v+1]]);
   /* v32j (crítica del 8 dic, punto 1): sobre la calle y a Z_CALLE como mínimo (antes, la calle entera: una avenida larga dejaba ver la colonia completa) */

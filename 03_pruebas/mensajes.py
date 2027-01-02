@@ -1,7 +1,7 @@
 """«Lo que le han escrito» (v36). Hasta la v37 se llamaba llevame.py y revisaba también «Llévame a un árbol», que Liber quitó el 31 dic 2026 (v38).
 1. El inicio sin «Llévame a un árbol», de 320 a 1440 px: ni botón, ni nota, ni textos, ni imagen, y sin hueco debajo del buscador; también con una colonia elegida.
-2 y 3. De 320 a 430 px y 1440: la ficha con mensajes no se sale a lo ancho, botón del mapa de 44 px y axe.
-4 y 5. Mensajes, en computadora y teléfono: hasta tres y simulados, sin sección si no tiene, botón del mapa que deja solo esos árboles, casilla que sale al
+2 y 3. De 320 a 430 px y 1440: la ficha con mensajes no se sale a lo ancho, el renglón «Árboles con mensaje» (v40), su botón para apagarlo de 44 px y axe.
+4 y 5. Mensajes, en computadora y teléfono: hasta tres y simulados, sin sección si no tiene, renglón que deja solo esos árboles en el mapa y botón que los regresa, casilla que sale al
    escribir, empieza sin marcar y no envía ni guarda nada.
 6. La versión de producción no trae mensajes simulados ni nada de esa parte.
 Uso: python mensajes.py [1,2,…,6]   (sin números, todas; cada parte tarda menos de un minuto)"""
@@ -13,7 +13,7 @@ ok, fin = revisiones()
 partes = sys.argv[1].split(',') if len(sys.argv) > 1 else list('123456')
 AXE = Path(__file__).parent / 'node_modules' / 'axe-core' / 'axe.min.js'
 # Gancho solo de la prueba: se agrega a la copia de app.js que recibe el navegador, nunca a 10_sitio/
-MARCA = 'function fraseColonia(i){'
+MARCA = 'const fraseColonia = i =>'
 GANCHO = 'window.__T = {arb:() => selArb, guardianes, sePuedeCuidar, ARB_ALC, mensajesDe:a => mensajesDe(a), capas:() => ULT_L.map(l => [l.id, l.props.visible, l.props.data && l.props.data.length])};\n' + MARCA
 errs = []
 PC = dict(viewport={'width': 1440, 'height': 900}); CEL = dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
@@ -43,18 +43,25 @@ with sync_playwright() as p:
             ok(d[0] == 'combo' and 0 <= d[1] <= 40 and ancho(pg), f'{w} px: después del buscador sigue el texto del inicio, a {d[1]} px'); pg.context.close()
         for nom, o in (('computadora', PC), ('teléfono', CEL)):
             pg = pagina(b, base, '#colonia-1627', **o); pg.wait_for_function("document.querySelector('#answer h2, #answer h3')", timeout=60000); pg.wait_for_timeout(500)
-            d = pg.evaluate("(() => { const q = document.querySelector('.query'), v = [...q.children].filter(x => x.getBoundingClientRect().height > 1), c = v.map(x => x.getBoundingClientRect()).sort((a, b) => a.top - b.top); let m = 0; for (let i = 1; i < c.length; i++) m = Math.max(m, c[i].top - c[i - 1].bottom); return Math.round(m); })()")
-            ok(d <= 16 and ancho(pg), f'{nom}, con una colonia elegida: sin huecos en la entrada (el mayor, {d} px)'); pg.context.close()
+            d = pg.evaluate("(() => { const r = document.querySelector('#answer > *').getBoundingClientRect(), b = document.getElementById('panel-body').getBoundingClientRect(); return Math.round(r.top - b.top); })()")
+            ok(pg.locator('.query').is_hidden() and pg.inner_text('#answer .volver').strip().endswith('Buscar en otro lugar') and -8 <= d <= 110 and ancho(pg), f'{nom}, con una colonia elegida: en lugar del buscador, «Buscar en otro lugar», sin hueco ({d} px)'); pg.context.close()
     for num, tams in (('2', ((320, 568), (360, 800))), ('3', ((430, 932), (1440, 900)))):
         if num not in partes: continue
         print(num + '. Tamaños de la ficha con mensajes', flush=True)
         for w, h in tams:
             pg = pagina(b, base, '#arbol-MIH-029-01545', **(PC if w == 1440 else dict(viewport={'width': w, 'height': h}, is_mobile=True, has_touch=True)))
-            pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_selector('#con-mensaje:not([hidden])', timeout=30000); pg.wait_for_timeout(600); bien = [ancho(pg)]
-            alto = pg.evaluate("Math.round(document.getElementById('con-mensaje').getBoundingClientRect().height)")
+            pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(1500); bien = [ancho(pg), pg.locator('#con-mensaje:visible').count() == 0]   # v40: apagado no se ve
             if w != 1440: pg.locator('.ficha-grip').click(); pg.wait_for_timeout(500); bien.append(ancho(pg))
-            bien.append(pg.locator('.escrito li').count() == 2); ok(all(bien) and alto >= 44, f'{w} px: nada se sale, los mensajes se leen y el botón del mapa mide {alto} px')
+            bien.append(pg.locator('.escrito li').count() == 2)
             if w in (320, 1440): v = axe(pg); ok(not v, 'axe sin hallazgos en la ficha: ' + (', '.join(v) or 'ninguno'))
+            # (anterior a la v40: en el teléfono, el mapa solo no tiene título; pendientes.md)
+            # v40: el filtro se enciende en un renglón del panel y, encendido, se apaga en el mapa
+            pg.evaluate("location.hash = '#colonia-1693'"); pg.wait_for_selector('#filtro', state='attached', timeout=60000); pg.wait_for_timeout(800)
+            if w != 1440 and pg.evaluate("document.body.classList.contains('ver-mapa')"): pg.click('#ver-info'); pg.wait_for_timeout(400)
+            pg.get_by_role('button', name='Árboles con mensaje').first.click(); pg.wait_for_selector('#con-mensaje:visible', timeout=10000); pg.wait_for_timeout(1500)
+            alto = pg.evaluate("Math.round(document.getElementById('con-mensaje').getBoundingClientRect().height)"); bien += [ancho(pg), pg.evaluate("document.body.classList.contains('ver-mapa')") or w == 1440]
+            ok(all(bien) and alto >= 44, f'{w} px: nada se sale, los mensajes se leen, el renglón lleva al mapa y el botón para apagarlo mide {alto} px ({bien})')
+            if w in (320, 1440): v = [x for x in axe(pg) if w == 1440 or not x.startswith('page-has-heading-one')]; ok(not v, 'axe sin hallazgos con el filtro encendido: ' + (', '.join(v) or 'ninguno'))
             pg.context.close()
     for num, nom, o in (('4', 'computadora', PC), ('5', 'teléfono', CEL)):
         if num in partes:
@@ -65,18 +72,26 @@ with sync_playwright() as p:
             ok(pg.locator('.escrito li').count() == 2 and 'Lo que le han escrito (Simulado.)' in pg.inner_text('.escrito h3').replace('\n', ' '), 'la ficha muestra dos mensajes, marcados como simulados')
             v = axe(pg); ok(not v, 'axe sin hallazgos: ' + (', '.join(v) or 'ninguno'))
             if nom == 'teléfono': pg.locator('.ficha-grip').click(); pg.wait_for_timeout(500)
-            bm = pg.locator('#con-mensaje'); bm.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(800)
+            bm = pg.locator('#con-mensaje'); ok(bm.is_hidden(), 'apagado, no hay botón sobre el mapa (v40)')
+            # del árbol a su colonia, al renglón y de regreso al árbol
+            pg.evaluate("location.hash = '#colonia-1693'"); pg.wait_for_selector('#filtro', state='attached', timeout=60000); pg.wait_for_timeout(600)
+            if pg.evaluate("document.body.classList.contains('ver-mapa')"): pg.click('#ver-info'); pg.wait_for_timeout(400)
+            pg.get_by_role('button', name='Árboles con mensaje').first.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(2500)
             cs = [c for c in pg.evaluate('window.__T.capas()') if re.match('arboles|patrimoniales|insignias', c[0]) and c[1] is not False]
-            ok(bm.get_attribute('aria-pressed') == 'true' and cs and all('-msj-' in c[0] for c in cs), f'«Árboles con mensaje» deja solo esos: {cs[:2]}')
-            ok(pg.locator('.escrito').is_visible(), 'y al elegir uno se lee'); pg.keyboard.press('Enter'); pg.wait_for_timeout(500)
-            ok(bm.get_attribute('aria-pressed') == 'false' and not any('-msj-' in c[0] for c in pg.evaluate('window.__T.capas()')), 'otra vez, y vuelven todos')
+            ok(bm.is_visible() and cs and all('-msj-' in c[0] for c in cs), f'«Árboles con mensaje» deja solo esos: {cs[:2]}')
+            pg.evaluate("location.hash = '#arbol-MIH-029-01545'"); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(600)
+            if nom == 'teléfono': pg.locator('.ficha-grip').click(); pg.wait_for_timeout(500)
+            ok(pg.locator('.escrito').is_visible(), 'y al elegir uno se lee')
+            if nom == 'teléfono': pg.locator('.ficha-grip').click(); pg.wait_for_timeout(500)
+            bm.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(500)
+            ok(bm.is_hidden() and not any('-msj-' in c[0] for c in pg.evaluate('window.__T.capas()')), 'se apaga desde el mapa y vuelven todos')
             pg.evaluate("location.hash = '#arbol-MIH-029-01535'"); pg.wait_for_function("window.__T.arb().idc === 'MIH-029-01535'"); pg.wait_for_timeout(500); ok(pg.locator('.escrito').count() == 0, 'un árbol sin mensajes no lleva la sección')
-            pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#f-nombre')
+            pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#f-nombre')
             d = pg.locator('#f-dejar'); ta = pg.locator('#mc-cuidar textarea'); ok(d.is_hidden(), 'sin mensaje escrito no sale la casilla')
             ta.fill('SECRETO de prueba'); ok(d.is_visible() and not d.is_checked(), 'al escribir sale, sin marcar'); d.check(); ta.fill('   '); ok(d.is_hidden(), 'si se borra el mensaje, se quita')
             ta.fill('SECRETO de prueba'); ok(not d.is_checked(), 'y vuelve sin marcar'); d.check(); ok(ancho(pg) and 'tu mensaje, solo si lo dejas en el árbol.' in pg.inner_text('.nota-simbolico'), 'la nota lo explica')
             v = axe(pg); ok(not v, 'axe sin hallazgos en el formulario: ' + (', '.join(v) or 'ninguno')); n = len(pg.pedidos)
-            pg.fill('#f-nombre', 'Prueba'); pg.locator('.trato label').first.click(); pg.locator('.campo-acepto input').check(); pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_function("document.getElementById('mc-cuidar').innerText.includes('Paso 2 de 2')", timeout=20000)
+            pg.fill('#f-nombre', 'Prueba'); pg.locator('.trato label').first.click(); pg.locator('.campo-acepto input').check(); pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_function("document.getElementById('mc-cuidar').innerText.includes('Paso 2 de 2')", timeout=20000)
             guardado = pg.evaluate("JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage}) + document.cookie"); fuera = [u for u in pg.pedidos[n:] if 'SECRETO' in u or not u.startswith((base.rsplit('/', 1)[0], 'data:', 'blob:'))]
             ok('SECRETO' not in guardado and not fuera, 'el mensaje no se guarda ni se envía: ' + (', '.join(fuera[:2]) or 'nada')); pg.context.close()
     if '6' in partes:

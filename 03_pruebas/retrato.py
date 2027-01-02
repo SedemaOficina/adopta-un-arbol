@@ -1,5 +1,5 @@
-"""Retrato de la colonia y dato del inicio (v34).
-1. El dato del inicio lleva al buscador, listo para escribir.
+"""Retrato de la colonia (v34).
+1. El inicio ya no lleva el dato de Paseo de la Reforma (v40).
 2. El botón abre la ventana con la imagen; se descarga de 1080 × 1350 y dice qué hacer; las ligas llevan a esa colonia.
 3. Escape cierra y el foco regresa al botón. Una colonia con pocos árboles no ofrece retrato. Sin la librería del código, se descarga y lo dice.
 Uso: python retrato.py [--sitio <carpeta>]"""
@@ -16,7 +16,7 @@ with sync_playwright() as p:
     for ancho, alto in ((1280, 800), (390, 844), (320, 640)):
         pg = b.new_page(viewport={'width': ancho, 'height': alto}); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); print(f'{ancho} px')
         pg.goto(base); pg.wait_for_function(LISTO, timeout=90000)
-        pg.click('.dato button'); ok(pg.evaluate("document.activeElement.id") == 'omni', 'el dato lleva al buscador')
+        ok(pg.locator('.dato').count() == 0 and 'Reforma' not in pg.inner_text('#answer'), 'v40: el inicio ya no lleva el dato de Paseo de la Reforma')
         pg.evaluate("location.hash = '#colonia-1627'"); bt = pg.get_by_role('button', name=BOTON); bt.wait_for(timeout=60000); bt.click(); pg.wait_for_selector('#m-retrato:not([hidden])')
         with pg.expect_download(timeout=60000) as d: pg.click('#mc-retrato .btn.grande')
         dato = Path(d.value.path()).read_bytes(); ok(d.value.suggested_filename == 'retrato-roma-norte.png' and struct.unpack('>II', dato[16:24]) == (1080, 1350), f'descarga {d.value.suggested_filename}, {len(dato) // 1024} KB')

@@ -52,7 +52,7 @@ with sync_playwright() as p:
 
     print('2. Un árbol de otra colonia desde «Mis árboles»', flush=True)
     ctx, pg = pagina(); abrir(pg, '#colonia-1693')
-    pg.fill('#omni', '04330'); pg.wait_for_timeout(500); pg.locator('#omni-list li[role=option]').first.dispatch_event('mousedown'); pg.wait_for_timeout(2000)
+    pg.locator('#answer .volver').click(); pg.fill('#omni', '04330'); pg.wait_for_timeout(500); pg.locator('#omni-list li[role=option]').first.dispatch_event('mousedown'); pg.wait_for_timeout(2000)
     pg.click('#mis-btn'); pg.wait_for_selector('#m-mis:not([hidden])')
     pg.locator('#m-mis').get_by_role('button', name='Ver en el mapa').first.click(); pg.wait_for_timeout(3500)
     ok(pg.is_visible('#card') and pg.evaluate("location.hash").startswith('#arbol-'), f'la ficha se queda abierta ({pg.evaluate("location.hash")})')
@@ -73,10 +73,10 @@ with sync_playwright() as p:
 
     print('5. Un borrador por árbol', flush=True)
     ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])')
-    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     pg.fill('#f-nombre', 'Ana Prueba'); pg.fill('#f-arbol', 'Primero'); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     pg.evaluate("location.hash = '#arbol-MIH-029-01619'"); pg.wait_for_timeout(2500)
-    bt = pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo')
+    bt = pg.locator('#card').get_by_role('button', name='Cuidar este árbol')
     if bt.count():
         bt.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         v = pg.evaluate("[document.getElementById('f-nombre').value, document.getElementById('f-arbol').value]")
@@ -91,11 +91,11 @@ with sync_playwright() as p:
     ctx.close()
     print('8 y 9. Caja de calle y cuadras de Avenida Horacio', flush=True)
     ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01545'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(1500)
-    ets = pg.locator('.cuadra-t b').all_inner_texts(); dobles = sorted({e for e in ets if ets.count(e) > 1})
+    ets = pg.locator('.cuadra-t').all_inner_texts(); dobles = sorted({e for e in ets if ets.count(e) > 1})
     ok(len(ets) > 10 and not dobles, f'{len(ets)} cuadras en Avenida Horacio, ninguna con el mismo nombre' + (f': {dobles}' if dobles else ''))
     pg.locator('.cuadra-t').nth(3).click(); pg.wait_for_timeout(800)
-    ok(pg.locator('.cuadra-t[aria-expanded=true]').count() == 1, 'al tocar una cuadra se abre solo esa')
-    pg.locator('#filtro').fill(''); pg.wait_for_timeout(400); pg.locator('#filtro').focus(); cdp = ctx.new_cdp_session(pg)
+    ok(pg.locator('.cuadra-t[aria-current=true]').count() == 1 and pg.locator('.lista').count() == 0, 'al tocar una cuadra se marca solo esa y su lista llega cerrada (v40)')
+    pg.locator('#answer .volver').click(); pg.wait_for_selector('#filtro', timeout=20000); pg.locator('#filtro').focus(); cdp = ctx.new_cdp_session(pg)
     for t in ('H', 'Ho', 'Hor', 'Hora'):
         cdp.send('Input.imeSetComposition', {'text': t, 'selectionStart': len(t), 'selectionEnd': len(t)}); pg.wait_for_timeout(250)
     cdp.send('Input.insertText', {'text': 'Hora'}); pg.wait_for_timeout(600)
@@ -105,7 +105,7 @@ with sync_playwright() as p:
 
     print('10. Fotografía del reconocimiento', flush=True)
     ctx, pg = pagina('cel'); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])')
-    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    pg.locator('#card').get_by_role('button', name='Cuidar este árbol').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     q0 = pg.locator('.foto-quitar').is_visible(); t0 = pg.inner_text('.foto-caja')
     pg.set_input_files('#f-foto', str(RAIZ / '02_fuente' / 'img' / 'tarjeta.jpg')); pg.wait_for_timeout(1200)
     con = pg.evaluate("[document.querySelector('.foto-caja').innerText, !document.querySelector('.foto-mini').hidden, !document.querySelector('.foto-quitar').hidden]")
@@ -122,9 +122,10 @@ with sync_playwright() as p:
         txt = pg.inner_text('#mc-cuidar')
         r = pg.evaluate("""(() => { const m = document.getElementById('mc-cuidar');
             return [m.querySelectorAll('.recono canvas').length, m.querySelectorAll('.descargar > .btn').length, document.getElementById('formatos').hidden,
-                    !!m.querySelector('.aviso-secas'), document.getElementById('guia-completa').hidden]; })()""")
+                    !!m.querySelector('details.renglon:not([open]) .aviso-secas'), document.getElementById('guia-completa').hidden]; })()""")
         sin_textos = 'Imagen horizontal' not in txt and 'Guarda esta página' not in txt and 'Descargar imagen' not in txt
         pg.locator('#mc-cuidar .descargar > .btn').click(); pg.wait_for_timeout(300); formatos = pg.locator('#formatos .btn').all_inner_texts()
+        pg.locator('#mc-cuidar details.renglon > summary').click(); pg.wait_for_timeout(200)   # v40: la guía llega cerrada
         pg.locator('.guia-tarjeta ol').click(); pg.wait_for_timeout(300)
         g = pg.evaluate("""(() => { const c = document.getElementById('guia-completa');
             return [!c.hidden, document.querySelector('.guia-bt').getAttribute('aria-expanded'), c.querySelectorAll('.abc-largo .vid-incr').length,
@@ -137,9 +138,9 @@ with sync_playwright() as p:
     print('13. Formulario de adopción', flush=True)
     for vista in ('escritorio', 'cel'):
         ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_selector('#card:not([hidden])'); pg.wait_for_timeout(800)
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(500)
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(500)
         sin = pg.evaluate("!document.querySelector('.trato input:checked')"); ast = pg.evaluate("[document.querySelectorAll('#mc-cuidar form .solo-lector').length, document.querySelector('#mc-cuidar form').textContent.includes('*'), document.querySelectorAll('#mc-cuidar details').length]")
-        pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(400)
+        pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(400)
         # v31c: el foco va al resumen de errores (FRM-33), con una liga por pregunta
         f = pg.evaluate("[document.activeElement.classList.contains('resumen-errores'), document.querySelectorAll('#mc-cuidar .campo-error:not([hidden])').length, document.querySelectorAll('#mc-cuidar [aria-invalid=true]').length, !document.querySelector('#mc-cuidar .lienzo')]")
         # v39 (Liber): las cuatro que se pueden dejar vacías lo dicen; las obligatorias no
@@ -165,9 +166,9 @@ with sync_playwright() as p:
     ok('google' in antes[0] and 'Google' in antes[1] and 'google' in otra[0] and otra[0] != antes[0], f'v38: la foto sale sola en cada ficha y dice que es de Google ({antes[1]!r})')
     ctx.close()
     ctx, pg = pagina('cel'); abrir(pg)
-    pg.locator('#answer .fuente-priv .btn-txt').click(); pg.wait_for_selector('#m-priv:not([hidden])', timeout=10000)
+    pg.locator('#answer .ligas-inicio .btn-txt').nth(1).click(); pg.wait_for_selector('#m-priv:not([hidden])', timeout=10000)
     priv = pg.inner_text('#m-priv'); ok('se carga sola al abrir la ficha' in priv and 'puede estar cerca de ti' in priv and 'cuando la pides' not in priv, 'el aviso de privacidad dice que la foto de Google se carga sola, también la del árbol cercano')
-    ok(pg.is_visible('#t-priv'), 'en el celular, el aviso de privacidad se abre desde el final del panel de inicio')
+    ok(pg.is_visible('#t-priv'), 'en el celular, el aviso de privacidad se abre desde el inicio')
     ctx.close()
 
     print('11. «Para probar» en el mapa', flush=True)

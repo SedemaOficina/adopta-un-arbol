@@ -1,5 +1,5 @@
 /* ================= estado ================= */
-let selAlc = null, selCol = null, selArb = null, tab = "arboles", filtroCalle = "", filtroG = "todos", verTodos = false, calleAbierta = null, cuadraAbierta = null, verCalles = false, nCalle = 40, verCols = false, fichaExtra = null;
+let selAlc = null, selCol = null, selArb = null, tab = "arboles", filtroCalle = "", filtroG = "todos", verTodos = false, calleAbierta = null, cuadraAbierta = null, nCalle = 40, verCols = false, fichaExtra = null;
 
 /* ================= mapa ================= */
 const {DeckGL, PathLayer, PolygonLayer, ScatterplotLayer, TextLayer, IconLayer, WebMercatorViewport, FlyToInterpolator, PathStyleExtension} = window.deck || (() => {
@@ -890,7 +890,7 @@ const despiertas = L => L.filter(l => { if (!l) return false; if (l.props.visibl
 let ULT_L = null, RAF_OPAC = 0;
 const ajustarOpacidad = () => { if (RAF_OPAC || !ULT_L) return; RAF_OPAC = requestAnimationFrame(() => { RAF_OPAC = 0; dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); }); };
 function pintarCapas(){ if (!HAY_MAPA){ leyenda(); rotuloInfo(); return; }   /* v30: sin mapa no se arman capas (ni descargas por la vista) */
-  Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); if (C.MENSAJES_AL_ARBOL) botonMensajes(vista.zoom || 10); }
+  Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); if (C.MENSAJES_AL_ARBOL) botonMensajes(); }
 const CTRL = {doubleClickZoom:true, touchRotate:false, dragRotate:false, maxZoom:20.5, scrollZoom:{speed:1 / 300, smooth:true}, inertia:250};   // ~0.2 de zoom por muesca: entre Nueva York (1/450, se sentía lento aquí) y la anterior (1/250, brusca)
 /* Sin WebGL el mapa no se puede dibujar: en su lugar va un aviso y todo se hace desde el panel (decisión de Liber, Lote 5). */
 const HAY_MAPA = !!window.deck && (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2");   /* v30: deck.gl 9.4 solo usa WebGL 2; con WebGL 1 el mapa quedaba en blanco y sin aviso */

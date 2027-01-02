@@ -212,16 +212,18 @@ function abrirCuidar(a, paso){
     el("p", {class:"sub", texto:n <= 1 ? tx("cuidar.eres_la_primera_persona_que") : tx("cuidar.ahora_lo_cuidan", {n})}),
     ...(NO_GUARDA ? [el("p", {class:"aviso-guardar", role:"alert"}, linea("alerta"), tx("mis.no_se_guarda"))] : []),   /* v32 (E3-01) */
     ...avisoMensaje(a),   /* v37 */
-    /* v32d (auditoría del 20 oct, C1-03; decisión 8 de Liber, 26 nov): «Descargar» al principio. En el teléfono quedaba debajo de las dos
-       vistas previas, fuera de la primera vista (y = 858 con 844 de alto). Orden: título › «Descargar» › reconocimiento › compartir › guía en
-       miniatura con el ABC. */
+    /* v40 (Liber, 1 ene 2027): primero el reconocimiento, luego «Descargar» y compartir; la guía de cuidado y la nube, a un toque (reemplaza el orden
+       de la v32d; en el teléfono «Descargar» sigue dentro de la primera vista). */
     el("div", {class:"recono"},
+      el("figure", {class:"previa"}, lz),
       el("div", {class:"descargar"}, btDesc, formatos), est, bloquePalabra(a),   /* v37; v39: solo el resultado del envío */
-      el("figure", {class:"previa"}, lz, el("figcaption", {texto:tx("cuidar.tu_reconocimiento")})),
-      el("div", {class:"cuentalo"}, el("div", {}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), el("p", {class:"nota", texto:tx("cuidar.publicalo_en_tus_redes_e")})), compartir(a, est, true)),
-      avisoSecas(),
-      guiaCuidado(el("figure", {class:"previa-guia"}, lzG, el("figcaption", {texto:tx("cuidar.guia_de_cuidado")}))),
+      el("div", {class:"cuentalo"}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), compartir(a, est, true)),
+      el("div", {class:"renglones"},
+        el("details", {class:"renglon"}, el("summary", {}, el("h3", {texto:tx("guia.como_cuidarlo_el_abc_de")})),
+          guiaCuidado(el("figure", {class:"previa-guia"}, lzG, el("figcaption", {texto:tx("cuidar.guia_de_cuidado")})), avisoSecas())),
+        C.PREGUNTA_PALABRA ? renglon(tx("nube.titulo"), () => abrirNube(), {id:"renglon-nube"}) : null),
       el("div", {class:"recono-links"}, el("button", {type:"button", class:"btn-txt", texto:tx("cuidar.cambiar_mis_datos"), onclick:() => abrirCuidar(a, 1)}), el("button", {type:"button", class:"btn-txt", "data-cerrar":"", texto:tx("cuidar.volver_al_mapa")}))));
+  sinNubeDoble();
   abrirModal(m); dib(); fuentes.then(dib); imgLogo.decode().then(dib, () => {});
   cargarScript(LIB.qr, "qrcode").then(dib, () => {});
   if (a.pat){ if (!imgEmblema.src) imgEmblema.src = EMBLEMA; imgEmblema.decode().then(dib, () => {}); }

@@ -151,9 +151,9 @@ with sync_playwright() as p:
         pg.goto(base + h); pg.wait_for_function(LISTO, timeout=120000)
         if h.startswith('#arbol-'): pg.wait_for_selector('#card:not([hidden])', timeout=60000)
     def cuidar(pg, nombre):
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         pg.fill('#f-nombre', nombre); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check()
-        pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_function("/Paso 2 de 2/.test(document.getElementById('mc-cuidar').textContent)", timeout=20000)
+        pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_function("/Paso 2 de 2/.test(document.getElementById('mc-cuidar').textContent)", timeout=20000)
     def logra(f):   # True si f() termina sin error (una espera que se cumple); así una falla se reporta y la prueba sigue con lo demás
         try: f(); return True
         except Exception: return False
@@ -203,12 +203,12 @@ with sync_playwright() as p:
     for vista in ('escritorio', 'cel'):
         ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01535')
         if vista == 'cel': pg.wait_for_timeout(600)
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         pg.fill('#f-nombre', 'Ana Prueba'); pg.go_back(); pg.wait_for_timeout(800)
         sigue = pg.url == base + '#arbol-MIH-029-01535' and pg.locator('#m-cuidar').is_hidden() and pg.locator('#card').is_visible()
         ok(sigue, f'{vista}: «atrás» cierra el formulario y sigue en la ficha ({pg.url.split("/")[-1]})')
         if sigue:
-            pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+            pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
             ok(pg.input_value('#f-nombre') == 'Ana Prueba', f'{vista}: al volver a abrirlo, el nombre escrito sigue ahí')
             pg.click('#mc-cuidar .close'); pg.wait_for_selector('#m-cuidar', state='hidden'); pg.wait_for_timeout(300)
             ok(pg.url == base + '#arbol-MIH-029-01535', f'{vista}: la X lo cierra y la dirección sigue en el árbol')
@@ -218,13 +218,13 @@ with sync_playwright() as p:
     ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01535')
     VAL = "[document.getElementById('f-nombre').value, document.getElementById('f-arbol').value, document.getElementById('f-carta').value, document.getElementById('f-palabra').value, (document.querySelector('#f-trato input:checked') || {}).value || null]"
     for cerrar in ('Escape', 'X'):
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         pg.fill('#f-nombre', 'Ana ' + cerrar); pg.fill('#f-arbol', 'La Sombrita'); pg.fill('#f-palabra', 'sombra'); pg.fill('#f-carta', 'Gracias por la sombra'); pg.locator('#f-trato label').nth(1).click()
         antes = pg.evaluate(VAL)
         if cerrar == 'Escape': pg.keyboard.press('Escape')
         else: pg.click('#mc-cuidar .close')
         pg.wait_for_selector('#m-cuidar', state='hidden')
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         ok(pg.evaluate(VAL) == antes, f'cerrado con {cerrar}: nombre, nombre del árbol, palabra, mensaje y trato siguen ahí')
         pg.keyboard.press('Escape'); pg.wait_for_selector('#m-cuidar', state='hidden')
     ctx.close()
@@ -242,19 +242,20 @@ with sync_playwright() as p:
     print('9. Foto de la calle y «Usar mi ubicación»', flush=True)
     for nom, o in (('computadora', {}), ('celular', dict(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True))):
         ctx, pg = pagina(o or 'escritorio', geolocation={'latitude': 19.4316, 'longitude': -99.1925}, permissions=['geolocation'])
-        lista = "(() => { const c = document.getElementById('card'), f = c.querySelector('.sv-marco iframe'), n = c.querySelector('.contador'); return !!f && f.getBoundingClientRect().height > 80 && f.getBoundingClientRect().top < n.getBoundingClientRect().top; })()"
+        lista = "(() => { const c = document.getElementById('card'), f = c.querySelector('.sv-marco iframe'), n = c.querySelector('.ficha-frase'); return !!f && f.getBoundingClientRect().height > 80 && f.getBoundingClientRect().top < n.getBoundingClientRect().top; })()"
         abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_timeout(500); src = pg.evaluate("(document.querySelector('#card .sv-marco iframe') || {}).src")
-        ok(pg.evaluate(lista) and 'Foto de Google Street View.' in pg.inner_text('#card'), f'{nom}: la foto sale sola, antes del contador y del botón guinda')
+        ok(pg.evaluate(lista) and 'Foto de Google Street View.' in pg.inner_text('#card'), f'{nom}: la foto sale sola, antes de la frase y del botón guinda')
         if o: pg.close(); pg = ctx.new_page(); abrir(pg)   # en el celular, desde la portada
-        pg.click('#usar-ubic'); pg.wait_for_function("document.querySelector('#card .cerca')", timeout=30000); pg.wait_for_timeout(1500)
+        # v40: con un árbol abierto, en la computadora la ubicación se pide desde el mapa
+        pg.click('#usar-ubic' if o else '#zloc'); pg.wait_for_function("document.querySelector('#card .cerca')", timeout=30000); pg.wait_for_timeout(1500)
         ok(pg.evaluate(lista) and pg.evaluate("document.querySelector('#card .sv-marco iframe').src") != src, f'{nom}: con «Usar mi ubicación» también, y es la del otro árbol')
         ctx.close()
 
     print('10. El pie fijo no tapa el campo con el foco', flush=True)
     for nombre, vista in (('zoom al 200 % (720 × 450)', {'viewport': {'width': 720, 'height': 450}}), ('1440 × 900', VISTAS['escritorio'])):
         ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01535')
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-        pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
         pg.locator('.resumen-errores-enlace').first.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(400)
         ok(pg.evaluate("document.activeElement.id") == 'f-nombre' and pg.evaluate(TAPADO) == 0, f'{nombre}: la liga del resumen lleva a «Tu nombre» y se ve completo')
         tapados = []
@@ -325,11 +326,11 @@ with sync_playwright() as p:
     for vista in ('escritorio', 'cel'):
         ctx, pg = pagina(vista); abrir(pg, '#colonia-1219')
         hay = logra(lambda: pg.wait_for_selector('#answer .btn-cerca', timeout=30000))
-        ok(hay and 'Esta colonia no tiene árboles en el inventario.' in pg.inner_text('#answer') and 'registrando' not in pg.inner_text('#answer') and '¿En qué calle vives?' not in pg.inner_text('#answer') and pg.locator('#answer .vecinas button').count() >= 1,
-           f'{vista}: Col. Del Bosque (Tlalpan) dice que no tiene árboles en el inventario, ofrece el árbol libre más cercano y {pg.locator("#answer .vecinas button").count()} colonias cercanas, sin «¿En qué calle vives?»')
+        ok(hay and 'Esta colonia no tiene árboles en el inventario.' in pg.inner_text('#answer') and 'registrando' not in pg.inner_text('#answer') and '¿Buscas uno de tu calle?' not in pg.inner_text('#answer') and pg.locator('#answer .vecinas button').count() >= 1,
+           f'{vista}: Col. Del Bosque (Tlalpan) dice que no tiene árboles en el inventario, ofrece el árbol libre más cercano y {pg.locator("#answer .vecinas button").count()} colonias cercanas, sin «¿Buscas uno de tu calle?»')
         if hay:
             pg.click('#answer .btn-cerca')
-            ok(logra(lambda: pg.wait_for_function("!document.getElementById('card').hidden && /Espera quien lo cuide/.test(document.getElementById('card').textContent)", timeout=20000)),
+            ok(logra(lambda: pg.wait_for_function("!document.getElementById('card').hidden && /Nadie lo cuida todavía/.test(document.getElementById('card').textContent)", timeout=20000)),
                f'{vista}: el botón abre la ficha de un árbol que espera quien lo cuide')
         ctx.close()
     ctx, pg = pagina(geolocation={'latitude': 19.293115, 'longitude': -98.974122}, permissions=['geolocation']); abrir(pg)
@@ -369,8 +370,10 @@ with sync_playwright() as p:
     ok('uga/IZP-096.txt' in pedidos and 'arboles_007.txt' not in llegadas, 'la ficha se abre con el archivo de su UGA, sin esperar los árboles de toda la alcaldía')
     pg.wait_for_function("document.documentElement.dataset.calles === 'listas'", timeout=60000)
     ok(pedidos.get('calles.txt', 0) >= llegadas.get('arboles_007.txt', 9e9) - .2, 'las calles se piden cuando ya llegaron los árboles de la alcaldía (antes, al mismo tiempo)')
-    marcado = logra(lambda: pg.wait_for_function("!!document.querySelector('.lista button[aria-pressed=\"true\"][data-idc=\"IZP-096-00921\"]')", timeout=60000))
-    ok(marcado and pg.evaluate("document.getElementById('card').dataset.idc") == 'IZP-096-00921', 'al llegar los árboles de Iztapalapa, la lista del panel marca el árbol de la liga')
+    marcado = logra(lambda: pg.wait_for_function("document.querySelectorAll('.cuadra-t[aria-current], .ver-lista').length > 0", timeout=60000))
+    cerrada = pg.locator('.lista').count() == 0; pg.locator('.ver-lista').click()   # v40: la lista llega cerrada
+    marcado = marcado and cerrada and logra(lambda: pg.wait_for_function("!!document.querySelector('.lista button[aria-pressed=\"true\"][data-idc=\"IZP-096-00921\"]')", timeout=10000))
+    ok(marcado and pg.evaluate("document.getElementById('card').dataset.idc") == 'IZP-096-00921', 'al llegar los árboles de Iztapalapa, el panel llega a su cuadra con la lista cerrada y, al abrirla, está marcado el árbol de la liga')
     ctx.close(); srv3.shutdown()
 
     print('21. La librería del QR llega cortada', flush=True)
@@ -400,7 +403,7 @@ with sync_playwright() as p:
         ctx, pg = pagina(vista); abrir(pg, '?sesion#arbol-MIH-029-01545'); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(800)
         mis = pg.evaluate("[document.getElementById('mis-btn').hidden, document.getElementById('mis-n').textContent.trim()]")
         probar = pg.evaluate("(() => { const p = document.getElementById('probar'); return !!p && !p.hidden && !!p.offsetParent; })()")
-        cifra = pg.inner_text('#card .cifra b').strip()
+        cifra = re.search('Lo cuidan ([0-9]+) personas', pg.inner_text('#card .ficha-frase')).group(1)
         pg.evaluate("location.hash = '#arbol-MIH-029-01536'"); pg.wait_for_selector('#card:not([hidden])[data-idc="MIH-029-01536"]', timeout=60000); pg.wait_for_timeout(600)
         ejemplo = pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').count()
         ok(mis == [True, '0'] and not probar and cifra == '5' and not ejemplo and '?sesion' in pg.url,
@@ -432,11 +435,11 @@ with sync_playwright() as p:
     for nombre in ('cel_360', 'cel_390', 'cel_430', 'escritorio_1440'):
         ctx, pg = pagina(TAMANOS[nombre]); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_timeout(600); cuidar(pg, 'Mariana Hernández'); pg.wait_for_timeout(500)
         r = pg.evaluate("""(() => { const b = document.querySelector('#mc-cuidar .descargar > .btn').getBoundingClientRect(), p = document.querySelector('#mc-cuidar .previa').getBoundingClientRect();
-            return [b.top >= 0 && b.bottom <= innerHeight, b.bottom <= p.top, Math.round(b.bottom), innerHeight]; })()""")
+            return [b.top >= 0 && b.bottom <= innerHeight, b.top >= p.bottom && p.top >= 0, Math.round(b.bottom), innerHeight]; })()""")
         pg.locator('#mc-cuidar .descargar > .btn').click(); pg.wait_for_timeout(200)
         pesos = [t.replace('\n', ' ') for t in pg.locator('#formatos .btn').all_inner_texts()]
         ok(r[0] and r[1] and len(pesos) == 2 and all('KB' in t for t in pesos),
-           f'{nombre}: «Descargar» completo en la primera vista y antes del reconocimiento (termina en {r[2]} de {r[3]}); formatos con peso {pesos}')
+           f'{nombre}: «Descargar» completo en la primera vista, debajo del reconocimiento entero (v40; termina en {r[2]} de {r[3]}); formatos con peso {pesos}')
         ctx.close()
 
     print('26. (C1-04, C2-02, A6-06) Formulario: orden, botón, aviso, foto, mensajes y opción elegida', flush=True)
@@ -447,7 +450,7 @@ with sync_playwright() as p:
         l1, l2 = sorted((lum(a), lum(b)), reverse=True); return (l1 + .05) / (l2 + .05)
     for vista in ('escritorio', 'cel'):
         ctx, pg = pagina(vista); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_timeout(600)
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         f = pg.evaluate("""(() => { const q = s => document.querySelector('#mc-cuidar ' + s), y = e => e.getBoundingClientRect().top;
           const es = [q('#f-nombre'), q('#f-trato'), q('#f-arbol'), q('#f-palabra'), q('#f-carta'), q('.foto-caja'), q('.compromiso'), q('.acepto'), q('.nota-simbolico'), q('.enviar .btn')];
           const fijo = [...document.querySelectorAll('#mc-cuidar *')].some(e => getComputedStyle(e).position === 'sticky' && !e.classList.contains('close'));
@@ -462,7 +465,7 @@ with sync_playwright() as p:
         ok(f['boton'] == 'Cuidar este árbol' and f['aviso'] and f['foto'] == 'Agregar fotografía (opcional)' and f['renglones'] == (1 if vista == 'escritorio' else 2)
            and f['compromisos'] == 'ALe doy agua en secas.|BCuido que su cajete respire.|CLe dejo su hojarasca.|DNo lo podo ni lo lastimo.|ELo miro en cada temporada.',
            f'{vista}: botón «{f["boton"]}», liga al aviso de privacidad ({f["aviso"]}), la foto es solo «{f["foto"]}», trato en {f["renglones"]} renglones, compromisos solo con su título')
-        pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
+        pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('.resumen-errores:not([hidden])')
         res = pg.inner_text('#mc-cuidar .resumen-errores')
         pg.locator('#mc-cuidar .nota-simbolico button').click(); priv = logra(lambda: pg.wait_for_selector('#m-priv:not([hidden])', timeout=5000))
         pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
@@ -560,7 +563,7 @@ with sync_playwright() as p:
         ctx.close()
     ctx, pg = pagina({'viewport': {'width': 844, 'height': 390}, 'is_mobile': True, 'has_touch': True}); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_timeout(2500)
     fi, bar = caja(pg, '#card'), caja(pg, '.toolbar')
-    bt = pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.bounding_box()
+    bt = pg.locator('#card').get_by_role('button', name='Cuidar este árbol').first.bounding_box()
     ok(fi and bar and bt and fi[0] >= bar[2] and bt['y'] >= fi[1] and bt['y'] + bt['height'] <= 390 and fi[2] - fi[0] <= 844 * .55,
        f'teléfono acostado (844 × 390): la ficha va a la derecha ({fi and [round(v) for v in fi]}), sin tapar los botones del mapa, y su botón guinda se ve completo (antes, 14 px)')
     ctx.close()
@@ -592,7 +595,7 @@ with sync_playwright() as p:
     for nombre in ('cel_360', 'cel_390', 'cel_430'):
         ctx, pg = pagina(TAMANOS[nombre]); abrir(pg, '#arbol-MIH-029-01535'); pg.wait_for_timeout(1500)
         alto = TAMANOS[nombre]['viewport']['height']
-        inv, bt = pg.locator('#card .invitar-rapido'), pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first
+        inv, bt = pg.locator('#card .invitar-rapido'), pg.locator('#card').get_by_role('button', name='Cuidar este árbol').first
         ci, cb = (inv.bounding_box() if inv.count() else None), bt.bounding_box()
         compacta = not pg.evaluate("document.getElementById('card').classList.contains('amplia')")
         visible = bool(ci and cb and compacta and ci['y'] >= cb['y'] + cb['height'] - 1 and ci['y'] + ci['height'] <= alto and ci['height'] >= 44)
@@ -610,21 +613,21 @@ with sync_playwright() as p:
     print('33. (C5-01, C5-02, B2-02) Árbol sin colonia, totales del inicio y encabezado de la alcaldía', flush=True)
     ctx, pg = pagina('cel'); abrir(pg, '#arbol-TLP-038-00001'); pg.wait_for_timeout(1000)
     tit, sub, todo = pg.inner_text('#card h2.calle-t').strip(), pg.locator('#card p.sub').first.inner_text().strip(), pg.inner_text('#card')
-    ok(tit == 'Árbol en Tlalpan' and sub.startswith('Tlalpan · ') and 'Fuera del catálogo' not in todo, f'ficha: «{tit}» y «{sub}» (antes «Árbol de Fuera del catálogo de colonias»)')
+    ok(tit == 'Árbol en Tlalpan' and sub == 'Tlalpan' and 'Fuera del catálogo' not in todo, f'ficha: «{tit}» y «{sub}» (antes «Árbol de Fuera del catálogo de colonias»)')
     ctx.close()
     ctx, pg = pagina(); abrir(pg, '#arbol-TLP-038-00001'); pg.wait_for_timeout(1000)
     pg.locator('#card .ficha-link[data-k="inv"]').click(); pg.wait_for_timeout(1200)
     wa = pg.evaluate("(() => { const a = document.querySelector('#card .desplegado a[href*=\"wa.me\"]'); return a ? decodeURIComponent(a.href) : ''; })()")
     ok('Este árbol de Tlalpan' in wa and 'Fuera' not in wa, f'mensaje para compartir: «{wa.split("text=")[-1][:70]}»')
-    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    pg.locator('#card').get_by_role('button', name='Cuidar este árbol').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     t = pg.inner_text('#mc-cuidar')
     ok('Tlalpan' in t and 'Fuera del catálogo' not in t, 'el formulario dice «Tlalpan» como lugar del árbol')
     ctx.close()
     ctx, pg = pagina(); abrir(pg)
-    fu = pg.inner_text('#answer p.fuente')
+    pg.click('#abrir-info'); pg.wait_for_selector('#m-info:not([hidden])'); fu = pg.inner_text('#mc-info p.fuentes')
     ok('(SEDEMA y CIGA-UNAM, © CIGA-UNAM 2026), con corte al 11 de diciembre de 2026: 1,639,606 árboles vivos. Colonias:' in fu and 'completando' not in fu and 'registros' not in fu and pg.evaluate("!/registros de árbol|\\{registros\\}/.test(JSON.stringify(TEXTOS))"),
-       f'inicio: las fuentes dicen los árboles vivos y el corte, sin otros totales («{fu[90:230]}…»)')
-    pg.evaluate("location.hash = '#alcaldia-005'")
+       f'«Cómo funciona» (v40; antes, el inicio): las fuentes dicen los árboles vivos y el corte, sin otros totales («{fu[90:230]}…»)')
+    pg.keyboard.press('Escape'); pg.wait_for_selector('#m-info', state='hidden'); pg.evaluate("location.hash = '#alcaldia-005'")
     enc = logra(lambda: pg.wait_for_function("/221,624 árboles; 221,605 en sus 238 colonias/.test(document.getElementById('mapsum').textContent)", timeout=30000))
     ok(enc, f'encabezado de Gustavo A. Madero: «{pg.inner_text("#mapsum").strip()}» (antes «124,141 árboles en 238 colonias»)')
     ctx.close()
@@ -649,17 +652,17 @@ with sync_playwright() as p:
     ok('27 de noviembre de 2026' in txt and '28 de noviembre de 2026' not in txt, f'con el teléfono en otra zona (28 nov allá), el reconocimiento dice la fecha de la Ciudad de México ({[x for x in txt if "noviembre" in x][:1]})')
     ctx.close()
     ctx, pg = pagina(init=REG); abrir(pg, '#arbol-MIH-029-01535')
-    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     pg.fill('#f-nombre', '​​'); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check()
-    pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(1200)
+    pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(1200)
     invisible = 'Paso 2 de 2' not in pg.inner_text('#mc-cuidar') and pg.get_attribute('#f-nombre', 'aria-invalid') == 'true'
     ok(invisible, 'un nombre de solo caracteres invisibles (U+200B) no cuenta como escrito: se pide el nombre (antes pasaba y el reconocimiento salía sin nombre)')
     ctx.close()
     largo = 'Maximilianoalejandrogutierrezdelavegaysantamariadelosangeles' * 2
     ctx, pg = pagina(init=REG); abrir(pg, '#arbol-MIH-029-01535')
-    pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+    pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
     pg.fill('#f-nombre', largo); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check(); pg.evaluate('window.__TXT = []')
-    pg.get_by_role('button', name='Cuidar este árbol').click()
+    pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click()
     llega = logra(lambda: pg.wait_for_function("/Paso 2 de 2/.test(document.getElementById('mc-cuidar').textContent)", timeout=20000)); pg.wait_for_timeout(1500)
     trozos = [x for x in pg.evaluate('window.__TXT') if len(x[0]) > 3 and x[0].rstrip('…') in largo]
     fuera = [round(x[1] - x[2] / 2) for x in trozos if x[3] == 'center' and (x[1] - x[2] / 2 < 62 or x[1] + x[2] / 2 > x[4] - 62)]
@@ -686,9 +689,10 @@ with sync_playwright() as p:
     ctx, pg = pagina(); pg.goto(base2 + '#colonia-1693')
     cargando = logra(lambda: pg.wait_for_function("/Cargando/.test(document.getElementById('answer').textContent) && /Polanco/.test(document.getElementById('answer').textContent)", timeout=60000))
     t = pg.inner_text('#answer')
-    llegan = logra(lambda: pg.wait_for_function("/ya tienen quien los cuide/.test(document.querySelector('.cab-frase').textContent)", timeout=60000))
-    ok(cargando and 'Uno puede ser el tuyo.' in t and 'ya tienen quien los cuide' not in t and 'primera persona' not in t and llegan,
-       f'mientras cargan los árboles de Miguel Hidalgo, Polanco dice solo el total, no cuántos ni que nadie los cuida ({cargando}); al llegar, sí dice cuántos ({llegan})')
+    llegan = logra(lambda: pg.wait_for_function("!/Cargando/.test(document.getElementById('answer').textContent)", timeout=60000))
+    t2 = pg.inner_text('#answer')
+    ok(cargando and 'árboles dan vida a sus calles.' in t and 'quien los cuide' not in t2 and 'ya tienen quien los cuide' not in t and 'primera persona' not in t and llegan,
+       f'mientras cargan los árboles de Miguel Hidalgo, Polanco dice solo el total, no cuántos ni que nadie los cuida ({cargando}); al llegar, tampoco (v40; {llegan})')
     ctx.close(); srv2.shutdown()
     ctx, pg = pagina(reduced_motion='reduce'); abrir(pg); pg.wait_for_timeout(800)
     # Cada vez que cambia la escala se anota su ancho y su rótulo: sin animación, solo se ve el estado final (con un zoom entero el ancho puede repetirse)

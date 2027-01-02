@@ -55,11 +55,13 @@ with sync_playwright() as p:
     def abrir(h=''):
         pg.goto(base + h, timeout=120000); pg.reload(timeout=120000); pg.wait_for_function(LISTO, timeout=120000); pg.wait_for_timeout(1200)
     def buscar(t):
+        if pg.is_hidden('#omni'): pg.evaluate("document.querySelector('#answer .volver').click(); if (document.getElementById('omni').closest('.query').hidden) document.querySelector('#answer .volver').click()"); pg.wait_for_timeout(300)   # v40: con una colonia elegida, por «Buscar en otro lugar»
         pg.fill('#omni', ''); pg.type('#omni', t, delay=20); pg.wait_for_timeout(700)
         return pg.locator('#omni-list li[role=option]:not([aria-disabled])')
     def abrir_arbol():   # el primer árbol de la primera calle de la colonia abierta (abre la calle y, si tiene cuadras, la primera)
-        if pg.locator('.calle-btn[aria-expanded=true]').count() == 0: pg.locator('.calle-btn').first.click(); pg.wait_for_timeout(600)
-        if not pg.locator('.lista button[data-idc]').count(): pg.locator('.cuadra-t').first.click(); pg.wait_for_timeout(600)
+        if pg.locator('#filtro').count(): pg.fill('#filtro', 'a'); pg.locator('.calle-btn').first.click(); pg.wait_for_timeout(600)   # v40: las calles salen al escribir
+        if not pg.locator('.ver-lista').count(): pg.locator('.cuadra-t').first.click(); pg.wait_for_timeout(600)
+        if not pg.locator('.lista').count(): pg.locator('.ver-lista').click(); pg.wait_for_timeout(300)
         pg.locator('.lista button[data-idc]').first.click(); pg.wait_for_timeout(1200)
     def escoger(t, cual):   # una COLONIA del buscador (su renglón dice «C.P.»), no una calle con el mismo nombre
         buscar(t).filter(has_text=cual).filter(has_text='C.P.').first.dispatch_event('mousedown'); pg.wait_for_timeout(1500); pg.wait_for_function(CARGADO, timeout=120000)
@@ -93,31 +95,36 @@ with sync_playwright() as p:
     if otra.count():
         destino = otra.first.inner_text().split('\n')[1].replace('en ', '', 1).split(',')[0].removeprefix('Col. ')
         otra.first.click(); pg.wait_for_timeout(1500); pg.wait_for_function(CARGADO, timeout=120000)
-        ok(titulo() == destino and pg.locator('.calle-btn[aria-expanded=true]').count() == 1, f'al elegir uno se abre esa colonia con la calle abierta ({titulo()})')
+        ok(destino in pg.inner_text('#answer .volver') and 'yuntamiento' in titulo().lower() and pg.evaluate('location.hash').startswith('#calle-'), f'al elegir uno se abre esa calle de esa colonia ({titulo()}, {destino})')
     abrir('#colonia-158'); pg.wait_for_function(CARGADO, timeout=120000); pg.fill('#filtro', 'zzz'); pg.wait_for_timeout(500)
     escoger('Los Reyes', 'Los Reyes')
-    ok(pg.input_value('#filtro') == '', f'elegir la misma colonia en el buscador limpia la caja de calle («{pg.input_value("#filtro")}»)')
+    ok(pg.input_value('#filtro') == '', f'elegir la misma colonia desde «Buscar en otro lugar» limpia la caja de calle («{pg.input_value("#filtro")}»)')
 
     # 4. Historial: atrás cierra la ficha y luego la colonia; adelante regresa
     abrir(); escoger('Los Reyes', 'Los Reyes'); h_col = pg.evaluate('location.hash')
     abrir_arbol()
     ok(pg.is_visible('#card') and pg.evaluate('location.hash').startswith('#arbol-'), f'al abrir un árbol la dirección lo dice ({pg.evaluate("location.hash")})')
     pg.go_back(); pg.wait_for_timeout(1200)
-    ok(not pg.is_visible('#card') and pg.evaluate('location.hash') == h_col and titulo() == 'Los Reyes', '«atrás» cierra la ficha y deja la colonia')
+    ok(not pg.is_visible('#card') and pg.evaluate('location.hash').startswith('#calle-158-') and pg.locator('.cuadra-t[aria-current], .ver-lista').count() > 0, '«atrás» cierra la ficha y deja la calle, con su cuadra (v40)')
+    pg.go_back(); pg.wait_for_timeout(1200)
+    ok(pg.evaluate('location.hash') == h_col and titulo() == 'Los Reyes' and pg.locator('#filtro').count() == 1, '«atrás» otra vez regresa de la calle a la colonia')
     pg.go_back(); pg.wait_for_timeout(1500)
-    ok(pg.evaluate('location.hash') == '' and pg.is_hidden('#crumb'), '«atrás» otra vez regresa a la ciudad (no sale del sitio)')
+    ok(pg.evaluate('location.hash') == '' and pg.is_hidden('#crumb'), 'y una más, a la ciudad (no sale del sitio)')
     pg.go_forward(); pg.wait_for_timeout(1500)
     ok(titulo() == 'Los Reyes', '«adelante» vuelve a la colonia')
     # cerrar la ficha con la X tampoco deja entradas repetidas
-    abrir_arbol()
+    abrir_arbol(); h_calle = '#calle-158-'
     largo = pg.evaluate('history.length'); pg.locator('#card .close').first.click(); pg.wait_for_timeout(800)
-    ok(pg.evaluate('location.hash') == h_col and pg.evaluate('history.length') <= largo, 'cerrar la ficha con la X regresa a la colonia sin sumar entradas')
+    ok(pg.evaluate('location.hash').startswith(h_calle) and pg.evaluate('history.length') <= largo, 'cerrar la ficha con la X regresa a su calle sin sumar entradas')
 
     # 5. Escape cierra la ficha; foco en acordeones; anuncio
     abrir_arbol(); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     ok(not pg.is_visible('#card'), 'Escape cierra la ficha')
-    c0 = pg.locator('.calle-btn').nth(1); k = c0.get_attribute('data-foco'); c0.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(600)
-    ok(pg.evaluate('document.activeElement && document.activeElement.dataset.foco') == k, 'al abrir una calle con el teclado, el foco sigue en esa calle')
+    pg.locator('#answer .volver').click(); pg.wait_for_timeout(800); ok(titulo() == 'Los Reyes' and pg.evaluate('document.activeElement.tagName') == 'H2', '«‹ Col. …» regresa de la calle a la colonia, con el foco en su título')
+    pg.fill('#filtro', 'a'); c0 = pg.locator('.calle-btn').nth(1); k = c0.locator('.n').inner_text(); c0.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(600)
+    ok(pg.evaluate('document.activeElement.tagName') == 'H2' and titulo() == k, f'al abrir una calle con el teclado, el foco pasa a su título ({titulo()})')
+    pg.locator('#answer .volver').click(); pg.wait_for_timeout(500); pg.locator('#answer .volver').click(); pg.wait_for_timeout(500)
+    ok(pg.evaluate('document.activeElement.id') == 'omni' and pg.evaluate('location.hash') == '', '«Buscar en otro lugar» regresa al inicio con el foco en el buscador')
     escoger('Coltongo', 'Coltongo')
     try: pg.wait_for_function("document.getElementById('anuncio').textContent.includes('Coltongo')", timeout=8000)   # se escribe en el cuadro siguiente
     except Exception: pass
@@ -129,7 +136,7 @@ with sync_playwright() as p:
     ok(titulo() == 'Coltongo' and not pg.is_visible('#card'), f'la ubicación que llega tarde no cambia lo elegido mientras ({titulo()})')
     # El botón de ubicación del mapa hace lo mismo que el del panel: elige el árbol más cercano
     abrir(); pg.evaluate('window.__GEO.demora = 0'); pg.locator('#zloc').click(); pg.wait_for_timeout(4000)
-    ok(pg.is_visible('#card') and titulo() == 'Los Reyes', f'el botón de ubicación del mapa abre el árbol más cercano ({titulo()})')
+    ok(pg.is_visible('#card') and 'Los Reyes' in pg.inner_text('#answer .volver'), f'el botón de ubicación del mapa abre el árbol más cercano ({titulo()})')
 
     # 7. Árbol fuera del catálogo de colonias: el panel pasa a su alcaldía
     abrir(f'#colonia-{otra_col}'); pg.wait_for_function(CARGADO, timeout=120000)
@@ -139,11 +146,11 @@ with sync_playwright() as p:
 
     # 8. De cerca, un toque fuera de un árbol (en otra colonia) no cambia de colonia ni cierra la ficha
     abrir('#colonia-158'); pg.wait_for_function(CARGADO, timeout=120000)
-    abrir_arbol()
+    abrir_arbol(); antes = titulo()
     # Con WebGL por software los clics no llegan al mapa: el toque se simula llamando al manejador del mapa (window.__ETQ.toque).
     pg.evaluate(f'window.__ETQ.ir({hueco[0]}, {hueco[1]}, 18)'); pg.wait_for_timeout(1500)
     pg.evaluate(f'window.__ETQ.toque({hueco[0]}, {hueco[1]})'); pg.wait_for_timeout(1500)
-    ok(titulo() == 'Los Reyes' and pg.is_visible('#card') and abs(pg.evaluate('window.__ETQ.vista.z') - 18) < .05, f'un toque de cerca en otra colonia, fuera de un árbol, no cambia nada ({titulo()}, z {pg.evaluate("window.__ETQ.vista.z"):.2f})')
+    ok(titulo() == antes and pg.is_visible('#card') and abs(pg.evaluate('window.__ETQ.vista.z') - 18) < .05, f'un toque de cerca en otra colonia, fuera de un árbol, no cambia nada ({titulo()}, z {pg.evaluate("window.__ETQ.vista.z"):.2f})')
     # control: de lejos (escala de colonias) el mismo toque sí elige esa colonia
     pg.evaluate(f'window.__ETQ.ir({hueco[0]}, {hueco[1]}, 13.5)'); pg.wait_for_timeout(1200)
     pg.evaluate(f'window.__ETQ.toque({hueco[0]}, {hueco[1]})'); pg.wait_for_timeout(2000)

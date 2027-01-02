@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-MX" data-modo="prueba" data-version="39">
+<html lang="es-MX" data-modo="prueba" data-version="40">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,7 +32,7 @@
 <meta name="color-scheme" content="light only">
 <!-- Colonias: se piden desde el principio, en paralelo con las librerías -->
 <link rel="preload" href="datos/colonias.txt?v=6847e9f5f2" as="fetch" crossorigin>
-<link rel="stylesheet" href="app.css?v=cffc20de3a">
+<link rel="stylesheet" href="app.css?v=38542cf414">
 </head>
 <body>
 
@@ -51,8 +51,8 @@
     </div>
     <div class="panel-body" id="panel-body">
       <div class="query">
-        <h2 class="entrada-t">¿Dónde está tu árbol?</h2>
-        <button class="btn secondary" id="usar-ubic" type="button" data-buscando="Buscando tu ubicación…"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Usar mi ubicación</button>
+        <h2 class="tesis entrada-t">Los árboles de tu calle ya tienen número. Falta que tengan a alguien.</h2>
+        <button class="btn" id="usar-ubic" type="button" data-buscando="Buscando tu ubicación…"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>Usar mi ubicación</button>
         <p class="nota entrada-n">Te llevamos al árbol más cercano que espera quien lo cuide. No guardamos tu ubicación.</p>
         <div class="combo">
           <label class="etq" for="omni">O escribe tu calle, colonia o código postal</label>
@@ -63,7 +63,7 @@
         </div>
         <nav class="crumb" id="crumb" aria-label="Ruta de la consulta" hidden></nav>
       </div>
-      <div class="answer" id="answer"><p class="tesis">Los árboles de tu calle ya tienen número. Falta que tengan a alguien.</p><p class="lead">Conoce los árboles de tu colonia y conviértete en guardián o guardiana de uno cerca de ti.</p></div>
+      <div class="answer" id="answer"><p class="total-ciudad">1,639,606 árboles dan vida a las calles de la Ciudad de México. Uno puede ser el tuyo.</p><p class="ligas-inicio"><button type="button" class="btn-txt">Cómo funciona</button><button type="button" class="btn-txt">Aviso de privacidad</button></p></div>
     </div>
   </section>
 
@@ -113,7 +113,7 @@
 </div>
 
 <script src="vendor/deck.gl-9.4.0-medida.min.js?v=0c9ef12fd5"></script>
-<script src="textos.js?v=3732ed0e14"></script>
-<script src="app.js?v=b9b144a47c"></script>
+<script src="textos.js?v=82dbc15d25"></script>
+<script src="app.js?v=e6c684b7d4"></script>
 </body>
 </html>

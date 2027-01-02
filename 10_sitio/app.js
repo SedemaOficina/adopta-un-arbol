@@ -16,7 +16,7 @@ window.CONFIG = (() => {
   };
   const MODO = POR_MODO[document.documentElement.dataset.modo] ? document.documentElement.dataset.modo : "prueba";
   return {
-    MODO, VERSION:"39", FECHA_VERSION:"1 de enero de 2027", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"6847e9f5f2","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/palabras/palabras.json":"c95ddcd353","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
+    MODO, VERSION:"40", FECHA_VERSION:"1 de enero de 2027", HUELLAS:{"datos/arboles_002.txt":"1e32f8d419","datos/arboles_003.txt":"6386a678db","datos/arboles_004.txt":"b0cee85b65","datos/arboles_005.txt":"e4d2fc3c57","datos/arboles_006.txt":"f5b755e361","datos/arboles_007.txt":"30152e7d4d","datos/arboles_008.txt":"c618c737c1","datos/arboles_009.txt":"436865ee75","datos/arboles_010.txt":"961346275b","datos/arboles_011.txt":"99df12fd95","datos/arboles_012.txt":"0c0c028d05","datos/arboles_013.txt":"5272e96015","datos/arboles_014.txt":"57f4656d57","datos/arboles_015.txt":"1fa9389f44","datos/arboles_016.txt":"4dbfb69aed","datos/arboles_017.txt":"46ee4a5ba3","datos/calles.txt":"69b810de1f","datos/calles_arboles.txt":"71e8f44211","datos/colonias.txt":"6847e9f5f2","datos/fondo_base.txt":"bd254b0762","datos/fondo_manzanas_002.txt":"cf61b445a3","datos/fondo_manzanas_003.txt":"a6ce44f81f","datos/fondo_manzanas_004.txt":"3d597e44b3","datos/fondo_manzanas_005.txt":"69c9dd2e23","datos/fondo_manzanas_006.txt":"31150be13c","datos/fondo_manzanas_007.txt":"b3325bc0c7","datos/fondo_manzanas_008.txt":"1fb79f4f27","datos/fondo_manzanas_009.txt":"cbc87ed177","datos/fondo_manzanas_010.txt":"0aad754db5","datos/fondo_manzanas_011.txt":"3068ac06a7","datos/fondo_manzanas_012.txt":"6f1f7c14e0","datos/fondo_manzanas_013.txt":"bd1cdc9f43","datos/fondo_manzanas_014.txt":"75a7f273b6","datos/fondo_manzanas_015.txt":"b677ccb4b9","datos/fondo_manzanas_016.txt":"2c97a2bc61","datos/fondo_manzanas_017.txt":"733e717b5f","datos/fondo_nombres.json":"b31833c277","datos/nombres_calles.txt":"13e26db5b8","img/emblema_patrimoniales.png":"36cc582215","img/icono-180.png":"bcb2f8aaa3","img/icono-32.png":"6b8549a059","img/icono.svg":"77ad287504","img/logo_inst.png":"2dc867653c","img/tarjeta.jpg":"fb50ec3968","vendor/deck.gl-9.4.0-medida.min.js":"0c9ef12fd5","vendor/jspdf-4.2.1.umd.min.js":"e6551fcdc3","vendor/qrcode-generator-1.4.4.js":"18ae399f81","datos/palabras/palabras.json":"c95ddcd353","datos/uga/":"3dbcd182a0"}, ...POR_MODO[MODO],   // URL_SITIO: liga para compartir y QR (+ "#arbol-<clave>"); SIMULAR_GUARDIANES: ~20 % de árboles con guardianes al azar (fijo por árbol) y casos de ejemplo
     URL_PATRIMONIALES: "https://sedema.sia.cdmx.gob.mx/arboles-patrimoniales/",   // la ficha de cada ejemplar es arbol-<clave>.html
     GOOGLE_MAPS_EMBED_KEY: null,   // con clave de Google Maps Embed (de SEDEMA), la ficha muestra Street View dentro de la página
     STREET_VIEW_SIN_CLAVE: true,   // sin clave: Street View dentro de la ficha con la liga pública de Google (no oficial)
@@ -410,14 +410,14 @@ const abcBloque = abierto => el("details", {class:"abc", open:abierto || null}, 
   el("p", {class:"nota", texto:tx("guia.guia_por_validar_con_el")}));
 /* v31b (Liber): en la página del árbol adoptado, la guía de cuidado es una sección con título; toda la tarjeta abre la guía completa y el
    enlace se ve como botón (el teclado usa el botón; el toque en cualquier parte de la tarjeta hace lo mismo). */
-function guiaCuidado(mini){   /* v32d (C1-03): mini, la vista previa de la guía en miniatura, va junto al título */
+function guiaCuidado(mini, secas){   /* v40: su título es el del renglón que la abre; la miniatura va junto al recordatorio de secas */
   const completa =el("div", {class:"abc guia-completa", id:"guia-completa", hidden:true}, ...guiaCompleta());
   const bt = el("button", {type:"button", class:"btn guia-bt", "aria-expanded":"false", "aria-controls":"guia-completa", texto:tx("guia.ver_la_guia_completa"), onclick:() => {
     const abrir = completa.hidden; completa.hidden = !abrir; bt.setAttribute("aria-expanded", String(abrir));
     bt.textContent = abrir ? tx("guia.ocultar_la_guia_completa") : tx("guia.ver_la_guia_completa"); }});
   const tarjeta = el("div", {class:"abc guia-tarjeta", onclick:e => { if (!e.target.closest("button,a")) bt.click(); }}, abcCorto(), abcNo(), bt);
-  return el("section", {class:"guia-cuidado", "aria-labelledby":"t-guia"},
-    el("div", {class:"guia-cab"}, mini || null, el("h3", {id:"t-guia", texto:tx("guia.como_cuidarlo_el_abc_de")})), tarjeta, completa,
+  return el("div", {class:"guia-cuidado"},
+    el("div", {class:"guia-cab"}, mini, secas), tarjeta, completa,
     el("p", {class:"nota", texto:tx("guia.guia_por_validar_con_el")}));
 }
 const INDS = [
@@ -434,7 +434,7 @@ const INDS = [
    fuente:tx("guia.sedema_sia_modelo_de_priorizacion")}];
 
 /* ================= estado ================= */
-let selAlc = null, selCol = null, selArb = null, tab = "arboles", filtroCalle = "", filtroG = "todos", verTodos = false, calleAbierta = null, cuadraAbierta = null, verCalles = false, nCalle = 40, verCols = false, fichaExtra = null;
+let selAlc = null, selCol = null, selArb = null, tab = "arboles", filtroCalle = "", filtroG = "todos", verTodos = false, calleAbierta = null, cuadraAbierta = null, nCalle = 40, verCols = false, fichaExtra = null;
 
 /* ================= mapa ================= */
 const {DeckGL, PathLayer, PolygonLayer, ScatterplotLayer, TextLayer, IconLayer, WebMercatorViewport, FlyToInterpolator, PathStyleExtension} = window.deck || (() => {
@@ -1325,7 +1325,7 @@ const despiertas = L => L.filter(l => { if (!l) return false; if (l.props.visibl
 let ULT_L = null, RAF_OPAC = 0;
 const ajustarOpacidad = () => { if (RAF_OPAC || !ULT_L) return; RAF_OPAC = requestAnimationFrame(() => { RAF_OPAC = 0; dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); }); };
 function pintarCapas(){ if (!HAY_MAPA){ leyenda(); rotuloInfo(); return; }   /* v30: sin mapa no se arman capas (ni descargas por la vista) */
-  Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); if (C.MENSAJES_AL_ARBOL) botonMensajes(vista.zoom || 10); }
+  Object.assign(ULT_CAPAS, {z:vista.zoom || 10, x:vista.longitude, y:vista.latitude, t:performance.now()}); ULT_L = capas(); dk.setProps({layers:despiertas(conOpacidad(ULT_L, vista.zoom || 10))}); leyenda(); rotuloInfo(); if (C.MENSAJES_AL_ARBOL) botonMensajes(); }
 const CTRL = {doubleClickZoom:true, touchRotate:false, dragRotate:false, maxZoom:20.5, scrollZoom:{speed:1 / 300, smooth:true}, inertia:250};   // ~0.2 de zoom por muesca: entre Nueva York (1/450, se sentía lento aquí) y la anterior (1/250, brusca)
 /* Sin WebGL el mapa no se puede dibujar: en su lugar va un aviso y todo se hace desde el panel (decisión de Liber, Lote 5). */
 const HAY_MAPA = !!window.deck && (() => { try { const c = document.createElement("canvas"), g = c.getContext("webgl2");   /* v30: deck.gl 9.4 solo usa WebGL 2; con WebGL 1 el mapa quedaba en blanco y sin aviso */
@@ -1425,18 +1425,19 @@ function mapsum(){
   if (selCol === null){ const cols = coloniasDe(selAlc), n = nAlc(selAlc), enCols = cols.reduce((s, i) => s + nCol(i), 0);
     const res = enCols < n ? tx("panel.alcaldia_resumen_parte", {n:fmt.format(n), en:fmt.format(enCols), colonias:fmt.format(cols.length)}) : tx("panel.alcaldia_resumen", {n:fmt.format(n), colonias:fmt.format(cols.length)});
     s.replaceChildren(el("b", {texto:munNom(selAlc)}), el("small", {texto:res + cargando})); return; }
-  s.replaceChildren(el("b", {texto:colTxt(selCol)}), el("small", {texto:nCol(selCol) ? (nCol(selCol) === 1 ? tx("panel.colonia_resumen_1") : tx("panel.colonia_resumen", {n:fmt.format(nCol(selCol))})) + cargando : tx("panel.sin_arboles_registrados")}));
+  /* v40: solo el nombre (de la calle o de la colonia); con una calle y sin árbol elegido, qué hacer. Mientras cargan los árboles o si no hay, se dice. */
+  const dice = cargando ? tx("panel.cargando_arboles_de", {alcaldia:munNom(selAlc)}) : !nCol(selCol) ? tx("panel.sin_arboles_registrados") : calleAbierta && !selArb ? tx("mapa.toca_un_arbol") : "";
+  s.replaceChildren(el("b", {texto:calleAbierta || colTxt(selCol)}), ...(dice ? [el("small", {texto:dice})] : []));
 }
 function migas(){
-  const n = $("crumb");
-  n.parentElement.classList.toggle("plegada", selAlc !== null);   /* v32p (crítica del 8 dic, punto 8): en el celular la entrada se pliega a un renglón */
-  if (selAlc === null){ n.hidden = true; return; }
-  n.hidden = false;
-  const sep = () => el("span", {"aria-hidden":"true", texto:"›"});
-  /* v30f: solo los niveles de arriba; el lugar donde se está es el título grande de abajo (antes se repetía y en el celular se partía en otro renglón) */
-  n.replaceChildren(el("button", {type:"button", texto:tx("general.ciudad_de_mexico"), onclick:() => { inicio(); if (!esTel()) $("omni").focus(); }}),
-    ...(selCol === null ? [] : [sep(), el("button", {type:"button", texto:munNom(selAlc), onclick:() => elegirAlcaldia(selAlc, {foco:true})})]));
+  const n = $("crumb"), q = n.parentElement;
+  /* v40 (Liber, 1 ene 2027): con una colonia elegida, en lugar del buscador y la ruta va la liga «Buscar en otro lugar» (vistaColonia) */
+  q.hidden = selCol !== null;
+  q.classList.toggle("plegada", selAlc !== null);   /* v32p (crítica del 8 dic, punto 8): en el celular la entrada se pliega a un renglón */
+  n.hidden = selAlc === null || selCol !== null;
+  if (!n.hidden) n.replaceChildren(el("button", {type:"button", texto:tx("general.ciudad_de_mexico"), onclick:otroLugar}));   /* v30f: solo los niveles de arriba */
 }
+function otroLugar(){ inicio(); $("omni").focus(); }
 /* solo-prueba: casos para probar, en el control «Para probar» del mapa o, sin mapa, al final del panel de inicio */
 function casosPrueba(alElegir){
   const listo = () => { if (alElegir) alElegir(); };
@@ -1462,44 +1463,30 @@ function casosPrueba(alElegir){
 /* v32 (auditoría del 20 oct, B5-04): la liga de un árbol cuya alcaldía no se pudo descargar (sin internet) deja en el inicio un recuadro con
    «Volver a intentar» que repite la liga (antes, un aviso de 10 s y nada más). Se va en cuanto la persona elige otra cosa (TURNO). */
 let LIGA_FALLIDA = null;
+/* v40 (Liber, 1 ene 2027): una sola acción principal por pantalla. El lema, «Usar mi ubicación» y el buscador están en index.html; aquí, el total de
+   la ciudad en un renglón y dos ligas. Los pasos y las fuentes están en «Cómo funciona»; la nube, después de cuidar. index.html trae lo mismo
+   desde el principio, para que nada brinque al cargar. */
 function vistaInicio(){
-  // La frase y el texto de entrada ya vienen en index.html (se ven antes de que cargue el mapa): se reusan si están.
-  const ya = c => { const n = answer.querySelector(":scope > p." + c); return n && n.textContent === tx(c === "tesis" ? "panel.los_arboles_de_tu_calle" : "panel.mira_como_esta_tu_colonia") ? n : null; };
   const liga = LIGA_FALLIDA && LIGA_FALLIDA.turno === TURNO ? LIGA_FALLIDA.idc : null;
   /* v32f: replaceChildren escribe «null» si recibe null (el() sí lo salta): desde v32 el inicio decía «null» debajo del buscador */
   answer.replaceChildren(
     ...(liga ? [el("div", {class:"recuadro liga-fallida", role:"alert"}, el("p", {texto:tx("panel.liga_sin_conexion")}),
       el("button", {type:"button", class:"btn secondary", texto:tx("panel.volver_a_intentar"), onclick:() => { LIGA_FALLIDA = null; vistaInicio(); aplicarHash("#arbol-" + liga); }}))] : []),
-    ya("tesis") || el("p", {class:"tesis", texto:tx("panel.los_arboles_de_tu_calle")}),
-    ya("lead") || el("p", {class:"lead", texto:tx("panel.mira_como_esta_tu_colonia")}),
-    bloqueHeroe(),
-    el("ol", {class:"pasos"},
-      el("li", {}, el("b", {texto:tx("panel.busca_tu_calle")}), tx("panel.o_usa_tu_ubicacion")),
-      el("li", {}, el("b", {texto:tx("panel.encuentra_un_arbol")}), tx("panel.de_tu_calle_confirmalo_en")),
-      el("li", {}, el("b", {texto:tx("panel.cuidalo")}), tx("panel.y_guarda_tu_reconocimiento_en")),
-      el("li", {}, el("b", {texto:tx("panel.invita")}), tx("panel.a_tu_familia_y_a"))),
-    /* v34 (Liber, 30 dic): un dato curioso que lleva al buscador */
-    el("div", {class:"dato"}, el("p", {class:"dato-t", texto:tx("panel.dato_titulo")}), el("p", {class:"dato-x", texto:tx("panel.dato_calle")}),
-      el("button", {type:"button", class:"btn secondary", texto:tx("panel.dato_calle_boton"), onclick:() => { const o = $("omni"); o.scrollIntoView({block:"center"}); o.focus({preventScroll:true}); }})),
-    ...(C.PREGUNTA_PALABRA ? [tarjetaNube()] : []),   /* v37 */
+    el("p", {class:"total-ciudad", texto:tx("panel.inicio_total", {arboles:fmt.format(TOTAL)})}),
     /* solo-prueba: v30g, «Para probar» es un control del mapa (Liber); aquí solo queda si el navegador no puede mostrar el mapa */
     ...(C.MODO !== "prueba" || SESION || (HAY_MAPA && $("probar")) ? [] : [el("div", {class:"grupo"}, el("p", {class:"sec-tit", texto:tx("panel.para_probar")}), casosPrueba())]),
     /* /solo-prueba */
-    el("p", {class:"fuente", texto:tx("panel.fuentes", {arboles:fmt.format(TOTAL)})}),   /* v38 (Liber, 31 dic): solo árboles vivos; reemplaza a C5-02 */
-    el("p", {class:"fuente-priv"}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))));   /* v30j */
-}
-/* v35 (Liber, 30 dic): solo el total de la ciudad, sin barra ni cuántos se cuidan: con 1.6 millones de árboles, un buen avance parecería nada */
-function bloqueHeroe(){
-  const n = fmt.format(TOTAL), t = tx("panel.inicio_total", {arboles:n}), i = t.indexOf(n);
-  return el("p", {class:"heroe-n"}, t.slice(0, i), el("b", {texto:n}), t.slice(i + n.length));
+    el("p", {class:"ligas-inicio"}, el("button", {type:"button", class:"btn-txt", texto:tx("general.como_funciona"), onclick:() => abrirModal($("m-info"))}),
+      el("button", {type:"button", class:"btn-txt", texto:tx("general.aviso_de_privacidad"), onclick:() => abrirPrivacidad()})));
 }
 /* ===== Panel G3: cada dato es una barra con la raya del promedio de la ciudad =====
    v38 (Liber, 31 dic): se cuenta cómo está cada lugar, sin lugares ni «más que» o «menos que» otros. */
 function cabecera(titulo, sub, n, frase){
   return el("div", {class:"cab"},
-    el("div", {class:"scope-head"}, el("h2", {texto:titulo}), el("p", {texto:sub}), frase ? el("p", {class:"cab-frase", texto:frase}) : null),
+    el("div", {class:"scope-head"}, el("h2", {texto:titulo}), sub ? el("p", {texto:sub}) : null, frase ? el("p", {class:"cab-frase", texto:frase}) : null),
     n ? el("div", {class:"cab-n"}, el("b", {texto:fmt.format(n)}), el("span", {texto:n === 1 ? tx("panel.arbol") : tx("panel.arboles")})) : null);   /* v30h: sin «0 árboles» */
 }
+let ASI_ABIERTO = false;
 function bloqueComparar(x, esCol){
   const p = PROM, filas = [];
   const fila = (titulo, valor, color, pct, pctCiudad, frase, tinta) => el("div", {class:"comp-fila", style:"--c:" + color + ";--ct:" + (tinta || color)},
@@ -1517,8 +1504,9 @@ function bloqueComparar(x, esCol){
   }
   if (x.a != null) filas.push(fila(tx("panel.banqueta_con_arboles"), fmt0.format(x.a) + " %", "var(--arbol)", x.a, p.a,
     tx("panel.banqueta", {a:fmt0.format(x.a), ciudad:fmt0.format(p.a)}), "var(--hoja)"));
-  return el("div", {class:"condicion"},
-    el("h3", {class:"sec-tit", texto:esCol ? tx("panel.tu_colonia_frente_a_la") : tx("panel.la_alcaldia_frente_a_la")}),
+  /* v40: llega cerrado y se queda como lo dejó la persona mientras no cambie de lugar */
+  return el("details", {class:"condicion renglon", open:ASI_ABIERTO, ontoggle:e => { if (e.target === e.currentTarget) ASI_ABIERTO = e.currentTarget.open; }},
+    el("summary", {"data-foco":"asi"}, el("h3", {texto:esCol ? tx("panel.tu_colonia_frente_a_la") : tx("panel.la_alcaldia_frente_a_la")})),
     el("div", {class:"comp"}, el("p", {class:"comp-ley"}, el("span", {}, el("i", {class:"comp-ley-barra"}), esCol ? tx("panel.tu_colonia") : tx("panel.la_alcaldia")), el("span", {}, el("i", {class:"comp-ley-raya"}), tx("panel.promedio_de_la_ciudad"))), filas),
     el("details", {class:"que-mide"}, el("summary", {texto:tx("panel.que_mide_cada_dato")}),
       INDS.map(ind => el("div", {}, el("p", {}, el("b", {texto:ind.n + ". "}), ind.mide), el("p", {class:"nota", texto:tx("panel.fuente", {fuente:ind.fuente})})))));
@@ -1637,80 +1625,118 @@ function sinArboles(i){
       el("ul", {class:"lista"}, vecinas.map(j => el("li", {}, el("button", {type:"button", onclick:() => elegirColonia(j, {volar:true, foco:true})},
         el("span", {class:"n", texto:COLONIAS[j].n}), el("span", {class:"c", texto:nArb(nCol(j)) + (COLONIAS[j].m !== c.m ? " · " + munNom(COLONIAS[j].m) : "")})))))) : null].filter(Boolean);
 }
-/* v35 (Liber, 30 dic): una sola frase bajo el nombre de la colonia. Solo dice cuántos se cuidan, o que nadie, si hay conteo: el del SIA o, en la
-   versión de prueba, la simulación con los árboles ya cargados. Sin conteo o mientras cargan, solo el total (F4-01, C4-05). */
-function fraseColonia(i){
-  const n = nCol(i); if (!n) return null;
-  if (n === 1) return tx("panel.colonia_total_1");
-  const g = C.SIMULAR_GUARDIANES ? (ARB_ALC.has(COLONIAS[i].m) ? conGuardianCol(i) : null) : SERVIDOR ? conGuardianCol(i) : null, d = {n:fmt.format(n)};
-  if (g === null) return tx("panel.colonia_total", d);
-  if (!g) return tx("panel.colonia_nadie", d);
-  return (g === 1 ? tx("panel.colonia_cuida_1", d) : tx("panel.colonia_cuidan", {...d, g:fmt.format(g)})) + (C.SIMULAR_GUARDIANES ? tx("panel.simulado") : "");
+/* v40 (Liber, 1 ene 2027): solo el total; ya no dice cuántos se cuidan (reemplaza a la v35). */
+const fraseColonia = i => { const n = nCol(i); return !n ? null : n === 1 ? tx("panel.colonia_total_1") : tx("panel.colonia_total", {n:fmt.format(n)}); };
+/* Mientras llegan los árboles de la alcaldía, o si no llegaron */
+const esperaArboles = c => FALLO_ALC.has(c.m)
+  ? [el("p", {class:"nota", texto:tx("carga.error_arboles", {alcaldia:munNom(c.m)})}),
+     el("button", {type:"button", class:"btn secondary", texto:tx("panel.volver_a_intentar"), onclick:() => { FALLO_ALC.delete(c.m); elegirColonia(selCol); repintarPanel(); enfocarTitulo(); }})]
+  : [el("p", {class:"nota", texto:tx("panel.cargando_arboles_de", {alcaldia:munNom(c.m)})})];
+/* Liga para regresar («‹ Buscar en otro lugar», «‹ Col. …») y renglón del final del panel (y del paso 2) */
+const volverA = (t, f) => el("button", {type:"button", class:"volver", "data-foco":"volver", onclick:f}, el("span", {"aria-hidden":"true", texto:"‹"}), t);
+const renglon = (t, f, op = {}) => el("button", {type:"button", class:"renglon", "data-foco":t, ...op, onclick:f}, t);
+const sinMapaAhora = () => document.body.classList.contains("sin-mapa");
+
+/* ===== v40: la calle es una vista propia, con su dirección (#calle-<colonia>-<nombre>) =====
+   calleAbierta: la calle que se ve (null, la colonia). LISTA_ABIERTA: «Ver los árboles en lista». CALLE_LIGA: la calle de una dirección mientras
+   llegan los árboles. SIN_CUADRAS: la calle que se ve no se divide. AL_MAPA: en el celular, una calle sin cuadras pasa directo al mapa. */
+let LISTA_ABIERTA = false, CALLE_LIGA = null, SIN_CUADRAS = false, AL_MAPA = false;
+const claveCalle = k => plano(k).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "calle";
+function olvidarCalle(){ filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; ARRIBA = null; nCalle = 40; calleAuto = false; CALLE_LIGA = null; LISTA_ABIERTA = false; AL_MAPA = false; }
+function porCalle(arb){ const g = new Map(); for (const a of arb){ const k = grupoCalle(a), l = g.get(k); if (l) l.push(a); else g.set(k, [a]); } return g; }
+/* v32b (auditoría del 20 oct, C2-01 y C1-07): palabra por palabra y sin el tipo de vía, como el buscador (compararPalabras); primero las que
+   coinciden mejor y, entre iguales, las de más árboles. comparar da null si no coincide. */
+const callesQue = (grupos, comparar) => [...grupos].map(([k, as]) => [k, as, comparar(palabrasClave(k))]).filter(x => x[2] !== null).sort((x, y) => x[2] - y[2] || y[1].length - x[1].length);
+/* La calle que pidió el buscador (calleAuto: la que se llama exactamente así o la que mejor coincide) o una dirección, cuando ya hay árboles */
+function resolverCalle(){
+  if (!(calleAuto || CALLE_LIGA) || !ARB_ALC.has(COLONIAS[selCol].m)) return;
+  const grupos = porCalle(arbolesDe(selCol)), liga = CALLE_LIGA; let k = null;
+  if (liga) k = [...grupos.keys()].find(x => claveCalle(x) === liga.clave) || null;
+  else { const qt = palabrasClave(filtroCalle), cs = callesQue(grupos, t => compararPalabras(qt, t)); if (cs.length) k = (cs.find(x => x[2] === 0) || cs[0])[0]; }
+  calleAuto = false; CALLE_LIGA = null;
+  if (k){ calleAbierta = k; cuadraAbierta = null; filtroCalle = ""; LISTA_ABIERTA = sinMapaAhora(); AL_MAPA = !liga; }
+  if (!liga){ if (k) marcarHistoria(); return; }
+  if (k) volarCalle(k); else if (!RESTAURANDO) history.replaceState(history.state, "", location.pathname + location.search + hashDe());
+}
+function volarCalle(k){ const cc = centroDe(porCalle(arbolesDe(selCol)).get(k).map(a => [a.lng, a.lat])); volar(cc.b, padMapa(), Z_CALLE, cc.c); }   /* v32j: sobre la calle (crítica del 8 dic, punto 1) */
+function abrirCalle(k){
+  nuevoTurno(); olvidarCalle(); calleAbierta = k; LISTA_ABIERTA = sinMapaAhora(); AL_MAPA = true; selArb = null; card.hidden = true;
+  marcarHistoria(); volarCalle(k); vistaColonia(); $("panel-body").scrollTop = 0; if (!esTel() || PANTALLA === "info") enfocarTitulo();
+}
+function abrirCuadra(c){
+  nuevoTurno(); cuadraAbierta = calleAbierta + "|" + c.clave; LISTA_ABIERTA = sinMapaAhora(); nCalle = 40; ARRIBA = null;
+  if (selArb){ selArb = null; card.hidden = true; marcarHistoria(); }   /* la ficha abierta era de un árbol que puede no estar en esta cuadra */
+  vistaColonia(); enfocar("cuadra:" + cuadraAbierta);
+  const xs = c.arbs.map(a => a.lng), ys = c.arbs.map(a => a.lat), m = .0004;
+  volar([Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m], padMapa());
+  if (esTel()) verMapa({foco:true});
 }
 let SOLO_LISTA = false;   /* v30d: la caja de calle pide rehacer solo la lista */
 function vistaColonia(){
-  const c = COLONIAS[selCol], arb = arbolesDe(selCol);
+  resolverCalle();
+  const enTitulo = document.activeElement && document.activeElement.matches("#answer .cab h2");   /* el título que tenía el foco se vuelve a dibujar */
+  if (calleAbierta) vistaCalle(); else vistaSoloColonia();
+  if (enTitulo) enfocarTitulo();
+  mapsum(); rotuloInfo();
+  const kc = selCol + "|" + calleAbierta + "|" + cuadraAbierta; if (kc !== ultimaCalleMapa){ ultimaCalleMapa = kc; pintarMapa(); }
+}
+/* Las calles (o, si es un número que ninguna lleva, los árboles) que coinciden con lo escrito. Nada mientras la caja está vacía (v40). */
+function resultadosCalle(arb){
+  const q = plano(filtroCalle); if (!q) return [];
+  const qt = palabrasClave(filtroCalle), grupos = porCalle(arb); let casi = false, calles = callesQue(grupos, t => compararPalabras(qt, t));
+  /* v33: con un error de escritura, si la calle bien escrita no está ni aquí ni en otra colonia (así «Horacio» no se cambia por una calle parecida) */
+  if (q.length > 3 && !calles.length && CALLES_LISTAS && !buscarCalles(q, centroCol(selCol)).length){ const memo = new Map();
+    calles = callesQue(grupos, t => compararCasi(qt, t, null, memo)); casi = calles.length > 0; }
+  /* v32b (C1-07): un número busca primero calles («5» encuentra «Calle 5») y solo si ninguna coincide, números de árbol */
+  const porNumero = !calles.length && /\d/.test(q) ? arb.filter(a => plano(a.idc).includes(q)) : [];
+  if (porNumero.length) return [el("ul", {class:"lista", "aria-label":tx("panel.arboles_que_coinciden")}, porNumero.slice(0, 40).map(a => filaArbol(a)))];
+  if (!calles.length) return [sinCoincidencias(q)];
+  return [casi ? el("p", {class:"nota", texto:tx("buscador.quiza", {texto:filtroCalle.trim()})}) : null,
+    el("ul", {class:"calles-lista", "aria-label":tx("panel.arboles_por_calle")}, calles.map(([k, as]) => el("li", {},
+      el("button", {type:"button", class:"calle-btn", "data-foco":"calle:" + k, onclick:() => abrirCalle(k)}, el("span", {class:"n", texto:k}), el("span", {class:"k", texto:nArb(as.length)})))))].filter(Boolean);
+}
+function vistaSoloColonia(){
+  const c = COLONIAS[selCol], arb = arbolesDe(selCol), listos = ARB_ALC.has(c.m), viejo = $("filtro");
+  if (SOLO_LISTA && viejo && listos && arb.length){ while (viejo.nextSibling) viejo.nextSibling.remove(); viejo.after(...resultadosCalle(arb)); return; }
   let cuerpo;
-  if (!ARB_ALC.has(c.m)) cuerpo = FALLO_ALC.has(c.m)
-    ? [el("p", {class:"nota", texto:tx("carga.error_arboles", {alcaldia:munNom(c.m)})}),
-       el("button", {type:"button", class:"btn secondary", texto:tx("panel.volver_a_intentar"), onclick:() => { FALLO_ALC.delete(c.m); elegirColonia(selCol); repintarPanel(); enfocarTitulo(); }})]
-    : [el("p", {class:"nota", texto:tx("panel.cargando_arboles_de", {alcaldia:munNom(c.m)})})];
+  if (!listos) cuerpo = esperaArboles(c);
   else if (!arb.length) cuerpo = sinArboles(selCol);
   else {
-    const q = plano(filtroCalle), pasa = () => true;
-    const filtro = el("input", {class:"filtro filtro-calle", type:"search", id:"filtro", placeholder:tx("panel.escribe_tu_calle"), "aria-label":tx("panel.en_que_calle_vives_escribe"), value:filtroCalle});
+    const filtro = el("input", {class:"filtro filtro-calle", type:"search", id:"filtro", placeholder:tx("panel.escribe_tu_calle"), "aria-labelledby":"t-filtro", value:filtroCalle});
     /* v30d: con cada letra se rehace solo la lista y la caja se queda (rehacerla duplicaba lo escrito con teclados que arman la palabra, como Gboard en Android) */
-    filtro.addEventListener("input", () => { filtroCalle = filtro.value; calleAbierta = null; calleAuto = false; cuadraAbierta = null; nCalle = 40; const pos = filtro.selectionStart;
-      SOLO_LISTA = true; try { vistaColonia(); } finally { SOLO_LISTA = false; }
-      if (document.activeElement !== filtro){ const f = $("filtro"); f.focus(); f.setSelectionRange(pos, pos); } });
-    /* v32b (auditoría del 20 oct, C2-01 y C1-07): las calles se comparan palabra por palabra y sin el tipo de vía, como el buscador
-       (compararPalabras, 10_buscador.js), las que coinciden mejor primero; y un número busca primero calles («5» encuentra «Calle 5») y
-       solo si ninguna coincide, números de árbol (antes, al revés: «508» nunca encontraba «Avenida 508»). */
-    const qt = palabrasClave(filtroCalle), grupos = new Map();
-    for (const a of arb) if (pasa(a)){ const k = grupoCalle(a); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(a); }
-    let calles = [...grupos.entries()].map(([k, as]) => [k, as, q ? compararPalabras(qt, palabrasClave(k)) : 0]).filter(x => x[2] !== null).sort((x, y) => x[2] - y[2] || y[1].length - x[1].length);
-    /* v33: con un error de escritura, si la calle bien escrita no está ni aquí ni en otra colonia (así «Horacio» no se cambia por una calle parecida) */
-    let casi = false;
-    if (q.length > 3 && !calles.length && CALLES_LISTAS && !buscarCalles(q, centroCol(selCol)).length){ const memo = new Map();
-      calles = [...grupos.entries()].map(([k, as]) => [k, as, compararCasi(qt, palabrasClave(k), null, memo)]).filter(x => x[2] !== null).sort((x, y) => x[2] - y[2] || y[1].length - x[1].length); casi = calles.length > 0; }
-    const porNumero = q && !calles.length && /\d/.test(q) ? arb.filter(a => pasa(a) && plano(a.idc).includes(q)) : [];
-    let lista;
-    if (porNumero.length) lista = el("ul", {class:"lista", "aria-label":tx("panel.arboles_que_coinciden")}, porNumero.slice(0, 40).map(a => filaArbol(a)));
-    else {
-      // Calle elegida en el buscador: se abre la que se llama exactamente así («Avenida Horacio» por «Horacio»); si no, la que mejor coincide y con más árboles.
-      if (calleAuto){ if (calles.length) calleAbierta = (calles.find(x => x[2] === 0) || calles[0])[0]; calleAuto = false; }   /* v30: se apaga aunque no haya calles (antes se quedaba prendido) */
-      const max = calles.length ? calles[0][1].length : 1, total = calles.length;
-      if (calleAbierta){ const i = calles.findIndex(([x]) => x === calleAbierta); if (i > 0) calles.unshift(calles.splice(i, 1)[0]); }   // la calle abierta va primero
-      if (!verCalles && !q) calles = calles.slice(0, 8);
-      lista = calles.length ? el("ul", {class:"calles-lista", "aria-label":tx("panel.arboles_por_calle")}, calles.map(([k, as]) => {
-        const abierta = calleAbierta === k;
-        return el("li", {class:abierta ? "abierta" : ""},
-          el("button", {type:"button", class:"calle-btn", "data-foco":"calle:" + k, "aria-expanded":String(abierta), onclick:() => {
-              calleAbierta = abierta ? null : k; cuadraAbierta = null; nCalle = 40; vistaColonia(); enfocar("calle:" + k);
-              if (!abierta){ const cc = centroDe(as.map(a => [a.lng, a.lat])); volar(cc.b, padMapa(), Z_CALLE, cc.c); } }},   /* v32j: sobre la calle (crítica del 8 dic, punto 1) */
-            el("span", {class:"n", texto:k}), el("span", {class:"k", texto:fmt.format(as.length) + (as.length === 1 ? tx("panel.arbol_2") : tx("panel.arboles_2"))}),
-            /* v35: solo cuando alguno se cuida; sin rayita de avance ni «Ninguno cuidado aún» */
-            (() => { const g = as.filter(a => guardianes(a) > 0).length;
-              return g ? el("small", {class:"calle-g", texto:fmt.format(g) + (g === 1 ? tx("panel.ya_cuidado") : tx("panel.ya_cuidados"))}) : null; })()),
-          abierta ? listaCuadras(k, as) : null);
-      }), !verCalles && !q && total > 8 ? el("li", {}, el("button", {type:"button", class:"btn secondary", style:"width:100%;margin-top:10px", texto:tx("panel.ver_las_calles", {n:fmt.format(total)}), onclick:() => { verCalles = true; vistaColonia(); enfocarN(".calle-btn", 8); }})) : null)
-        : sinCoincidencias(q);
-    }
-    cuerpo = casi ? [filtro, el("p", {class:"nota", texto:tx("buscador.quiza", {texto:filtroCalle.trim()})}), lista] : [filtro, lista];
+    filtro.addEventListener("input", () => { filtroCalle = filtro.value; SOLO_LISTA = true; try { vistaColonia(); } finally { SOLO_LISTA = false; } });
+    cuerpo = [el("h3", {class:"sec-tit", id:"t-filtro", texto:tx("panel.buscas_uno_de_tu_calle")}), filtro, ...resultadosCalle(arb)];
   }
-  const hayLibres = arb.some(a => guardianes(a) === 0 && sePuedeCuidar(a)), viejo = $("filtro");
-  if (SOLO_LISTA && viejo && viejo.parentNode && viejo.parentNode.id === "tp" && cuerpo[0] && cuerpo[0].id === "filtro"){
-    for (const n of [...viejo.parentNode.childNodes]) if (n !== viejo) n.remove();
-    viejo.parentNode.append(...cuerpo.slice(1));
-  } else answer.replaceChildren(
+  const hayLibres = arb.some(a => guardianes(a) === 0 && sePuedeCuidar(a));
+  answer.replaceChildren(
+    volverA(tx("panel.buscar_en_otro_lugar"), otroLugar),
     cabecera(conCol(c.n), tx("panel.colonia_sub", {alcaldia:munNom(c.m), cp:c.cp}), 0, fraseColonia(selCol)),
-    hayLibres || arb.length >= RETRATO_MIN ? el("div", {class:"acciones-col"},
-      hayLibres ? el("button", {type:"button", class:"btn", texto:tx("panel.elige_un_arbol_que_espera"), onclick:() => eligeUno(arb)}) : null,
-      arb.length >= RETRATO_MIN ? el("button", {type:"button", class:"btn secondary", onclick:() => abrirRetrato(selCol)}, linea("compartir"), tx("panel.retrato_boton")) : null) : "",
-    arb.length || !ARB_ALC.has(c.m) ? el("h3", {class:"sec-tit", texto:tx("panel.en_que_calle_vives")}) : "",   /* v32b: sin árboles, sin la pregunta (no hay caja para contestarla) */
+    ...(hayLibres ? [el("div", {class:"acciones-col"}, el("button", {type:"button", class:"btn", texto:tx("panel.elige_un_arbol_que_espera"), onclick:() => eligeUno(arb)}))] : []),
     el("div", {class:"tabpanel", id:"tp"}, cuerpo),
-    bloqueComparar(c, true));
-  const kc = selCol + "|" + calleAbierta + "|" + cuadraAbierta; if (kc !== ultimaCalleMapa){ ultimaCalleMapa = kc; pintarMapa(); }
+    el("div", {class:"renglones"}, bloqueComparar(c, true),
+      arb.length >= RETRATO_MIN ? renglon(tx("panel.retrato_boton"), () => abrirRetrato(selCol)) : null,
+      C.MENSAJES_AL_ARBOL && arb.length ? renglon(tx("mapa.con_mensaje"), mensajesDesdePanel, {"aria-pressed":String(CON_MENSAJE)}) : null));
+}
+/* Solo esa calle: sus cuadras (sin cuadras, el mapa) y, a un toque, los árboles en lista: la necesita quien no puede tocar el mapa. */
+function vistaCalle(){
+  const c = COLONIAS[selCol], k = calleAbierta, grupo = esGrupoSinCalle(k), listos = ARB_ALC.has(c.m), as = listos ? porCalle(arbolesDe(selCol)).get(k) || [] : [], n = as.length;
+  const esperaCalles = listos && !grupo && !CALLES_LISTAS && !CALLES_FALLO, cs = listos && !grupo && !esperaCalles ? cuadrasDe(k, as) : null;   /* v30: sin calle y patrimoniales no tienen cuadras */
+  SIN_CUADRAS = listos && !esperaCalles && !cs;
+  const verLista = (arbs, lugares) => { const [orden, lug] = primeroArriba(arbs, lugares);
+    return [el("button", {type:"button", class:"btn-txt ver-lista", "data-foco":"lista", "aria-expanded":String(LISTA_ABIERTA), texto:tx("panel.ver_arboles_en_lista"), onclick:() => { LISTA_ABIERTA = !LISTA_ABIERTA; vistaColonia(); enfocar("lista"); }}),
+      LISTA_ABIERTA ? el("ul", {class:"lista"}, orden.slice(0, nCalle).map((a, i) => filaArbol(a, lug ? lug[i] : null, true)),
+        orden.length > nCalle ? el("li", {}, el("button", {type:"button", class:"mas", texto:tx("panel.ver_mas_restantes", {n:fmt.format(orden.length - nCalle)}), onclick:() => { const d = nCalle; nCalle += 40; vistaColonia(); enfocarN(".lista button[data-idc]", d); }})) : null) : null]; };
+  const cuerpo = !listos ? esperaArboles(c)
+    : cs ? [el("h3", {class:"sec-tit", texto:tx(sinMapaAhora() ? "panel.elige_tu_cuadra_sin_mapa" : "panel.elige_tu_cuadra")}),
+      el("ul", {class:"cuadras", "aria-label":tx("panel.cuadras_de", {calle:k})}, cs.map(x => { const id = k + "|" + x.clave, esta = cuadraAbierta === id;
+        return el("li", {}, el("button", {type:"button", class:"cuadra-t", "data-foco":"cuadra:" + id, "aria-current":esta ? "true" : null, texto:x.etq, onclick:() => abrirCuadra(x)}), esta ? verLista(x.arbs, x.lugares) : null); }))]
+    : [esperaCalles ? el("p", {class:"nota", texto:tx("buscador.cargando_calles")}) : sinMapaAhora() ? null : el("h3", {class:"sec-tit", texto:tx("mapa.toca_un_arbol")}), el("div", {}, verLista(as))];
+  answer.replaceChildren(
+    volverA(colTxt(selCol), () => elegirColonia(selCol, {volar:true, limpiar:true, foco:true})),
+    cabecera(k, null, 0, !n ? null : grupo ? nArb(n) : n === 1 ? tx("panel.calle_total_1") : tx("panel.calle_total", {n:fmt.format(n)})),
+    ...cuerpo.filter(Boolean));
+  if (AL_MAPA && SIN_CUADRAS && esTel()) verMapa({foco:true});
+  if (listos) AL_MAPA = false;
 }
 /* ===== Lote 2: la calle por cuadras, con los cruces de los ejes de vialidad de INEGI =====
    Los ejes de INEGI se cortan en cada cruce: los extremos de cada tramo son nodos. Los tramos de la misma calle que siguen
@@ -1791,7 +1817,7 @@ function cuadrasDe(calle, arbs){
   res.forEach((c, j) => { c.clave = c.etq + "|" + res.slice(0, j).filter(x => x.etq === c.etq).length; });
   return res;
 }
-/* Foco después de rehacer el panel (v28i): el mismo botón (acordeones) o el primero de lo que se acaba de mostrar («Ver más»). */
+/* Foco después de rehacer el panel (v28i): el mismo botón o el primero de lo que se acaba de mostrar («Ver más»). */
 const enfocar = k => { const b = [...answer.querySelectorAll("[data-foco]")].find(x => x.dataset.foco === k); if (b) b.focus({preventScroll:true}); };
 const enfocarN = (sel, n) => requestAnimationFrame(() => { const b = answer.querySelectorAll(sel)[n]; if (b) b.focus(); });
 /* Sin coincidencias en la caja de calle de la colonia (v28i): si la calle está en la colonia pero sin árboles en el inventario, se dice así;
@@ -1815,27 +1841,6 @@ function sinCoincidencias(q){
 let ARRIBA = null;
 const primeroArriba = (arr, extra) => { const i = ARRIBA ? arr.indexOf(ARRIBA) : -1; if (i <= 0) return [arr, extra];
   const mover = x => x && [x[i], ...x.slice(0, i), ...x.slice(i + 1)]; return [mover(arr), mover(extra)]; };
-function listaCuadras(k, as){
-  const masBtn = n => el("li", {}, el("button", {type:"button", class:"mas", texto:tx("panel.ver_mas_restantes", {n:fmt.format(n)}), onclick:() => { const k = nCalle; nCalle += 40; vistaColonia(); enfocarN(".lista button[data-idc]", k); }}));
-  const cs = cuadrasDe(esGrupoSinCalle(k) ? null : k, as);   /* v30: sin calle y patrimoniales no tienen cuadras */
-  if (!cs){ const [orden] = primeroArriba(as);
-    return el("ul", {class:"lista"}, orden.slice(0, nCalle).map(a => filaArbol(a, null, true)), as.length > nCalle ? masBtn(as.length - nCalle) : null); }
-  const filas = [];
-  for (const c of cs){
-    const id = k + "|" + c.clave, abierta = cuadraAbierta === id, n = c.arbs.length, g = c.arbs.filter(a => guardianes(a) > 0).length;
-    const xs = c.arbs.map(a => a.lng), ys = c.arbs.map(a => a.lat), m = .0004;
-    filas.push(el("li", {class:"cuadra-li" + (abierta ? " abierta" : "")}, el("button", {type:"button", class:"cuadra-t", "data-foco":"cuadra:" + id, "aria-expanded":String(abierta),
-      onclick:() => { cuadraAbierta = abierta ? null : id; nCalle = 40; vistaColonia(); enfocar("cuadra:" + id); if (!abierta) volar([Math.min(...xs) - m, Math.min(...ys) - m, Math.max(...xs) + m, Math.max(...ys) + m], padMapa()); }},
-      el("b", {texto:c.etq}), el("span", {texto:fmt.format(n) + (n === 1 ? tx("panel.arbol_2") : tx("panel.arboles_2")) + (g ? " · " + fmt.format(g) + (g === 1 ? tx("panel.ya_cuidado") : tx("panel.ya_cuidados")) : "")}))));
-    if (abierta){
-      const [arbs, lugares] = primeroArriba(c.arbs, c.lugares);
-      filas.push(...arbs.slice(0, nCalle).map((a, i) => filaArbol(a, lugares[i])));
-      if (n > nCalle) filas.push(masBtn(n - nCalle));
-    }
-  }
-  return el("ul", {class:"lista lista-cuadras", "aria-label":tx("panel.cuadras_de", {calle:k})}, filas);
-}
-
 /* ===== Lote 2: «Mis árboles». Se guarda solo el lugar del árbol, en este navegador; nada de la persona. ===== */
 function guardarMeta(a){ const m = leerLocal(CLAVE.lugares, {}); m[a.idc] = {calle:calleVer(a), col:a.col, mun:a.mun, pat:a.pat ? a.pat.nombre : null}; guardarLocal(CLAVE.lugares, m); }
 /* v32u (auditoría del 20 oct, B5-09): un lugar guardado que se dañó no llega a la pantalla como «[object Object]» */
@@ -1891,8 +1896,10 @@ function escala(){
   e.firstChild.style.width = Math.round(d / mpp) + "px"; e.lastChild.textContent = d >= 1000 ? fmt.format(d / 1000) + " km" : d + " m";
 }
 function repintarPanel(){
-  const y = $("panel-body").scrollTop;
-  if (selCol !== null) vistaColonia(); else if (selAlc !== null) vistaAlcaldia(); else return;
+  const y = $("panel-body").scrollTop, f = document.activeElement, k = f && answer.contains(f) ? f.dataset.foco : null;
+  SOLO_LISTA = !!f && f.id === "filtro";   /* v40: lo que llega tarde (las calles) no le quita la caja a quien está escribiendo */
+  if (selCol !== null) try { vistaColonia(); } finally { SOLO_LISTA = false; } else if (selAlc !== null) vistaAlcaldia(); else return;
+  if (k) enfocar(k);
   $("panel-body").scrollTop = y;
 }
 const padMapa = () => esTel() ? {top:60, left:20, right:60, bottom:70} : 60;   /* v29: abajo, el botón «Ver la colonia…» */
@@ -1990,7 +1997,6 @@ function pintarTarjeta(a){
   const g = guardianes(a), est = el("p", {class:"estado", "aria-live":"polite"}), cn = colOAlc(a), mio = PROPIOS.has(a.idc);
   /* v32i (auditoría del 20 oct, C5-01): sin colonia del catálogo, «Árbol en Iztapalapa» (antes «Árbol de Fuera del catálogo de colonias») */
   const titulo = calleVer(a) || (COLONIAS[a.col] ? tx("ficha.arbol_de", {colonia:cn}) : tx("ficha.arbol_en", {alcaldia:cn}));
-  const estado = (a.pat ? tx("general.arbol_patrimonial") : "") + (g ? tx("ficha.ya_tiene_quien_lo_cuide") : tx("general.espera_quien_lo_cuide"));
   const sv = fotoCalle(a);
   const extra = (k, t, icono) => el("button", {type:"button", class:"ficha-link", "data-k":k, "aria-expanded":String(fichaExtra === k), onclick:() => { fichaExtra = fichaExtra === k ? null : k; pintarTarjeta(a);
     const b = card.querySelector('.ficha-link[data-k="' + k + '"]'); if (b) b.focus(); }}, icono, t);   /* v30: el foco se queda en el botón al redibujar la ficha */
@@ -2002,26 +2008,24 @@ function pintarTarjeta(a){
     // Barra fija: al bajar por la ficha aparece una franja con el nombre y la X, y el contenido pasa por debajo (la X ya no se encima).
     el("div", {class:"ficha-barra"}, el("div", {class:"fb-fondo", "aria-hidden":"true"}, el("span", {class:"fb-t", texto:a.pat ? "«" + a.pat.nombre + "»" : titulo})),
       el("button", {type:"button", class:"close", "aria-label":tx("ficha.cerrar_ficha"), onclick:cerrarTarjeta}, linea("x"))),
-    el("p", {class:"tipo"}, el("i", {class:"mk " + (a.pat ? "mk-pat-" : "mk-arbol-") + (g ? "con" : "sin"), "aria-hidden":"true"}), estado),
+    a.pat ? el("p", {class:"tipo"}, el("i", {class:"mk mk-pat-" + (g ? "con" : "sin"), "aria-hidden":"true"}), tx("mapa.arbol_patrimonial")) : null,
     a.pat ? el("h2", {class:"num nombre-pat", texto:"«" + a.pat.nombre + "»"}) : el("h2", {class:"num calle-t", texto:titulo}),
-    el("p", {class:"sub"}, (a.pat ? a.pat.comun + " · " + (calleVer(a) ? calleVer(a) + " · " : "") : "") + cn + " · ", el("span", {class:"num-chico", texto:tx("ficha.numero", {arbol:a.idc})}))];
+    el("p", {class:"sub"}, (a.pat ? a.pat.comun + " · " + (calleVer(a) ? calleVer(a) + " · " : "") : "") + cn)].filter(Boolean);
   if (a.pat) partes.push(el("a", {class:"btn-pat", href:urlPatrimonial(a), target:"_blank", rel:"noopener"}, el("img", {class:"btn-pat-sello", src:EMBLEMA, alt:""}), el("span", {}, el("b", {texto:tx("ficha.ver_su_ficha_de_arbol")}), el("small", {texto:tx("ficha.historia_medidas_y_decreto")})), linea("externa")));
   else if (a.esp) partes.push(el("p", {class:"sub", texto:a.esp + " (" + a.cien + ")"}));
   if (CERCA && CERCA.idc === a.idc) partes.push(el("p", {class:"cerca"}, linea("hoja"), CERCA.t));
   /* v38: la foto, justo bajo el nombre (de v32k a v37, después del botón guinda) */
   const iVerlo = partes.length;
   partes.push(sv || el("a", {class:"btn secondary verlo-link", style:"margin-top:14px", href:urlStreetView(a), target:"_blank", rel:"noopener", texto:tx("ficha.es_este_verlo_en_street")}));
-  /* Contador de guardianes y botón guinda. Cero también se dice, con círculos vacíos. */
-  const otros = mio ? g - 1 : g, vis = Math.min(g, 6);
-  partes.push(el("div", {class:"contador " + (mio ? "mio" : g ? "con" : "cero")},
-    el("div", {class:"cifra"}, el("b", {texto:String(g)}), el("span", {texto:g === 1 ? tx("ficha.persona_guardiana") : tx("ficha.personas_guardianas")})),
-    el("div", {class:"lado"},
-      el("div", {class:"caras", "aria-hidden":"true"}, g ? [...Array.from({length:vis}, (_, i) => el("i", {class:mio && i === 0 ? "yo" : ""})), g > vis ? el("em", {texto:"+" + (g - vis)}) : null] : Array.from({length:3}, () => el("i", {class:"vacia"}))),
-      el("p", {texto:mio ? (otros ? tx("ficha.tu_eres_parte_gracias") : tx("ficha.tu_lo_cuidas_gracias")) : g ? tx("ficha.puedes_sumarte") : tx("ficha.nadie_lo_cuida_todavia_puedes")}))));
+  /* v40 (Liber, 1 ene 2027): una sola frase dice cuántas personas lo cuidan y qué sigue (antes, un renglón de estado arriba y un recuadro con la cifra y
+     círculos). Sin el conteo del SIA no hay versión para el público (armar.py), así que nunca se dice «Nadie lo cuida» sin saberlo. */
+  const frase = mio ? tx(g > 1 ? "ficha.tu_eres_parte_gracias" : "ficha.tu_lo_cuidas_gracias")
+    : g ? (g === 1 ? tx("panel.lo_cuida_1_persona") : tx("panel.lo_cuidan_n", {n:g})) + ". " + tx("ficha.puedes_sumarte") : tx("ficha.nadie_lo_cuida_todavia_puedes");
+  if (mio || g || sePuedeCuidar(a)) partes.push(el("p", {class:"ficha-frase", texto:frase}));
   const escrito = bloqueMensajes(a); if (escrito) partes.push(escrito);   /* v36 */
   if (sePuedeCuidar(a)) partes.push(mio
     ? el("button", {type:"button", class:"btn btn-mio", onclick:() => abrirCuidar(a)}, linea("check"), tx("ficha.ver_mi_reconocimiento"))
-    : el("button", {type:"button", class:"btn" + (g ? " btn-sumar" : " btn-primero"), texto:(g ? tx("ficha.sumate_yo_tambien_lo_cuido") : tx("ficha.se_la_primera_persona_en")), onclick:() => abrirCuidar(a)}));
+    : el("button", {type:"button", class:"btn" + (g ? " btn-sumar" : " btn-primero"), texto:(g ? tx("ficha.sumate_yo_tambien_lo_cuido") : tx("ficha.cuidar_este_arbol")), onclick:() => abrirCuidar(a)}));
   else partes.push(el("div", {class:"atn"}, el("b", {texto:tx("ficha.este_arbol_necesita_atencion_especializada")}), el("br"), tx("ficha.su_cuidado_corresponde_al_personal")));
   /* v32i (auditoría del 20 oct, C1-06; Liber, 27 nov): en la ficha compacta del teléfono, «Invitar a alguien» bajo el botón guinda (antes solo
      en la ficha amplia, detrás de «Ver la foto de la calle y más»); abre la ficha amplia con las formas de compartir desplegadas. */
@@ -2029,7 +2033,8 @@ function pintarTarjeta(a){
     const b = card.querySelector('.ficha-link[data-k="inv"]'); if (b) b.focus(); }}, linea("compartir"), tx("ficha.invitar_a_alguien")));
   partes.push(el("div", {class:"ficha-links"},
     extra("inv", tx("ficha.invitar_a_alguien_a_cuidarlo"), icoInv), fichaExtra === "inv" ? el("div", {class:"desplegado"}, compartir(a, est), est) : null,
-    extra("abc", tx("ficha.como_cuidarlo"), icoAbc), fichaExtra === "abc" ? el("div", {class:"desplegado"}, abcBloque(true)) : null));
+    extra("abc", tx("ficha.como_cuidarlo"), icoAbc), fichaExtra === "abc" ? el("div", {class:"desplegado"}, abcBloque(true)) : null),
+    el("p", {class:"ficha-num", texto:tx("ficha.numero", {arbol:a.idc})}));   /* v40: al final; en la ficha compacta del celular, dentro de «Ver más» */
   const y = card.scrollTop;
   card.classList.toggle("es-pat", !!a.pat);
   const viejo0 = card.dataset.idc === a.idc && !card.hidden ? card.querySelector(":scope > .verlo") : null;
@@ -2053,7 +2058,7 @@ card.addEventListener("keydown", e => { if (e.key === "Escape" && !card.hidden){
    patrimonial tocado) revisa que nadie haya elegido otra cosa mientras; si sí, no pisa lo que la persona eligió. */
 const nuevoTurno = () => { TURNO++; quitarError(); };
 let TURNO = 0, RESTAURANDO = false, ATRAS_PROPIO = false, HISTORIA_PAUSA = false;
-const hashDe = () => selArb ? "#arbol-" + selArb.idc : selCol !== null ? "#colonia-" + selCol : selAlc !== null ? "#alcaldia-" + selAlc : "";
+const hashDe = () => selArb ? "#arbol-" + selArb.idc : selCol !== null ? (calleAbierta || CALLE_LIGA ? "#calle-" + selCol + "-" + (calleAbierta ? claveCalle(calleAbierta) : CALLE_LIGA.clave) : "#colonia-" + selCol) : selAlc !== null ? "#alcaldia-" + selAlc : "";
 /* Historial: cada lugar elegido deja una entrada, así «atrás» cierra la ficha, luego la colonia y luego la alcaldía (antes sacaba del
    sitio), y la dirección se puede compartir. De un árbol a otro se reemplaza la entrada; cerrar la ficha regresa a la entrada anterior. */
 function marcarHistoria(){
@@ -2063,13 +2068,20 @@ function marcarHistoria(){
   const url = location.pathname + location.search + nuevo;
   if (nuevo.startsWith("#arbol-") && actual.startsWith("#arbol-")) history.replaceState({prev:st.prev ?? null}, "", url);
   else if (st.prev === nuevo){ ATRAS_PROPIO = true; history.back(); }   /* v29: este «atrás» es del sitio, no de la persona */
+  /* v40: al cerrar la ficha de un árbol que no se eligió desde su calle (por ubicación, liga o «Elige un árbol…»), «atrás» va de la calle a la colonia */
+  else if (actual.startsWith("#arbol-") && nuevo.startsWith("#calle-")){ const col = "#colonia-" + selCol;
+    if (st.prev !== col && !String(st.prev).startsWith("#calle-" + selCol + "-")){ history.replaceState({prev:st.prev ?? null}, "", location.pathname + location.search + col); history.pushState({prev:col}, "", url); }
+    else history.replaceState({prev:st.prev}, "", url); }
   else history.pushState({prev:actual}, "", url);
 }
 function aplicarHash(h, op = {}){
   const [ruta, ...resto] = h.replace(/^#/, "").split("-"), param = resto.join("-"), t0 = TURNO;
   RESTAURANDO = true;
   try {
-    if (ruta === "colonia" && /^\d+$/.test(param) && COLONIAS[colQueda(+param)]){ const i = colQueda(+param); elegirColonia(i, {volar:op.volar !== false && i !== selCol}); }
+    if (ruta === "colonia" && /^\d+$/.test(param) && COLONIAS[colQueda(+param)]){ const i = colQueda(+param); elegirColonia(i, {volar:op.volar !== false && (i !== selCol || (!!calleAbierta && !selArb)), limpiar:true}); }
+    /* v40: la calle de una colonia. Si ya es la que se ve (se regresa de un árbol), se queda como estaba, con su cuadra */
+    else if (ruta === "calle" && /^[0-9]+-./.test(param) && COLONIAS[colQueda(parseInt(param, 10))]){ const i = colQueda(parseInt(param, 10)), clave = param.slice(param.indexOf("-") + 1), misma = i === selCol && calleAbierta && claveCalle(calleAbierta) === clave;
+      elegirColonia(i, {volar:!misma, limpiar:!misma}); if (!misma){ CALLE_LIGA = {clave}; vistaColonia(); } }
     else if (ruta === "alcaldia" && ALC.some(a => a.cve === param)) elegirAlcaldia(param, {volar:op.volar !== false && (param !== selAlc || selCol !== null)});   /* v30: también de colonia a su alcaldía */
     else if (ruta === "arbol"){
       /* v32c (auditoría del 20 oct, D4-01): mientras llega, la página dice que el árbol viene (antes se veía el inicio, sin aviso, unos 20 s
@@ -2082,7 +2094,7 @@ function aplicarHash(h, op = {}){
           else { quitarEspera(); LIGA_FALLIDA = {idc:param, turno:TURNO}; if (selAlc === null) vistaInicio(); } } finally { RESTAURANDO = false; } });   /* v32 (B5-04): sin internet, «Volver a intentar» en el panel */
     }
     /* v33c (B5-08): una liga cortada lo dice (antes abría el inicio sin decir nada, y «#colonia-» abría la primera colonia de la lista) */
-    else if (ruta === "colonia" || ruta === "alcaldia") aviso(tx("general.lugar_no_encontrado"), "error");
+    else if (ruta === "colonia" || ruta === "alcaldia" || ruta === "calle") aviso(tx("general.lugar_no_encontrado"), "error");
     else if (!ruta && (selAlc !== null || selArb)) inicio();
   } finally { RESTAURANDO = false; }
   // una liga con el número viejo de una colonia unida queda con el de la que quedó
@@ -2109,7 +2121,7 @@ function inicio(){ elegirAlcaldia(null); }
 function elegirAlcaldia(cve, op = {}){
   nuevoTurno();
   selAlc = cve || null; selCol = null; selArb = null; card.hidden = true; verCols = false;
-  filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; ARRIBA = null;   // lo de la colonia anterior ya no aplica
+  olvidarCalle(); ASI_ABIERTO = false;   // lo de la colonia anterior ya no aplica
   if (selAlc) cargarAlcaldia(selAlc).then(() => { if (selAlc === cve){ mapsum(); pintarMapa(); repintarPanel(); } }, e => { aviso(e.message, "error"); if (selAlc === cve) mapsum(); });
   $("omni").value = ""; $("omni-clear").hidden = true;
   migas(); mapsum(); selAlc ? vistaAlcaldia() : vistaInicio(); pintarMapa();
@@ -2121,7 +2133,9 @@ function elegirAlcaldia(cve, op = {}){
 function elegirColonia(i, op = {}){
   nuevoTurno();
   // Otra colonia, o la misma elegida otra vez desde el buscador («limpiar»): se borra lo de antes (calle, cuadra, filtro, árbol de arriba).
-  if (selCol !== i || op.limpiar){ tab = "arboles"; filtroCalle = ""; filtroG = "todos"; verTodos = false; calleAbierta = null; cuadraAbierta = null; ARRIBA = null; verCalles = false; nCalle = 40; calleAuto = false; }
+  if (selCol !== i || op.limpiar){ olvidarCalle(); }
+  if (selCol !== i) ASI_ABIERTO = false;
+  const enBuscador = $("omni").closest(".query").contains(document.activeElement);   /* v40: el buscador se esconde: el foco pasa al título */
   selCol = i; selArb = null; card.hidden = true; selAlc = COLONIAS[i].m;
   if (!ARB_ALC.has(selAlc)) cargarAlcaldia(selAlc).then(() => { if (selCol === i){ mapsum(); pintarMapa(); repintarPanel(); } }, e => { aviso(e.message, "error"); if (selCol === i){ mapsum(); repintarPanel(); } });
   $("omni").value = COLONIAS[i].n; $("omni-clear").hidden = false;
@@ -2129,7 +2143,7 @@ function elegirColonia(i, op = {}){
   if (op.volar) volar(bbox(COL_GEO.get(i)), padMapa(), Z_ARB + .3);   // como el mapa de Nueva York: al elegir colonia, se acerca hasta ver sus árboles
   $("panel-body").scrollTop = 0;
   marcarHistoria(); anunciar(tx("anuncio.colonia", {colonia:colTxt(i), alcaldia:munNom(COLONIAS[i].m), arboles:nArb(nCol(i))}));
-  if (op.foco) enfocarTitulo();
+  if (op.foco || enBuscador) enfocarTitulo();
 }
 /* Abre en el panel la cuadra del árbol dentro de su calle (calleAbierta). Sin calles cargadas todavía, la calle queda sin cuadras. */
 function abrirCuadraDe(a){
@@ -2137,7 +2151,7 @@ function abrirCuadraDe(a){
   cuadraAbierta = c ? k + "|" + c.clave : null;
   if (c){ const i = c.arbs.indexOf(a); if (i >= nCalle) nCalle = Math.ceil((i + 1) / 40) * 40; }
 }
-const verArbolEnLista = () => requestAnimationFrame(() => { const b = document.querySelector('.lista button[aria-pressed="true"]'); if (b) b.scrollIntoView({block:"center"}); });
+const verArbolEnLista = () => requestAnimationFrame(() => { const b = document.querySelector('.lista button[aria-pressed="true"]'), c = answer.querySelector(".cuadra-t[aria-current]"); if (b) b.scrollIntoView({block:"center"}); else if (c) c.scrollIntoView({block:"nearest"}); });
 /* El hueco del mapa que deja la ficha compacta: el árbol va junto a los controles (a la izquierda está la tarjeta del lugar, cuyo ancho cambia
    mientras cargan los árboles) y, si la franja es baja, pegado a la ficha. */
 function verSobreFicha(a, zoom){
@@ -2160,7 +2174,9 @@ function elegirArbol(a, op = {}){
   if (selArb !== a) fichaExtra = null; selArb = a;
   if (CERCA && CERCA.idc !== a.idc) CERCA = null;   /* v30: «el más cercano» solo para el árbol que se encontró con la ubicación */
   if (a.col >= 0){   // el panel abre la calle y la cuadra del árbol elegido (en el mapa, por ubicación o desde la lista)
-    const k = grupoCalle(a); if (filtroCalle && !plano(k).includes(plano(filtroCalle))) filtroCalle = "";
+    const k = grupoCalle(a); filtroCalle = ""; calleAuto = false; CALLE_LIGA = null; AL_MAPA = false;
+    if (!op.desdeLista) LISTA_ABIERTA = sinMapaAhora();   /* v40: la lista llega cerrada; si se eligió en ella, se queda abierta */
+    if (calleAbierta !== k) $("panel-body").scrollTop = 0;
     calleAbierta = k; if (a.calle) abrirCuadraDe(a); else cuadraAbierta = null;   /* v30: también sin calle (antes se quedaba abierta otra calle) */
   }
   pintarTarjeta(a); repintarPanel(); pintarMapa(); verArbolEnLista();
@@ -2327,13 +2343,13 @@ function escoger(n){
   if (x.tipo === "mas"){ verMasBusq = true; buscar(); omni.focus(); return; }
   lista.hidden = true; omni.setAttribute("aria-expanded", "false"); omni.removeAttribute("aria-activedescendant"); alcResalta = null;
   if (x.tipo === "alc"){ elegirAlcaldia(x.m, {foco:true}); return; }
-  if (x.tipo !== "calle"){ elegirColonia(x.i, {volar:true, limpiar:true}); return; }
+  if (x.tipo !== "calle"){ elegirColonia(x.i, {volar:true, limpiar:true, foco:true}); return; }
   irACalle(x);
 }
-/* Abre una calle de una colonia (del buscador o de «No está en … La encontramos en:»): la colonia limpia, la calle filtrada y abierta, el mapa en la calle. */
+/* Abre una calle de una colonia (del buscador o de «No está en … La encontramos en:»): la colonia limpia, la calle en el panel y el mapa en la calle. */
 function irACalle(x){
   elegirColonia(x.i, {volar:false, limpiar:true});
-  filtroCalle = P.names[x.calle]; calleAuto = true; vistaColonia();
+  filtroCalle = P.names[x.calle]; calleAuto = true; vistaColonia(); if (!esTel() || PANTALLA === "info") enfocarTitulo();
   const pts = [];
   for (const f of frentesDe(x.i)) if (FN[f] === x.calle) for (let v = FS[f]; v < FS[f + 1]; v++) pts.push([FPOS[2*v], FPOS[2*v+1]]);
   /* v32j (crítica del 8 dic, punto 1): sobre la calle y a Z_CALLE como mínimo (antes, la calle entera: una avenida larga dejaba ver la colonia completa) */
@@ -2422,7 +2438,7 @@ function aviso(t, tipo = "error", accion = null, foco = false){ const a = $("avi
 /* Quita el aviso de error que está a la vista; con un texto, solo si es ese. */
 function quitarError(t){ const a = $("aviso"); if (!a.hidden && a.classList.contains("t-error") && (t === undefined || aviso.texto === t)) a.hidden = true; }
 /* Una búsqueda nueva (ubicación, mapa) borra la anterior: la calle buscada, su cuadra y el texto del buscador. */
-function limpiarBusqueda(){ filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; verCalles = false; nCalle = 40; calleAuto = false; CERCA = null; $("omni").value = ""; $("omni-clear").hidden = true; }
+function limpiarBusqueda(){ olvidarCalle(); CERCA = null; $("omni").value = ""; $("omni-clear").hidden = true; }
 $("zloc").onclick = () => cercaDeMi(null);   // v28i: hace lo mismo que «Usar mi ubicación» (antes solo llevaba a la colonia, con otros tiempos)
 
 /* ================= celular: dos pantallas (v29) ================= */
@@ -2445,7 +2461,7 @@ function pantalla(p, op = {}){
 const verMapa = op => pantalla("mapa", op), verInfo = op => pantalla("info", op);
 /* El botón del mapa dice lo que se verá al volver a la información. */
 function rotuloInfo(){ const t = $("ver-info-t"); if (!t) return;
-  const s = calleAbierta && selCol !== null ? tx("ventanas.ver_la_calle") : selCol !== null ? tx("ventanas.ver_la_colonia") : selAlc !== null ? tx("ventanas.ver_la_alcaldia") : tx("ventanas.buscar_tu_arbol");
+  const s = calleAbierta && selCol !== null ? tx(SIN_CUADRAS ? "ventanas.ver_la_calle" : "mapa.ver_las_cuadras") : selCol !== null ? tx("ventanas.ver_la_colonia") : selAlc !== null ? tx("ventanas.ver_la_alcaldia") : tx("ventanas.buscar_tu_arbol");
   if (t.textContent !== s) t.textContent = s; }
 $("ver-mapa").onclick = () => verMapa({foco:true});
 $("ver-info").onclick = () => verInfo({foco:true});
@@ -2511,7 +2527,7 @@ $("mc-info").append(
     .map(([q, r]) => el("details", {}, el("summary", {texto:q}), el("p", {texto:r})))),
   el("p", {}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))),
   el("h3", {texto:tx("ventanas.sobre_esta_version")}),
-  el("p", {class:"nota", texto:tx("ventanas.datos_inventario_de_arbolado_urbano")}),
+  el("p", {class:"nota fuentes", texto:tx("panel.fuentes", {arboles:fmt.format(TOTAL)}) + " " + tx("ventanas.sobre_los_datos")}),
   el("p", {class:"nota version-sitio", texto:tx("ventanas.version", {version:C.VERSION, fecha:C.FECHA_VERSION})}),
   el("div", {class:"pie-inst"},
     el("span", {class:"logo-inst pie-comp"}, el("img", {class:"logo-src", src:LOGO, alt:tx("general.gobierno_de_la_ciudad_de")})),
@@ -2519,7 +2535,7 @@ $("mc-info").append(
       el("span", {class:"logo-inst recorte"}, el("img", {src:LOGO, alt:tx("ventanas.gobierno_de_la_ciudad_de_2")})),
       el("span", {class:"logo-inst derecha"}, el("img", {src:LOGO, alt:tx("ventanas.sistema_de_informacion_ambiental")})))));
 $("abrir-info").onclick = () => abrirModal($("m-info"));
-/* v30j: aviso de privacidad general (Liber). Se abre desde la foto de la calle, «Cómo funciona» y el final del panel de inicio. */
+/* v30j: aviso de privacidad general (Liber). Se abre desde el formulario, «Cómo funciona» y el inicio. */
 { const sec = (t, p) => [el("h3", {texto:tx(t)}), el("p", {texto:tx(p)})];
   $("mc-priv").append(
     el("button", {class:"close", type:"button", "data-cerrar":"", "aria-label":tx("general.cerrar")}, linea("x")),
@@ -2747,16 +2763,18 @@ function abrirCuidar(a, paso){
     el("p", {class:"sub", texto:n <= 1 ? tx("cuidar.eres_la_primera_persona_que") : tx("cuidar.ahora_lo_cuidan", {n})}),
     ...(NO_GUARDA ? [el("p", {class:"aviso-guardar", role:"alert"}, linea("alerta"), tx("mis.no_se_guarda"))] : []),   /* v32 (E3-01) */
     ...avisoMensaje(a),   /* v37 */
-    /* v32d (auditoría del 20 oct, C1-03; decisión 8 de Liber, 26 nov): «Descargar» al principio. En el teléfono quedaba debajo de las dos
-       vistas previas, fuera de la primera vista (y = 858 con 844 de alto). Orden: título › «Descargar» › reconocimiento › compartir › guía en
-       miniatura con el ABC. */
+    /* v40 (Liber, 1 ene 2027): primero el reconocimiento, luego «Descargar» y compartir; la guía de cuidado y la nube, a un toque (reemplaza el orden
+       de la v32d; en el teléfono «Descargar» sigue dentro de la primera vista). */
     el("div", {class:"recono"},
+      el("figure", {class:"previa"}, lz),
       el("div", {class:"descargar"}, btDesc, formatos), est, bloquePalabra(a),   /* v37; v39: solo el resultado del envío */
-      el("figure", {class:"previa"}, lz, el("figcaption", {texto:tx("cuidar.tu_reconocimiento")})),
-      el("div", {class:"cuentalo"}, el("div", {}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), el("p", {class:"nota", texto:tx("cuidar.publicalo_en_tus_redes_e")})), compartir(a, est, true)),
-      avisoSecas(),
-      guiaCuidado(el("figure", {class:"previa-guia"}, lzG, el("figcaption", {texto:tx("cuidar.guia_de_cuidado")}))),
+      el("div", {class:"cuentalo"}, el("p", {class:"etq-campo", texto:tx("cuidar.comparte_que_ya_cuidas_este")}), compartir(a, est, true)),
+      el("div", {class:"renglones"},
+        el("details", {class:"renglon"}, el("summary", {}, el("h3", {texto:tx("guia.como_cuidarlo_el_abc_de")})),
+          guiaCuidado(el("figure", {class:"previa-guia"}, lzG, el("figcaption", {texto:tx("cuidar.guia_de_cuidado")})), avisoSecas())),
+        C.PREGUNTA_PALABRA ? renglon(tx("nube.titulo"), () => abrirNube(), {id:"renglon-nube"}) : null),
       el("div", {class:"recono-links"}, el("button", {type:"button", class:"btn-txt", texto:tx("cuidar.cambiar_mis_datos"), onclick:() => abrirCuidar(a, 1)}), el("button", {type:"button", class:"btn-txt", "data-cerrar":"", texto:tx("cuidar.volver_al_mapa")}))));
+  sinNubeDoble();
   abrirModal(m); dib(); fuentes.then(dib); imgLogo.decode().then(dib, () => {});
   cargarScript(LIB.qr, "qrcode").then(dib, () => {});
   if (a.pat){ if (!imgEmblema.src) imgEmblema.src = EMBLEMA; imgEmblema.decode().then(dib, () => {}); }
@@ -2995,14 +3013,20 @@ function bloqueMensajes(a){
     el("ul", {}, ms.map(m => { const li = el("li", {}, el("p", {texto:m.t}), el("div", {class:"escrito-pie"}, el("small", {texto:meses[m.mes].charAt(0).toUpperCase() + meses[m.mes].slice(1)}),
       el("button", {type:"button", class:"btn-txt", texto:tx("ficha.reportar"), "aria-label":tx("ficha.reportar") + ": " + m.t, onclick:() => reportar(a, m, li)}))); return li; })));
 }
-/* «Árboles con mensaje»: bajo la tarjeta del lugar, desde que el mapa muestra los árboles. Encendido, el mapa solo deja esos (05_mapa.js). */
-function botonMensajes(z){
+/* «Árboles con mensaje» (v40: un renglón del panel de la colonia; antes, un botón fijo sobre el mapa). Encendido, el mapa solo deja esos (05_mapa.js) y lo
+   dice bajo la tarjeta del lugar, con el botón para apagarlo. */
+function ponerMensajes(si){
+  CON_MENSAJE = si; pintarMapa(); repintarPanel(); if (selArb && !card.hidden) pintarTarjeta(selArb); }
+function mensajesDesdePanel(){
+  ponerMensajes(!CON_MENSAJE); if (!CON_MENSAJE) return;
+  if ((vista.zoom || 10) < Z_ARB) volar(bbox(COL_GEO.get(selCol)), padMapa(), Z_ARB + .3);   /* de lejos no se ven árboles */
+  if (esTel()) verMapa({foco:true}); }
+function botonMensajes(){
   let b = $("con-mensaje");
-  if (!b){ b = el("button", {type:"button", id:"con-mensaje", class:"msj-btn", "aria-pressed":"false", hidden:true, onclick:() => {
-      CON_MENSAJE = !CON_MENSAJE; b.setAttribute("aria-pressed", String(CON_MENSAJE)); pintarMapa(); if (selArb && !card.hidden) pintarTarjeta(selArb); }}, linea("mensaje"), tx("mapa.con_mensaje"));
+  if (!b){ b = el("button", {type:"button", id:"con-mensaje", class:"msj-btn", "aria-pressed":"true", hidden:true, onclick:() => { ponerMensajes(false); $("zout").focus({preventScroll:true}); }}, linea("mensaje"), tx("mapa.con_mensaje"), linea("x"));
     $("mapsum").parentElement.append(b); }
-  const ver = z >= Z_ARB; if (b.hidden === ver){ if (!ver && document.activeElement === b) $("zout").focus({preventScroll:true}); b.hidden = !ver; document.body.classList.toggle("con-msj", ver); }
-  document.body.classList.toggle("solo-msj", ver && CON_MENSAJE);   /* sin simbología: ninguno de sus tres tipos de árbol se ve */
+  b.hidden = !CON_MENSAJE; document.body.classList.toggle("con-msj", CON_MENSAJE);
+  document.body.classList.toggle("solo-msj", CON_MENSAJE && (vista.zoom || 10) >= Z_ARB);   /* sin simbología: ninguno de sus tres tipos de árbol se ve */
 }
 /* ================= la pregunta de una palabra y la nube (v37; Liber, 30 dic 2026) ================= */
 /* «¿Qué te da este árbol, en una palabra?», opcional; desde la v39, en el paso 1 (12_cuidar.js). Solo con C.PREGUNTA_PALABRA (00_config.js; apagada en producción).
@@ -3043,8 +3067,8 @@ function bloquePalabra(a){
   const gracias = foco => { const t = el("p", {class:"palabra-t", id:"t-palabra", tabindex:"-1", texto:tx("cuidar.una_palabra_gracias")});
     caja.replaceChildren(t, el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_revision")}),
       ...(C.SIMULAR_GUARDIANES ? [el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_prueba")})] : []),
-      el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()}));
-    if (foco) t.focus({preventScroll:true}); };
+      el("button", {type:"button", class:"btn-txt ver-nube", texto:tx("nube.ver"), onclick:() => abrirNube()}));
+    sinNubeDoble(); if (foco) t.focus({preventScroll:true}); };
   const reintento = () => {
     const campo = el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", enterkeyhint:"send", "aria-describedby":"palabra-nota e-palabra", value:b.palabra || ""});
     const err = el("p", {class:"campo-error", id:"e-palabra", hidden:true}), enviar = el("button", {type:"submit", class:"btn secondary", texto:tx("cuidar.una_palabra_enviar")});
@@ -3070,21 +3094,15 @@ function bloquePalabra(a){
   return caja;
 }
 /* La nube: la más repetida al centro. Es un dibujo (aria-hidden); la misma información va en lista. */
-function dibujarNube(ps, chica){
-  const max = Math.sqrt(ps[0].veces), min = Math.sqrt(ps[ps.length - 1].veces), a = chica ? 15 : 17, z = chica ? 36 : 52, orden = [];
+function dibujarNube(ps){
+  const max = Math.sqrt(ps[0].veces), min = Math.sqrt(ps[ps.length - 1].veces), a = 17, z = 52, orden = [];
   ps.forEach((p, i) => { const px = a + (z - a) * (max > min ? (Math.sqrt(p.veces) - min) / (max - min) : .4);
     const s = el("span", {class:"n" + i % 4, texto:p.palabra, style:`font-size:min(${px.toFixed(1)}px,calc((100vw - 80px)/${(p.palabra.length * .62).toFixed(1)}))`}); if (i % 2) orden.unshift(s); else orden.push(s); });
-  return el("div", {class:"nube" + (chica ? " chica" : ""), "aria-hidden":"true"}, orden);
+  return el("div", {class:"nube", "aria-hidden":"true"}, orden);
 }
 const simulada = () => C.SIMULAR_GUARDIANES ? tx("panel.simulado") : "";
-/* En el inicio, después del dato: las diez más repetidas. Sin palabras o sin red, no sale. */
-function tarjetaNube(){
-  const caja = el("section", {class:"nube-inicio", "aria-labelledby":"t-nube-inicio", hidden:true});
-  pedirNube("").then(ps => { if (!ps.length) return;
-    caja.append(el("h3", {id:"t-nube-inicio"}, tx("nube.titulo"), C.SIMULAR_GUARDIANES ? el("small", {texto:simulada()}) : null), dibujarNube(ps.slice(0, 10), true),
-      el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()})); caja.hidden = false; }).catch(() => {});
-  return caja;
-}
+/* v40: la nube se abre desde el paso 2; si el agradecimiento ya trae su liga, el renglón no la repite */
+function sinNubeDoble(){ const r = $("renglon-nube"); if (r) r.hidden = !!$("mc-cuidar").querySelector(".ver-nube"); }
 function abrirNube(){
   const caja = el("div", {class:"nube-caja"}), estado = el("p", {class:"nube-estado", role:"status"});
   const elige = el("select", {id:"f-nube"}, el("option", {value:"", texto:tx("general.ciudad_de_mexico")}), ALC.map(x => ({v:x.cve, t:munNom(x.cve)})).sort((x, y) => x.t.localeCompare(y.t, "es")).map(x => el("option", {value:x.v, texto:x.t})));

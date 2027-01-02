@@ -19,7 +19,7 @@ import hashlib, html as html_mod, json, re, shutil, subprocess, sys
 from pathlib import Path
 from rutas import (INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS, TARJETA, SERVICIO, META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64, SITIO, exigir, leer_textos, marcas_cambiadas)
 
-VERSION, FECHA_VERSION = '39', '1 de enero de 2027'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
+VERSION, FECHA_VERSION = '40', '1 de enero de 2027'   # cambiar en cada versión publicada (se ve en el pie de «Cómo funciona»)
 
 exigir(INDEX_FUENTE, CSS_DIR, JS_DIR, TEXTOS_JS, LOGO, EMBLEMA, ICONOS / 'icono.svg', ICONOS / 'icono-32.png', ICONOS / 'icono-180.png', META_B64, CALLES_B64, NOMBRES_B64, CALLES_ARB_B64)
 modo = 'produccion' if '--produccion' in sys.argv else 'prueba'
@@ -75,6 +75,8 @@ html = poner(INDEX_FUENTE.read_text(encoding='utf-8'))
 faltan = sorted({k for k in re.findall(r'\{\{([\w.]+)\}\}', html) if k not in TEXTOS})
 if faltan: sys.exit('Faltan en textos.js: ' + ', '.join(faltan))
 html = re.sub(r'\{\{([\w.]+)\}\}', lambda m: html_mod.escape(TEXTOS[m.group(1)], quote=True), html)
+# v40: el total de la ciudad ya viene en el inicio (revisar_totales avisa si los datos dicen otra cifra; 06_panel.js lo vuelve a escribir con la de los datos)
+html = html.replace('__TOTAL_CIUDAD__', html_mod.escape(TEXTOS['panel.inicio_total'].replace('{arboles}', f"{TOTALES_ESPERADOS['árboles']:,}")))
 if modo == 'produccion':   # v30d: notas internas que no deben llegar al sitio del SIA (pendientes 14 y 15)
     for k, v in TEXTOS.items():
         if re.search(r'por definir|por validar', v, re.I): print(f'  AVISO (producción): el texto «{k}» es una nota interna: «{v}»')
@@ -134,7 +136,7 @@ if (destino / 'datos' / 'uga').is_dir():
     HUELLAS['datos/uga/'] = h.hexdigest()[:10]
 js = (poner((JS_DIR / '00_config.js').read_text(encoding='utf-8')).replace('__HUELLAS__', json.dumps(HUELLAS, separators=(',', ':'))) +
       '(async function(){\n"use strict";\n' + codigo + (JS_DIR / 'cierre.txt').read_text(encoding='utf-8') + '\n')
-sobran = [m for m in ('__MODO__', '__VERSION__', '__FECHA_VERSION__', '__URL_SITIO__', '__HUELLAS__') if m in html + js]
+sobran = [m for m in ('__MODO__', '__VERSION__', '__FECHA_VERSION__', '__URL_SITIO__', '__HUELLAS__', '__TOTAL_CIUDAD__') if m in html + js]
 if sobran: sys.exit('Faltó reemplazar: ' + ', '.join(sobran))
 TEMAS = sorted({k.split('.')[0] for k in TEXTOS})
 usadas = set(re.findall(r'"((?:' + '|'.join(TEMAS) + r')\.[a-z0-9_]+)"', js))

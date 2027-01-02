@@ -37,8 +37,8 @@ function bloquePalabra(a){
   const gracias = foco => { const t = el("p", {class:"palabra-t", id:"t-palabra", tabindex:"-1", texto:tx("cuidar.una_palabra_gracias")});
     caja.replaceChildren(t, el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_revision")}),
       ...(C.SIMULAR_GUARDIANES ? [el("p", {class:"palabra-nota", texto:tx("cuidar.una_palabra_prueba")})] : []),
-      el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()}));
-    if (foco) t.focus({preventScroll:true}); };
+      el("button", {type:"button", class:"btn-txt ver-nube", texto:tx("nube.ver"), onclick:() => abrirNube()}));
+    sinNubeDoble(); if (foco) t.focus({preventScroll:true}); };
   const reintento = () => {
     const campo = el("input", {type:"text", id:"f-palabra", autocomplete:"off", autocapitalize:"none", enterkeyhint:"send", "aria-describedby":"palabra-nota e-palabra", value:b.palabra || ""});
     const err = el("p", {class:"campo-error", id:"e-palabra", hidden:true}), enviar = el("button", {type:"submit", class:"btn secondary", texto:tx("cuidar.una_palabra_enviar")});
@@ -64,21 +64,15 @@ function bloquePalabra(a){
   return caja;
 }
 /* La nube: la más repetida al centro. Es un dibujo (aria-hidden); la misma información va en lista. */
-function dibujarNube(ps, chica){
-  const max = Math.sqrt(ps[0].veces), min = Math.sqrt(ps[ps.length - 1].veces), a = chica ? 15 : 17, z = chica ? 36 : 52, orden = [];
+function dibujarNube(ps){
+  const max = Math.sqrt(ps[0].veces), min = Math.sqrt(ps[ps.length - 1].veces), a = 17, z = 52, orden = [];
   ps.forEach((p, i) => { const px = a + (z - a) * (max > min ? (Math.sqrt(p.veces) - min) / (max - min) : .4);
     const s = el("span", {class:"n" + i % 4, texto:p.palabra, style:`font-size:min(${px.toFixed(1)}px,calc((100vw - 80px)/${(p.palabra.length * .62).toFixed(1)}))`}); if (i % 2) orden.unshift(s); else orden.push(s); });
-  return el("div", {class:"nube" + (chica ? " chica" : ""), "aria-hidden":"true"}, orden);
+  return el("div", {class:"nube", "aria-hidden":"true"}, orden);
 }
 const simulada = () => C.SIMULAR_GUARDIANES ? tx("panel.simulado") : "";
-/* En el inicio, después del dato: las diez más repetidas. Sin palabras o sin red, no sale. */
-function tarjetaNube(){
-  const caja = el("section", {class:"nube-inicio", "aria-labelledby":"t-nube-inicio", hidden:true});
-  pedirNube("").then(ps => { if (!ps.length) return;
-    caja.append(el("h3", {id:"t-nube-inicio"}, tx("nube.titulo"), C.SIMULAR_GUARDIANES ? el("small", {texto:simulada()}) : null), dibujarNube(ps.slice(0, 10), true),
-      el("button", {type:"button", class:"btn-txt", texto:tx("nube.ver"), onclick:() => abrirNube()})); caja.hidden = false; }).catch(() => {});
-  return caja;
-}
+/* v40: la nube se abre desde el paso 2; si el agradecimiento ya trae su liga, el renglón no la repite */
+function sinNubeDoble(){ const r = $("renglon-nube"); if (r) r.hidden = !!$("mc-cuidar").querySelector(".ver-nube"); }
 function abrirNube(){
   const caja = el("div", {class:"nube-caja"}), estado = el("p", {class:"nube-estado", role:"status"});
   const elige = el("select", {id:"f-nube"}, el("option", {value:"", texto:tx("general.ciudad_de_mexico")}), ALC.map(x => ({v:x.cve, t:munNom(x.cve)})).sort((x, y) => x.t.localeCompare(y.t, "es")).map(x => el("option", {value:x.v, texto:x.t})));

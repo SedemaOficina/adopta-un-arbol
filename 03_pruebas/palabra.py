@@ -5,7 +5,7 @@
    aviso en el campo y en el resumen; sin escribirla, nada en el paso 2; sin internet, el reconocimiento sale y la palabra se conserva para reintentar; gracias;
    no se pregunta dos veces por el mismo árbol; no se guarda la palabra ni sale nada de la página.
 4 y 5. De 320 a 430 px y 1440: nada se sale, controles de 44 px, trato en dos renglones, teclado, foco y axe en el formulario, el error, el reintento, el gracias y la nube.
-6. La nube: ciudad, alcaldía, alcaldía sin palabras, lista para lectores, regreso del foco; la tarjeta del inicio.
+6. La nube: ciudad, alcaldía, alcaldía sin palabras, lista para lectores, regreso del foco; se abre desde el paso 2 y ya no está en el inicio (v40).
 7 y 8. Mensajes, en teléfono y computadora: recibido, grosería, teléfono, solo emojis, sin red; se conserva para corregir y sale en el reconocimiento; listas solo al marcar; «Reportar».
 9. Producción: ni la pregunta, ni la nube, ni las listas, ni palabras simuladas; el aviso de privacidad de siempre.
 10. Lo que se enviará al servicio (encendida en producción, con un servicio de mentira): solo palabra y alcaldía; 400, 429, 500 y un servicio que no contesta; nube vacía y sin red;
@@ -79,16 +79,16 @@ with sync_playwright() as p:
         ok(aviso.is_hidden() and pg.locator('.resumen-errores').is_hidden() and c.input_value() == 'aire', 'al corregir se quitan los dos avisos')
         pg.context.set_offline(True); n = len(pg.pedidos); confirmar(pg); pg.wait_for_selector('#e-palabra:not([hidden])'); g = pg.evaluate("localStorage.getItem('gda:v1:palabras')")
         ok('No pudimos guardar tu palabra.' in pg.inner_text('#e-palabra') and not g and estado(pg) == [True, False, 'aire'] and 'Ya eres' in pg.inner_text('#t-cuidar'), 'sin internet: el reconocimiento sale igual, lo dice y conserva la palabra')
-        ok(pg.evaluate("(() => { const d = document.querySelector('.descargar').getBoundingClientRect(), q = document.querySelector('.palabra').getBoundingClientRect(), l = document.querySelector('.previa').getBoundingClientRect(); return d.bottom <= q.top && q.bottom <= l.top; })()"), 'va debajo de «Descargar» y antes del reconocimiento')
+        ok(pg.evaluate("(() => { const d = document.querySelector('.descargar').getBoundingClientRect(), q = document.querySelector('.palabra').getBoundingClientRect(), l = document.querySelector('.previa').getBoundingClientRect(); return l.bottom <= d.top && d.bottom <= q.top && q.bottom <= document.querySelector('.cuentalo').getBoundingClientRect().top; })()"), 'va debajo de «Descargar», después del reconocimiento (v40)')
         pg.locator('.recono-links .btn-txt').first.click(); pg.wait_for_selector('#f-nombre'); ok(c.input_value() == 'aire', 'en «Cambiar mis datos» la palabra sigue ahí'); confirmar(pg); pg.wait_for_selector('#e-palabra:not([hidden])')
         pg.locator('#f-palabra').focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(600); ok(estado(pg) == [True, False, 'aire'], 'reintentar sin internet: sigue el aviso y la palabra')
         pg.context.set_offline(False); pg.keyboard.press('Enter'); pg.wait_for_function("document.querySelector('.palabra').textContent.includes('Gracias por tu palabra.')")
-        ok(pg.evaluate("document.activeElement.id") == 't-palabra' and 'Pasa por una revisión automática' in pg.inner_text('.palabra'), 'con internet: gracias, con el foco ahí')
+        ok(pg.evaluate("document.activeElement.id") == 't-palabra' and 'Pasa por una revisión automática' in pg.inner_text('.palabra'), 'con internet: gracias, con el foco ahí'); ok(pg.locator('#renglon-nube').is_hidden() and pg.locator('.palabra .ver-nube').count() == 1, 'la liga a la nube no se repite en el renglón del final')
         todo = pg.evaluate("JSON.stringify({...localStorage}) + JSON.stringify({...sessionStorage})"); ok('"[\\"MIH-029-01545\\"]"' in todo and 'aire' not in todo and not [q for q in pg.pedidos[n:] if q[0] == 'POST' or 'api/' in q[1]], 'guarda solo la clave del árbol y no envía nada')
         pg.locator('.recono-links .btn-txt').first.click(); pg.wait_for_selector('#f-nombre'); ok(c.count() == 0, 'el mismo árbol ya no pregunta'); confirmar(pg); ok('Gracias por tu palabra.' in pg.inner_text('.palabra') and c.count() == 0, 'y el paso 2 sigue dando las gracias')
         pg.locator('.descargar .btn').first.click(); ok(pg.locator('#formatos').is_visible(), 'la descarga sigue igual')
         pg.reload(); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(600); abrir(pg); ok(c.count() == 0, 'ni en otra visita'); pg.context.close()
-        pg = pagina(b, base, '#arbol-MIH-029-01535', **o); abrir(pg); confirmar(pg); ok(pg.locator('.palabra').count() == 0, 'sin escribirla, no sale nada en el paso 2')
+        pg = pagina(b, base, '#arbol-MIH-029-01535', **o); abrir(pg); confirmar(pg); ok(pg.locator('.palabra').count() == 0 and pg.locator('#renglon-nube').is_visible(), 'sin escribirla, no sale nada en el paso 2; la nube queda en su renglón')
         pg.locator('.recono-links .btn-txt').first.click(); pg.wait_for_selector('#f-nombre'); pg.fill('#f-palabra', 'Sombra '); confirmar(pg); pg.wait_for_function("document.querySelector('.palabra').textContent.includes('Gracias por tu palabra.')"); ok(True, 'escrita después, con internet: gracias'); pg.context.close()
     for num, tams in (('4', ((320, 568), (360, 800))), ('5', ((390, 844), (430, 932), (1440, 900)))):
         if num not in partes: continue
@@ -109,9 +109,8 @@ with sync_playwright() as p:
     if '6' in partes:
         print('6. La nube', flush=True)
         for nom, o in (('teléfono', CEL), ('computadora', PC)):
-            pg = pagina(b, base, **o); pg.wait_for_selector('.nube-inicio:not([hidden])', state='attached'); t = pg.locator('.nube-inicio')
-            ok(t.locator('.nube span').count() == 10 and '(Simulado.)' in t.inner_text() and pg.evaluate("document.querySelector('.dato').getBoundingClientRect().bottom <= document.querySelector('.nube-inicio').getBoundingClientRect().top"), f'{nom}: en el inicio, diez palabras después del dato, marcadas como simuladas')
-            bt = t.locator('.btn-txt'); bt.scroll_into_view_if_needed(); bt.click(); pg.wait_for_selector('.nube-caja .nube'); s = pg.locator('#f-nube')
+            pg = pagina(b, base, **o); ok(pg.locator('.nube-inicio, .nube').count() == 0, f'{nom}: el inicio ya no lleva la nube (v40)'); pg.context.close()
+            pg = pagina(b, base, '#arbol-MIH-029-01535', **o); abrir(pg); confirmar(pg); bt = pg.locator('#renglon-nube'); ok(bt.inner_text().strip() == 'Lo que nos dan los árboles', f'{nom}: el renglón del paso 2 la abre'); bt.scroll_into_view_if_needed(); bt.click(); pg.wait_for_selector('.nube-caja .nube'); s = pg.locator('#f-nube')
             ok(s.locator('option').count() == 17 and '(Simulado.)' in pg.inner_text('#mc-nube .sub'), f'{nom}: ciudad y 16 alcaldías'); pg.locator('.nube-lista summary').click()
             li = pg.locator('.nube-lista li').all_inner_texts(); ns = [int(x.split()[-1]) for x in li]; ok(len(li) == 25 and ns == sorted(ns, reverse=True) and pg.locator('.nube-caja .nube').get_attribute('aria-hidden') == 'true', f'{nom}: la lista en texto, de mayor a menor: {li[:3]}')
             s.select_option('016'); pg.wait_for_function("document.querySelectorAll('.nube-lista li').length === 14"); ok(pg.locator('.nube-lista[open]').count() == 1, f'{nom}: por alcaldía, con la lista abierta como estaba')
@@ -141,7 +140,7 @@ with sync_playwright() as p:
                 for nom, o in (('teléfono', CEL), ('computadora', PC)):
                     pg = pagina(b, base2, **o); ok(pg.locator('.nube-inicio').count() == 0 and pg.evaluate("CONFIG.PREGUNTA_PALABRA === false") and 'Tu palabra' not in pg.evaluate("document.getElementById('mc-priv').textContent"), f'{nom}: sin nube en el inicio y con el aviso de privacidad de siempre')
                     pg.evaluate(f"location.hash = '{ARBOL}'"); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(600); abrir(pg, 'Gracias'); ok(pg.locator('#f-dejar, #f-palabra').count() == 0 and 'No guardamos tu nombre, tu foto ni lo que escribas.' in pg.inner_text('.nota-simbolico'), f'{nom}: sin la casilla, sin la pregunta y con el aviso corto de siempre'); confirmar(pg)
-                    ok(pg.locator('.palabra, .msj-res').count() == 0 and not [q for q in pg.pedidos if 'api/' in q[1] or q[0] == 'POST'], f'{nom}: sin la pregunta y sin pedir nada al servicio'); pg.context.close()
+                    ok(pg.locator('.palabra, .msj-res, #renglon-nube').count() == 0 and not [q for q in pg.pedidos if 'api/' in q[1] or q[0] == 'POST'], f'{nom}: sin la pregunta y sin pedir nada al servicio'); pg.context.close()
             if '10' in partes:
                 print('10. Lo que se enviará al servicio', flush=True); ctx = b.new_context(locale='es-MX', **CEL); pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)[:200])); envios = []; callados = []; resp = {'st': 400, 'nube': [], 'calla': False}
                 def app(r): t = r.fetch(); r.fulfill(response=t, body=t.text().replace('PREGUNTA_PALABRA: false', 'PREGUNTA_PALABRA: true'))

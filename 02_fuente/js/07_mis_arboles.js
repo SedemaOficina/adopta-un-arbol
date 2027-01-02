@@ -53,8 +53,10 @@ function escala(){
   e.firstChild.style.width = Math.round(d / mpp) + "px"; e.lastChild.textContent = d >= 1000 ? fmt.format(d / 1000) + " km" : d + " m";
 }
 function repintarPanel(){
-  const y = $("panel-body").scrollTop;
-  if (selCol !== null) vistaColonia(); else if (selAlc !== null) vistaAlcaldia(); else return;
+  const y = $("panel-body").scrollTop, f = document.activeElement, k = f && answer.contains(f) ? f.dataset.foco : null;
+  SOLO_LISTA = !!f && f.id === "filtro";   /* v40: lo que llega tarde (las calles) no le quita la caja a quien está escribiendo */
+  if (selCol !== null) try { vistaColonia(); } finally { SOLO_LISTA = false; } else if (selAlc !== null) vistaAlcaldia(); else return;
+  if (k) enfocar(k);
   $("panel-body").scrollTop = y;
 }
 const padMapa = () => esTel() ? {top:60, left:20, right:60, bottom:70} : 60;   /* v29: abajo, el botón «Ver la colonia…» */

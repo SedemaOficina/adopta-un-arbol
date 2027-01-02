@@ -90,12 +90,12 @@ with sync_playwright() as p:
         print('5. (B1-05) Ligas de 44 px', flush=True)
         for ancho, alto in ((390, 844), (320, 740), (844, 390), (1440, 900)):
             ctx, pg = pagina(ancho, alto, movil=ancho < 1000); abrir(pg); alto_de = lambda s: pg.evaluate("s => [...document.querySelectorAll(s)].filter(e => e.offsetParent).map(e => Math.round(e.getBoundingClientRect().height * 10) / 10)", s)
-            m = {'inicio': alto_de('.fuente-priv .btn-txt')}
+            m = {'inicio': alto_de('.ligas-inicio .btn-txt')}
             pg.evaluate("location.hash = '#arbol-MIH-029-01535'"); pg.wait_for_selector('#card:not([hidden])', timeout=60000); pg.wait_for_timeout(1500)
             g = pg.get_by_role('button', name='Ver más de la ficha')
             if g.count() and g.first.is_visible(): g.first.click(); pg.wait_for_timeout(700)
-            pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(400)
-            m['formulario'] = alto_de('.nota-simbolico .btn-txt'); pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(500)
+            pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(400)
+            m['formulario'] = alto_de('.nota-simbolico .btn-txt'); pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(500)
             m['resumen'] = alto_de('.resumen-errores-enlace')
             ok(all(v and min(v) >= 44 for v in m.values()) and len(m['resumen']) == 3, f'{ancho} × {alto}: alto de cada liga {m}')
             ctx.close()
@@ -110,7 +110,7 @@ with sync_playwright() as p:
         print('7. La guía', flush=True)
         ctx, pg = pagina(); abrir(pg, '#arbol-MIH-029-01536')
         pg.locator('#card').get_by_role('button', name='Ver mi reconocimiento').first.click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(1200)
-        pg.locator('.guia-bt').click(); pg.wait_for_timeout(400); t = pg.inner_text('#guia-completa')
+        pg.locator('#mc-cuidar details.renglon > summary').click(); pg.locator('.guia-bt').click(); pg.wait_for_timeout(400); t = pg.inner_text('#guia-completa')
         v = pg.evaluate("[...document.querySelectorAll('#guia-completa .abc-largo > li')].map(l => l.querySelectorAll('.vid').length)")
         n = pg.locator('#guia-completa .vid').count()
         ok('avisa' not in t.lower() and '¿a quién?' not in t.lower() and v == [1, 1, 1, 1, 0] and n == 5, f'sin «Avisa si ves»; videos por letra {v}, {n} en total')
@@ -128,6 +128,7 @@ with sync_playwright() as p:
         ok(len(pat) > 15 and not mal, f'{len(pat)} fichas con la calle del padrón: ' + ('; '.join(mal) or 'todas'))
         x = next(x for x in pat if x['nombre'] == 'Laureano'); pg.evaluate(f"location.hash = '#arbol-{x['id']}'")
         pg.wait_for_function("document.getElementById('card').innerText.includes('«Laureano»')", timeout=60000)
+        pg.wait_for_selector('.cuadra-t[aria-current]', timeout=30000); pg.locator('.ver-lista').click()   # v40: la lista, a un toque
         try: pg.wait_for_selector('.lista button[aria-pressed="true"][data-idc]', timeout=30000); marcado = True
         except Exception: marcado = False
         ok(marcado, 'y el árbol sigue marcado en la lista del panel, dentro de su cuadra')

@@ -63,7 +63,7 @@ function aviso(t, tipo = "error", accion = null, foco = false){ const a = $("avi
 /* Quita el aviso de error que está a la vista; con un texto, solo si es ese. */
 function quitarError(t){ const a = $("aviso"); if (!a.hidden && a.classList.contains("t-error") && (t === undefined || aviso.texto === t)) a.hidden = true; }
 /* Una búsqueda nueva (ubicación, mapa) borra la anterior: la calle buscada, su cuadra y el texto del buscador. */
-function limpiarBusqueda(){ filtroCalle = ""; calleAbierta = null; cuadraAbierta = null; verCalles = false; nCalle = 40; calleAuto = false; CERCA = null; $("omni").value = ""; $("omni-clear").hidden = true; }
+function limpiarBusqueda(){ olvidarCalle(); CERCA = null; $("omni").value = ""; $("omni-clear").hidden = true; }
 $("zloc").onclick = () => cercaDeMi(null);   // v28i: hace lo mismo que «Usar mi ubicación» (antes solo llevaba a la colonia, con otros tiempos)
 
 /* ================= celular: dos pantallas (v29) ================= */
@@ -86,7 +86,7 @@ function pantalla(p, op = {}){
 const verMapa = op => pantalla("mapa", op), verInfo = op => pantalla("info", op);
 /* El botón del mapa dice lo que se verá al volver a la información. */
 function rotuloInfo(){ const t = $("ver-info-t"); if (!t) return;
-  const s = calleAbierta && selCol !== null ? tx("ventanas.ver_la_calle") : selCol !== null ? tx("ventanas.ver_la_colonia") : selAlc !== null ? tx("ventanas.ver_la_alcaldia") : tx("ventanas.buscar_tu_arbol");
+  const s = calleAbierta && selCol !== null ? tx(SIN_CUADRAS ? "ventanas.ver_la_calle" : "mapa.ver_las_cuadras") : selCol !== null ? tx("ventanas.ver_la_colonia") : selAlc !== null ? tx("ventanas.ver_la_alcaldia") : tx("ventanas.buscar_tu_arbol");
   if (t.textContent !== s) t.textContent = s; }
 $("ver-mapa").onclick = () => verMapa({foco:true});
 $("ver-info").onclick = () => verInfo({foco:true});
@@ -152,7 +152,7 @@ $("mc-info").append(
     .map(([q, r]) => el("details", {}, el("summary", {texto:q}), el("p", {texto:r})))),
   el("p", {}, el("button", {type:"button", class:"btn-txt", onclick:() => abrirPrivacidad()}, tx("general.aviso_de_privacidad"))),
   el("h3", {texto:tx("ventanas.sobre_esta_version")}),
-  el("p", {class:"nota", texto:tx("ventanas.datos_inventario_de_arbolado_urbano")}),
+  el("p", {class:"nota fuentes", texto:tx("panel.fuentes", {arboles:fmt.format(TOTAL)}) + " " + tx("ventanas.sobre_los_datos")}),
   el("p", {class:"nota version-sitio", texto:tx("ventanas.version", {version:C.VERSION, fecha:C.FECHA_VERSION})}),
   el("div", {class:"pie-inst"},
     el("span", {class:"logo-inst pie-comp"}, el("img", {class:"logo-src", src:LOGO, alt:tx("general.gobierno_de_la_ciudad_de")})),
@@ -160,7 +160,7 @@ $("mc-info").append(
       el("span", {class:"logo-inst recorte"}, el("img", {src:LOGO, alt:tx("ventanas.gobierno_de_la_ciudad_de_2")})),
       el("span", {class:"logo-inst derecha"}, el("img", {src:LOGO, alt:tx("ventanas.sistema_de_informacion_ambiental")})))));
 $("abrir-info").onclick = () => abrirModal($("m-info"));
-/* v30j: aviso de privacidad general (Liber). Se abre desde la foto de la calle, «Cómo funciona» y el final del panel de inicio. */
+/* v30j: aviso de privacidad general (Liber). Se abre desde el formulario, «Cómo funciona» y el inicio. */
 { const sec = (t, p) => [el("h3", {texto:tx(t)}), el("p", {texto:tx(p)})];
   $("mc-priv").append(
     el("button", {class:"close", type:"button", "data-cerrar":"", "aria-label":tx("general.cerrar")}, linea("x")),

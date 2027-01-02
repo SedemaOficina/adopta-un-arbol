@@ -102,7 +102,7 @@ with sync_playwright() as p:
         print('7. (E3-06) Dos fotos elegidas seguidas', flush=True)
         def foto(color, lado): s = io.BytesIO(); Image.new('RGB', (lado, lado), color).save(s, 'PNG'); return s.getvalue()
         ctx, pg = pagina(init="const l = FileReader.prototype.readAsDataURL; FileReader.prototype.readAsDataURL = function(f){ setTimeout(() => l.call(this, f), f.name === 'lenta.png' ? 1500 : 0); };")
-        abrir(pg, '?sesion#arbol-MIH-029-01535'); pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        abrir(pg, '?sesion#arbol-MIH-029-01535'); pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         pg.set_input_files('#f-foto', {'name': 'lenta.png', 'mimeType': 'image/png', 'buffer': foto('red', 31)}); pg.set_input_files('#f-foto', {'name': 'ultima.png', 'mimeType': 'image/png', 'buffer': foto('blue', 47)})
         pg.wait_for_timeout(2500); lado = pg.evaluate("document.querySelector('.foto-mini').naturalWidth")
         ok(lado == 47, f'queda la última (mide {lado} px de lado; la última, 47)')
@@ -134,8 +134,9 @@ with sync_playwright() as p:
             ok(abre and 'No pudimos cargar el mapa' in ve, f'{nombre}, {ancho} px: la página abre y dice «{ve[:60]}»')
             if abre:
                 pg.fill('#omni', 'Horacio Polanco'); logra(lambda: pg.wait_for_function("/Polanco/.test(document.getElementById('omni-list').innerText)", timeout=60000)); pg.keyboard.press('Enter')
-                lista = logra(lambda: pg.wait_for_selector('.lista button[data-idc]', timeout=60000))
-                if not lista: pg.locator('.lista button, .calles-lista .lista button, .cuadras button').first.click(timeout=5000); lista = logra(lambda: pg.wait_for_selector('button[data-idc]', timeout=10000))
+                # v40: la calle muestra sus cuadras; sin mapa, al elegir una su lista ya sale abierta
+                lista = logra(lambda: pg.wait_for_selector('.cuadra-t', timeout=40000)); pg.locator('.cuadra-t').first.click(timeout=5000); lista = lista and logra(lambda: pg.wait_for_selector('.lista button[data-idc]', timeout=10000))
+                lista = lista and 'en el mapa' not in pg.inner_text('#answer')
                 pg.locator('button[data-idc]').first.click(); ficha = logra(lambda: pg.wait_for_selector('#card:not([hidden])', timeout=10000))
                 ok(lista and ficha and pg.locator('#card .btn').count() > 0, f'{nombre}: se busca la calle, se elige un árbol y se abre su ficha')
             errs[:] = [e for e in errs if 'Unexpected end of input' not in e]   # el del archivo cortado a propósito
@@ -155,7 +156,7 @@ with sync_playwright() as p:
     if quiere(12):
         print('12. (E3-07) Fotos muy pesadas', flush=True)
         ctx, pg = pagina(init="const l = FileReader.prototype.readAsDataURL; FileReader.prototype.readAsDataURL = function(f){ setTimeout(() => l.call(this, f), 1200); };")
-        abrir(pg, '?sesion#arbol-MIH-029-01535'); pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        abrir(pg, '?sesion#arbol-MIH-029-01535'); pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
         s = io.BytesIO(); Image.new('RGB', (40, 40), 'blue').save(s, 'PNG'); chica = s.getvalue(); pone = lambda buf: pg.set_input_files('#f-foto', {'name': 'f.png', 'mimeType': 'image/png', 'buffer': buf})
         pone(chica); pg.wait_for_timeout(200); ok(pg.inner_text('#foto-nota') == 'Abriendo tu foto…', f'mientras se abre: «{pg.inner_text("#foto-nota")}»')
         pg.wait_for_timeout(1800); ok(pg.locator('#foto-nota').is_hidden() and pg.is_visible('.foto-mini'), 'al abrirse, se quita el aviso y sale la miniatura')

@@ -32,8 +32,8 @@ with sync_playwright() as p:
             if g.count(): g.first.click(); pg.wait_for_timeout(800)
         pg.screenshot(path=str(CAP / f'{vista}_4_ficha_patrimonial.png'))
         ok(pg.locator('#card .btn-pat-sello').count() == 1 and pg.evaluate(CARGADAS), 'la ficha patrimonial lleva el emblema y carga')
-        pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
-        pg.fill('#f-nombre', 'Mariana'); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check(); pg.get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(3000)
+        pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])')
+        pg.fill('#f-nombre', 'Mariana'); pg.locator('.trato label').first.click(); pg.locator('.acepto input').check(); pg.locator('#mc-cuidar').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_timeout(3000)
         pg.screenshot(path=str(CAP / f'{vista}_5_reconocimiento_patrimonial.png'))
         if vista == 'escritorio':
             with pg.expect_download() as d: boton_formato(pg, 'Imagen').click()

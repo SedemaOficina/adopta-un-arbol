@@ -86,7 +86,7 @@ def recorrer(ctx, base, vista, al_llegar, errores=None, solo=None):
         pg = abrir('#colonia-1583')
         if quiere('02_colonia'): al_llegar(pg, '02_colonia')
         if quiere('03_alcaldia'):
-            pg.locator('#crumb button').nth(1).click(); pg.wait_for_timeout(6000)
+            pg.evaluate("location.hash = '#alcaldia-014'"); pg.wait_for_timeout(6000)   # v40: con una colonia elegida ya no hay ruta
             pg.wait_for_function("!/Cargando/.test(document.getElementById('answer').textContent)", timeout=120000); al_llegar(pg, '03_alcaldia')
         pg.close()
     if quiere('04_arbol_con_guardianes'):
@@ -95,7 +95,7 @@ def recorrer(ctx, base, vista, al_llegar, errores=None, solo=None):
         pg = abrir('#arbol-MIH-029-01535'); ficha_amplia(pg); desplegar(pg, 'Invitar a alguien a cuidarlo')
         if quiere('05_arbol_espera'): al_llegar(pg, '05_arbol_espera')
         if quiere('06_cuidar_paso1'):
-            pg.locator('#card').get_by_role('button', name='Sé la primera persona en cuidarlo').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(800)
+            pg.locator('#card').get_by_role('button', name='Cuidar este árbol').click(); pg.wait_for_selector('#m-cuidar:not([hidden])'); pg.wait_for_timeout(800)
             al_llegar(pg, '06_cuidar_paso1')
         pg.close()
     if quiere('07_patrimonial_espera'):

@@ -95,7 +95,7 @@ with sync_playwright() as p:
         ok(bool(otra), f'«{nombre}» conserva su nombre con su punto 100 px fuera de la vista' + (f' (ahora en x = {otra[0]["x"]:.0f})' if otra else ''))
         encimas += [('colonia elegida', e) for e in encimadas(d2)]
     else: ok(False, f'no se ve el nombre de «{nombre}» al abrirla')
-    pg.fill('#omni', 'Real de los Reyes'); pg.wait_for_timeout(1200)
+    pg.locator('#answer .volver').click(); pg.fill('#omni', 'Real de los Reyes'); pg.wait_for_timeout(1200)
     opc = pg.locator('#omni-list li[role=option]', has_text='en Los Reyes')
     if opc.count():
         opc.first.dispatch_event('mousedown'); pg.wait_for_timeout(4500)
