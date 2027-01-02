@@ -42,7 +42,7 @@ window.TEXTOS = {
 
   // ===== Página: barra superior, entrada, botones del mapa y créditos (index.html) =====
   "pagina.tarjeta_alt": "Guardianes de árboles: mapa de los árboles de una calle de la Ciudad de México.",
-  "pagina.descripcion": "Consulta qué tan verde es tu colonia y cuida un árbol de tu calle: vuélvete su guardián o guardiana. Secretaría del Medio Ambiente de la Ciudad de México.",
+  "pagina.descripcion": "Hay un árbol en tu calle que puedes cuidar. Encuéntralo en el mapa y conviértete en su guardián o guardiana. Secretaría del Medio Ambiente de la Ciudad de México.",
   "pagina.consulta": "Consulta",
   "pagina.ej_horacio_narvarte_o_03020": "Ej. Horacio, Narvarte o 03020",
   "pagina.borrar_busqueda": "Borrar búsqueda",
@@ -84,7 +84,7 @@ window.TEXTOS = {
   "panel.toca_tu_alcaldia_en_el": "Toca tu alcaldía en el mapa o escribe tu calle",
   "panel.cargando_sus_arboles": ". Cargando sus árboles…",
   "panel.sin_arboles_registrados": "Aún sin árboles en el inventario",
-  "panel.los_arboles_de_tu_calle": "Los árboles de tu calle ya tienen número. Falta que tengan a alguien.",
+  "panel.los_arboles_de_tu_calle": "Hay un árbol en tu calle que puedes cuidar.",
   "panel.para_probar": "Para probar",
   "panel.arbol_que_cuidan_5_personas": "Árbol que cuidan 5 personas",
   "panel.polanco_avenida_horacio": "Polanco, Avenida Horacio",
@@ -482,7 +482,7 @@ window.TEXTOS = {
   "ventanas.ver_la_alcaldia": "Ver la alcaldía y sus colonias",
   "ventanas.ver_la_colonia": "Ver la colonia y sus calles",
   "ventanas.ver_la_calle": "Ver los árboles de la calle",
-  "ventanas.los_arboles_de_tu_calle": "Los árboles de tu calle ya tienen número en el inventario de arbolado urbano. Falta que tengan a alguien que los mire.",
+  "ventanas.los_arboles_de_tu_calle": "Hay un árbol en tu calle que puedes cuidar. Encuéntralo en el mapa y conviértete en su guardián o guardiana.",
   "ventanas.busca_tu_calle_o_usa": "Busca tu calle o usa tu ubicación. ",
   "ventanas.veras_que_tan_verde_es": "Verás qué tan verde es tu colonia y cuánta de su banqueta tiene árboles.",
   "ventanas.encuentra_un_arbol": "Encuentra un árbol. ",
